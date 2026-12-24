@@ -1600,6 +1600,29 @@
    "src": "a preset table of a Realtek stick firmware's web interface"
   },
   {
+   "name": "tplg_xz000_g7",
+   "label": "TP-Link XZ000-G7",
+   "evidence": "provisional",
+   "identity": {
+    "256.1": {
+     "text": "TPLG"
+    },
+    "256.2": {
+     "text": "v1.20"
+    },
+    "257.1": {
+     "text": "XZ000-G7"
+    },
+    "257.2": {
+     "v": 160
+    },
+    "7.0.1": {
+     "text": "V0.7.0-3.0.0"
+    }
+   },
+   "src": "read from an XZ000-G7 unit (hardware v1.20)"
+  },
+  {
    "name": "zyxe_pmg4506_t20b",
    "label": "Zyxel PMG4506-T20B",
    "evidence": "provisional",
