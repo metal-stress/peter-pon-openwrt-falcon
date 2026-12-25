@@ -3,7 +3,8 @@
 Current OpenWrt for GPON SFP modules built on the Lantiq FALC ON chip. Plug the module into your router's SFP cage: to the
 operator's OLT it is the operator's own ONT, and every service the OLT sets up arrives at your router.
 
-**See it run:** https://metal-stress.github.io/peter-pon-falcon/ · **Chat:** https://discord.gg/QAzWsfbXxh
+[![See it run: live pages](media/badge_demo.svg)](https://metal-stress.github.io/peter-pon-falcon/)
+[![Questions, help: join us on Discord](media/badge_discord.svg)](https://discord.gg/QAzWsfbXxh)
 
 ![Status › Realtime Graphs: traffic, optics, temperatures and errors, one sample a second](media/live_realtime.gif)
 <sub>Status › Realtime Graphs. The firmware's real page, served by its real web stack; the module behind it is simulated, so the readings are examples.</sub>
@@ -126,6 +127,8 @@ The two PC programs have their own source and build steps, outside the firmware 
 
 ## Install or upgrade
 
+New here, or not sure about your module? Ask on [our Discord server](https://discord.gg/QAzWsfbXxh).
+
 From a PC with [ponfigurator](ponfigurator/README.md): give it the module's address and a release archive. By hand, the rest of
 this section. First, which module:
 
@@ -164,6 +167,8 @@ the script printed, user `root`. It is the boot loader's own address (its `ipadd
 changed) when the boot loader passes it to the firmware, and 192.168.1.1 when it passes none.
 
 ## A problem, or an idea
+
+A question is answered fastest on [our Discord server](https://discord.gg/QAzWsfbXxh); a fault or an idea can be an issue here.
 
 In LuCI, GPON › PON Logger › Download report gives one file with what we need to look at a problem; personal data (MAC and IP
 addresses, host names, the equipment ID and versions of the module and the OLT) is masked by default, and the page's "Include

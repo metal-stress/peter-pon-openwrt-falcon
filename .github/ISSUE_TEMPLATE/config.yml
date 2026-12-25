@@ -1,0 +1,6 @@
+# blank issues stay on: the module's own "Report to the project" opens one
+blank_issues_enabled: true
+contact_links:
+  - name: A question, or help with your module
+    url: https://discord.gg/QAzWsfbXxh
+    about: Ask on our Discord server. Faults and ideas are welcome here as issues.
