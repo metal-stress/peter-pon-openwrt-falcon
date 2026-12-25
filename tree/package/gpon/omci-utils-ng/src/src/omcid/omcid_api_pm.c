@@ -764,6 +764,25 @@ static int ext_bridge_port(struct omci_ctx *ctx, u16 me_id, u8 dir, u64 out[14])
 	return 0;
 }
 
+/* The Falcon's one ANI: gpe_tr181_counter_get counts PDUs (not GEM fragments). Its byte counts include
+ * framing and its error totals do not separate Ethernet CRC and undersize errors. Only report like counters. */
+static int ext_ani(struct omci_ctx *ctx, u8 dir, u64 out[14])
+{
+	u32 w[512] = { 0 };   /* no egress queue lists */
+	int rc = omci_api_issue(ctx, PM_IOC_TR181_COUNTER_GET, w, (u32)sizeof w);
+	if (rc != 0)
+		return rc;
+	out[2] = get64(w, dir == 1u ? 4u : 6u);   /* packets_sent / packets_received */
+	if (dir == 2u) {
+		u32 g[42] = { 0 };
+		rc = omci_api_issue(ctx, PM_IOC_GTC_TOTAL_COUNTER_GET, g, (u32)sizeof g);
+		if (rc != 0)
+			return rc;
+		out[7] = get64(g, GTC_RX_OVERSIZED / 4u);
+	}
+	return 0;
+}
+
 static int ext_gem_iwtp(struct omci_ctx *ctx, u16 me_id, u8 dir, u64 out[14])
 {
 	u32 gpix, c, t[6], w[9];
@@ -813,6 +832,8 @@ int omci_api_eth_ext_pmhd_total_cnt_get(struct omci_ctx *ctx, u16 parent_class, 
 		return ext_bridge(ctx, parent_me, dir, out);
 	case 47:
 		return ext_bridge_port(ctx, parent_me, dir, out);
+	case 263:
+		return ext_ani(ctx, dir, out);
 	case 266:
 		return ext_gem_iwtp(ctx, parent_me, dir, out);
 	case 281:

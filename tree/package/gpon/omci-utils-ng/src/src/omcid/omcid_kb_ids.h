@@ -35,7 +35,7 @@
 #define KB_VENDOR_RTKG "RTKG"   /* Realtek */
 #define KB_VENDOR_SCOM "SCOM"   /* Sercomm */
 #define KB_VENDOR_SMBS "SMBS"   /* Sercomm */
-#define KB_VENDOR_TMBB "TMBB"   /* Tibit */
+#define KB_VENDOR_TMBB "TMBB"   /* Technicolor */
 #define KB_VENDOR_TPLG "TPLG"   /* TP-Link */
 #define KB_VENDOR_UBNT "UBNT"   /* Ubiquiti */
 #define KB_VENDOR_UTST "UTST"   /* UTStarcom */

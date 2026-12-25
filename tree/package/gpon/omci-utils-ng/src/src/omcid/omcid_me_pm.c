@@ -733,7 +733,8 @@ static void thr_update_walk(struct omci_ctx *ctx, struct mib *mib, u16 inst)
 static int ext_parent_check(struct mib *mib, const u8 *ctrl)
 {
 	u16 pc = get_be16(ctrl + 2);
-	if (pc != 11 && pc != 46 && pc != 47 && pc != 266 && pc != 281 && pc != 329)
+	/* DATA: the FGA2235 uses the ANI-G as the parent of ME 334 in both directions. */
+	if (pc != 11 && pc != 46 && pc != 47 && pc != 263 && pc != 266 && pc != 281 && pc != 329)
 		return PM_ERR_INVALID;
 	return mib_me_find(mib, pc, get_be16(ctrl + 4)) ? 0 : PM_ERR_NOT_FOUND;
 }

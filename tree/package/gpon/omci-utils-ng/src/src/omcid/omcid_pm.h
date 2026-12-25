@@ -41,6 +41,7 @@
 #define PM_IOC_GEM_THRESHOLD_SET      0x80240430u
 #define PM_IOC_GEM_THRESHOLD_GET      0xc0240431u
 #define PM_IOC_GEM_COUNTER_RESET      0x800c0433u
+#define PM_IOC_TR181_COUNTER_GET      0xc800045fu /* gpe_tr181_counters_cfg in (2048 B), optical counters out (48 B) */
 #define PM_IOC_BP_COUNTER_GET         0xc0340465u
 #define PM_IOC_SCE_COUNTER_GET        0xc00c046au
 #define PM_IOC_GEM_TOTAL_COUNTER_GET  0xc024046du
@@ -51,6 +52,7 @@
 #define PM_IOC_GTC_THRESHOLD_SET      0x80a8030fu
 #define PM_IOC_GTC_THRESHOLD_GET      0x40a80310u
 #define PM_IOC_GTC_COUNTER_RESET      0x80080312u
+#define PM_IOC_GTC_TOTAL_COUNTER_GET  0x40a8031fu
 /* PSM magic 8 (drv_onu_psm.c) */
 #define PM_IOC_PSM_COUNTER_GET        0xc020080cu
 /* ONU magic 1 */
@@ -105,6 +107,7 @@
 #define GTC_FEC_SECONDS       0x48u
 #define GTC_RX_GEM_DROPPED    0x78u
 #define GTC_DROP              0x88u
+#define GTC_RX_OVERSIZED      0x90u
 /* gpe_cnt_gem_val (32 B): rx {frames, bytes}, tx {frames, bytes} */
 #define GEM_RX_FRAMES 0x00u
 #define GEM_RX_BYTES  0x08u
