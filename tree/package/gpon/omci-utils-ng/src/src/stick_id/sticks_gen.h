@@ -82,7 +82,7 @@ static const struct sid_vendor_row SID_VENDORS[] = {
 	{ "RTKG", "Realtek", NULL },
 	{ "SCOM", "Sercomm", NULL },
 	{ "SMBS", "Sercomm", NULL },
-	{ "TMBB", "Tibit", NULL },
+	{ "TMBB", "Technicolor", NULL },
 	{ "TPLG", "TP-Link", NULL },
 	{ "UBNT", "Ubiquiti", NULL },
 	{ "UTST", "UTStarcom", NULL },

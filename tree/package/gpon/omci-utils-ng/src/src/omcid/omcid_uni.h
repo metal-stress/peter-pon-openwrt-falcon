@@ -85,9 +85,9 @@ struct me *omcid_iphost_me(struct mib *mib);
 struct me *omcid_iphost_pick(struct mib *mib);
 void omcid_iphost_settle(struct omci_ctx *ctx, struct mib *mib);
 void omcid_ip6host_link_up(struct mib *mib);
-/* THE IP host's MAC (omcid_me_uni.c): the host netdev's own, as ME 134 attribute 2 reads it — the one source of ME 134's MAC and
- * of ME 47 TP type 4's destination-MAC filter. 0 = read; -1 = no host netdev (mac zeroed) */
-int omcid_iphost_netdev_mac(u8 mac[6]);
+/* ME 134 / 347 and the ME 47 TP type 4 filter share the active identity, falling back to the live host MAC.
+ * The DHCPv6 DUID uses the interface, not this override. Returns -1 with mac zeroed if neither is available. */
+int omcid_iphost_mac(u8 mac[6]);
 void omcid_uni_host_set(const struct omcid_uni_host *h);   /* NULL = no host (every hook "failed") */
 const struct omcid_uni_host *omcid_uni_host_get(void);
 

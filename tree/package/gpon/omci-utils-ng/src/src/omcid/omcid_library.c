@@ -2174,10 +2174,15 @@ static bool cells_of(struct pctx *c, struct jv o, struct omcid_persona *p, bool 
 					return fail(c, "cells: %s — typed: no option's text is read there (an ME 7 picture's version)", f->cell);
 				continue;
 			}
+			/* An explicit all-NUL ONU-G version is a model value. Its empty render
+			 * would select the module's own version in the label resolver. */
+			if (!omng_ident_render(a[i].bytes, a[i].len, t) && str_eq(f->id, "ont_version")) {
+				if (!a[i].typed)
+					a[i].typed = "\\0";
+				continue;
+			}
 			if (a[i].typed)
 				strlcpy(t, a[i].typed, sizeof t);
-			else
-				(void)omng_ident_render(a[i].bytes, a[i].len, t);
 			if (!t[0] || gk_check(f->uci, t, NULL, NULL, NULL, 0) != GK_OK)
 				return fail(c, "cells: %s is a text the option %s takes", f->cell, f->uci + 9);
 		}

@@ -1,0 +1,20 @@
+{
+ "name": "technicolor_fga2235",
+ "label": "Technicolor FGA2235",
+ "oem": "Technicolor FGA2235 home gateway with a Broadcom BCA OMCI stack, presenting one VEIP at 0x0401",
+ "src": "DATA: the model's own firmware, and a recording of a line",
+ "evidence": "model",
+ "evidence_src": "the model's own firmware, and a recording of a line",
+ "evidence_from": [
+  "recording"
+ ],
+ "evidence_from_src": "DATA: the model's own firmware, and a recording of a line",
+ "match": [
+  {
+   "vendor_id": "TMBB",
+   "equipment_id_prefix": "FGA2235",
+   "src": "DATA: the model's own firmware"
+  }
+ ],
+ "model": "technicolor_fga2235"
+}

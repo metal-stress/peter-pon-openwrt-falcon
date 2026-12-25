@@ -3,6 +3,7 @@
 #include "omcid_alarm.h"
 #include "omcid_equip.h"   /* the ONE OMCC store (omcid_omcc_supports) */
 #include "omcid_persona.h" /* a template device's upload decides ME 347's */
+#include "omcid_config.h"
 #include "str/str.h"
 #include <string.h>
 #include <stdio.h>
@@ -797,13 +798,22 @@ static void route_gw(const char *ifn, u8 out[4])
 	}
 }
 
-int omcid_iphost_netdev_mac(u8 mac[6])
+static int iphost_netdev_mac(u8 mac[6])
 {
 	const struct omcid_uni_host *h = omcid_uni_host_get();
 	if (h && h->if_hwaddr && h->if_hwaddr(h->user, "host", mac) == 0)
 		return 0;
 	memset(mac, 0, 6);
 	return -1;
+}
+
+int omcid_iphost_mac(u8 mac[6])
+{
+	const struct omcid_ident *id = omcid_ident_get();
+	if (!id || !id->ip_host_mac_set)
+		return iphost_netdev_mac(mac);
+	memcpy(mac, id->ip_host_mac, sizeof id->ip_host_mac);
+	return 0;
 }
 
 static void iph_refresh(struct omci_ctx *ctx, struct mib *mib, struct me *me, u16 mask)
@@ -817,7 +827,7 @@ static void iph_refresh(struct omci_ctx *ctx, struct mib *mib, struct me *me, u1
 		return;
 	if (mask & 0x4000u) {
 		u8 mac[6];
-		if (omcid_iphost_netdev_mac(mac) == 0)   /* (ifn is "host": iph_ifname's one interface) */
+		if (omcid_iphost_mac(mac) == 0)
 			memcpy(d + 1, mac, 6);
 	}
 	for (int which = 0; which < 2; which++) {
@@ -1014,7 +1024,7 @@ static void ip6h_refresh(struct omci_ctx *ctx, struct mib *mib, struct me *me, u
 	(void)ctx; (void)mib;
 	if (mask & 0x4000u) {
 		u8 mac[6];
-		if (omcid_iphost_netdev_mac(mac) == 0)
+		if (omcid_iphost_mac(mac) == 0)
 			memcpy(d + 1, mac, 6);
 	}
 	if ((mask & 0x1000u) && h && h->if_ll6) {
@@ -1035,7 +1045,7 @@ static void ip6h_refresh(struct omci_ctx *ctx, struct mib *mib, struct me *me, u
 			memset(duid, 0, sizeof duid);
 			duid[1] = 3;
 			duid[3] = 1;
-			if (omcid_iphost_netdev_mac(duid + 4) == 0)
+			if (iphost_netdev_mac(duid + 4) == 0)
 				memcpy(d + 168, duid, 25);
 		}
 	}

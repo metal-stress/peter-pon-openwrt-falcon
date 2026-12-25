@@ -7,6 +7,7 @@
 #include "omcid_mcc.h"         /* omci_mcc_reinit: the multicast core's start-up step of a new process */
 #include "omcid_swimage.h"     /* OMCID_SWDL_* */
 #include "../common/omng_ident.h"
+#include "../common/omng_mac.h"
 #include "../config_onu/co_pure.h"
 #include "../common/omng_line.h"   /* omng_line_leave, the one leave of the line (step 3) */
 #include "str/str.h"
@@ -148,6 +149,11 @@ static void ident_plan(struct omcid_rl_plan *p, const struct omcid_cfg *a, const
 		why(p, a, b, K_EQ, ARRAY_LEN(K_EQ));
 	if (x->version_set != y->version_set || (y->version_set && memcmp(x->version, y->version, sizeof x->version)))
 		why(p, a, b, K_VER, ARRAY_LEN(K_VER));
+	if (x->ip_host_mac_set != y->ip_host_mac_set ||
+	    (y->ip_host_mac_set && memcmp(x->ip_host_mac, y->ip_host_mac, sizeof x->ip_host_mac)))
+		omcid_rl_add(p, "ip_host_mac");
+	if (b->ip_host_mac_error && a->ip_host_mac_error != b->ip_host_mac_error)
+		omcid_rl_refuse(p, "ip_host_mac", omng_mac_why(b->ip_host_mac_error));
 	if (x->tm != y->tm)
 		why(p, a, b, K_TM, ARRAY_LEN(K_TM));
 	if (x->product != y->product || me7_moved(&a->prof, &b->prof))

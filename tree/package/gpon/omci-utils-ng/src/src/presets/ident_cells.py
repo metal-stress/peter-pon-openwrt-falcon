@@ -15,8 +15,8 @@ coordinates the library takes (COORDS below; a coordinate outside it is refused,
 A CELL is one object in ONE of three states, plus the texts `src` / `note` (read by people):
   a VALUE     {"text": "ALCL"}   printable ASCII, no blank at either end, at most the attribute's width: presented padded to the
                                  width with the padding in force (the model's `ident_pad`, the owner's option over it)
-              {"hex": "5631…"}   the attribute's exact bytes (7.I.1, 7.I.5, 7.I.6 only: a value that is not text, or whose
-                                 padding is part of the evidence — a recording's)
+              {"hex": "5631…"}   the attribute's exact bytes (7.I.1, 7.I.5, 7.I.6 or an all-NUL 256.2): a value that is not
+                                 text, or whose padding is part of the evidence — a recording's
               {"v": 160}         a number (257.2, 256.4, 257.3, the three flags)
               + "typed": "CC4.A\\0\\0"  beside a text or hex value of 256.1 / 256.2 / 257.1 / 7.I.1 (no picture's version):
                                  the text as its option holds it (\\0 a zero byte, \\xHH any byte), decoding to the value's bytes
@@ -169,7 +169,7 @@ def value(coord, cell):
         if kind == 'text':
             return t
         return t.encode('ascii').ljust(width, b'\0')
-    if 'hex' in cell and kind == 'bytes':
+    if 'hex' in cell and (kind == 'bytes' or (coord == '256.2' and cell['hex'] == '00' * width)):
         h = cell['hex']
         if not isinstance(h, str) or not re.fullmatch(r'(?:[0-9a-f]{2}){%d}' % width, h):
             raise Bad('%s: %d bytes as lower-case hex' % (coord, width))
@@ -373,6 +373,9 @@ def selftest():
     expect('a text typed with its padding written out is kept beside its value',
            lambda: compile_cells(dict(ident, **{'256.1': {'text': 'ALCL', 'typed': 'AL\\x43L\\0\\0'}}))['256.1'],
            {'text': 'ALCL', 'typed': 'AL\\x43L\\0\\0'})
+    expect('an all-zero ONU-G version is a value, not an absent cell',
+           lambda: compile_cells(dict(ident, **{'256.2': {'hex': '00' * 14}}))['256.2'],
+           {'hex': '00' * 14})
     expect('a product code stands beside a version that is the unit\'s own (image 1\'s per_unit)',
            lambda: compile_cells(dict(ident, **{'7.1.5': {'text': 'CXC 173'}}))['7.1.5'], {'text': 'CXC 173'})
     expect('a product code and an image hash ride on their image\'s version',
@@ -387,6 +390,7 @@ def selftest():
             ('a number as text', {'257.2': {'text': '160'}}),
             ('a number out of range', {'256.4': {'v': 3}}),
             ('a hex label value', {'257.1': {'hex': '00' * 20}}),
+            ('a nonzero hex ONU-G version', {'256.2': {'hex': '41' + '00' * 13}}),
             ('hex of the wrong width', {'7.0.1': {'hex': '00' * 13}}),
             ('flags for one image only', {'7.0.2': {'v': 1}, '7.0.3': {'v': 1}, '7.0.4': {'v': 1}}),
             ('two of the three flags', dict(pic, **{'7.1.4': {'not_known': 'x'}})),

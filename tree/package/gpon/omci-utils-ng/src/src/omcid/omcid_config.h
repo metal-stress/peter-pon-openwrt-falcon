@@ -56,6 +56,8 @@ struct omcid_ident {
 	u8   equip[20];               /* _CONFIG or equip_pad: ONU2-G attr 1 */
 	bool version_set;             /* ONU-G attr 2 */
 	u8   version[14];
+	bool ip_host_mac_set;         /* ME 134 / 347 attr 2 and the IP host's destination filter */
+	u8   ip_host_mac[6];
 	int  tm;                      /* ONU-G attr 4 as presented: -1 = the template's */
 	bool tm_owner;
 	int  product;                 /* ONU2-G attr 3 (the vendor product code) laid by the cell loop: the cell in force,
@@ -178,6 +180,7 @@ struct omcid_cfg {
 				      * owner's: the export writes his alone (omcid_profile.c) */
 	char ip_hosts[24];           /* gpon.onu.ip_hosts as read */
 	bool ip_hosts_bad;           /* set, not empty, and not a number 1..OMCID_IP_HOSTS_MAX: not applied (logged) */
+	int  ip_host_mac_error;      /* negative OMNG_MAC_* on refusal; no raw address in diagnostics */
 	/* identity, as read — personal; resolved into id */
 	char vendor_id[96], ont_version[96], equipment_id[96];
 	struct omcid_ident id;

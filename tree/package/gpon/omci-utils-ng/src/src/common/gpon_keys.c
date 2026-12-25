@@ -946,10 +946,7 @@ static int check_row(const struct gpon_key *f, const char *key, const char *valu
 	case GKF_IPV4:
 		return ipv4(value, f->lo != 0) ? GK_OK : refuse_not(f, why, cap, key, value, NULL, NULL);
 	case GKF_MAC: {
-		/* every GKF_MAC row is a netdev's unicast address (gpon_keys.h: network.host_dev / lct0_dev and their two fallback
-		 * rows), so the form and what omng_mac_check refuses — all zeros, a group (multicast / broadcast) address: netifd hands
-		 * such a value on and mod_onu_netdev ignores it silently (drv_onu_netdev.c set_mac_address's two early-outs), a
-		 * setting that does nothing */
+		/* Both netdev addresses and the OMCI IP host identity must be usable unicast MACs. */
 		unsigned char m[6];
 		const int mr = omng_mac_check(value, m);
 		if (mr == OMNG_MAC_OK)

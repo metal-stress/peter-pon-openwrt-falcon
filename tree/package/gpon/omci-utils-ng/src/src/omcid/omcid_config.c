@@ -548,6 +548,25 @@ static void card_resolve(struct omcid_cfg *c, const struct omcid_cfg_io *io, con
 	}
 }
 
+static int ip_host_mac_resolve(struct omcid_ident *id, const struct omcid_cfg_io *io)
+{
+	char raw[64];
+	u8 mac[6];
+	long n = io && io->uci_get ? io->uci_get(io->user, "gpon.onu.ip_host_mac", raw, sizeof raw) : -1;
+	if (n <= 0)
+		return 0;
+	/* Reject a clipped value before trimming: a valid prefix is not a valid option. */
+	if (n >= (long)sizeof raw)
+		return OMNG_MAC_MALFORMED;
+	co_trim(raw);
+	int rc = omng_mac_check(raw, mac);
+	if (rc == OMNG_MAC_OK) {
+		memcpy(id->ip_host_mac, mac, sizeof mac);
+		id->ip_host_mac_set = true;
+	}
+	return rc < 0 ? rc : 0;
+}
+
 static void ident_resolve(struct omcid_cfg *c, const struct omcid_cfg_io *io)
 {
 	struct omcid_ident *id = &c->id;
@@ -562,6 +581,7 @@ static void ident_resolve(struct omcid_cfg *c, const struct omcid_cfg_io *io)
 	id->omcc = -1;
 	id->product = -1;
 	id->pad_space = omcid_cfg_pad_space(pr);
+	c->ip_host_mac_error = ip_host_mac_resolve(id, io);
 	for (u32 i = 0; i < OMCID_PL__N; i++)
 		t[i] = omcid_cfg_label_text(c, i, NULL);
 	id->vendor_src = ident_src(pr, OMCID_PL_VENDOR, t[OMCID_PL_VENDOR], c->vendor_id, id->vendor);
@@ -1259,6 +1279,11 @@ void omcid_cfg_log(const struct omcid_cfg *c, omcid_cfg_say_fn say, void *user)
 	}
 	if (c->slot_bad) {
 		snprintf(l, sizeof l, "[omcid] gpon.onu.pon_slot is not a number 0..255: not applied");
+		say(user, l);
+	}
+	if (c->ip_host_mac_error) {
+		snprintf(l, sizeof l, "[omcid] gpon.onu.ip_host_mac: %s; using the host interface's MAC",
+			 omng_mac_why(c->ip_host_mac_error));
 		say(user, l);
 	}
 	if (c->ip_hosts_bad) {

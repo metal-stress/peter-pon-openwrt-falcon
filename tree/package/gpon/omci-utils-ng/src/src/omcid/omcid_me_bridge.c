@@ -179,7 +179,7 @@ static void iphost_macs(u8 mac[12])
 	if (iphost_held_ok && iphost_filter_list != 0xffffffffu)
 		memcpy(mac, iphost_held, 6);
 	else
-		(void)omcid_iphost_netdev_mac(mac);
+		(void)omcid_iphost_mac(mac);
 	memset(mac + 6, 0xff, 6);
 }
 
@@ -242,9 +242,9 @@ int omcid_bridge_iphost_follow(struct omci_ctx *ctx, struct mib *mib)
 	u32 list = iphost_filter_list, out = 0xffffffffu;
 	u16 any = 0xffffu;
 	if (!iphost_held_ok || list == 0xffffffffu)
-		return 0;                        /* no IP-host filter is made: the next port's add takes the netdev's MAC */
-	if (omcid_iphost_netdev_mac(now) != 0)
-		return -2;                       /* the netdev's MAC not read: never a change to a MAC nobody read; the list keeps its own */
+		return 0;                        /* no IP-host filter is made: the next port's add takes the identity MAC */
+	if (omcid_iphost_mac(now) != 0)
+		return -2;                       /* the identity MAC not read: never a change to a MAC nobody read; the list keeps its own */
 	if (!memcmp(now, iphost_held, 6))
 		return 0;
 	for (struct me *m = mib ? mib_me_next(mib, 47, NULL) : NULL; m; m = mib_me_next(mib, 47, m))
