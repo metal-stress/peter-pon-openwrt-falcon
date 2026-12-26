@@ -13,6 +13,7 @@
 #     sh pmg3000_pc.sh restore FOLDER                            the way back
 #
 # MODULE_IP=x.x.x.x (default 10.10.1.1). LOCAL_IP=x.x.x.x (auto-detected). Needs: python3.
+# On Windows run this script from Git Bash (not PowerShell, cmd or WSL).
 # EXIT 0 done · 1 a copy or a check failed · 2 refused, nothing done · 3 usage
 
 set -eu
@@ -27,6 +28,7 @@ $ME — the PC side of pmg3000.sh (Zyxel PMG3000-D20B).
   sh $0 convert FIRMWARE [--direct] [--dry-run]   flash Peter-Pon
   sh $0 restore FOLDER                            the way back
 MODULE_IP=x.x.x.x (default 10.10.1.1). LOCAL_IP=x.x.x.x (auto-detected). Needs: python3.
+On Windows run from Git Bash (not PowerShell, cmd or WSL).
 EOF
 exit 0 ;; esac
 
