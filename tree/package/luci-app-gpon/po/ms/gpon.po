@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Peter-Pon r708\n"
+"Project-Id-Version: Peter-Pon r709\n"
 "Report-Msgid-Bugs-To: https://github.com/metal-stress/peter-pon-openwrt-falcon/issues\n"
 "POT-Creation-Date: 2026-09-30 19:12+0100\n"
-"PO-Revision-Date: 2026-12-24 03:32+0000\n"
+"PO-Revision-Date: 2026-12-25 22:23+0000\n"
 "Last-Translator: Peter-Pon <https://github.com/metal-stress/peter-pon-openwrt-falcon>\n"
 "Language: ms\n"
 "Language-Team: Peter-Pon <https://github.com/metal-stress/peter-pon-openwrt-falcon>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Peterpon-Template: d1cda1889cf6619c\n"
+"X-Peterpon-Template: 8790d7e6dc86339d\n"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 #, python-format
@@ -827,6 +827,11 @@ msgstr ""
 "%s penyimpangan daripada pemacu asal dan %s pembaikan pepijatnya, setiap "
 "satunya dicatat bersama sebabnya."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "%s down / %s up"
+msgstr "%s muat turun / %s muat naik"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
 msgid "%s each"
@@ -905,6 +910,11 @@ msgid ""
 msgstr ""
 "%s tidak menyimpan senarai pakej (perisian tegar stok tiada senarai itu), "
 "jadi pakej tidak dapat dibandingkan."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "%s modem"
+msgstr "Modem %s"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 #, python-format
@@ -1307,6 +1317,18 @@ msgstr "+ tag"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "+ the SFP EEPROM engine"
 msgstr "+ enjin EEPROM SFP"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "-- add MAC --"
+msgstr "-- tambah MAC --"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "-- add MAC or MAC range --"
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "-- default --"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "/etc/config/gpon cannot be read."
@@ -1866,6 +1888,11 @@ msgstr ""
 msgid "A second always-reachable address."
 msgstr "Alamat kedua yang sentiasa boleh dicapai."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "A section named \"%s\" already exists"
+msgstr ""
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "A service is set up, but nothing it sends reaches the OLT."
 msgstr ""
@@ -1917,11 +1944,11 @@ msgstr "Percubaan sedang dibuka: kekalkan atau batalkannya dahulu."
 msgid ""
 "A value \"from this unit\" is specific to this module. \"Not known for this "
 "model\" means the model has no recorded value. The module sends the value "
-"for the model family or its own value."
+"for the model family or its own value; an Equipment ID is left empty."
 msgstr ""
 "Nilai \"daripada modul ini\" khusus untuk modul ini. \"Tidak diketahui untuk "
 "model ini\" bermaksud model tiada nilai yang direkodkan. Modul menghantar "
-"nilai keluarga model atau nilainya sendiri."
+"nilai keluarga model atau nilainya sendiri; ID Peralatan dibiarkan kosong."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "A value is refused."
@@ -2007,6 +2034,10 @@ msgstr "Tambah entri"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Add an item"
 msgstr "Tambah item"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Add execute permission to directories"
+msgstr "Tambah kebenaran laksana pada direktori"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "Add this answer"
@@ -2193,6 +2224,10 @@ msgstr ""
 "Semua semakan dari gentian hingga ke penghala lulus. Tiada tindakan "
 "diperlukan."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "All instances"
+msgstr "Semua tika"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "All latched GTC alarms added up, since the GTC started."
 msgstr "Semua penggera GTC yang dikunci, dijumlahkan, sejak GTC bermula."
@@ -2246,6 +2281,10 @@ msgstr "Alloc-ID %d"
 msgid "Allow an AI agent to use this module"
 msgstr "Benarkan ejen AI menggunakan modul ini"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Allow browsing directories"
+msgstr "Benarkan menyemak imbas direktori"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "Allow read-only monitoring"
 msgstr "Benarkan pemantauan baca sahaja"
@@ -2286,6 +2325,10 @@ msgstr "Sentiasa dengan ofset pengepala"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Always without an offset"
 msgstr "Sentiasa tanpa ofset"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Amber"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid ""
@@ -2472,6 +2515,10 @@ msgstr "Digunakan serta-merta semasa Simpan & Guna."
 msgid "Applies after a reboot."
 msgstr "Berkuat kuasa selepas but semula."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Applies after a restart of the module."
+msgstr "Berkuat kuasa selepas modul dimulakan semula."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Apply"
@@ -2579,6 +2626,14 @@ msgstr "Seperti perisian tegar asal"
 msgid "As the stock ONT"
 msgstr "Seperti ONT asal"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Ask the device to renew its lease now; the lease is forgotten if the device "
+"does not respond"
+msgstr ""
+"Minta peranti memperbaharui pajakannya sekarang; pajakan dilupakan jika "
+"peranti tidak menjawab"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
 msgid "Assistant: %s (%s)"
@@ -2672,6 +2727,31 @@ msgstr "But Semula Automatik"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
+"Automatic and On both hold the router back. This has an effect when the "
+"router accepts PAUSE frames (flow control) on the port the module is in. The "
+"module asks for that when the link is negotiated, and a router that offers "
+"it switches it on by itself. Where the router declines, or the link is not "
+"negotiated and the router ignores the frames, PAUSE reception has to be "
+"switched on at the router. Choose Off if the router's link becomes unstable."
+msgstr ""
+"Automatik dan Hidup kedua-duanya menahan penghala. Ini berkesan apabila "
+"penghala menerima bingkai PAUSE (kawalan aliran) pada port tempat modul "
+"dipasang. Modul memintanya apabila pautan dirundingkan, dan penghala yang "
+"menawarkannya menghidupkannya dengan sendiri. Jika penghala menolak, atau "
+"pautan tidak dirundingkan dan penghala mengabaikan bingkai itu, penerimaan "
+"PAUSE perlu dihidupkan pada penghala. Pilih Mati jika pautan penghala "
+"menjadi tidak stabil."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Automatic channel selection skips the DFS channels. These need a radar check "
+"of 1 to 10 minutes before the access point starts, and the access point has "
+"to leave the channel when a radar is detected. Where all 5 GHz channels are "
+"DFS channels, no channel is found then."
+msgstr ""
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
 "Automatic chooses the model from the Vendor ID and Equipment ID, and the "
 "module answers the OLT as that model does. Choose another only if the OLT "
 "refuses the module with the automatic choice. A model whose IDs differ from "
@@ -2717,28 +2797,6 @@ msgstr ""
 "perubahan, atau tetapkan kelajuan pada port penghala. Perubahan ini ialah "
 "percubaan: jika anda tidak mengekalkannya kerana modul tidak lagi boleh "
 "dicapai, ia kembali dengan sendirinya."
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"Automatic uses it when the link to the router runs at 2.5 Gbit/s. It has an "
-"effect when the router accepts PAUSE frames (flow control) on the port the "
-"module is in. The module asks for that when the link is negotiated, and a "
-"router that offers it switches it on by itself. Where the router declines, "
-"or the link is not negotiated and the router ignores the frames, PAUSE "
-"reception has to be switched on at the router. On a 1 Gbit/s link choose On "
-"only if the line's download speed is not above 1 Gbit/s: a faster download "
-"would fill the module's memory too and hold the router back. Choose Off if "
-"the router's link becomes unstable."
-msgstr ""
-"Automatik menggunakannya apabila pautan ke penghala berjalan pada 2.5 Gbit/"
-"s. Ia berkesan apabila penghala menerima bingkai PAUSE (kawalan aliran) pada "
-"port tempat modul dipasang. Modul memintanya apabila pautan dirundingkan, "
-"dan penghala yang menawarkannya menghidupkannya dengan sendiri. Jika "
-"penghala menolak, atau pautan tidak dirundingkan dan penghala mengabaikan "
-"bingkai itu, penerimaan PAUSE perlu dihidupkan pada penghala. Pada pautan 1 "
-"Gbit/s, pilih Hidup hanya jika kelajuan muat turun talian tidak melebihi 1 "
-"Gbit/s: muat turun yang lebih laju juga akan memenuhkan memori modul dan "
-"menahan penghala. Pilih Mati jika pautan penghala menjadi tidak stabil."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Available"
@@ -2820,6 +2878,10 @@ msgstr "Ralat bit (BIP)"
 msgid "Bit errors in the downstream frames, per second (BIP-8)."
 msgstr "Ralat bit dalam bingkai hiliran, sesaat (BIP-8)."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Blue"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Board"
@@ -2853,6 +2915,10 @@ msgid ""
 msgstr ""
 "Kedua-dua CPU dan enjin EEPROM berkongsi keseluruhan cache arahan 32 KiB; "
 "perisian tegar stok meninggalkan Linux satu way (8 KiB)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Both apply to the same interfaces."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Both copies of the boot settings were rewritten and read back."
@@ -2912,6 +2978,10 @@ msgstr "Keadaan bridge"
 #, python-format
 msgid "Brief losses without a link drop (%d) · link drops (%d)"
 msgstr "Kehilangan singkat tanpa pautan terputus (%d) · pautan terputus (%d)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Brightness"
+msgstr "Kecerahan"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "Broadcast"
@@ -3188,6 +3258,10 @@ msgstr "Perubahan yang dibuat oleh pembantu"
 msgid "Changes on trial"
 msgstr "Perubahan dalam percubaan"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Changes the administrator password for accessing the device"
+msgstr "Mengubah kata laluan pentadbir untuk mengakses peranti"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Change…"
 msgstr "Tukar…"
@@ -3237,6 +3311,13 @@ msgstr "Semak (baca sahaja)"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Check again"
 msgstr "Semak semula"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Check that the DSL cable is plugged into this device and into the wall "
+"socket."
+msgstr ""
+"Periksa bahawa kabel DSL dipasang pada peranti ini dan pada soket dinding."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Check that the fibre is plugged in firmly, clean and not bent."
@@ -3527,6 +3608,10 @@ msgstr "Ralat kod: %s"
 msgid "Code words forward error correction could not repair, per second."
 msgstr "Kata kod yang tidak dapat dibaiki oleh FEC, sesaat."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Color"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Coloured zones: the normal receive range (ITU-T class B+)."
 msgstr "Zon berwarna: julat penerimaan biasa (ITU-T kelas B+)."
@@ -3607,9 +3692,17 @@ msgstr "Semakan konfigurasi"
 msgid "Confirm and retry"
 msgstr "Sahkan dan cuba semula"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Connected for"
+msgstr "Bersambung selama"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Connected — waiting for the router"
 msgstr "Bersambung — menunggu penghala"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Connecting"
+msgstr "Menyambung"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Connecting to the OLT…"
@@ -3820,6 +3913,10 @@ msgctxt "an OLT request"
 msgid "Create"
 msgstr "Cipta"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Create Folder"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "Create a custom profile"
 msgstr "Cipta profil tersuai"
@@ -3840,6 +3937,10 @@ msgstr "Kelayakan"
 msgid "Credits"
 msgstr "Penghargaan"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Current directory:"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Custom"
 msgstr "Tersuai"
@@ -3847,6 +3948,10 @@ msgstr "Tersuai"
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Custom profiles"
 msgstr "Profil tersuai"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Customize permissions"
+msgstr "Sesuaikan kebenaran"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -3857,6 +3962,11 @@ msgstr "ID klien DHCP %s."
 #, python-format
 msgid "DHCP vendor class %s."
 msgstr "Kelas vendor DHCP %s."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "DSLAM (%s)"
+msgstr "DSLAM (%s)"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Damaged."
@@ -3947,6 +4057,10 @@ msgctxt "an OLT request"
 msgid "Delete"
 msgstr "Padam"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Delete file…"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Delete the copy"
 msgstr "Padam salinan"
@@ -4031,6 +4145,24 @@ msgstr "Terus (dipetakan ke memori, empat talian data)"
 msgid "Direct (memory-mapped, two data lines)"
 msgstr "Terus (dipetakan ke memori, dua talian data)"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Directories"
+msgstr "Direktori"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Directory to store the hosts file (IP address to hostname mapping) of this "
+"interface in, e.g. for a separate DNS server instance. If unspecified, the "
+"global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a "
+"subdirectory of the global one is recommended (odhcpd only)."
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Directory to store the lease files in (one file per interface, their "
+"contents are internal to <code>odhcpd</code>)."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Disabled by the operator"
 msgstr "Dilumpuhkan oleh pengendali"
@@ -4057,9 +4189,21 @@ msgstr ""
 "Putuskan sambungan peranti pengendali sendiri. Tiada apa-apa perlu "
 "dimasukkan di sini."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Disconnected"
+msgstr "Terputus"
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Discovery power stepping"
 msgstr "Langkah kuasa semasa penemuan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Dnsmasq instance to which this DHCP server is bound. If unspecified, the "
+"section is valid for all dnsmasq instances."
+msgstr ""
+"Tika dnsmasq yang diikat pada pelayan DHCP ini. Jika tidak dinyatakan, "
+"bahagian ini sah untuk semua tika dnsmasq."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Do not announce it"
@@ -4093,6 +4237,10 @@ msgstr ""
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Done, with nothing (result 0)"
 msgstr "Selesai, tanpa apa-apa (keputusan 0)"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Done, with the values it has (result 0)"
+msgstr "Selesai, dengan nilai yang ada (keputusan 0)"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
@@ -4155,6 +4303,10 @@ msgstr "Muat turun dan simpan, jangan sekali-kali pasang"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "Download report"
 msgstr "Muat turun laporan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Download speed in use"
+msgstr "Kelajuan muat turun yang digunakan"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid ""
@@ -4499,6 +4651,10 @@ msgstr "Sunting profil tersuai untuk mengubah nilai ini."
 msgid "Edit boot settings…"
 msgstr "Edit tetapan but…"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Edit the static lease of this device"
+msgstr "Sunting pajakan statik peranti ini"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 #, python-format
 msgid "Editing %s"
@@ -4580,6 +4736,10 @@ msgstr "Menamatkan percubaan dan mengekalkan profil"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Engine discards"
 msgstr "Buangan enjin"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Enter a MAC address or a range"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Enter a VLAN ID from 0 to 4094, \"u\", or \"x\"."
@@ -4845,6 +5005,21 @@ msgstr ""
 "mesej mengekalkan jenisnya dan tetapan perkhidmatan yang dibawanya, dan "
 "nilai identiti serta alamatnya disamarkan."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Every SFP module gives the router a small data page: maker, type, speed and "
+"live readings. The router reads it over an I2C bus. Some routers use the "
+"same bus for other parts of their own. If that bus locks up with the module "
+"fitted, \"Off\" keeps the module away from it. The internet service itself "
+"does not use this bus."
+msgstr ""
+"Setiap modul SFP memberikan penghala satu halaman data yang kecil: "
+"pengeluar, jenis, kelajuan dan bacaan semasa. Penghala membacanya melalui "
+"bas I2C. Sesetengah penghala menggunakan bas yang sama untuk bahagian lain "
+"miliknya sendiri. Jika bas itu tersekat apabila modul dipasang, \"Mati\" "
+"menjauhkan modul daripadanya. Perkhidmatan Internet itu sendiri tidak "
+"menggunakan bas ini."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid ""
 "Every block of the area is tested, one half at a time; then both copies of "
@@ -4912,6 +5087,14 @@ msgstr ""
 #, python-format
 msgid "Every value (%d)"
 msgstr "Setiap nilai (%d)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Everyone"
+msgstr "Semua orang"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Everyone: read/write"
+msgstr "Semua orang: baca/tulis"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
@@ -4998,6 +5181,14 @@ msgstr "Contoh"
 msgid "Exceptions lost"
 msgstr "Pengecualian hilang"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Exclude DFS channels"
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Execute"
+msgstr "Laksana"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid ""
 "Expected 4 characters followed by 8 hex digits (e.g. HWTC1234ABCD), or 16 "
@@ -5005,6 +5196,15 @@ msgid ""
 msgstr ""
 "Dijangka 4 aksara diikuti 8 digit heks (cth. HWTC1234ABCD), atau 16 digit "
 "heks."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Expecting a preset or \"file/directory\" octal pair (e.g. 0640/0750)"
+msgstr ""
+"Pratetap atau pasangan oktal \"fail/direktori\" dijangka (cth. 0640/0750)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Expecting a preset or octal permission mask (e.g. 0640)"
+msgstr "Pratetap atau topeng kebenaran oktal dijangka (cth. 0640)"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -5075,6 +5275,10 @@ msgstr "Pembetulan FEC"
 msgid "FEC failures"
 msgstr "Kegagalan FEC"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "FT roam"
+msgstr "Perayauan FT"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Fact Rows"
 msgstr "Baris fakta"
@@ -5086,6 +5290,10 @@ msgstr "Saiz kilang"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Factory unique ID:"
 msgstr "ID unik kilang:"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Failed to generate the mount configuration"
+msgstr "Gagal menjana konfigurasi lekapan"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 #, python-format
@@ -5387,6 +5595,10 @@ msgstr ""
 "monitor GPON semasa lima pusingan pertamanya selepas dimulakan. Jika tidak, "
 "biarkan mati."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Forbidden"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_goi.js
 msgid "Force Overwrite"
 msgstr "Paksa Tulis Ganti"
@@ -5398,6 +5610,22 @@ msgid ""
 msgstr ""
 "Memaksa skema ofset permulaan BW-map (dengan ofset pengepala, tanpa ofset, "
 "atau diubah hanya semasa penyahaktifan) dan bukannya skema automatik."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Forget addresses"
+msgstr "Lupakan alamat"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Forget lease"
+msgstr "Lupakan pajakan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Forget the addresses the device has registered; it registers them again if "
+"it still uses them"
+msgstr ""
+"Lupakan alamat yang didaftarkan oleh peranti; peranti mendaftarkannya semula "
+"jika masih menggunakannya"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
@@ -5744,6 +5972,12 @@ msgstr "aplikasi yang dibenarkan di GitHub"
 msgid "Given together with the LOID."
 msgstr "Diberi bersama LOID."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Global directory to store hosts files in (IP address to hostname mapping, "
+"one file per interface)."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Gpkt/s"
 msgstr "Gpkt/s"
@@ -5772,6 +6006,18 @@ msgid ""
 msgstr ""
 "Diperuntukkan sekarang: diukur merentas %d bingkai, sekali seminit. Semua "
 "Alloc-ID bersama: %s; jumlah huluan yang diperuntukkan oleh OLT: %s."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Green"
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Group"
+msgstr "Kumpulan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Group only"
+msgstr "Kumpulan sahaja"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgctxt "link duplex"
@@ -5892,6 +6138,10 @@ msgstr "Home Assistant"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Host May Change Boot Settings"
 msgstr "Hos Boleh Menukar Tetapan But"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Hosts directory"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "How TV reaches the router is chosen on the Connection page."
@@ -6440,6 +6690,10 @@ msgstr ""
 msgid "Information"
 msgstr "Maklumat"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Infrared"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Ingress buffer in use"
 msgstr "Penimbal masuk yang digunakan"
@@ -6474,9 +6728,17 @@ msgid "Inspect both images to compare them."
 msgstr "Periksa kedua-dua imej untuk membandingkannya."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Install it anyway"
+msgstr "Pasang juga"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 #, python-format
 msgid "Install the firmware %s"
 msgstr "Pasang perisian tegar %s"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Install this file?"
+msgstr "Pasang fail ini?"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
 msgid "Installed on this module from a profile file."
@@ -6534,6 +6796,12 @@ msgstr "Utuh: ia sepadan dengan pemuat but yang dikenali (%s)."
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Intact: it matches a known boot loader."
 msgstr "Utuh: ia sepadan dengan pemuat but yang dikenali."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd "
+"offers it on all interfaces."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "Internet"
@@ -6616,6 +6884,10 @@ msgstr ""
 "Entri tidak sah \"%s\". Gunakan pasangan seperti 2:41,3:43,4:u,5:44@5,x:46 "
 "(VLAN 0-4094, \"u\" = tidak bertag, \"@0-8\" = keutamaan, \"x:V\" = jangan "
 "hantar VLAN V, sekali sahaja dan bukan juga dalam pasangan lain)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Invalid set name"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Is the operator's own ONT this model?"
@@ -7119,10 +7391,19 @@ msgctxt "alarm state"
 msgid "Latched"
 msgstr "Dikunci"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Late change counter"
+msgstr "Pembilang perubahan yang lewat"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 msgid "Later"
 msgstr "Nanti"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
+msgid "Later versions of this firmware can still read the file."
+msgstr ""
+"Versi perisian tegar ini yang lebih baharu masih boleh membaca fail itu."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Launch power change visible to the OLT"
@@ -7132,9 +7413,18 @@ msgstr "Perubahan kuasa pancar kelihatan kepada OLT"
 msgid "Learned MAC addresses"
 msgstr "Alamat MAC yang dipelajari"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Lease directory"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Leave at once when the router leaves"
 msgstr "Keluar serta-merta apabila penghala keluar"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Leave empty to use the maximum brightness supported by the LED."
+msgstr ""
+"Biarkan kosong untuk menggunakan kecerahan maksimum yang disokong oleh LED."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
@@ -7261,6 +7551,12 @@ msgstr "Hadkan Trafik LAN ke Modul"
 msgid "Limit Operator Traffic to the Module"
 msgstr "Hadkan Trafik Pengendali ke Modul"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Limit to these OLT types (leave all unticked for every OLT)"
 msgstr ""
@@ -7311,6 +7607,12 @@ msgstr ""
 "kira 1,000 bingkai sesaat, boleh menyebabkan halaman tersekat. \"Mati\" "
 "(lalai) tidak menetapkan had. \"Hidup\" menggunakan dua nilai di bawah. "
 "Digunakan serta-merta semasa Simpan & Guna."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Line details (optional)"
@@ -7818,6 +8120,10 @@ msgstr "OpenWrt moden pada modul GPON yang enggan menjadi tua."
 msgid "Modulation, %s"
 msgstr "Modulasi, %s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Module Data for the Router"
+msgstr "Data modul untuk penghala"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Module EEPROM"
@@ -7910,6 +8216,12 @@ msgstr ""
 "Multicast, biasanya TV: OLT menghantar setiap saluran kepada pelanggan yang "
 "menyertainya."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Must match the nft table family that holds the set, as shown by nft list "
+"sets."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "My line does not work as it should"
 msgstr "Talian saya tidak berfungsi seperti sepatutnya"
@@ -7972,6 +8284,10 @@ msgstr ""
 msgid "New argument"
 msgstr "Argumen baharu"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "New folder name"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "New profile"
 msgstr "Profil baharu"
@@ -8021,6 +8337,10 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "No T-CONT is set up yet."
 msgstr "Belum ada T-CONT yang disediakan."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "No access"
+msgstr "Tiada akses"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid ""
@@ -8243,6 +8563,10 @@ msgstr "Tiada sistem fail root selepas kernel."
 msgid "No samples yet"
 msgstr "Belum ada sampel"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "No self-generated addresses found"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "No service is set up yet."
 msgstr "Belum ada perkhidmatan yang disediakan."
@@ -8267,6 +8591,10 @@ msgstr "Tiada ruang di awal atau di hujung."
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "No state yet: the logger has not run since boot."
 msgstr "Belum ada keadaan: pengelog belum berjalan sejak but."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "No subdirectories"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "No time to stop autoboot"
@@ -8299,6 +8627,10 @@ msgstr "Tiada cara untuk pulih melalui bersiri"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "No."
 msgstr "No."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Noise margin"
+msgstr "Margin hingar"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
@@ -8461,6 +8793,10 @@ msgstr "Tidak dipasang"
 msgid "Not kept: %s"
 msgstr "Tidak dikekalkan: %s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid "Not known for this model:"
+msgstr "Tidak diketahui untuk model ini:"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "Not known to this page"
 msgstr "Tidak dikenali oleh halaman ini"
@@ -8468,6 +8804,14 @@ msgstr "Tidak dikenali oleh halaman ini"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "Not known yet whether this service reaches the router."
 msgstr "Belum diketahui sama ada perkhidmatan ini sampai ke penghala."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+msgid ""
+"Not known yet: the router has not read the module, and the module could not "
+"tell whether the board has its own EEPROM chip."
+msgstr ""
+"Belum diketahui: penghala belum membaca modul, dan modul tidak dapat "
+"menentukan sama ada papan mempunyai cip EEPROMnya sendiri."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "Not known: the GPON service is not running."
@@ -8511,6 +8855,10 @@ msgstr "Belum dicapai"
 msgid "Not reached yet: the step before this one has to work first."
 msgstr "Belum dicapai: langkah sebelum ini perlu berfungsi dahulu."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid "Not readable"
+msgstr "Tidak boleh dibaca"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 #, python-format
 msgid "Not removed: %s"
@@ -8525,6 +8873,12 @@ msgstr "Tidak dibuang: ia ialah model yang sedang digunakan."
 msgid "Not removed: the custom profile %s is based on it."
 msgid_plural "Not removed: the custom profiles %s are based on it."
 msgstr[0] "Tidak dibuang: profil tersuai %s berasaskannya."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Not signed: a private build, or a file with a language built in."
+msgstr ""
+"Tidak bertandatangan: binaan sendiri daripada kod sumber, atau fail dengan "
+"bahasa yang dibina di dalamnya."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Not started"
@@ -8554,10 +8908,6 @@ msgid ""
 msgstr ""
 "Tidak dicuba: modul terlalu kerap mendaftar semula baru-baru ini. Cuba lagi "
 "kemudian."
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
-msgid "Not used at 1 Gbit/s"
-msgstr "Tidak digunakan pada 1 Gbit/s"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #, python-format
@@ -8901,6 +9251,7 @@ msgid "Of the bytes U-Boot uses (the rest of the partition is empty)."
 msgstr "Bagi bait yang digunakan U-Boot (selebihnya partisyen kosong)."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/status/include/15_gpon.js
@@ -8951,6 +9302,10 @@ msgstr "Hidup"
 #, python-format
 msgid "On %s"
 msgstr "Berdasarkan %s"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "On (default)"
+msgstr "Hidup (lalai)"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "On event queue overflow"
@@ -9137,6 +9492,14 @@ msgstr "Salah satu pembilang perkakasan GTC telah berbalik semula."
 msgid "One of the module's settings needs attention"
 msgstr "Salah satu tetapan modul memerlukan perhatian"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "One of them has an IPv4 address outside the DHCP pools."
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "One of them ignores the host."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "One of them would be ignored or would contradict the other."
 msgstr ""
@@ -9186,6 +9549,10 @@ msgstr ""
 "(pilih env). Jika tidak, perubahan seterusnya menulis semula salinan yang "
 "lain."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Only forget leases of devices which are gone."
+msgstr "Lupakan hanya pajakan peranti yang sudah tiada."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slots.js
 #, python-format
 msgid "Only in %s"
@@ -9220,6 +9587,10 @@ msgstr ""
 "Hanya satu daripada dua salinan tetapan pemuat but yang baik, dan tindakan "
 "ini akan menulisnya beberapa kali. Untuk naik taraf, pasang dengan "
 "menggantikan versi yang sedang berjalan."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Only one of them has an IPv4 address."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Only printable ASCII characters; write any other byte as \"\\xHH\"."
@@ -9409,6 +9780,14 @@ msgstr "Halaman lain yang menguruskan ini: tukarkannya di sana."
 msgid "Other shapers on the module"
 msgstr "Pembentuk lain pada modul"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Others"
+msgstr "Lain-lain"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Others only"
+msgstr "Lain-lain sahaja"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_pages.js
 #, python-format
 msgid "Out of range: %d"
@@ -9438,6 +9817,30 @@ msgstr "Beban lampau di atas"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Override"
 msgstr "Ganti"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner & group"
+msgstr "Pemilik dan kumpulan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner & group: read/write"
+msgstr "Pemilik dan kumpulan: baca/tulis"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner & group: read/write, others: read-only"
+msgstr "Pemilik dan kumpulan: baca/tulis, lain-lain: baca sahaja"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner only"
+msgstr "Pemilik sahaja"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner only: read/write"
+msgstr "Pemilik sahaja: baca/tulis"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner: read/write, others: read-only"
+msgstr "Pemilik: baca/tulis, lain-lain: baca sahaja"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -9660,6 +10063,10 @@ msgstr "Laluan %d daripada %d · blok %d daripada %d · %s"
 msgid "Pass the LCT address to the kernel (image %d)"
 msgstr "Hantar alamat LCT kepada kernel (imej %d)"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Passwords do not match."
+msgstr "Kata laluan tidak sepadan."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/mib.js
 msgid ""
 "Passwords, the LOID, serial numbers, MAC and IP addresses and the identities "
@@ -9820,9 +10227,17 @@ msgstr ""
 msgid "Picks the model from the Vendor ID and Equipment ID."
 msgstr "Memilih model berdasarkan ID Vendor dan ID Peralatan."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Pink"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "Pins set before booting (preboot)"
 msgstr "Pin yang ditetapkan sebelum but (preboot)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Please contact your administrator."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Port filters"
@@ -9857,21 +10272,10 @@ msgstr "Pengurusan kuasa"
 msgid "Power saving"
 msgstr "Penjimatan kuasa"
 
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"Power saving is reported in the newer layout; the module itself never sleeps."
-msgstr ""
-"Penjimatan kuasa dilaporkan dalam susun atur yang lebih baharu; modul itu "
-"sendiri tidak pernah tidur."
-
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Power saving state"
 msgstr "Keadaan jimat kuasa"
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid "Power saving, newer layout"
-msgstr "Jimat kuasa, susun atur lebih baharu"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Power shedding"
@@ -9950,6 +10354,10 @@ msgstr "Proses yang paling banyak menggunakan ingatan"
 msgid "Processing error (result 1)"
 msgstr "Ralat pemprosesan (keputusan 1)"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Processing error on a read (result 1)"
+msgstr "Ralat pemprosesan semasa bacaan (keputusan 1)"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Processor"
 msgstr "Pemproses"
@@ -9989,6 +10397,14 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Protection settings"
 msgstr "Tetapan perlindungan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Provider"
+msgstr "Pengendali"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Purple"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Puts back the model's own; you can change it again"
@@ -10098,6 +10514,10 @@ msgstr "Daftar Semula Sekarang"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Re-register with the OLT"
 msgstr "Daftar semula dengan OLT"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Read"
+msgstr "Baca"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
@@ -10357,9 +10777,9 @@ msgstr ""
 "bukannya bait/s, dengan mendarabkannya dengan 125."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
-msgid "Reads the whole image and checks it, about 25 s. Nothing is written."
+msgid "Reads the whole image and checks it, about 10 s. Nothing is written."
 msgstr ""
-"Membaca seluruh imej dan menyemaknya, kira-kira 25 s. Tiada apa-apa ditulis."
+"Membaca seluruh imej dan menyemaknya, kira-kira 10 s. Tiada apa-apa ditulis."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slots.js
 msgid ""
@@ -10571,6 +10991,10 @@ msgstr ""
 "Merekod apa yang dilakukan bahagian GPON, supaya masalah sambungan boleh "
 "didiagnosis kemudian."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Red"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
 "Red means active. Amber means the condition occurred since the link started "
@@ -10680,6 +11104,10 @@ msgstr "Buang setiap nilai yang ditetapkan di sini"
 #, python-format
 msgid "Removed (%d)"
 msgstr "Dibuang (%d)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Renew lease"
+msgstr "Perbaharui pajakan"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Repair"
@@ -10874,6 +11302,13 @@ msgstr "ONU penyangak"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slots.js
 msgid "Root filesystem"
 msgstr "Sistem fail root"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Router Lifetime published in <abbr title=\"Router Advertisement, ICMPv6 Type "
+"134\">RA</abbr> messages. 0 means that this router is not a default router. "
+"Values above 9000 seconds might not work with some older hosts."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Router VLAN"
@@ -11191,6 +11626,14 @@ msgstr "Segmen yang dipegang baris gilir keluar pada saat bacaan."
 msgid "Segments the ingress queues hold at the moment of the reading."
 msgstr "Segmen yang dipegang baris gilir masuk pada saat bacaan."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Select Directory"
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Select Folder"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Select a box in the drawing or a row of the list."
 msgstr "Pilih kotak dalam lukisan atau baris dalam senarai."
@@ -11199,6 +11642,10 @@ msgstr "Pilih kotak dalam lukisan atau baris dalam senarai."
 msgid "Select a part of the flash to see what you can do with it."
 msgstr ""
 "Pilih satu bahagian flash untuk melihat apa yang boleh dilakukan padanya."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Self-generated IPv6 Addresses"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Send"
@@ -11732,6 +12179,10 @@ msgstr "Isyarat hilang, sedang pulih"
 msgid "Signal-Loss Window"
 msgstr "Tetingkap Kehilangan Isyarat"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Signed by the Peter-Pon project."
+msgstr "Ditandatangani oleh projek Peter-Pon."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 #, python-format
 msgid "Signed in to GitHub as %s."
@@ -11943,6 +12394,10 @@ msgctxt "where a value comes from"
 msgid "Source"
 msgstr "Sumber"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Source MAC address (range)"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 msgid "Source code"
 msgstr "Kod sumber"
@@ -12020,6 +12475,14 @@ msgstr "Mula…"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/status/include/15_gpon.js
 msgid "State"
 msgstr "Keadaan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Static"
+msgstr "Statik"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Static (kernel: none)"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Status bits the router sees"
@@ -12145,6 +12608,17 @@ msgstr "Tukar mod"
 msgid "Switch the mode now?"
 msgstr "Tukar mod sekarang?"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid ""
+"Switch this off only if the router's I2C bus locks up with the module "
+"fitted. The router then reads no module data: it may show the port as empty, "
+"refuse the module, or need the port speed set by hand."
+msgstr ""
+"Matikan ini hanya jika bas I2C penghala tersekat apabila modul dipasang. "
+"Penghala kemudian tidak membaca sebarang data modul: ia mungkin menunjukkan "
+"port sebagai kosong, menolak modul, atau memerlukan kelajuan port ditetapkan "
+"secara manual."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Switch to the home-gateway port type"
 msgstr "Tukar ke jenis port home gateway"
@@ -12185,6 +12659,10 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "System"
 msgstr "Sistem"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "System log size"
+msgstr "Saiz log sistem"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -12710,6 +13188,10 @@ msgstr ""
 msgid "The GitHub sign-in is no longer valid."
 msgstr "Log masuk GitHub tidak lagi sah."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The LED stays in the configured default state, on or off."
+msgstr ""
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
 "The LOID password (also called check code). Only used together with LOID "
@@ -12725,6 +13207,10 @@ msgid ""
 msgstr ""
 "LOID yang dihantar oleh modul: yang disimpan pada halaman Konfigurasi ONU, "
 "jika tiada, yang tersimpan dalam modul."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The MAC address %h is already used by another static lease."
+msgstr ""
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
@@ -13968,6 +14454,16 @@ msgstr "Kad melaporkan kod vendor templat MIB, bukan milik modul."
 msgid "The change"
 msgstr "Perubahan"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"The change counter the OLT reads takes in its latest writes six seconds "
+"after the last one, as this model's does. The module itself applies every "
+"write at once."
+msgstr ""
+"Pembilang perubahan yang dibaca oleh OLT mengambil kira penulisan terkini "
+"OLT enam saat selepas penulisan yang terakhir, seperti pada model ini. Modul "
+"itu sendiri menggunakan setiap penulisan serta-merta."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The change is still being made: this page shows it when it is done."
 msgstr ""
@@ -14211,6 +14707,10 @@ msgstr ""
 "Garis dasar gelap telah direkod, kemudian dipadam. Hentikan dan mulakan "
 "pengelog dengan gentian dicabut untuk merekodnya semula."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The default fw4 table uses inet (IPv4+6)."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid ""
 "The delay the operator assigned when it measured the distance (as the GTC "
@@ -14218,6 +14718,19 @@ msgid ""
 msgstr ""
 "Lengah yang ditetapkan oleh pengendali semasa mengukur jarak (seperti yang "
 "dilaporkan oleh GTC)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The device does not support being asked to renew; forget the lease"
+msgstr ""
+"Peranti tidak menyokong permintaan untuk memperbaharui; lupakan pajakan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"The device has been asked to renew its lease; forget the lease without "
+"waiting for it"
+msgstr ""
+"Peranti telah diminta memperbaharui pajakannya; lupakan pajakan tanpa "
+"menunggunya"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The download did not finish. The operator may send it again."
@@ -14404,6 +14917,12 @@ msgstr ""
 "Fail ini tidak dicari untuk nilai milik modul ini sendiri — %s (%s): "
 "semaknya sebelum anda berkongsi."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"The files are rewritten whenever a lease changes: a directory on volatile "
+"storage (e.g. under <code>/tmp</code>) avoids flash wear."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The finding below names the answer it rejects."
 msgstr "Penemuan di bawah menamakan jawapan yang ditolaknya."
@@ -14509,6 +15028,10 @@ msgstr "Flash tidak dapat dibaca."
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash_words.js
 msgid "The flash device is not the one examined."
 msgstr "Peranti flash bukan yang diperiksa."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "The flash did not always store the boot settings at the first try"
+msgstr "Flash tidak sentiasa menyimpan tetapan but pada percubaan pertama"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid ""
@@ -14753,6 +15276,18 @@ msgstr ""
 "Langkah-langkah seterusnya disemak sebaik langkah di atas berfungsi. Halaman "
 "ini menyemak semula setiap 10 saat."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"The lease is forgotten at once and its address can be given to another "
+"device. The device itself is not told: if it is still connected, it keeps "
+"using the address until it renews its lease, which can cause address "
+"conflicts."
+msgstr ""
+"Pajakan dilupakan serta-merta dan alamatnya boleh diberikan kepada peranti "
+"lain. Peranti itu sendiri tidak dimaklumkan: jika masih bersambung, ia terus "
+"menggunakan alamat itu sehingga memperbaharui pajakannya, dan ini boleh "
+"menyebabkan konflik alamat."
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "The lengths of the stock ONT's extended answers."
 msgstr "Panjang jawapan lanjutan ONT asal."
@@ -14979,6 +15514,16 @@ msgstr "Model ini sudah mempunyai entiti ini. Carinya untuk mengubah nilainya."
 msgid "The model shows these and the original does not"
 msgstr "Model menunjukkan ini tetapi ONT asal tidak"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
+msgid ""
+"The model this profile was made for has been replaced by a newer one: the "
+"profile's own values are used on the new model, its old entity list is left "
+"out."
+msgstr ""
+"Model asal profil ini telah digantikan dengan model yang lebih baharu: nilai "
+"profil itu sendiri digunakan pada model baharu, dan senarai entiti lamanya "
+"diketepikan."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The model's own layout decides this; choose another model to change it."
 msgstr ""
@@ -15000,6 +15545,10 @@ msgstr "Nilai model"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
 msgid "The model's values:"
 msgstr "Nilai model:"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The modem is negotiating with the provider side."
+msgstr "Modem sedang berunding dengan pihak pengendali."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "The module"
@@ -15313,6 +15862,22 @@ msgid ""
 msgstr ""
 "Modul mengira trafik hanya semasa halaman pemantauan dibuka. Keputusan "
 "muncul di sini dalam beberapa saat."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+msgid ""
+"The module data for the router is switched off (GPON > ONU Configuration > "
+"Module EEPROM): the router reads nothing from the module."
+msgstr ""
+"Data modul untuk penghala dimatikan (GPON > Konfigurasi ONU > EEPROM modul): "
+"penghala tidak membaca apa-apa daripada modul."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid ""
+"The module data for the router is switched off: the router reads nothing "
+"from the module."
+msgstr ""
+"Data modul untuk penghala dimatikan: penghala tidak membaca apa-apa daripada "
+"modul."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "The module did not answer in time."
@@ -16224,6 +16789,20 @@ msgid "The operator sends it on VLAN %d. Choose what the router gets."
 msgstr ""
 "Pengendali menghantarnya pada VLAN %d. Pilih apa yang diterima penghala."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+msgid "The operator set this service up for another port of its own ONT."
+msgstr ""
+"Pengendali menyediakan perkhidmatan ini untuk port lain pada ONTnya sendiri."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+#, python-format
+msgid ""
+"The operator set this service up for another port of its own ONT. It reaches "
+"the router with VLAN %d."
+msgstr ""
+"Pengendali menyediakan perkhidmatan ini untuk port lain pada ONTnya sendiri. "
+"Ia sampai ke penghala dengan VLAN %d."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid ""
 "The operator set up no channel for that priority, so the upload is lost and "
@@ -16757,14 +17336,6 @@ msgid ""
 msgstr ""
 "Penghala menerima perkhidmatan ini bertag berganda: VLAN luar %d, VLAN %d di "
 "dalam. Modul membuang tag luar sebelum ke pengendali."
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
-msgid ""
-"The router has not read the module yet. If the board has its own EEPROM "
-"chip, the router gets that chip's identity, not this one."
-msgstr ""
-"Penghala belum membaca modul. Jika papan mempunyai cip EEPROM sendiri, "
-"penghala mendapat identiti cip itu, bukan identiti ini."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid ""
@@ -17501,10 +18072,18 @@ msgstr ""
 "Unit yang salah boleh mengehadkan muat naik kepada 1/125 kadar yang "
 "dimaksudkan atau membiarkannya tanpa had."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The zone name is already used by another zone"
+msgstr "Nama zon itu sudah digunakan oleh zon lain"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
 msgid "Then the OLT: %s."
 msgstr "Kemudian OLT: %s."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "There are no self-generated addresses"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/flash.js
 msgid "There is no other image to erase."
@@ -17625,6 +18204,10 @@ msgstr ""
 msgid "This check needs the connection assistant."
 msgstr "Semakan ini memerlukan pembantu sambungan."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "This device"
+msgstr "Peranti ini"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #, python-format
 msgid "This file appears to come from %s rather than %s. Compare anyway?"
@@ -17642,6 +18225,11 @@ msgstr "Fail ini daripada:"
 msgid "This file is not this module's calibration, or it was changed."
 msgstr "Fail ini bukan kalibrasi modul ini, atau ia telah diubah."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "This file is signed with a key this module does not know."
+msgstr ""
+"Fail ini ditandatangani dengan kunci yang tidak dikenali oleh modul ini."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "This file is too large to be sealed (at most 2 MB)."
 msgstr "Fail ini terlalu besar untuk dimeterai (paling banyak 2 MB)."
@@ -17654,6 +18242,14 @@ msgid ""
 msgstr ""
 "Fail ini terlalu besar untuk dihantar dari pelayar (%d KB, paling banyak 48 "
 "KB). Salin ke modul dan jalankan: omng profile import FILE"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid ""
+"This file was changed or damaged after it was signed. Download it again if "
+"you did not change it."
+msgstr ""
+"Fail ini diubah atau rosak selepas ditandatangani. Muat turun fail ini "
+"semula jika bukan anda yang mengubahnya."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/flash.js
 msgid "This firmware has no settings partition to erase."
@@ -17778,6 +18374,10 @@ msgid ""
 msgstr ""
 "Ini ialah peraturan OLT sendiri, bukan tetapan pada modul ini. Baris setiap "
 "perkhidmatan menyatakan sama ada ia sampai ke penghala."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "This lease is static, but its configuration was not found"
+msgstr "Pajakan ini statik, tetapi konfigurasinya tidak ditemui"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_fidelity.js
 #, python-format
@@ -18312,6 +18912,12 @@ msgstr "Taip nilai, atau matikan ini untuk menggunakan nilai model."
 msgid "Type the bytes in hex, such as 2f."
 msgstr "Taip bait dalam hex, contohnya 2f."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid ""
+"Type the values of the operator's ONT on ONU Configuration › What the OLT "
+"sees."
+msgstr "Taip nilai ONT pengendali di Konfigurasi ONU › Apa yang dilihat OLT."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "U-Boot / firmware"
 msgstr "U-Boot / perisian tegar"
@@ -18430,6 +19036,15 @@ msgstr "Jenis UNI"
 msgid "UNI type"
 msgstr "Jenis UNI"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Ultraviolet"
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "Unable to remove the lease: %s"
+msgstr "Pajakan tidak dapat dibuang: %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Uncorrectable errors and drops"
 msgstr "Ralat tidak boleh dibetulkan dan keciciran"
@@ -18502,6 +19117,10 @@ msgstr "Kelas tidak diketahui"
 msgid "Unknown entity (result 4)"
 msgstr "Entiti tidak diketahui (keputusan 4)"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Unknown error"
+msgstr ""
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Unknown instance (result 5)"
 msgstr "Instans tidak diketahui (keputusan 5)"
@@ -18537,6 +19156,10 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "Unlock editing for this visit"
 msgstr "Buka kunci penyuntingan untuk lawatan ini"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Unnamed set"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid ""
@@ -18604,9 +19227,18 @@ msgstr "Had muat naik daripada OLT: %s"
 msgid "Upload limit from the OLT: %s Mbit/s"
 msgstr "Had muat naik daripada OLT: %s Mbit/s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
+#, python-format
+msgid "Upload limits from the OLT: %s"
+msgstr "Had muat naik daripada OLT: %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Upload shapers on the module"
 msgstr "Pembentuk muat naik pada modul"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Upload speed in use"
+msgstr "Kelajuan muat naik yang digunakan"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Uploads to far servers are much slower than to near ones."
@@ -18735,6 +19367,10 @@ msgstr ""
 "penghala. Port LAN dimulakan semula apabila kedua-dua IP jejak tidak boleh "
 "dicapai, jadi alamat yang salah boleh menyebabkan mula semula. Elakkan sifar "
 "di hadapan. Monitor melangkau alamat seperti 010.0.0.1."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Use digits only. With a leading zero, use octal digits (0-7)."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Use it"
@@ -18924,6 +19560,11 @@ msgstr[0] ""
 "modul. Tiada apa-apa yang melalui tetapan tambahan itu, jadi tiada tindakan "
 "diperlukan."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
+#, python-format
+msgid "VLAN %s: %s Mbit/s"
+msgstr "VLAN %s: %s Mbit/s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "VLAN IDs currently programmed in the packet engine (GPE)."
 msgstr "ID VLAN yang sedang diprogramkan dalam enjin paket (GPE)."
@@ -19107,6 +19748,10 @@ msgstr "Sangat tinggi"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_widgets.js
 msgid "Very low"
 msgstr "Sangat rendah"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Violet"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Virtual Ethernet port (VEIP)"
@@ -19706,6 +20351,10 @@ msgstr ""
 "Semasa modul belum berdaftar, OLT melihat kuasa pancarnya berubah. Tiada "
 "perkara lain berubah. Ini boleh dibatalkan."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "White"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Who uses it"
 msgstr "Siapa yang menggunakannya"
@@ -19727,6 +20376,11 @@ msgstr ""
 "Mengapa modul terakhir dimulakan semula, seperti yang direkod U-Boot pada "
 "but ini: hidupkan kuasa, pin reset, watchdog, pengendali, atau mula semula "
 "oleh perisian (dengan sebab yang dicatat oleh monitor)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "Wi-Fi %d"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid ""
@@ -19769,6 +20423,18 @@ msgstr ""
 "Dengan VEIP dan templat automatik, menomborkan VEIP (ME 329) sebagai 0x0E01 "
 "dan menetapkan penuding konfigurasi TCP/UDP-nya kepada 0xFFFF."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"With inet, dnsmasq uses the UCI family option if set, otherwise infers it "
+"from the set name or type."
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, "
+"respectively."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 msgid "With its own settings"
 msgstr "Dengan tetapannya sendiri"
@@ -19810,6 +20476,11 @@ msgstr ""
 "mengekalkan ONU dalam keadaan O7, di luar PON. Buang ia kecuali ia "
 "ditetapkan dengan sengaja."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+#, python-format
+msgid "Without an EEPROM chip on the board, the router reads: %s"
+msgstr "Tanpa cip EEPROM pada papan, penghala membaca: %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid ""
 "Without it the EEPROM emulation cannot run: the host cannot read the module."
@@ -19837,6 +20508,7 @@ msgid "Worth trying now"
 msgstr "Patut dicuba sekarang"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_goi.js
+#: package/luci-app-gpon/msgids/luci_core.js
 msgid "Write"
 msgstr "Tulis"
 
@@ -19862,6 +20534,18 @@ msgstr "Tulisan"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Writes by the router"
 msgstr "Tulisan oleh penghala"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+#, python-format
+msgid ""
+"Writes that needed another try, over all starts: %d. The settings are sound "
+"now. Keep a backup on a PC (System > Backup / Flash Firmware). If the number "
+"grows, send us a PON Logger report."
+msgstr ""
+"Penulisan yang memerlukan percubaan semula, bagi semua permulaan: %d. "
+"Tetapan kini dalam keadaan baik. Simpan sandaran pada PC (Sistem > "
+"Sandaran / Tulis Perisian Tegar). Jika bilangan ini bertambah, hantar "
+"laporan Pengelog PON kepada kami."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid ""
@@ -19898,10 +20582,18 @@ msgstr "Ditulis ke dalam cip."
 msgid "YYMMDD, optionally followed by a 1-2 character lot code."
 msgstr "YYMMDD, secara pilihan diikuti kod lot 1-2 aksara."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Yellow"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Yes"
 msgstr "Ya"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "You do not have access to any page of this menu."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Zoom in"
@@ -19910,6 +20602,12 @@ msgstr "Zum masuk"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Zoom out"
 msgstr "Zum keluar"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"a DUID of an even number (20 to 260) of hexadecimal characters, optionally "
+"followed by \"%\" and an IAID of 1 to 8 hexadecimal characters"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "a fibre box with a separate router (PPTP)"
@@ -20081,6 +20779,11 @@ msgstr "bit penggera ditetapkan"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "alarm latch polling is ON"
 msgstr "tinjauan selak penggera HIDUP"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgctxt "interfaces"
+msgid "all"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #, python-format
@@ -20443,6 +21146,10 @@ msgstr "mengira setiap perubahan yang dibuat pengendali"
 msgid "credential"
 msgstr "kelayakan"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "custom"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "custom profile"
 msgstr "profil tersuai"
@@ -20467,6 +21174,10 @@ msgstr "lalai"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_qos.js
 msgid "direction differs"
 msgstr "arah berbeza"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "directories not browsable"
+msgstr "direktori tidak boleh disemak imbas"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "disabled"
@@ -20649,6 +21360,10 @@ msgstr "tepat %s"
 msgid "excluded from the MIB upload"
 msgstr "dikecualikan daripada muat naik MIB"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "execute-only"
+msgstr "laksana sahaja"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgctxt "what an export holds"
 msgid "factory serial number"
@@ -20812,6 +21527,10 @@ msgstr "dari %s"
 msgid "from a variable"
 msgstr "daripada pemboleh ubah"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+msgid "from another port of the operator's ONT"
+msgstr "daripada port lain pada ONT pengendali"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "from the MAC address"
 msgstr "daripada alamat MAC"
@@ -20851,6 +21570,10 @@ msgstr "penuh dalam kira-kira %s"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/status/include/15_gpon.js
 msgid "good"
 msgstr "baik"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "group"
+msgstr "kumpulan"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_qos.js
 #, python-format
@@ -21121,6 +21844,22 @@ msgid ""
 msgstr ""
 "kernel%d_from_sf_std tiada atau telah berubah. Jika bacaan kernel pantas "
 "gagal, modul akan berhenti dalam U-Boot tanpa mencuba semula."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"kiB: Sets maximum log buffer size independently of maximum log file size; "
+"default is the same maximum as for the log file size"
+msgstr ""
+"KiB: Menetapkan saiz maksimum penimbal log secara berasingan daripada saiz "
+"maksimum fail log; lalainya ialah maksimum yang sama seperti saiz fail log"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"kiB: Sets maximum log file and maximum log buffer size, unless maximum log "
+"buffer size is specified separately"
+msgstr ""
+"KiB: Menetapkan saiz maksimum fail log dan penimbal log, melainkan saiz "
+"maksimum penimbal log dinyatakan secara berasingan"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "kpkt/s"
@@ -21662,6 +22401,10 @@ msgstr "bukan dalam arah port GEM ini"
 msgid "not known for this model"
 msgstr "tidak diketahui untuk model ini"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "not known for this model: type the value of the operator's ONT"
+msgstr "tidak diketahui untuk model ini: taip nilai ONT pengendali"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "not known now"
 msgstr "tidak diketahui sekarang"
@@ -21899,6 +22642,10 @@ msgstr "susunan berubah"
 #, python-format
 msgid "other: %s"
 msgstr "lain: %s"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "others"
+msgstr "lain-lain"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -22147,8 +22894,21 @@ msgstr "sedang dibaca"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
+#: package/luci-app-gpon/msgids/luci_core.js
 msgid "read-only"
 msgstr "baca sahaja"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "read/execute"
+msgstr "baca/laksana"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "read/write"
+msgstr "baca/tulis"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "read/write/execute"
+msgstr "baca/tulis/laksana"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "readable"
@@ -22380,6 +23140,14 @@ msgstr "disediakan"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "set up for another port of the operator's ONT"
 msgstr "disediakan untuk port lain pada ONT pengendali"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+msgid ""
+"set up for another port of the operator's ONT; the VLAN rules of the "
+"router's port would change its VLAN"
+msgstr ""
+"disediakan untuk port lain pada ONT pengendali; peraturan VLAN port penghala "
+"akan mengubah VLANnya"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "setting up…"
@@ -22669,6 +23437,11 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "the firmware header checksum is wrong"
 msgstr "checksum pengepala perisian tegar salah"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid "the first four letters of the serial number"
+msgstr "empat huruf pertama nombor siri"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "the flash corrected no bit while reading"
@@ -23234,6 +24007,22 @@ msgstr "huluan · T-CONT %s · keutamaan %d"
 msgid "valid"
 msgstr "sah"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid IPv4 address or address with prefix length"
+msgstr "alamat IPv4 yang sah atau alamat dengan panjang awalan"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid IPv4 netmask"
+msgstr "topeng rangkaian IPv4 yang sah"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid MAC address range"
+msgstr ""
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid multicast MAC address range"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #, python-format
 msgid "value %d"
@@ -23332,6 +24121,14 @@ msgstr "boleh ditulis"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "write failed"
 msgstr "penulisan gagal"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "write-only"
+msgstr "tulis sahaja"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "write/execute"
+msgstr "tulis/laksana"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 msgid "writing the firmware"

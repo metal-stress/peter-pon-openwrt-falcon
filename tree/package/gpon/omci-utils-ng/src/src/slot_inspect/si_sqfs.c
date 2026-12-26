@@ -387,7 +387,7 @@ static int op_read(void *fs, u64 ino, u64 off, u64 len, si_sink sink, void *sctx
 	return 0;
 }
 
-static const struct si_fsops sqfs_ops = { op_root, op_lookup, op_stat, op_read, op_readdir };
+static const struct si_fsops sqfs_ops = { op_root, op_lookup, op_stat, op_read, op_readdir, NULL };
 
 int si_sqfs_open(struct si *s, u64 off, void **fsp, const struct si_fsops **ops)
 {

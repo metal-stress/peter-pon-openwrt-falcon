@@ -522,14 +522,24 @@ static bool oem_refusal(const struct omcid_refusal_row *r, struct omci_rsp *rsp)
 
 static bool oem_absent(struct mib *mib, const struct omci_msg *m, struct omci_rsp *rsp, u8 res)
 {
-	if (omcid_persona_slot(OMCID_POL_ABSENT_INSTANCE) != OMCID_AI_5 || m->action == OMCI_ACT_CREATE ||
+	const u8 word = omcid_persona_slot(OMCID_POL_ABSENT_INSTANCE);
+	const bool read = m->action == OMCI_ACT_GET || m->action == OMCI_ACT_GET_NEXT || m->action == OMCI_ACT_GET_CURRENT;
+	if (word == OMCID_AI_DEFAULT || (word == OMCID_AI_1 && !read) || m->action == OMCI_ACT_CREATE ||
 	    (res != OMCI_MR_UNKNOWN_ME && res != OMCI_MR_UNKNOWN_ME_INST))
 		return false;
 	if (!omcid_persona_instances_closed(mib, m->class_id, m->instance))
 		return false;
 	memset(rsp->content, 0, rsp->clen);
-	rsp->content[0] = (u8)OMCI_MR_UNKNOWN_ME_INST;
+	rsp->content[0] = word == OMCID_AI_1 ? (u8)OMCI_MR_PROC_ERR : (u8)OMCI_MR_UNKNOWN_ME_INST;
 	return true;
+}
+
+/* ... under a model's own answer rule (omcid_persona_answer, whose `success` would answer the read 0): the word 1 alone. An instance
+ * the OLT created that the module could not make is one the stock ONT holds: the rule's, never this one */
+bool omcid_accept_read_absent(struct mib *mib, const struct omci_msg *m, struct omci_rsp *rsp)
+{
+	return mib && omcid_persona_slot(OMCID_POL_ABSENT_INSTANCE) == OMCID_AI_1 && !acc_lookup(m->class_id, m->instance, 2) &&
+	       omcid_persona_known(m->class_id) && oem_absent(mib, m, rsp, rsp->content[0]);
 }
 
 static bool fake_probe(struct mib *mib, const struct omci_msg *m, struct omci_rsp *rsp, u8 res)

@@ -6,6 +6,7 @@
 #include "str/str.h"
 #include "mtd/mtd.h"
 #include "omng_flash_refuse.h"
+#include "omng_paths.h"
 
 #define FT_VERSION        "1"
 #define FT_BLOCK          0x10000u                 /* 64 KiB: the erase block every slot block is */
@@ -22,7 +23,7 @@
 #define FT_BAD_LIST_MAX   16u                      /* blocks named in flash_bad per slot; more: ",+N" */
 #define FT_LIST_MAX       32u                      /* failing blocks listed in the document */
 #define FT_STATUS_PATH    "/var/run/omci-ng/flash_test.json"
-#define FT_LOCK_PATH      "/var/lock/omng_flash_test.lock"
+#define FT_LOCK_PATH      OMNG_FLASH_LOCK
 #define FT_WANT_FREE      2
 
 /* ---------------------------------------------------------------------------------------------- the facts */

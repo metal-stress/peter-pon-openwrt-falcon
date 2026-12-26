@@ -1,0 +1,4138 @@
+# ponfigurator — the texts of its pages, one entry each. Fill in the msgstr lines, change nothing else, and give the file to
+#   make translation CODE=<one of: ar it ms pt ru tr zh-cn> FILE=<the file>
+#
+# %s is a value (a name, a path, an address, or another of these texts), %d a number. Keep each one; a sentence may take them
+# in another order: %1$s is the first, %2$s the second. Where a number counts things, word the sentence so that any number fits.
+# %% is a percent sign. An empty msgstr is shown in English.
+# The menu names of the module's pages (System > Software …) are written as those pages show them in your language.
+# Peter-Pon, ponfigurator, PLOAM, LOID, SSH, U-Boot, and what follows "ponfigurator" as a command stay as they are.
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Steps"
+msgstr "Adımlar"
+
+#. the pages: a step's name
+#: page.html
+msgid "Connect"
+msgstr "Bağlan"
+
+#. the pages: a step's name · The module: the title
+#: page.html
+msgid "The module"
+msgstr "Modül"
+
+#. the pages: a step's name · Install: the title · Install
+#: page.html app.js
+msgid "Install"
+msgstr "Kurulum"
+
+#. the pages: a step's name · Set up: the title
+#: page.html
+msgid "Set up"
+msgstr "Yapılandırma"
+
+#. the pages: a step's name · Done: the title · the progress box
+#: page.html bar.c
+msgid "Done"
+msgstr "Bitti"
+
+#. the pages: a button
+#: page.html
+msgid "About"
+msgstr "Hakkında"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "The project's Discord server"
+msgstr "Projenin Discord sunucusu"
+
+#. the pages: a button
+#: page.html
+msgid "Close the program"
+msgstr "Programı kapat"
+
+#. the pages: a field's name
+#: page.html
+msgid "Language"
+msgstr "Dil"
+
+#. Connect: the title
+#: page.html
+msgid "Connect to the module"
+msgstr "Modüle bağlanın"
+
+#. Connect
+#: page.html
+msgid "The program only reads at this step. Nothing on the module is changed."
+msgstr "Program bu adımda yalnızca okur. Modülde hiçbir şey değiştirilmez."
+
+#. Connect: a field's name · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Address"
+msgstr "Adres"
+
+#. Connect
+#: page.html
+msgid "The module's own address on your network. Most vendor firmware uses 192.168.1.10, Peter-Pon 192.168.1.1."
+msgstr "Modülün ağınızdaki kendi adresi. Üreticilerin sistem yazılımlarının çoğu 192.168.1.10, Peter-Pon 192.168.1.1 kullanır."
+
+#. Connect: a field's name
+#: page.html
+msgid "Login"
+msgstr "Kullanıcı adı"
+
+#. Connect: a field's name
+#: page.html
+msgid "Password"
+msgstr "Parola"
+
+#. Connect: a button · Set up: a button · the pages
+#: page.html app.js
+msgid "Show"
+msgstr "Göster"
+
+#. Connect
+#: page.html
+msgid "Leave empty for a module with no password set."
+msgstr "Parola ayarlanmamış bir modül için boş bırakın."
+
+#. Connect: a button · the installation's end
+#: page.html app.js
+msgid "Check the module"
+msgstr "Modülü denetle"
+
+#. Connect: a button
+#: page.html
+msgid "Only add a language to the firmware file"
+msgstr "Yalnızca sistem yazılımı dosyasına bir dil ekle"
+
+#. The module
+#: page.html
+msgid "Read from the module. Nothing was changed."
+msgstr "Modülden okundu. Hiçbir şey değiştirilmedi."
+
+#. The module: a row's name
+#: page.html
+msgid "Board"
+msgstr "Kart"
+
+#. The module: a row's name
+#: page.html
+msgid "Flash"
+msgstr "Flash"
+
+#. The module: a row's name
+#: page.html
+msgid "Firmware"
+msgstr "Sistem yazılımı"
+
+#. The module: a row's name
+#: page.html
+msgid "Identity values"
+msgstr "Kimlik değerleri"
+
+#. The module: a row's name
+#: page.html
+msgid "SSH host key"
+msgstr "SSH ana makine anahtarı"
+
+#. The module: a button
+#: page.html
+msgid "Install Peter-Pon…"
+msgstr "Peter-Pon'u kur…"
+
+#. The module: a button
+#: page.html
+msgid "Set it up…"
+msgstr "Yapılandır…"
+
+#. The module: a button
+#: page.html
+msgid "Install a release…"
+msgstr "Bir sürüm kur…"
+
+#. The module: a button
+#: page.html
+msgid "Switch image…"
+msgstr "Görüntüyü değiştir…"
+
+#. The module: a button · Done: a button
+#: page.html
+msgid "Another module"
+msgstr "Başka bir modül"
+
+#. Install
+#: page.html app.js
+msgid "Choose the release you downloaded. The program checks every file in it before use."
+msgstr "İndirdiğiniz sürümü seçin. Program, içindeki her dosyayı kullanmadan önce denetler."
+
+#. Install: a heading
+#: page.html
+msgid "Install into"
+msgstr "Kurulacak yer"
+
+#. Install: a heading
+#: page.html
+msgid "Start next"
+msgstr "Sonra başlatılacak"
+
+#. Install
+#: page.html
+msgid "Carry this image's settings into the new one"
+msgstr "Bu görüntünün ayarlarını yenisine taşı"
+
+#. Install: a field's name · Firmware file: a field's name
+#: page.html
+msgid "Release"
+msgstr "Sürüm"
+
+#. Install · Firmware file
+#: page.html
+msgid "The release as you received it (.7z or .zip)."
+msgstr "Sürüm, size geldiği hâliyle (.7z veya .zip)."
+
+#. Install · Firmware file
+#: page.html
+msgid "Use this release anyway"
+msgstr "Bu sürümü yine de kullan"
+
+#. Install: a field's name · Done
+#: page.html app.js
+msgid "Language of the module's pages"
+msgstr "Modül sayfalarının dili"
+
+#. Install: a heading · Firmware file: a heading
+#: page.html
+msgid "Also include"
+msgstr "Şunları da ekle"
+
+#. Install: a field's name
+#: page.html
+msgid "Keep backups in"
+msgstr "Yedeklerin saklanacağı yer"
+
+#. Install: a button · Firmware file: a button
+#: page.html
+msgid "Browse…"
+msgstr "Gözat…"
+
+#. Install
+#: page.html app.js
+msgid "Each backup gets a folder of its own there. It is the only copy of this module's calibration and identity: keep it, and do not share it."
+msgstr "Her yedek orada kendi klasörüne konur. Bu, modülün kalibrasyonunun ve kimliğinin tek kopyasıdır: saklayın ve paylaşmayın."
+
+#. Install: a button
+#: page.html
+msgid "Show the plan"
+msgstr "Planı göster"
+
+#. Install: a button · Firmware file: a button · About: a button · the installation's end
+#: page.html app.js
+msgid "Back"
+msgstr "Geri"
+
+#. Install: a heading
+#: page.html
+msgid "What will be done, in this order"
+msgstr "Yapılacaklar, bu sırayla"
+
+#. Install: a heading
+#: page.html
+msgid "Boot settings"
+msgstr "Önyükleme ayarları"
+
+#. Install: a heading
+#: page.html
+msgid "After that"
+msgstr "Ondan sonra"
+
+#. Install: a heading
+#: page.html
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. Install: a heading · Done: a row's name
+#: page.html
+msgid "The way back"
+msgstr "Geri dönüş yolu"
+
+#. Install
+#: page.html
+msgid "I have read the plan."
+msgstr "Planı okudum."
+
+#. Install: a button · Install
+#: page.html app.js
+msgid "Write to the module"
+msgstr "Modüle yaz"
+
+#. Install
+#: page.html
+msgid "Do not power off the module."
+msgstr "Modülün gücünü kesmeyin."
+
+#. Install: a button
+#: page.html
+msgid "Continue"
+msgstr "Devam et"
+
+#. Set up · the pages
+#: page.html app.js
+msgid "Only what you fill in is changed. An empty field leaves that setting as it is."
+msgstr "Yalnızca doldurduklarınız değiştirilir. Boş bir alan o ayarı olduğu gibi bırakır."
+
+#. Set up: a heading
+#: page.html
+msgid "Network"
+msgstr "Ağ"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Netmask"
+msgstr "Ağ maskesi"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Gateway"
+msgstr "Ağ geçidi"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Name server"
+msgstr "Ad sunucusu"
+
+#. Set up: a heading · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Module password"
+msgstr "Modül parolası"
+
+#. Set up: a field's name
+#: page.html
+msgid "New password"
+msgstr "Yeni parola"
+
+#. Set up: a field's name
+#: page.html
+msgid "Confirm password"
+msgstr "Parolayı doğrulayın"
+
+#. Set up: a heading
+#: page.html
+msgid "Identity on the PON"
+msgstr "PON üzerindeki kimlik"
+
+#. Set up
+#: page.html
+msgid "A value already on the module is not shown here. Leave a field empty to keep it. A line uses either a PLOAM password or a LOID: leave the other empty."
+msgstr "Modülde zaten bulunan bir değer burada gösterilmez. Korumak için alanı boş bırakın. Bir hat ya PLOAM parolası ya da LOID kullanır: diğerini boş bırakın."
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "ONT model"
+msgstr "ONT modeli"
+
+#. Set up
+#: page.html
+msgid "The operator's ONT that this module presents itself as."
+msgstr "Bu modülün kendisini tanıttığı operatör ONT'si."
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Serial number"
+msgstr "Seri numarası"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "PLOAM password"
+msgstr "PLOAM parolası"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID"
+msgstr "LOID"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID password"
+msgstr "LOID parolası"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "MAC address"
+msgstr "MAC adresi"
+
+#. Set up: a button
+#: page.html
+msgid "Apply"
+msgstr "Uygula"
+
+#. Set up: a button
+#: page.html
+msgid "Skip"
+msgstr "Atla"
+
+#. Done: a row's name
+#: page.html
+msgid "Written"
+msgstr "Yazılan"
+
+#. Done: a row's name
+#: page.html
+msgid "Backup"
+msgstr "Yedek"
+
+#. Done: a button
+#: page.html
+msgid "Open the module's web interface"
+msgstr "Modülün web arayüzünü aç"
+
+#. Firmware file: the title
+#: page.html
+msgid "Add a language to the firmware file"
+msgstr "Sistem yazılımı dosyasına bir dil ekleme"
+
+#. Firmware file
+#: page.html
+msgid "Makes a firmware file that you write yourself, from the module's pages. No module is needed here."
+msgstr "Modülün sayfalarından kendiniz yazacağınız bir sistem yazılımı dosyası oluşturur. Burada modül gerekmez."
+
+#. Firmware file: a field's name
+#: page.html
+msgid "The pages open in"
+msgstr "Sayfaların açılacağı dil"
+
+#. Firmware file: a field's name
+#: page.html
+msgid "Save as"
+msgstr "Farklı kaydet"
+
+#. Firmware file
+#: page.html
+msgid "A new file on this computer."
+msgstr "Bu bilgisayarda yeni bir dosya."
+
+#. Firmware file: a button
+#: page.html
+msgid "Make the file"
+msgstr "Dosyayı oluştur"
+
+#. About: the title
+#: page.html
+msgid "About ponfigurator"
+msgstr "ponfigurator hakkında"
+
+#. About: a heading
+#: page.html
+msgid "What it is made of"
+msgstr "Nelerden oluşur"
+
+#. About
+#: page.html
+msgid "Every write to a module is made by the release's own scripts or by the module's firmware, never by this program."
+msgstr "Bir modüle yapılan her yazma, sürümün kendi betikleri veya modülün sistem yazılımı tarafından yapılır; asla bu program tarafından yapılmaz."
+
+#. About: a heading
+#: page.html
+msgid "Links"
+msgstr "Bağlantılar"
+
+#. About: a heading
+#: page.html
+msgid "Credits"
+msgstr "Emeği geçenler"
+
+#. About: a heading
+#: page.html
+msgid "Thanks"
+msgstr "Teşekkürler"
+
+#. About: a heading
+#: page.html
+msgid "Licence"
+msgstr "Lisans"
+
+#. the pages: a button
+#: page.html
+msgid "Stop"
+msgstr "Durdur"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Progress"
+msgstr "İlerleme"
+
+#. the pages
+#: app.js
+msgid "The installer's own message, in English:"
+msgstr "Kurulum betiğinin kendi iletisi, İngilizce:"
+
+#. the pages
+#: app.js
+msgid "%s MB"
+msgstr "%s MB"
+
+#. the pages
+#: app.js
+msgid "%s KB"
+msgstr "%s KB"
+
+#. the pages · the plan: a line, or a message
+#. An image is one of the two firmware slots. This stands for %s in other sentences: one form that fits everywhere.
+#: app.js seq.c
+msgid "image %d"
+msgstr "görüntü %d"
+
+#. the pages · connecting: a message · the installation: a step or a message · the pages' language: a message · a language built into the firmware file: a step or a message · after another message · the plan: a line, or a message · Set up: a step or a message · install.sh refuses
+#: app.js engine.c install.c lang.c langfw.c ponf.h seq.c setup.c install.sh
+msgid "Nothing was written."
+msgstr "Hiçbir şey yazılmadı."
+
+#. the pages
+#: app.js
+msgid "On the module, over SSH:"
+msgstr "Modülde, SSH üzerinden:"
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will be written into the image that is not running. The firmware running now stays in the other image as the way back."
+msgstr "Peter-Pon, çalışmayan görüntüye yazılacak. Şu anda çalışan sistem yazılımı, geri dönüş yolu olarak diğer görüntüde kalır."
+
+#. The module: what the installation does
+#: app.js
+msgid "The flash layout will be converted to two images and Peter-Pon written into it. The backup made first is the way back."
+msgstr "Flash yerleşimi iki görüntülü düzene dönüştürülecek ve Peter-Pon oraya yazılacak. Önce alınan yedek, geri dönüş yoludur."
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will replace both of the vendor's images. The backup made first is the way back."
+msgstr "Peter-Pon, üreticinin iki görüntüsünün de yerini alacak. Önce alınan yedek, geri dönüş yoludur."
+
+#. The module
+#: app.js
+msgid "not a board this program knows"
+msgstr "bu programın tanımadığı bir kart"
+
+#. The module
+#: app.js
+msgid "%s (likely match)"
+msgstr "%s (olası eşleşme)"
+
+#. The module
+#: app.js
+msgid "%s (conflicting signs)"
+msgstr "%s (çelişen belirtiler)"
+
+#. The module
+#: app.js
+msgid "the vendor's firmware or a community build of it"
+msgstr "üreticinin sistem yazılımı veya onun bir topluluk derlemesi"
+
+#. The module
+#: app.js
+msgid "a community OpenWrt build"
+msgstr "bir topluluk OpenWrt derlemesi"
+
+#. The module
+#: app.js
+msgid "a firmware this program does not know"
+msgstr "bu programın tanımadığı bir sistem yazılımı"
+
+#. The module
+#: app.js
+msgid "serial"
+msgstr "seri numarası"
+
+#. The module
+#: app.js
+msgid "Set: %s"
+msgstr "Ayarlı: %s"
+
+#. The module
+#: app.js
+msgid "Not set: %s"
+msgstr "Ayarlı değil: %s"
+
+#. The module
+#: app.js
+msgid "Not read: %s"
+msgstr "Okunmadı: %s"
+
+#. The module
+#: app.js
+msgid "This module runs Peter-Pon."
+msgstr "Bu modülde Peter-Pon çalışıyor."
+
+#. The module
+#: app.js
+msgid "Release %s."
+msgstr "Sürüm %s."
+
+#. The module
+#: app.js
+msgid "Set it up, install a release, or switch the image that starts."
+msgstr "Yapılandırın, bir sürüm kurun veya başlatılan görüntüyü değiştirin."
+
+#. The module
+#: app.js
+msgid "Set it up, or install a release."
+msgstr "Yapılandırın veya bir sürüm kurun."
+
+#. The module
+#: app.js
+msgid "Peter-Pon can be installed on this module."
+msgstr "Peter-Pon bu modüle kurulabilir."
+
+#. The module
+#: app.js
+msgid "This program cannot install Peter-Pon here."
+msgstr "Bu program buraya Peter-Pon kuramaz."
+
+#. The module
+#: app.js
+msgid "The probe gave no reason."
+msgstr "Denetim bir neden belirtmedi."
+
+#. The module
+#: app.js
+msgid "Vendor or community firmware"
+msgstr "Üretici veya topluluk sistem yazılımı"
+
+#. The module · the plan: a line, or a message
+#: app.js seq.c
+msgid "No firmware image"
+msgstr "Sistem yazılımı görüntüsü yok"
+
+#. The module · Set up: what the module holds now
+#: app.js
+msgid "Not read"
+msgstr "Okunmadı"
+
+#. The module
+#: app.js
+msgid "Images"
+msgstr "Görüntüler"
+
+#. The module · The module: why it can or cannot be installed
+#: app.js verdict.c
+msgid "The running image could not be determined."
+msgstr "Çalışan görüntü belirlenemedi."
+
+#. The module
+#: app.js
+msgid "Image"
+msgstr "Görüntü"
+
+#. The module
+#. A column's heading: what an image holds.
+#: app.js
+msgid "Holds"
+msgstr "İçerik"
+
+#. The module
+#: app.js
+msgid "runs now"
+msgstr "şu anda çalışıyor"
+
+#. The module
+#: app.js
+msgid "starts next"
+msgstr "sonra başlatılacak"
+
+#. The module
+#: app.js
+msgid "single image"
+msgstr "tek görüntü"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — this one stays as it is"
+msgstr "Diğer görüntü (%s) — bu görüntü olduğu gibi kalır"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — the firmware that runs now stays in %s"
+msgstr "Diğer görüntü (%s) — şu anda çalışan sistem yazılımının kalacağı yer: %s"
+
+#. Install: the choices
+#: app.js
+msgid "This image, in place — settings kept"
+msgstr "Bu görüntü, yerinde — ayarlar korunur"
+
+#. Install: the choices
+#: app.js
+msgid "Both images"
+msgstr "Her iki görüntü"
+
+#. Install: the choices
+#: app.js
+msgid "Both images — Peter-Pon replaces the firmware that runs now too"
+msgstr "Her iki görüntü — Peter-Pon şu anda çalışan sistem yazılımının da yerini alır"
+
+#. Install: the choices
+#: app.js
+msgid "The new image (%s)"
+msgstr "Yeni görüntü (%s)"
+
+#. Install: the choices
+#: app.js
+msgid "Keep starting %s"
+msgstr "Yine şunu başlat: %s"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Signed by the Peter-Pon project."
+msgstr "Peter-Pon projesi tarafından imzalandı."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release was changed or damaged after it was signed."
+msgstr "Bu sürüm imzalandıktan sonra değiştirilmiş veya bozulmuş."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release is signed with a key this program does not know."
+msgstr "Bu sürüm, bu programın tanımadığı bir anahtarla imzalanmış."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Not signed: a release up to r708, or a private build."
+msgstr "İmzasız: r708 ve öncesi bir sürüm veya kaynak koddan kendiniz yaptığınız bir derleme."
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "The release could not be read. Choose the release again."
+msgstr "Sürüm okunamadı. Sürümü yeniden seçin."
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Peter-Pon %s is too old for this program: the first release it installs is %s."
+msgstr "Peter-Pon %s bu program için çok eski: kurduğu ilk sürüm %s."
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Peter-Pon %s — every file the installation uses matches its checksum (%d files)"
+msgstr "Peter-Pon %s — kurulumun kullandığı her dosya sağlama toplamıyla eşleşiyor (%d dosya)"
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Download it again if you did not change it."
+msgstr "Siz değiştirmediyseniz yeniden indirin."
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "The firmware file"
+msgstr "Sistem yazılımı dosyası"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "File"
+msgstr "Dosya"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Languages"
+msgstr "Diller"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Size"
+msgstr "Boyut"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "%s (%d bytes)"
+msgstr "%s (%d bayt)"
+
+#. Install: a refusal
+#: app.js
+msgid "The installation was refused."
+msgstr "Kurulum reddedildi."
+
+#. Install: a refusal
+#: app.js
+msgid "The plan could not be made."
+msgstr "Plan yapılamadı."
+
+#. Install: a refusal · the plan
+#: app.js
+msgid "(unset)"
+msgstr "(ayarlı değil)"
+
+#. the plan
+#: app.js
+msgid "Tell us how it went:"
+msgstr "Nasıl geçtiğini bize bildirin:"
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: the firmware copies the running one into the other image."
+msgstr "Şu anda Peter-Pon %s çalışıyor ve bu aynı sürüm: sistem yazılımı, çalışan sürümü diğer görüntüye kopyalar."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: it will be installed again."
+msgstr "Şu anda Peter-Pon %s çalışıyor ve bu aynı sürüm: yeniden kurulacak."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is older than the one running."
+msgstr "Şu anda Peter-Pon %s çalışıyor. Bu sürüm, %s, çalışandan daha eski."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is newer."
+msgstr "Şu anda Peter-Pon %s çalışıyor. Bu sürüm, %s, daha yeni."
+
+#. the plan · Done
+#: app.js
+msgid "nothing"
+msgstr "hiçbir şey"
+
+#. the plan
+#: app.js
+msgid "this module's own (its value is not shown)"
+msgstr "bu modülün kendi değeri (gösterilmez)"
+
+#. the plan
+#: app.js
+msgid "rewritten"
+msgstr "yeniden yazıldı"
+
+#. the plan
+#: app.js
+msgid "show both values"
+msgstr "iki değeri de göster"
+
+#. the plan · the installation's end · the installation: a step or a message
+#. Before what the installer says of the module's state.
+#: app.js install.c
+msgid "now:"
+msgstr "şimdi:"
+
+#. the plan
+#: app.js
+msgid "then:"
+msgstr "sonra:"
+
+#. the plan
+#: app.js
+msgid "by the image switch (step %d)"
+msgstr "görüntü değişikliğiyle (adım %d)"
+
+#. the plan
+#: app.js
+msgid "%d other boot settings stay as they are."
+msgstr "Diğer %d önyükleme ayarı olduğu gibi kalır."
+
+#. the plan
+#: app.js
+msgid "All %d boot settings stay as they are."
+msgstr "%d önyükleme ayarının tümü olduğu gibi kalır."
+
+#. the plan
+#: app.js
+msgid "none"
+msgstr "hiçbiri"
+
+#. the plan
+#: app.js
+msgid "no boot setting is written"
+msgstr "hiçbir önyükleme ayarı yazılmaz"
+
+#. the plan
+#: app.js
+msgid "Not stated."
+msgstr "Belirtilmedi."
+
+#. the plan
+#: app.js
+msgid "Which image starts next is not stated."
+msgstr "Sonra hangi görüntünün başlatılacağı belirtilmedi."
+
+#. the plan
+#: app.js
+msgid "The new firmware starts at the next restart."
+msgstr "Yeni sistem yazılımı bir sonraki yeniden başlatmada başlar."
+
+#. the plan · the plan: a line, or a message
+#: app.js seq.c
+msgid "%s starts at the next restart."
+msgstr "%s bir sonraki yeniden başlatmada başlar."
+
+#. the plan
+#: app.js
+msgid "The module keeps running %s until it restarts. Restart it when you want %s to start."
+msgstr "Modül yeniden başlatılana kadar %s çalışmaya devam eder. %s başlasın istediğinizde modülü yeniden başlatın."
+
+#. the plan
+#: app.js
+msgid "The module restarts by itself after the write."
+msgstr "Modül yazmadan sonra kendiliğinden yeniden başlar."
+
+#. the plan
+#: app.js
+msgid "The module is not restarted. Restart it when you want that image to start."
+msgstr "Modül yeniden başlatılmaz. O görüntünün başlamasını istediğinizde modülü yeniden başlatın."
+
+#. the plan
+#: app.js
+msgid "It will answer on %s."
+msgstr "Şu adreste yanıt verecek: %s."
+
+#. the plan
+#: app.js
+msgid "It keeps the address it has now."
+msgstr "Şimdiki adresini korur."
+
+#. the plan · Done
+#: app.js
+msgid "Use \"Switch image…\" again to return to %s."
+msgstr "Geri dönmek için \"Görüntüyü değiştir…\" düğmesini yeniden kullanın: %s."
+
+#. the plan · Done
+#: app.js
+msgid "None needed: %s still starts next."
+msgstr "Gerekmez: sonra yine %s başlatılır."
+
+#. the plan
+#: app.js
+msgid "None: this image is overwritten in place."
+msgstr "Yok: bu görüntünün üzerine yerinde yazılır."
+
+#. the plan
+#: app.js
+msgid "The installer names no way back."
+msgstr "Kurulum betiği bir geri dönüş yolu belirtmiyor."
+
+#. the plan
+#: app.js
+msgid "Backup: %d files in %s, each verified on the module."
+msgstr "Yedek: %2$s içinde %1$d dosya, her biri modülde doğrulandı."
+
+#. the plan
+#: app.js
+msgid "Backup: made earlier and verified on the module."
+msgstr "Yedek: daha önce alındı ve modülde doğrulandı."
+
+#. the plan
+#: app.js
+msgid "Backup: none made."
+msgstr "Yedek: alınmadı."
+
+#. the plan
+#: app.js
+msgid "Saved settings: %d files, %s."
+msgstr "Kaydedilen ayarlar: %d dosya, %s."
+
+#. the plan
+#: app.js
+msgid "Found done already."
+msgstr "Zaten yapılmış."
+
+#. the progress box
+#: app.js
+msgid "Waiting for the module."
+msgstr "Modül bekleniyor."
+
+#. the progress box
+#: app.js
+msgid "The time for this step is nearly over."
+msgstr "Bu adımın süresi dolmak üzere."
+
+#. the installation's end
+#: app.js
+msgid "The image switch stopped."
+msgstr "Görüntü değişikliği durdu."
+
+#. the installation's end
+#: app.js
+msgid "The installation stopped."
+msgstr "Kurulum durdu."
+
+#. the installation's end · the installation: a step or a message
+#: app.js install.c
+msgid "The connection was lost before anything was written."
+msgstr "Herhangi bir şey yazılmadan önce bağlantı koptu."
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost."
+msgstr "Modülle bağlantı koptu."
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost during the installation."
+msgstr "Kurulum sırasında modülle bağlantı koptu."
+
+#. the installation's end
+#: app.js
+msgid "Last step reported:"
+msgstr "Bildirilen son adım:"
+
+#. the installation's end
+#: app.js
+msgid "No step was reported."
+msgstr "Hiçbir adım bildirilmedi."
+
+#. the installation's end
+#: app.js
+msgid "The module may still finish or stop by itself; this program writes nothing more. Do not power off the module. When it answers again, check it."
+msgstr "Modül yine de bitirebilir veya kendiliğinden durabilir; bu program başka bir şey yazmaz. Modülün gücünü kesmeyin. Yeniden yanıt verdiğinde onu denetleyin."
+
+#. the installation's end
+#: app.js
+msgid "The way back the plan names:"
+msgstr "Planın belirttiği geri dönüş yolu:"
+
+#. the installation's end
+#: app.js
+msgid "The module did not come back as the plan says."
+msgstr "Modül, planda belirtildiği gibi geri gelmedi."
+
+#. the installation's end
+#: app.js
+msgid "The way back:"
+msgstr "Geri dönüş yolu:"
+
+#. the installation's end · the installation: a step or a message
+#. Before what the installer says to do.
+#: app.js install.c
+msgid "Next:"
+msgstr "Sıradaki:"
+
+#. the installation's end
+#: app.js
+msgid "The image switch is complete."
+msgstr "Görüntü değişikliği tamamlandı."
+
+#. the installation's end
+#: app.js
+msgid "The installation is complete."
+msgstr "Kurulum tamamlandı."
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now %s"
+msgstr "şimdi %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now not set"
+msgstr "şimdi ayarlı değil"
+
+#. Set up: what the module holds now · Set up: the result
+#. A setting that has a value.
+#: app.js
+msgid "set"
+msgstr "ayarlı"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "not set"
+msgstr "ayarlı değil"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now: %s"
+msgstr "şimdiki gibi: %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now (not set)"
+msgstr "şimdiki gibi (ayarlı değil)"
+
+#. Set up: the result
+#: app.js
+msgid "A value"
+msgstr "Bir değer"
+
+#. Set up: the result
+#: app.js
+msgid "%s: the module refuses this value. Its own message, in English:"
+msgstr "%s: modül bu değeri reddediyor. Kendi iletisi, İngilizce:"
+
+#. Set up: the result · Set up: a step or a message
+#: app.js setup.c
+msgid "Nothing was stored."
+msgstr "Hiçbir şey kaydedilmedi."
+
+#. Set up: the result
+#: app.js
+msgid "The set-up did not run."
+msgstr "Yapılandırma çalışmadı."
+
+#. Set up: the result
+#: app.js
+msgid "The module now answers on %s."
+msgstr "Modül artık şu adreste yanıt veriyor: %s."
+
+#. Set up: the result
+#: app.js
+msgid "stored"
+msgstr "kaydedildi"
+
+#. Set up: the result
+#: app.js
+msgid "stored and read back"
+msgstr "kaydedildi ve geri okundu"
+
+#. Set up: the result
+#: app.js
+msgid "stored, but it reads back differently"
+msgstr "kaydedildi, ancak geri okunan değer farklı"
+
+#. Done
+#: app.js
+msgid "its address"
+msgstr "kendi adresi"
+
+#. Done
+#: app.js
+msgid "The module runs Peter-Pon %s and answers on %s."
+msgstr "Modülde Peter-Pon %s çalışıyor ve şu adreste yanıt veriyor: %s."
+
+#. Done
+#: app.js
+msgid "The module answers on %s."
+msgstr "Modül şu adreste yanıt veriyor: %s."
+
+#. Done
+#: app.js
+msgid "boot setting %s"
+msgstr "önyükleme ayarı %s"
+
+#. Done
+#: app.js
+msgid "boot settings %s"
+msgstr "önyükleme ayarları %s"
+
+#. Done
+#: app.js
+msgid "settings carried from %s"
+msgstr "ayarlar şuradan taşındı: %s"
+
+#. Done
+#: app.js
+msgid "copied to %s"
+msgstr "şuraya kopyalandı: %s"
+
+#. Done
+#: app.js
+msgid "next start set to %s"
+msgstr "sonraki başlangıç için ayarlandı: %s"
+
+#. Done
+#: app.js
+msgid "languages: %s"
+msgstr "diller: %s"
+
+#. Done
+#: app.js
+msgid "%d files in %s"
+msgstr "%d dosya, klasör: %s"
+
+#. Done
+#: app.js
+msgid "made earlier and verified on the module"
+msgstr "daha önce alındı ve modülde doğrulandı"
+
+#. Done
+#: app.js
+msgid "none made"
+msgstr "alınmadı"
+
+#. Done
+#: app.js
+msgid "saved settings %s"
+msgstr "kaydedilen ayarlar: %s"
+
+#. Done
+#: app.js
+msgid "Both images hold Peter-Pon %s."
+msgstr "Her iki görüntü de Peter-Pon %s içeriyor."
+
+#. Done
+#: app.js
+msgid "The firmware that ran before is in the backup folder."
+msgstr "Daha önce çalışan sistem yazılımı yedek klasöründe."
+
+#. Done
+#: app.js
+msgid "The firmware that ran before was not backed up."
+msgstr "Daha önce çalışan sistem yazılımının yedeği alınmadı."
+
+#. About
+#: app.js
+msgid "%s, for %s on %s processors."
+msgstr "%s, %s için derlendi, işlemci %s."
+
+#. About
+#: app.js
+msgid "It has not yet been tested on a real %s."
+msgstr "Şu gerçek bilgisayarda henüz denenmedi: %s."
+
+#. About
+#: app.js
+msgid "this program — %s"
+msgstr "bu program — %s"
+
+#. About
+#: app.js
+msgid "Source code"
+msgstr "Kaynak kodu"
+
+#. About
+#: app.js
+msgid "the project's public repository: the firmware and this program"
+msgstr "projenin herkese açık deposu: sistem yazılımı ve bu program"
+
+#. About
+#: app.js
+msgid "Report a problem"
+msgstr "Sorun bildir"
+
+#. About
+#: app.js
+msgid "the repository's issues"
+msgstr "deponun sorun kayıtları"
+
+#. About
+#: app.js
+msgid "%s is free software under %s. The libraries it is built with keep their own licences; each text below travels with the program."
+msgstr "%s, %s lisansı altında özgür yazılımdır. Birlikte derlendiği kitaplıklar kendi lisanslarını korur; aşağıdaki her metin programla birlikte gelir."
+
+#. Connect
+#: app.js
+msgid "Note: this %s build has not yet been tested on a real %s."
+msgstr "Not: bu %s derlemesi şu gerçek bilgisayarda henüz denenmedi: %s."
+
+#. the pages
+#: app.js
+msgid "ponfigurator is no longer running. Start it again and open the address it prints."
+msgstr "ponfigurator artık çalışmıyor. Yeniden başlatın ve yazdırdığı adresi açın."
+
+#. the pages
+#: app.js
+msgid "Hide"
+msgstr "Gizle"
+
+#. Install
+#: app.js
+msgid "Switch image"
+msgstr "Görüntüyü değiştir"
+
+#. Install
+#: app.js
+msgid "Review the plan below. Nothing on the module has been changed yet."
+msgstr "Aşağıdaki planı gözden geçirin. Modülde henüz hiçbir şey değiştirilmedi."
+
+#. Install
+#: app.js
+msgid "The image switch is running."
+msgstr "Görüntü değişikliği sürüyor."
+
+#. Install
+#: app.js
+msgid "The installation is running."
+msgstr "Kurulum sürüyor."
+
+#. Install
+#: app.js
+msgid "Unexpected local error (status %d)."
+msgstr "Beklenmeyen yerel hata (durum %d)."
+
+#. Install
+#: app.js
+msgid "Give the module's address."
+msgstr "Modülün adresini girin."
+
+#. Install · the pages' language: a message
+#: app.js lang.c
+msgid "The module did not answer."
+msgstr "Modül yanıt vermedi."
+
+#. Install
+#: app.js
+msgid "This release has no language that can be added to its firmware file."
+msgstr "Bu sürümde sistem yazılımı dosyasına eklenebilecek bir dil yok."
+
+#. Install
+#: app.js
+msgid "Checking %s …"
+msgstr "Denetleniyor: %s …"
+
+#. Install
+#: app.js
+msgid "The release did not reach the program."
+msgstr "Sürüm programa ulaşmadı."
+
+#. Install
+#: app.js
+msgid "If ponfigurator still runs, choose the release again."
+msgstr "ponfigurator hâlâ çalışıyorsa sürümü yeniden seçin."
+
+#. Install
+#: app.js
+msgid "The saved settings go into a folder of their own there. They hold this module's identity: keep it, and do not share it."
+msgstr "Kaydedilen ayarlar orada kendi klasörüne konur. Bu modülün kimliğini içerirler: saklayın ve paylaşmayın."
+
+#. Install
+#: app.js
+msgid "Optional: a copy of every flash partition, taken before the upgrade, in a folder of its own there."
+msgstr "İsteğe bağlı: her flash bölümünün yükseltmeden önce alınan bir kopyası, orada kendi klasöründe."
+
+#. Set up
+#: app.js
+msgid "These settings belong to %s, the one running now."
+msgstr "Bu ayarlar şu anda çalışan görüntüye aittir: %s."
+
+#. Set up
+#: app.js
+msgid "These settings belong to the firmware that runs now."
+msgstr "Bu ayarlar şu anda çalışan sistem yazılımına aittir."
+
+#. Set up · Set up: a step or a message
+#: app.js setup.c
+msgid "The module's settings could not be read."
+msgstr "Modülün ayarları okunamadı."
+
+#. Set up
+#: app.js
+msgid "The passwords match"
+msgstr "Parolalar eşleşiyor"
+
+#. Set up
+#: app.js
+msgid "The passwords do not match"
+msgstr "Parolalar eşleşmiyor"
+
+#. Set up
+#: app.js
+msgid "Nothing to change: fill in what should change."
+msgstr "Değiştirilecek bir şey yok: değişmesi gerekenleri doldurun."
+
+#. Set up
+#: app.js
+msgid "The program has stopped: this tab can be closed."
+msgstr "Program durdu: bu sekme kapatılabilir."
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "This program has not yet been tested on a real %s."
+msgstr "Bu program şu gerçek modülde henüz denenmedi: %s."
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "The installation itself is done by the release's script, as when it is run by hand."
+msgstr "Kurulumun kendisini, elle çalıştırıldığında olduğu gibi, sürümün betiği yapar."
+
+#. the backup: a message
+#: backup.c
+msgid "The module's flash layout could not be read."
+msgstr "Modülün flash yerleşimi okunamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "Nothing was read."
+msgstr "Hiçbir şey okunmadı."
+
+#. the backup: a message
+#: backup.c
+msgid "The partition %s has no flash partition entry."
+msgstr "%s bölümünün flash bölümü kaydı yok."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was hashed."
+msgstr "%s için sağlama toplamı hesaplanırken bağlantı koptu."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be hashed on the module."
+msgstr "%s için modülde sağlama toplamı hesaplanamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be written on this computer."
+msgstr "%s bu bilgisayara yazılamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was read."
+msgstr "%s okunurken bağlantı koptu."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be written on this computer."
+msgstr "%s kopyası bu bilgisayara yazılamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (%d bytes, md5 %s) is not what the module sent (%d bytes expected, md5 %s)."
+msgstr "%s kopyası (%d bayt, md5 %s), modülün gönderdiği değil (beklenen %d bayt, md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "%s kept changing while it was read (three reads)."
+msgstr "%s okunurken sürekli değişti (üç okuma)."
+
+#. the backup: a message
+#: backup.c
+msgid "The firmware writes it while it runs."
+msgstr "Sistem yazılımı çalışırken buraya yazar."
+
+#. the backup: a message
+#: backup.c
+msgid "The module was only read, and nothing on it changed."
+msgstr "Modül yalnızca okundu ve üzerinde hiçbir şey değişmedi."
+
+#. the backup: a message
+#: backup.c
+msgid "%s is not a complete backup: run it again."
+msgstr "%s tam bir yedek değil: yeniden çalıştırın."
+
+#. the backup: a message
+#: backup.c
+msgid "%s cannot be used to keep backups."
+msgstr "%s yedekleri saklamak için kullanılamaz."
+
+#. the backup: a message
+#: backup.c
+msgid "It is not a folder and could not be made one."
+msgstr "Bu bir klasör değil ve klasör olarak oluşturulamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "A folder for this backup could not be made in %s."
+msgstr "%s içinde bu yedek için bir klasör oluşturulamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "Copying %s"
+msgstr "Kopyalanıyor: %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The checksum files could not be written in %s."
+msgstr "Sağlama toplamı dosyaları %s içine yazılamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "The copies are there: run the backup again."
+msgstr "Kopyalar orada: yedeklemeyi yeniden çalıştırın."
+
+#. the backup: a message
+#: backup.c
+msgid "it did not finish in time"
+msgstr "zamanında bitmedi"
+
+#. the backup: a message
+#: backup.c
+msgid "It ended with code %d."
+msgstr "%d koduyla sona erdi."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be read on this computer."
+msgstr "%s bu bilgisayarda okunamadı."
+
+#. the backup: a message
+#: backup.c
+msgid "Reading what the flash holds"
+msgstr "Flash'ın içeriği okunuyor"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps could not be sent to the module."
+msgstr "Sürümün yedekleme adımları modüle gönderilemedi."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost."
+msgstr "Bağlantı koptu."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's conversion refused the backup."
+msgstr "Sürümün dönüştürmesi yedeği reddetti."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps stopped."
+msgstr "Sürümün yedekleme adımları durdu."
+
+#. the backup: a message
+#: backup.c
+msgid "The release is too old for this program: the oldest release it installs is %s."
+msgstr "Sürüm bu program için çok eski: kurduğu en eski sürüm %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names a partition this program cannot take (%s)."
+msgstr "Sürümün yedeklemesi, bu programın alamadığı bir bölüm belirtiyor (%s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names no partition."
+msgstr "Sürümün yedeklemesi hiçbir bölüm belirtmiyor."
+
+#. the backup: a message
+#: backup.c
+msgid "Checking the copy of %s"
+msgstr "Kopya denetleniyor: %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module sent (md5 %s)."
+msgstr "%s kopyası (md5 %s), modülün gönderdiği değil (md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module read a moment ago (md5 %s)."
+msgstr "%s kopyası (md5 %s), modülün az önce okuduğu değil (md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be checked."
+msgstr "%s kopyası denetlenemedi."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was checked."
+msgstr "%s denetlenirken bağlantı koptu."
+
+#. the backup: a message
+#: backup.c
+msgid "The module does not say that the copy of %s equals its flash."
+msgstr "Modül, %s kopyasının flash'ıyla aynı olduğunu söylemiyor."
+
+#. the progress box
+#: bar.c
+msgid "%s of %s MB"
+msgstr "%s / %s MB"
+
+#. the progress box
+#: bar.c
+msgid "%d of %d KB"
+msgstr "%d / %d KB"
+
+#. the progress box
+#: bar.c
+msgid "If the module does not answer in the next %s, the program stops waiting and says how to check it."
+msgstr "Modül önümüzdeki %s içinde yanıt vermezse program beklemeyi bırakır ve nasıl denetleneceğini söyler."
+
+#. the progress box
+#: bar.c
+msgid "Do not unplug it."
+msgstr "Modülü yuvasından çıkarmayın."
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops."
+msgstr "Önümüzdeki %s içinde hiçbir şey ilerlemezse bu işlem durur."
+
+#. the progress box · the installation: a step or a message · the plan: a line, or a message
+#: bar.c install.c seq.c
+msgid "Nothing was written to the flash."
+msgstr "Flash'a hiçbir şey yazılmadı."
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops and says what to do."
+msgstr "Önümüzdeki %s içinde hiçbir şey ilerlemezse bu işlem durur ve ne yapılacağını söyler."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, the program stops waiting and writes nothing more."
+msgstr "Modül önümüzdeki %s içinde bitirmezse program beklemeyi bırakır ve başka bir şey yazmaz."
+
+#. the progress box
+#: bar.c
+msgid "The module may still be working: do not unplug it."
+msgstr "Modül hâlâ çalışıyor olabilir: yuvasından çıkarmayın."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops."
+msgstr "Modül önümüzdeki %s içinde bitirmezse bu işlem durur."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops and says what to do."
+msgstr "Modül önümüzdeki %s içinde bitirmezse bu işlem durur ve ne yapılacağını söyler."
+
+#. the progress box
+#. The last part is one of the steps' texts.
+#: bar.c
+msgid "Step %d of %d · %s"
+msgstr "Adım %d / %d · %s"
+
+#. the progress box
+#: bar.c
+msgid "Ended here"
+msgstr "Burada sona erdi"
+
+#. the progress box
+#: bar.c
+msgid "Stopping"
+msgstr "Durduruluyor"
+
+#. the progress box
+#: bar.c
+msgid "Only reading."
+msgstr "Yalnızca okuma."
+
+#. the progress box
+#: bar.c
+msgid "You can stop at any time."
+msgstr "İstediğiniz zaman durdurabilirsiniz."
+
+#. the progress box
+#: bar.c
+msgid "Writing to the module's flash."
+msgstr "Modülün flash'ına yazılıyor."
+
+#. the progress box
+#: bar.c
+msgid "Do not restart or unplug it."
+msgstr "Modülü yeniden başlatmayın ve yuvasından çıkarmayın."
+
+#. the progress box
+#: bar.c
+msgid "The module is restarting."
+msgstr "Modül yeniden başlıyor."
+
+#. the progress box
+#: bar.c
+msgid "No module is changed."
+msgstr "Hiçbir modül değiştirilmez."
+
+#. the progress box
+#: bar.c
+msgid "%s of at most %s"
+msgstr "%s, en çok %s"
+
+#. the progress box
+#: bar.c
+msgid "usually about %d s"
+msgstr "genellikle yaklaşık %d sn"
+
+#. the progress box
+#: bar.c
+msgid "%s in this step"
+msgstr "bu adımda %s"
+
+#. the progress box
+#: bar.c
+msgid "waiting for the module, %s"
+msgstr "modül bekleniyor, %s"
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open (Windows error 0x%s)."
+msgstr "Sistemin iletişim kutusu açılmadı (Windows hatası 0x%s)."
+
+#. the system's file dialog: a message · a message at the button pressed
+#: dialog.c gui.c
+msgid "Type the path instead."
+msgstr "Bunun yerine yolu yazın."
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open."
+msgstr "Sistemin iletişim kutusu açılmadı."
+
+#. connecting: a message · a language built into the firmware file: a step or a message · the connection: a message
+#: engine.c langfw.c tr.c
+msgid "Stopped."
+msgstr "Durduruldu."
+
+#. connecting: a message
+#: engine.c
+msgid "Nothing was written to the module's flash."
+msgstr "Modülün flash'ına hiçbir şey yazılmadı."
+
+#. connecting: a message
+#: engine.c
+msgid "The backup in %s is complete."
+msgstr "%s içindeki yedek tam."
+
+#. connecting: a message
+#: engine.c
+msgid "The backup folder %s is not a complete backup."
+msgstr "%s yedek klasörü tam bir yedek değil."
+
+#. connecting: a message
+#: engine.c
+msgid "Could not reach the module."
+msgstr "Modüle ulaşılamadı."
+
+#. connecting: a message
+#: engine.c
+msgid "The connection to the module was lost while it was being read."
+msgstr "Modül okunurken bağlantı koptu."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed does not end like apk writes it."
+msgstr "lib/apk/db/installed, apk'nın yazdığı gibi bitmiyor."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without its end."
+msgstr "lib/apk/db/installed: sonu olmayan bir kayıt."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without a package name."
+msgstr "lib/apk/db/installed: paket adı olmayan bir kayıt."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed is not in apk's order (%s, %s)."
+msgstr "lib/apk/db/installed, apk'nın sırasında değil (%s, %s)."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's database entry for %s is damaged."
+msgstr "Sürümün %s için veritabanı kaydı bozuk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware already contains %s."
+msgstr "Sistem yazılımı zaten şunu içeriyor: %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world does not end like apk writes it."
+msgstr "etc/apk/world, apk'nın yazdığı gibi bitmiyor."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world already lists %s."
+msgstr "etc/apk/world zaten şunu listeliyor: %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/scripts.tar.gz is not the archive the build writes."
+msgstr "lib/apk/db/scripts.tar.gz, derlemenin yazdığı arşiv değil."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's scripts for %s are damaged."
+msgstr "Sürümün %s için betikleri bozuk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s differs from what %s needs."
+msgstr "/%s, %s için gerekenden farklı."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s is already in the firmware (%s brings it too)."
+msgstr "/%s zaten sistem yazılımında var (%s de onu getiriyor)."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware has no apk package database."
+msgstr "Sistem yazılımında apk paket veritabanı yok."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware's package database is not in the form this program knows."
+msgstr "Sistem yazılımının paket veritabanı bu programın bildiği biçimde değil."
+
+#. fw_image.c
+#: fw_image.c
+msgid "This is not a firmware file of this kind (no uImage header)."
+msgstr "Bu, bu türden bir sistem yazılımı dosyası değil (uImage başlığı yok)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel header is damaged (header checksum)."
+msgstr "Sistem yazılımı dosyasının çekirdek başlığı bozuk (başlık sağlama toplamı)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the kernel is cut short)."
+msgstr "Sistem yazılımı dosyası kesik (çekirdek yarım kalmış)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel is damaged (data checksum)."
+msgstr "Sistem yazılımı dosyasının çekirdeği bozuk (veri sağlama toplamı)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The kernel does not end on a 64 KiB boundary (not a firmware file of this release)."
+msgstr "Çekirdek 64 KiB sınırında bitmiyor (bu sürümün sistem yazılımı dosyası değil)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "No EROFS file system after the kernel (not a firmware file of this release)."
+msgstr "Çekirdekten sonra EROFS dosya sistemi yok (bu sürümün sistem yazılımı dosyası değil)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The file system's block size is not one this program knows."
+msgstr "Dosya sisteminin blok boyutu bu programın bildiklerinden biri değil."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the file system is cut short)."
+msgstr "Sistem yazılımı dosyası kesik (dosya sistemi yarım kalmış)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The padding after the file system is not what the build writes (truncated or modified)."
+msgstr "Dosya sisteminden sonraki dolgu, derlemenin yazdığı gibi değil (kesik veya değiştirilmiş)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file has no metadata trailer (truncated or not a sysupgrade image)."
+msgstr "Sistem yazılımı dosyasında üst veri sonu yok (kesik veya bir sysupgrade görüntüsü değil)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file does not end with its metadata (truncated or modified)."
+msgstr "Sistem yazılımı dosyası kendi üst verisiyle bitmiyor (kesik veya değiştirilmiş)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata trailer does not end the file where the build puts it (truncated or modified)."
+msgstr "Üst veri sonu, dosyayı derlemenin koyduğu yerde bitirmiyor (kesik veya değiştirilmiş)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata block is not fwtool's (version 0, JSON)."
+msgstr "Üst veri bloğu fwtool'un değil (sürüm 0, JSON)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is damaged (metadata checksum)."
+msgstr "Sistem yazılımı dosyası bozuk (üst veri sağlama toplamı)."
+
+#. fw_payload.c
+#: fw_payload.c
+msgid "The release's language data is damaged (%s)."
+msgstr "Sürümün dil verileri bozuk (%s)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (Windows error %d)."
+msgstr "Bir yardımcı işlem başlatılamadı (Windows hatası %d)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (%s)."
+msgstr "Bir yardımcı işlem başlatılamadı (%s)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process was ended (signal %d)."
+msgstr "Bir yardımcı işlem sonlandırıldı (sinyal %d)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "This program's own file could not be found."
+msgstr "Programın kendi dosyası bulunamadı."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a file type this program does not handle (mode %s)."
+msgstr "/%s: bu programın işlemediği bir dosya türü (kip %s)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a name or link target too long for the tar stream."
+msgstr "/%s: tar akışı için fazla uzun bir ad veya bağlantı hedefi."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar header at offset %d."
+msgstr "%d konumunda bozuk bir tar başlığı."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar number field at offset %d."
+msgstr "%d konumunda bozuk bir tar sayı alanı."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A truncated tar stream (/%s)."
+msgstr "Kesik bir tar akışı (/%s)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: tar entry type '%s' is not handled."
+msgstr "/%s: tar kayıt türü '%s' işlenmiyor."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "The tar stream has no end marker (truncated)."
+msgstr "Tar akışının bitiş işareti yok (kesik)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s appears twice in the tar stream."
+msgstr "/%s tar akışında iki kez geçiyor."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s, which is not a file of the firmware."
+msgstr "Sürümün dosya sırası, sistem yazılımının bir dosyası olmayan bir ad belirtiyor: %s."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s twice."
+msgstr "Sürümün dosya sırası şunu iki kez belirtiyor: %s."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order is damaged (%d @rest lines)."
+msgstr "Sürümün dosya sırası bozuk (%d @rest satırı)."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Choose the release again."
+msgstr "Sürümü yeniden seçin."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Another task is still running."
+msgstr "Başka bir görev hâlâ sürüyor."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Wait for it to finish."
+msgstr "Bitmesini bekleyin."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This plan can no longer be confirmed: another task came in between."
+msgstr "Bu plan artık onaylanamaz: araya başka bir görev girdi."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Make the plan again."
+msgstr "Planı yeniden yapın."
+
+#. a message at the button pressed
+#: gui.c
+msgid "A dialog is open already."
+msgstr "Bir iletişim kutusu zaten açık."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Look for it behind the browser's window."
+msgstr "Tarayıcı penceresinin arkasına bakın."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This computer has no file dialog for this program."
+msgstr "Bu bilgisayarda bu program için bir dosya iletişim kutusu yok."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This file is larger than a release can be."
+msgstr "Bu dosya bir sürümün olabileceğinden büyük."
+
+#. a message at the button pressed · a language built into the firmware file: a step or a message
+#: gui.c langfw.c
+msgid "No private folder could be made in the system's temporary folder."
+msgstr "Sistemin geçici klasöründe özel bir klasör oluşturulamadı."
+
+#. a message at the button pressed
+#: gui.c
+msgid "The release could not be kept in the system's temporary folder."
+msgstr "Sürüm, sistemin geçici klasöründe saklanamadı."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Is there room on the disk?"
+msgstr "Diskte yer var mı?"
+
+#. a message at the button pressed
+#: gui.c
+msgid "The browser sent only %d of the release's %d bytes."
+msgstr "Tarayıcı, sürümün %2$d baytından yalnızca %1$d baytını gönderdi."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This task cannot be stopped now."
+msgstr "Bu görev şu anda durdurulamaz."
+
+#. the installation: a step or a message
+#: install.c
+msgid "run this installation again: its plan says what is left"
+msgstr "bu kurulumu yeniden çalıştırın: planı neyin kaldığını söyler"
+
+#. the installation: a step or a message
+#: install.c
+msgid "A module on the vendor's firmware restarts by itself every few minutes while no fibre is connected: wait until it answers again and run the installation again."
+msgstr "Üreticinin sistem yazılımını çalıştıran bir modül, fiber bağlı değilken birkaç dakikada bir kendiliğinden yeniden başlar: yeniden yanıt verene kadar bekleyin ve kurulumu tekrar çalıştırın."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Peter-Pon %s is older than %s, the oldest release this program installs."
+msgstr "Peter-Pon %s, bu programın kurduğu en eski sürümden (%s) daha eski."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s did not finish in time."
+msgstr "Zamanında bitmedi: %s."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s ended with code %d before it was complete."
+msgstr "Tamamlanmadan sona erdi: %s, kod %d."
+
+#. the installation: a step or a message
+#: install.c
+msgid "reading the installation's status"
+msgstr "kurulum durumunun okunması"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost while the installation's status was read."
+msgstr "Kurulum durumu okunurken bağlantı koptu."
+
+#. the installation: a step or a message
+#: install.c
+msgid "This image's settings are carried through a backup folder: give --backup PLACE, where backups are kept (the saved settings hold this module's identity: keep them, and do not share them), or --no-carry."
+msgstr "Bu görüntünün ayarları bir yedek klasörü üzerinden taşınır: yedeklerin saklandığı yeri --backup PLACE ile belirtin (kaydedilen ayarlar bu modülün kimliğini içerir: saklayın ve paylaşmayın) ya da --no-carry kullanın."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking that the backup is complete"
+msgstr "Yedeğin tam olduğu denetleniyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Sending Peter-Pon to the module's memory"
+msgstr "Peter-Pon modülün belleğine gönderiliyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Making the plan"
+msgstr "Plan yapılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Saving the settings of %s"
+msgstr "Ayarlar kaydediliyor: %s"
+
+#. the installation: a step or a message · the progress box
+#: install.c jobs.c
+msgid "Reading the module"
+msgstr "Modül okunuyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "This program installs nothing on this module."
+msgstr "Bu program bu modüle hiçbir şey kurmaz."
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first on this module: give --backup PLACE, where backups are kept on this computer."
+msgstr "Bu modülde önce yedek alınır: bu bilgisayarda yedeklerin saklandığı yeri --backup PLACE ile belirtin."
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's laser calibration and identity, and the way back to its firmware."
+msgstr "Bu, modülün lazer kalibrasyonunun ve kimliğinin tek kopyası ve kendi sistem yazılımına geri dönüş yoludur."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation could not be sent to the module."
+msgstr "Kurulum modüle gönderilemedi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first, and the conversion verifies it on the module before it converts: give --backup PLACE, where backups are kept on this computer."
+msgstr "Önce yedek alınır ve dönüştürme, dönüştürmeden önce onu modülde doğrular: bu bilgisayarda yedeklerin saklandığı yeri --backup PLACE ile belirtin."
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's calibration and identity, and the way back to its firmware."
+msgstr "Bu, modülün kalibrasyonunun ve kimliğinin tek kopyası ve kendi sistem yazılımına geri dönüş yoludur."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The backup is in %s, but the conversion does not count it complete: it has verified %d of %d copies on the module."
+msgstr "Yedek %1$s içinde, ancak dönüştürme onu tam saymıyor: modülde %3$d kopyadan %2$d tanesini doğruladı."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware image could not be sent."
+msgstr "Sistem yazılımı görüntüsü gönderilemedi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "the installation's dry run"
+msgstr "kurulumun deneme çalıştırması"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost during the dry run."
+msgstr "Deneme çalıştırması sırasında bağlantı koptu."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation gave no plan."
+msgstr "Kurulum bir plan vermedi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Switching off the restart without fibre"
+msgstr "Fiber yokken yeniden başlatma kapatılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the boot settings"
+msgstr "Önyükleme ayarları yazılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the boot settings"
+msgstr "Önyükleme ayarları denetleniyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the upgrade"
+msgstr "Yükseltme başlatılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware copies itself, with its settings"
+msgstr "Sistem yazılımı kendisini ayarlarıyla birlikte kopyalıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Recording the checked backup"
+msgstr "Denetlenen yedek kaydediliyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Stopping the vendor firmware's logger"
+msgstr "Üretici sistem yazılımının günlükçüsü durduruluyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the first part of Peter-Pon"
+msgstr "Peter-Pon'un ilk kısmı yazılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the rest from the module's memory"
+msgstr "Geri kalanı modülün belleğinden başlatılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing partition %s"
+msgstr "%s bölümü yazılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing %s"
+msgstr "Yazılıyor: %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the installation"
+msgstr "Kurulum başlatılıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the module once more"
+msgstr "Modül bir kez daha denetleniyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the image"
+msgstr "görüntü"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module writes and restarts by itself."
+msgstr "Modül kendiliğinden yazar ve yeniden başlar."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Waiting for it at %s"
+msgstr "Şu adreste yanıt vermesi bekleniyor: %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module restarts."
+msgstr "Modül yeniden başlıyor."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Reading what the module runs now"
+msgstr "Modülde şu anda ne çalıştığı okunuyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the module took it over"
+msgstr "modül işi devraldı"
+
+#. the installation: a step or a message
+#: install.c
+msgid "it may still be writing."
+msgstr "hâlâ yazıyor olabilir."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Do not power it off"
+msgstr "Gücünü kesmeyin"
+
+#. the installation: a step or a message
+#: install.c
+msgid "wait a few more minutes, then check it"
+msgstr "birkaç dakika daha bekleyin, ardından onu denetleyin"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware's copy into %s did not finish (its exit code %d)."
+msgstr "Sistem yazılımının kopyası bitmedi, hedef: %s (çıkış kodu %d)."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s is not marked bootable."
+msgstr "%s önyüklenebilir olarak işaretli değil."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s runs and starts next, as before."
+msgstr "%s çalışıyor ve önceki gibi sonra da o başlatılacak."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation ended."
+msgstr "Kurulum sona erdi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module still answers at %s and has not restarted within %d s."
+msgstr "Modül hâlâ %s adresinde yanıt veriyor ve %d sn içinde yeniden başlamadı."
+
+#. the installation: a step or a message · the plan: a line, or a message
+#: install.c seq.c
+msgid "To check it: ponfigurator detect %s."
+msgstr "Denetlemek için: ponfigurator detect %s."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer at %s within %d s."
+msgstr "Modül %s adresinde %d sn içinde yanıt vermedi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer afterwards."
+msgstr "Modül bundan sonra yanıt vermedi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The steps after it were not made."
+msgstr "Ondan sonraki adımlar yapılmadı."
+
+#. the installation: a step or a message
+#: install.c
+msgid "it runs the firmware it ran before"
+msgstr "önceki sistem yazılımını çalıştırıyor"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module answers from %s and does not run Peter-Pon %s, but %s %s."
+msgstr "Modül %s üzerinden yanıt veriyor ve Peter-Pon %s değil, %s %s çalıştırıyor."
+
+#. the progress box
+#: jobs.c
+msgid "Opening the release"
+msgstr "Sürüm açılıyor"
+
+#. the progress box
+#: jobs.c
+msgid "The job could not be started."
+msgstr "İş başlatılamadı."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The package could not be sent."
+msgstr "Paket gönderilemedi."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's package manager did not install it."
+msgstr "Modülün paket yöneticisi onu kurmadı."
+
+#. the pages' language: a message
+#: lang.c
+msgid "the firmware it runs does not have it"
+msgstr "çalışan sistem yazılımında yok"
+
+#. the pages' language: a message
+#: lang.c
+msgid "the module did not store the setting"
+msgstr "modül ayarı kaydetmedi"
+
+#. the pages' language: a message
+#: lang.c
+msgid "It could not be read back on the module."
+msgstr "Modülden geri okunamıyor."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The language of the module's pages was not changed to %s."
+msgstr "Modül sayfalarının dili değiştirilmedi, istenen dil: %s."
+
+#. the pages' language: a message
+#: lang.c
+msgid "By hand: System > System > Language and Style on the module's pages."
+msgstr "Elle: modülün sayfalarında Sistem > Sistem > Dil ve Stil."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's pages are in %s"
+msgstr "Modül sayfalarının dili: %s"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module did not say how much room its settings partition has."
+msgstr "Modül, ayarlar bölümünde ne kadar yer olduğunu söylemedi."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's settings partition has %d KB free, and this needs %d KB."
+msgstr "Modülün ayarlar bölümünde %d KB boş; bunun için %d KB gerekiyor."
+
+#. the pages' language: a message · a language built into the firmware file: a step or a message
+#: lang.c langfw.c
+msgid "Peter-Pon %s has no language '%s'."
+msgstr "Peter-Pon %s sürümünde '%s' dili yok."
+
+#. the pages' language: a message
+#: lang.c
+msgid "This module does not run Peter-Pon: a language is added to Peter-Pon's pages."
+msgstr "Bu modülde Peter-Pon çalışmıyor: dil, Peter-Pon'un sayfalarına eklenir."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module runs Peter-Pon %s and this release is %s: a language belongs to the pages of its own release."
+msgstr "Modülde Peter-Pon %s çalışıyor, bu sürüm ise %s: bir dil kendi sürümünün sayfalarına aittir."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A temporary file could not be written or read (is there room in the system's temporary folder?)."
+msgstr "Geçici bir dosya yazılamadı veya okunamadı (sistemin geçici klasöründe yer var mı?)."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The language %s is named twice."
+msgstr "%s dili iki kez belirtildi."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No language was named."
+msgstr "Hiçbir dil belirtilmedi."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Peter-Pon %s has no language data for its firmware file."
+msgstr "Peter-Pon %s sürümünde sistem yazılımı dosyası için dil verisi yok."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The release's language data belongs to another firmware file."
+msgstr "Sürümün dil verileri başka bir sistem yazılımı dosyasına ait."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Building %s into the firmware file"
+msgstr "Sistem yazılımı dosyasına ekleniyor: %s"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking that this computer rebuilds the release's firmware"
+msgstr "Bu bilgisayarın sürümün sistem yazılımını yeniden oluşturduğu denetleniyor"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "It does not rebuild the release's firmware byte for byte."
+msgstr "Sürümün sistem yazılımını baytı baytına aynı oluşturmuyor."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "With %s the firmware is %d KB too large for this module."
+msgstr "%s ile sistem yazılımı bu modül için %d KB fazla büyük."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Choose fewer languages."
+msgstr "Daha az dil seçin."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking the new firmware file"
+msgstr "Yeni sistem yazılımı dosyası denetleniyor"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new file system does not read back as intended."
+msgstr "Yeni dosya sistemi geri okunduğunda amaçlandığı gibi değil."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new firmware file is not laid out as intended."
+msgstr "Yeni sistem yazılımı dosyasının yerleşimi amaçlandığı gibi değil."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A language cannot be built into the firmware file on this computer."
+msgstr "Bu bilgisayarda sistem yazılımı dosyasına dil eklenemiyor."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s is there already."
+msgstr "%s zaten var."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Give another name."
+msgstr "Başka bir ad verin."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file's name is too long."
+msgstr "Dosyanın adı çok uzun."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be written."
+msgstr "%s yazılamadı."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be given its name."
+msgstr "%s adı verilemedi."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from the signed release."
+msgstr "Bu bilgisayarda imzalı sürümden oluşturuldu."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file itself is not signed."
+msgstr "Dosyanın kendisi imzalı değil."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from a release that is not signed."
+msgstr "Bu bilgisayarda imzasız bir sürümden oluşturuldu."
+
+#. a language built into the firmware file: a step or a message · Firmware file: what to do next
+#: langfw.c langfw.h
+msgid "Write it from System > Backup / Flash Firmware on the module's pages."
+msgstr "Modülün sayfalarında Sistem > Yedekleme/Sistem Yazılımı Yükleme bölümünden yazın."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No file was written."
+msgstr "Hiçbir dosya yazılmadı."
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s refused the connection."
+msgstr "%s, port %s: bağlantı reddedildi."
+
+#. connecting: a message
+#: net.c
+msgid "No route to %s: is the module powered and on this computer's network?"
+msgstr "%s için yol yok: modüle güç geliyor mu ve bu bilgisayarın ağında mı?"
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s cannot be reached."
+msgstr "%s, port %s: ulaşılamıyor."
+
+#. connecting: a message
+#: net.c
+msgid "The address %s cannot be resolved."
+msgstr "%s adresi çözümlenemiyor."
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s."
+msgstr "%s, port %s: yanıt yok."
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s within %d s."
+msgstr "%s, port %s: %d sn içinde yanıt yok."
+
+#. connecting: a message
+#: net.c
+msgid "Cannot open a socket."
+msgstr "Soket açılamıyor."
+
+#. connecting: a message
+#: net.c
+msgid "Cannot listen on 127.0.0.1 port %d."
+msgstr "127.0.0.1 üzerinde %d portu dinlenemiyor."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d is packed by coders this program does not decode (BCJ2 or encryption)."
+msgstr "%s: %d. blok bu programın çözmediği kodlayıcılarla paketlenmiş (BCJ2 veya şifreleme)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d lies outside the archive (a cut download?)."
+msgstr "%s: %d. blok arşivin dışında kalıyor (indirme yarım mı kaldı?)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's sizes disagree."
+msgstr "%s: %d. bloğun boyutları birbirini tutmuyor."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's coder properties are not valid."
+msgstr "%s: %d. bloğun kodlayıcı özellikleri geçerli değil."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d: the decoder did not start (%d)."
+msgstr "%s: %d. blok: çözücü başlamadı (%d)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d does not decode to its size (a damaged archive)."
+msgstr "%s: %d. blok kendi boyutuna çözülmüyor (bozuk arşiv)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d fails its CRC (a damaged archive)."
+msgstr "%s: %d. bloğun CRC denetimi başarısız (bozuk arşiv)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its list of files is damaged."
+msgstr "%s: dosya listesi bozuk."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: it lists more files than its blocks hold."
+msgstr "%s: bloklarının içerdiğinden fazla dosya listeliyor."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s is not a 7z archive."
+msgstr "%s bir 7z arşivi değil."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its start header fails its CRC (a damaged archive)."
+msgstr "%s: başlangıç başlığının CRC denetimi başarısız (bozuk arşiv)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header lies outside the archive (a cut download?)."
+msgstr "%s: başlığı arşivin dışında kalıyor (indirme yarım mı kaldı?)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header fails its CRC (a damaged archive)."
+msgstr "%s: başlığının CRC denetimi başarısız (bozuk arşiv)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its encoded header is damaged."
+msgstr "%s: kodlanmış başlığı bozuk."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is not one this program reads."
+msgstr "%s: başlığı bu programın okuduğu türden değil."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is damaged."
+msgstr "%s: başlığı bozuk."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s lies outside its block."
+msgstr "%s: %s kendi bloğunun dışında kalıyor."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s fails its CRC in the archive (a damaged archive)."
+msgstr "%s: arşivdeki %s için CRC denetimi başarısız (bozuk arşiv)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (too short)."
+msgstr "%s bir zip arşivi değil (çok kısa)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (no end record)."
+msgstr "%s bir zip arşivi değil (bitiş kaydı yok)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: a ZIP64 or damaged archive (its central directory is not where it says)."
+msgstr "%s: ZIP64 veya bozuk bir arşiv (merkezi dizini belirttiği yerde değil)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d of its central directory is damaged."
+msgstr "%s: merkezi dizininin %d. kaydı bozuk."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d's name runs past the central directory."
+msgstr "%s: %d. kaydın adı merkezi dizinin dışına taşıyor."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s is encrypted or packed by a method this program does not read."
+msgstr "%s: %s şifreli veya bu programın okumadığı bir yöntemle paketlenmiş."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's local header is damaged."
+msgstr "%s: %s için yerel başlık bozuk."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s runs past the end of the archive (a cut download?)."
+msgstr "%s: %s arşivin sonunu aşıyor (indirme yarım mı kaldı?)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's sizes disagree."
+msgstr "%s: %s için boyutlar birbirini tutmuyor."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "The deflate decoder did not start."
+msgstr "Deflate çözücüsü başlamadı."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s does not inflate to its size (a damaged archive)."
+msgstr "%s: %s kendi boyutuna açılmıyor (bozuk arşiv)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s fails its CRC-32 in the archive (a damaged archive)."
+msgstr "%s: arşivdeki %s için CRC-32 denetimi başarısız (bozuk arşiv)."
+
+#. the release: a message
+#: release.c
+msgid "The release has no %s."
+msgstr "Sürümde %s yok."
+
+#. the release: a message
+#: release.c
+msgid "%s/%s could not be read."
+msgstr "%s/%s okunamadı."
+
+#. the release: a message
+#: release.c
+msgid "The release's SHA256SUMS does not list %s."
+msgstr "Sürümün SHA256SUMS dosyası şunu listelemiyor: %s."
+
+#. the release: a message
+#: release.c
+msgid "It is not used."
+msgstr "Kullanılmaz."
+
+#. the release: a message
+#: release.c
+msgid "%s is not the file the release's SHA256SUMS names (sha256 %s…, the list says %s…)."
+msgstr "%s, sürümün SHA256SUMS dosyasında belirtilen dosya değil (sha256 %s…, listede %s…)."
+
+#. the release: a message
+#: release.c
+msgid "%s is not a complete Peter-Pon release."
+msgstr "%s tam bir Peter-Pon sürümü değil."
+
+#. the release: a message
+#: release.c
+msgid "Download the release again."
+msgstr "Sürümü yeniden indirin."
+
+#. the release: a message
+#: release.c
+msgid "%s holds more than one release."
+msgstr "%s birden fazla sürüm içeriyor."
+
+#. the release: a message
+#: release.c
+msgid "The firmware image in %s is damaged or incomplete."
+msgstr "%s içindeki sistem yazılımı görüntüsü bozuk veya eksik."
+
+#. the release: a message
+#: release.c
+msgid "The release's image is not Peter-Pon's (its kernel is named '%s')."
+msgstr "Sürümün görüntüsü Peter-Pon'un değil (çekirdeğinin adı '%s')."
+
+#. the release: a message
+#: release.c
+msgid "The release's image is %s, its manifest says %s."
+msgstr "Sürümün görüntüsü %s, bildirim dosyası ise %s diyor."
+
+#. the release: a message
+#: release.c
+msgid "%s does not exist."
+msgstr "%s yok."
+
+#. the release: a message
+#: release.c
+msgid "%s could not be read, or is larger than a release."
+msgstr "%s okunamadı veya bir sürümden daha büyük."
+
+#. the release: a message
+#: release.c
+msgid "%s is not a Peter-Pon release (a .7z or .zip as you received it)."
+msgstr "%s bir Peter-Pon sürümü değil (size geldiği hâliyle bir .7z veya .zip)."
+
+#. the release: a message
+#: release.c
+msgid "IMAGES.manifest is not the file the release's SHA256SUMS names."
+msgstr "IMAGES.manifest, sürümün SHA256SUMS dosyasında belirtilen dosya değil."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware image"
+msgstr "sistem yazılımı görüntüsü"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s"
+msgstr "Peter-Pon %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "(its release not named)"
+msgstr "(sürümü belirtilmemiş)"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the vendor's firmware or a community build"
+msgstr "üreticinin sistem yazılımı veya bir topluluk derlemesi"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "something this program could not read"
+msgstr "bu programın okuyamadığı bir şey"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its size not said"
+msgstr "boyutu belirtilmemiş"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s (holds no firmware image)"
+msgstr "%s (sistem yazılımı görüntüsü içermiyor)"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s)"
+msgstr "%s (şimdi %s)"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s, with its settings)"
+msgstr "%s (şimdi %s, ayarlarıyla birlikte)"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To install without them, choose English alone."
+msgstr "Onlarsız kurmak için yalnızca İngilizceyi seçin."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module has %s now."
+msgstr "Modülde şu anda bulunan: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced; afterwards it exists only in the backup folder."
+msgstr "%s içinde şu anda bulunanın (%s) yerine yazılır; sonrasında yalnızca yedek klasöründe kalır."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced, and no backup of it was made."
+msgstr "%s içinde şu anda bulunanın (%s) yerine yazılır ve bunun yedeği alınmadı."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer from the signed release and read back (sha256 %s)."
+msgstr "Peter-Pon %s sistem yazılımı dosyası, eklenen: %s, %s, bu bilgisayarda imzalı sürümden oluşturuldu ve geri okundu (sha256 %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer and read back (sha256 %s)."
+msgstr "Peter-Pon %s sistem yazılımı dosyası, eklenen: %s, %s, bu bilgisayarda oluşturuldu ve geri okundu (sha256 %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder (%d files)."
+msgstr "Ayarları yedek klasörüne kaydet: %s (%d dosya)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder."
+msgstr "Ayarları yedek klasörüne kaydet: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Partition %s"
+msgstr "Bölüm %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the new firmware"
+msgstr "yeni sistem yazılımı"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its copy from the backup"
+msgstr "yedekteki kopyası"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware's own copy of %s (%s) and its settings"
+msgstr "sistem yazılımının kendi yaptığı kopya: %s (%s) ve ayarları"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable"
+msgstr "önyüklenebilir olarak işaretlenmeden önce geri okunur"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "with this image's settings, read back before it is marked bootable; the module works on meanwhile"
+msgstr "bu görüntünün ayarlarıyla, önyüklenebilir olarak işaretlenmeden önce geri okunur; modül bu sırada çalışmayı sürdürür"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable; the module works on meanwhile"
+msgstr "önyüklenebilir olarak işaretlenmeden önce geri okunur; modül bu sırada çalışmayı sürdürür"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back after writing"
+msgstr "yazdıktan sonra geri okunur"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "keeps the existing settings"
+msgstr "var olan ayarları korur"
+
+#. the plan: a line, or a message
+#. How a region is written: the name of a program.
+#: seq.c
+msgid "by %s"
+msgstr "yazan: %s"
+
+#. the plan: a line, or a message
+#. A line of the plan: what is written to · what · its size · how. Only the punctuation is yours.
+#: seq.c
+msgid "%s — %s, %s, %s."
+msgstr "%s — %s, %s, %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "It holds this already and is not written again."
+msgstr "Bunu zaten içeriyor ve yeniden yazılmaz."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s, with the settings of that moment."
+msgstr "Modül, Peter-Pon %s ile %s üzerinden, o andaki ayarlarla yeniden başlar."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s."
+msgstr "Modül, Peter-Pon %s ile %s üzerinden yeniden başlar."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s."
+msgstr "Modül, Peter-Pon %s ile yeniden başlar."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restore the saved settings into %s, then restart."
+msgstr "Kaydedilen ayarları geri yükle (%s), ardından yeniden başlat."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Set the module's pages to %s."
+msgstr "Modül sayfalarının dilini ayarla: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s — the firmware's own copy of %s and its settings; read back before it is marked bootable."
+msgstr "%s — sistem yazılımının kendi yaptığı kopya: %s ve ayarları; önyüklenebilir olarak işaretlenmeden önce geri okunur."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Both images end up holding Peter-Pon."
+msgstr "Sonunda her iki görüntü de Peter-Pon içerir."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Once step %d has started, going back to the firmware that runs now means restoring it from the backup folder."
+msgstr "%d. adım başladıktan sonra, şu anda çalışan sistem yazılımına dönmek onu yedek klasöründen geri yüklemek demektir."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "If the run stops before step %d, this still starts the firmware that ran before:"
+msgstr "Çalışma %d. adımdan önce durursa bu, daha önce çalışan sistem yazılımını hâlâ başlatır:"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The way back above holds until the copy."
+msgstr "Yukarıdaki geri dönüş yolu kopyalamaya kadar geçerlidir."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts on the next restart; %s runs until then."
+msgstr "Etkin görüntüyü değiştir — bir sonraki yeniden başlatmada %s başlar; o zamana kadar %s çalışır."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon starts with its own defaults and this module's factory identity."
+msgstr "Peter-Pon kendi varsayılan ayarları ve bu modülün fabrika kimliğiyle başlar."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy carries them into the other image."
+msgstr "Sistem yazılımının kopyalaması onları diğer görüntüye taşır."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go with the copy: the firmware's own copy writes them into %s with the firmware."
+msgstr "Bu görüntünün ayarları kopyayla birlikte gider: sistem yazılımının kendi kopyalaması onları sistem yazılımıyla birlikte yazar, hedef: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go along into %s."
+msgstr "Bu görüntünün ayarları da birlikte gider, hedef: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module's Flash page can start it later with the settings of that moment."
+msgstr "Modülün Flash sayfası onu daha sonra o andaki ayarlarla başlatabilir."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings are carried into the new one (OpenWrt's settings archive, kept in the backup folder)."
+msgstr "Bu görüntünün ayarları yenisine taşınır (OpenWrt'nin ayar arşivi, yedek klasöründe saklanır)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new image starts with Peter-Pon's own defaults and this module's factory identity; %s keeps its own."
+msgstr "Yeni görüntü, Peter-Pon'un kendi varsayılan ayarları ve bu modülün fabrika kimliğiyle başlar; %s kendi ayarlarını korur."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept, and copied into the other image."
+msgstr "Var olan ayarlar korunur ve diğer görüntüye kopyalanır."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept."
+msgstr "Var olan ayarlar korunur."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Choose %s on its pages once it runs: System > System > Language and Style."
+msgstr "Çalıştığında, sayfalarında şu dili seçin: %s; yeri: Sistem > Sistem > Dil ve Stil."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which the module has now."
+msgstr "Yeni sistem yazılımında, modülde şu anda bulunan şu yok: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which this release does not have."
+msgstr "Yeni sistem yazılımında, bu sürümde bulunmayan şu yok: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This release cannot take %s into its firmware."
+msgstr "Bu sürüm, sistem yazılımına şunu alamaz: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To add it once it runs: System > Software > Upload Package on the module's pages, with its file in images/lang from the release."
+msgstr "Çalıştığında eklemek için: modülün sayfalarında Sistem > Yazılım > Paket Yükle, sürümün images/lang klasöründeki dosyasıyla."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings could not be saved."
+msgstr "Bu görüntünün ayarları kaydedilemedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Without them: --no-carry."
+msgstr "Onlarsız: --no-carry."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings could not be written to %s, or a file of that name is there."
+msgstr "Kaydedilen ayarlar %s içine yazılamadı veya o adda bir dosya zaten var."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "another flash task holds the images."
+msgstr "görüntüleri başka bir flash görevi kullanıyor."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Wait for it to finish on the module, then run the installation again"
+msgstr "Modülde bitmesini bekleyin, ardından kurulumu yeniden çalıştırın"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs from %s."
+msgstr "Peter-Pon %s kuruldu ve çalışıyor, yeri: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not done."
+msgstr "Bundan sonraki adımlar yapılmadı."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be read on this computer"
+msgstr "kaydedilen ayarlar bu bilgisayarda okunamadı"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be sent to the module"
+msgstr "kaydedilen ayarlar modüle gönderilemedi"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the module could not restore the saved settings"
+msgstr "modül kaydedilen ayarları geri yükleyemedi"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s Peter-Pon runs there with its own defaults."
+msgstr "%s Peter-Pon orada kendi varsayılan ayarlarıyla çalışıyor."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings were not restored: they are in %s."
+msgstr "Kaydedilen ayarlar geri yüklenmedi: yerleri %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The settings were restored in %s and the module restarted, but it did not answer at %s within %d s."
+msgstr "Ayarlar geri yüklendi (%s) ve modül yeniden başladı, ancak %s adresinde %d sn içinde yanıt vermedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module did not come back after the restart that applies the settings."
+msgstr "Modül, ayarları uygulayan yeniden başlatmadan sonra geri gelmedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%d of %d files of settings arrived in %s."
+msgstr "%2$d ayar dosyasından %1$d tanesi ulaştı, hedef: %3$s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are set as in the image they came from"
+msgstr "Kimlik değerleri, geldikleri görüntüdeki gibi ayarlı"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are NOT set as in the image they came from"
+msgstr "Kimlik değerleri, geldikleri görüntüdeki gibi ayarlı DEĞİL"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s, but this image's settings did not all arrive."
+msgstr "Peter-Pon %s çalışıyor, yeri: %s, ancak bu görüntünün ayarlarının tümü ulaşmadı."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings are in %s."
+msgstr "Kaydedilen ayarların yeri: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The set-up can put the values in again."
+msgstr "Değerler Yapılandırma adımında yeniden girilebilir."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s."
+msgstr "Peter-Pon %s çalışıyor, yeri: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is unchanged: it holds %s."
+msgstr "%s değişmedi, içeriği: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no plan for its copy."
+msgstr "Sistem yazılımı kopyalaması için bir plan vermedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware refuses its copy."
+msgstr "Sistem yazılımı kopyalamayı reddediyor."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware did not start its copy."
+msgstr "Sistem yazılımı kopyalamayı başlatmadı."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy could not be followed."
+msgstr "Sistem yazılımının kopyalaması izlenemedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish."
+msgstr "Sistem yazılımının kopyalaması bitmedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish (its state: %s)."
+msgstr "Sistem yazılımının kopyalaması bitmedi (durumu: %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is marked not bootable."
+msgstr "%s önyüklenemez olarak işaretli."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish within %d s."
+msgstr "Sistem yazılımının kopyalaması %d sn içinde bitmedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s now holds a copy of %s, with its settings, read back by the firmware"
+msgstr "%s artık şunun kopyasını ayarlarıyla birlikte içeriyor: %s; sistem yazılımı geri okudu"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not made."
+msgstr "Bundan sonraki adımlar yapılmadı."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "it gave no answer"
+msgstr "yanıt vermedi"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image switch had no effect."
+msgstr "Görüntü değişikliği etkili olmadı."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs; it also starts next."
+msgstr "Peter-Pon %s kuruldu ve çalışıyor; sonra da o başlatılacak."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restoring the saved settings into %s"
+msgstr "Kaydedilen ayarlar geri yükleniyor: %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts so that the settings apply"
+msgstr "Modül, ayarların uygulanması için yeniden başlıyor"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Checking the restored settings"
+msgstr "Geri yüklenen ayarlar denetleniyor"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Setting the language of the module's pages"
+msgstr "Modül sayfalarının dili ayarlanıyor"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Copying %s into %s"
+msgstr "Kopyalanıyor: %s, hedef: %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Making %s start next"
+msgstr "Sonra başlatılacak olarak ayarlanıyor: %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image that starts is chosen here only on a module that runs Peter-Pon, and this one does not."
+msgstr "Başlatılacak görüntü burada yalnızca Peter-Pon çalıştıran bir modülde seçilir; bu modül çalıştırmıyor."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no image state."
+msgstr "Sistem yazılımı görüntülerin durumunu vermedi."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This module has a single firmware image."
+msgstr "Bu modülün tek bir sistem yazılımı görüntüsü var."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s starts already at the next restart."
+msgstr "%s zaten bir sonraki yeniden başlatmada başlıyor."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The switch makes the other image (%s) start next; %s runs now."
+msgstr "Değişiklik, sonra diğer görüntünün (%s) başlamasını sağlar; şu anda %s çalışıyor."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is not an image the firmware would start (%s)."
+msgstr "%s sistem yazılımının başlatacağı bir görüntü değil (%s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts next"
+msgstr "Etkin görüntüyü değiştir — sonra %s başlar"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "each image keeps its own; the one that starts brings its own"
+msgstr "her görüntü kendi ayarlarını korur; başlatılan görüntü kendininkileri getirir"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "name servers"
+msgstr "ad sunucuları"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "GPON serial number"
+msgstr "GPON seri numarası"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "PLOAM password format (text or hex)"
+msgstr "PLOAM parolasının biçimi (metin veya onaltılık)"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "MAC address (toward the OLT)"
+msgstr "MAC adresi (OLT'ye dönük)"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s holds a quote, a backslash or a control character, which the module's settings cannot carry."
+msgstr "%s, modülün ayarlarının taşıyamadığı bir tırnak işareti, ters eğik çizgi veya denetim karakteri içeriyor."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Give such a PLOAM password in its hex form."
+msgstr "Böyle bir PLOAM parolasını onaltılık biçimde girin."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s cannot be removed, only changed."
+msgstr "%s kaldırılamaz, yalnızca değiştirilebilir."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The name server '%s' is not an IPv4 address."
+msgstr "Ad sunucusu '%s' bir IPv4 adresi değil."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s could not be read."
+msgstr "%s okunamadı."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Nothing to change."
+msgstr "Değiştirilecek bir şey yok."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Checking the values"
+msgstr "Değerler denetleniyor"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings"
+msgstr "Ayarlar kaydediliyor"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Setting the module password"
+msgstr "Modül parolası ayarlanıyor"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Applying the settings"
+msgstr "Ayarlar uygulanıyor"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading the settings back"
+msgstr "Ayarlar geri okunuyor"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Waiting for the module at %s"
+msgstr "Modül bekleniyor, adres: %s"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading what the module holds now"
+msgstr "Modülün şu anda ne içerdiği okunuyor"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's check of the values did not run."
+msgstr "Modülün değer denetimi çalışmadı."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's own check of the values did not run: it ended with code %d and named no value."
+msgstr "Modülün kendi değer denetimi çalışmadı: %d koduyla sona erdi ve hiçbir değer belirtmedi."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings failed."
+msgstr "Ayarlar kaydedilemedi."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "What the module holds is unknown: run set-up again to read its state."
+msgstr "Modülün ne içerdiği bilinmiyor: durumunu okumak için yapılandırmayı yeniden çalıştırın."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module password was not set."
+msgstr "Modül parolası ayarlanmadı."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The other settings are stored but not yet applied: run set-up again."
+msgstr "Diğer ayarlar kaydedildi ancak henüz uygulanmadı: yapılandırmayı yeniden çalıştırın."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The settings are stored and applied, and the module moved to %s (netmask %s), where it did not answer within %d s."
+msgstr "Ayarlar kaydedildi ve uygulandı, modül %s adresine geçti (ağ maskesi %s) ve orada %d sn içinde yanıt vermedi."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reach it from a computer on that network: give this computer an address in the same subnet, or connect it where the router serves that subnet."
+msgstr "Ona o ağdaki bir bilgisayardan ulaşın: bu bilgisayara aynı alt ağda bir adres verin veya yönlendiricinin o alt ağı sunduğu yere bağlayın."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Then run: ponfigurator detect %s."
+msgstr "Ardından çalıştırın: ponfigurator detect %s."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "One or more settings did not read back as sent."
+msgstr "Bir veya daha fazla ayar, gönderildiği gibi geri okunmadı."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Check the marked items and apply them again."
+msgstr "İşaretli öğeleri denetleyin ve yeniden uygulayın."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Set-up is for a module that runs Peter-Pon, and this one runs %s."
+msgstr "Yapılandırma, Peter-Pon çalıştıran bir modül içindir; bu modülde ise %s çalışıyor."
+
+#. the connection: a message
+#: tr.c
+msgid "The address %s is not host, host:port or [v6]:port."
+msgstr "%s adresi host, host:port veya [v6]:port biçiminde değil."
+
+#. the connection: a message
+#: tr.c
+msgid "The connection to the module is gone."
+msgstr "Modülle bağlantı artık yok."
+
+#. the connection: a message
+#: tr.c
+msgid "Nothing moved for %d s."
+msgstr "%d sn boyunca hiçbir şey ilerlemedi."
+
+#. the connection: a message
+#: tr.c
+msgid "It does not fit in the module's memory: it needs %d KB, and %d KB are free."
+msgstr "Modülün belleğine sığmıyor: %d KB gerekiyor, %d KB boş."
+
+#. the connection: a message
+#: tr.c
+msgid "Restart the module and run this again."
+msgstr "Modülü yeniden başlatın ve bunu yeniden çalıştırın."
+
+#. the connection: a message
+#: tr.c
+msgid "Writing %s on the module failed."
+msgstr "Modülde yazma başarısız oldu: %s."
+
+#. the connection: a message
+#: tr.c
+msgid "%s on the module (md5 %s) is not what was sent (md5 %s)."
+msgstr "Modüldeki %s (md5 %s), gönderilen değil (md5 %s)."
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module failed."
+msgstr "Modülde okuma başarısız oldu: %s."
+
+#. the connection: a message
+#: tr.c
+msgid "What arrived of %s (md5 %s) is not what the module read (md5 %s)."
+msgstr "%s olarak gelen (md5 %s), modülün okuduğu değil (md5 %s)."
+
+#. the connection: a message
+#: tr.c
+msgid "it has no fifo in its /tmp"
+msgstr "/tmp dizininde fifo yok"
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module was stopped here."
+msgstr "Modülde %s okuması buradan durduruldu."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not open a channel."
+msgstr "Modül bir kanal açmadı."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not start the command."
+msgstr "Modül komutu başlatmadı."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Sending to the module failed."
+msgstr "Modüle gönderme başarısız oldu."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module's channel closed early."
+msgstr "Modülün kanalı erken kapandı."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Reading from the module failed."
+msgstr "Modülden okuma başarısız oldu."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start."
+msgstr "SSH kitaplığı başlatılamadı."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start a session."
+msgstr "SSH kitaplığı bir oturum başlatamadı."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake did not finish in time."
+msgstr "SSH el sıkışması zamanında bitmedi."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake with the module failed."
+msgstr "Modülle SSH el sıkışması başarısız oldu."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not say how to log in."
+msgstr "Modül nasıl oturum açılacağını söylemedi."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the key"
+msgstr "anahtar"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the password"
+msgstr "parola"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module offers no login this program can use (it offers: %s)."
+msgstr "Modül, bu programın kullanabileceği bir oturum açma yöntemi sunmuyor (sundukları: %s)."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module refused the login %s with %s."
+msgstr "Modül oturum açmayı reddetti: %s, yöntem: %s."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the login failed (libssh2 error %d)"
+msgstr "oturum açma başarısız oldu (libssh2 hatası %d)"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Peter-Pon %s runs on this module."
+msgstr "Bu modülde Peter-Pon %s çalışıyor."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The board is %s (%s)."
+msgstr "Kart: %s (%s)."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The module's partition table could not be read."
+msgstr "Modülün bölüm tablosu okunamadı."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module's boot loader and flash layout are not recognised."
+msgstr "Bu modülün önyükleyicisi ve flash yerleşimi tanınmıyor."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot loader and its flash map name two different boards."
+msgstr "Önyükleyicisi ve flash haritası iki farklı kart belirtiyor."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "%s is not supported by this program."
+msgstr "%s bu program tarafından desteklenmiyor."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot settings could not be read."
+msgstr "Önyükleme ayarları okunamadı."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module is not supported by this program."
+msgstr "Bu modül bu program tarafından desteklenmiyor."
+
+#. About
+#: README.md
+msgid "It puts Peter-Pon on a GPON SFP module and sets it up afterwards."
+msgstr "Peter-Pon'u bir GPON SFP modülüne kurar ve ardından yapılandırır."
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the SSH client"
+msgstr "SSH istemcisi"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "used here under GPL-2.0-or-later: libssh2's cryptography, MD5"
+msgstr "burada GPL-2.0-or-later kapsamında kullanılır: libssh2'nin şifrelemesi, MD5"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "libssh2's compression, the firmware's package records"
+msgstr "libssh2'nin sıkıştırması, sistem yazılımının paket kayıtları"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its liblzma: the release .7z's decoding, the compression of the firmware's file system"
+msgstr "liblzma'sı: sürümün .7z dosyasının açılması, sistem yazılımının dosya sisteminin sıkıştırılması"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its curve25519.c only, TweetNaCl as dropbear keeps it: Ed25519 and X25519 for libssh2"
+msgstr "yalnızca curve25519.c dosyası, dropbear'ın sakladığı hâliyle TweetNaCl: libssh2 için Ed25519 ve X25519"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the compiler; its musl (MIT) and mingw-w64 C libraries and its runtime are linked into the programs"
+msgstr "derleyici; musl (MIT) ve mingw-w64 C kitaplıkları ve çalışma zamanı programlara bağlanır"
+
+#. About: beside the link
+#: about.js
+msgid "the project's chat: questions, help and news"
+msgstr "projenin sohbet kanalı: sorular, yardım ve haberler"
+
+#. About: credits
+#: about.js
+msgid "for the firmwares he released for the MA5671A and its sister modules — among them 基于新版固件修改 (beta 2026.08.14), whose userland Peter-Pon started from — and his omci-utils, the base our omci-utils-ng grew from; and for testing Peter-Pon on his own fibre."
+msgstr "MA5671A ve kardeş modülleri için yayımladığı sistem yazılımları — aralarında kullanıcı alanından Peter-Pon'un yola çıktığı 基于新版固件修改 (beta 2026.08.14) — ve omci-utils-ng'nin üzerine geliştiği omci-utils için; ve Peter-Pon'u kendi fiberinde test ettiği için."
+
+#. About: credits
+#: about.js
+msgid "for working out the complete instruction set of the chip's packet engine, writing a compiler for it and a fully working layer-3 acceleration firmware for that engine, with its tooling — to be included in Peter-Pon at a later time; and for testing Peter-Pon on his own fibre: his reports found real bugs."
+msgstr "çipin paket motorunun tam komut setini çözdüğü, bunun için bir derleyici ve bu motor için tamamen çalışan bir katman 3 hızlandırma sistem yazılımını araçlarıyla birlikte yazdığı için — daha sonra Peter-Pon'a eklenecek; ve Peter-Pon'u kendi fiberinde test ettiği için: raporları gerçek hatalar buldu."
+
+#. About: credits
+#: about.js
+msgid "for his careful review of the first public release — two reports that made the firmware safer, and the project's first pull requests, six fixes, all merged; and for testing Peter-Pon on his own fibre."
+msgstr "ilk herkese açık sürümü özenle incelediği (sistem yazılımını daha güvenli hâle getiren iki rapor ve projenin ilk pull request'leri: tümü birleştirilen altı düzeltme) ve Peter-Pon'u kendi fiber hattında test ettiği için."
+
+#. About: credits
+#: about.js
+msgid "for creating Claude, the AI that built this firmware together with us — this project would not have been possible without it."
+msgstr "bu sistem yazılımını bizimle birlikte geliştiren yapay zekâ Claude'u yarattıkları için — bu proje onsuz mümkün olmazdı."
+
+#. About: credits
+#: about.js
+msgid "for creating Grok, and for the compute Claude runs on."
+msgstr "Grok'u yarattıkları ve Claude'un üzerinde çalıştığı işlem gücü için."
+
+#. About: credits
+#: about.js
+msgid "for creating Gemini: Gemini Carbon, along with Neon agents, reviewed the code and the release with us."
+msgstr "Gemini'yi yarattıkları için: Gemini Carbon, Neon aracılarıyla birlikte kodu ve sürümü bizimle gözden geçirdi."
+
+#. About: credits
+#: about.js
+msgid "for creating Astra, which joined the party late but quickly made decisive contributions."
+msgstr "Astra'yı yarattıkları için; Astra aramıza geç katıldı ama kısa sürede belirleyici katkılar yaptı."
+
+#. About: credits
+#: about.js
+msgid "The OpenWrt project"
+msgstr "OpenWrt projesi"
+
+#. About: credits
+#: about.js
+msgid "the operating system and the web interface (LuCI) this firmware is built on."
+msgstr "bu sistem yazılımının üzerine kurulduğu işletim sistemi ve web arayüzü (LuCI)."
+
+#. About: credits
+#: about.js
+msgid "for his fixes and improvements to the Lantiq and Realtek GPON module firmwares, when agentic AI was not yet a thing."
+msgstr "ajan tabanlı yapay zekâ henüz ortada yokken Lantiq ve Realtek GPON modülü sistem yazılımlarına yaptığı düzeltmeler ve iyileştirmeler için."
+
+#. About: credits
+#: about.js
+msgid "The people who published the sources"
+msgstr "Kaynakları yayımlayan kişiler"
+
+#. About: credits
+#: about.js
+msgid "the Lantiq GPON 4.5.0 source our drivers were ported from, and the many firmwares we found along the way: 鲜牛奶 (Fresh Milk), 色铁 and 封印帝国, whose work Wacke Cao's firmware builds on, T-0's calibration recovery, Carlitoxx's V1 firmware, and more."
+msgstr "sürücülerimizin uyarlandığı Lantiq GPON 4.5.0 kaynağı ve yol boyunca bulduğumuz birçok sistem yazılımı: Wacke Cao'nun sistem yazılımının üzerine kurulduğu 鲜牛奶 (Fresh Milk), 色铁 ve 封印帝国 çalışmaları, T-0'ın kalibrasyon kurtarma aracı, Carlitoxx'un V1 sistem yazılımı ve daha fazlası."
+
+#. About: credits
+#: about.js
+msgid "the FALC ON chip and the GPON stack 7.5.1 whose drivers were ported here."
+msgstr "FALC ON yongası ve sürücüleri buraya uyarlanan GPON yığını 7.5.1."
+
+#. About: credits
+#: about.js
+msgid "hack-gpon.org"
+msgstr "hack-gpon.org"
+
+#. About: credits
+#: about.js
+msgid "and the OpenWrt forum — where most of what is known about these modules was first written down."
+msgstr "ve bu modüller hakkında bilinenlerin çoğunun ilk kez yazıya geçirildiği OpenWrt forumu."
+
+#. About: thanks
+#: about.js
+msgid "Contributors"
+msgstr "Katkıda bulunanlar"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for firmware dumps, OMCI recordings of their operators' own ONTs, beta testing and reports:"
+msgstr "sistem yazılımı dökümleri, operatörlerinin kendi ONT'lerinin OMCI kayıtları, beta testleri ve raporlar için:"
+
+#. About: thanks
+#: about.js
+msgid "Beta testers"
+msgstr "Beta test kullanıcıları"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for running the firmware on their own lines and sending reports:"
+msgstr "sistem yazılımını kendi hatlarında çalıştırıp rapor gönderdikleri için:"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot setting max_kernel_size raised to %s, read back."
+msgstr "max_kernel_size önyükleme ayarı %s değerine yükseltildi, geri okundu."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The upgrade (sysupgrade) writes %s, keeps the settings and restarts the module."
+msgstr "Yükseltme (sysupgrade) %s bölümünü yazar, ayarları korur ve modülü yeniden başlatır."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "U-Boot, the boot settings and %s saved to %s."
+msgstr "U-Boot, önyükleme ayarları ve %s kaydedildi, yeri: %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s with the settings, read back; the module works on meanwhile."
+msgstr "Peter-Pon ayarlarla birlikte yazıldı (%s), geri okundu; modül bu sırada çalışmayı sürdürür."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back; the module works on meanwhile."
+msgstr "Peter-Pon yazıldı (%s), geri okundu; modül bu sırada çalışmayı sürdürür."
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "the settings of now"
+msgstr "şimdiki ayarlar"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "its own defaults"
+msgstr "kendi varsayılan ayarları"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "%s (they use the ONT model %s, which it does not have)"
+msgstr "%s (orada bulunmayan ONT modelini kullanıyorlar: %s)"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart into image %s with %s."
+msgstr "Görüntü %s ile yeniden başlatma, ayarlar: %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The flash engine copies the running firmware to %s, with the settings."
+msgstr "Flash motoru, çalışan sistem yazılımını ayarlarıyla birlikte kopyalar, hedef: %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The GPON driver's no-fibre restart off until the next restart."
+msgstr "GPON sürücüsünün fiber yokken yeniden başlatması bir sonraki yeniden başlatmaya kadar kapalı."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back."
+msgstr "Peter-Pon yazıldı (%s), geri okundu."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot settings written, each read back."
+msgstr "Önyükleme ayarları yazıldı, her biri geri okundu."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The stored boot settings checked: they start image %s."
+msgstr "Saklanan önyükleme ayarları denetlendi: görüntü %s başlatılır."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart."
+msgstr "Yeniden başlatma."
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup needs a directory."
+msgstr "--backup bir dizin gerektirir."
+
+#. install.sh refuses
+#: install.sh
+msgid "Must run as root."
+msgstr "root olarak çalıştırılmalıdır."
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A is converted, but its boot loader would switch images by itself after eight starts (select_image lost its boot counter reset)."
+msgstr "Bu Nokia G-010S-A dönüştürülmüş, ancak önyükleyicisi sekiz başlangıçtan sonra görüntüyü kendiliğinden değiştirirdi (select_image önyükleme sayacı sıfırlamasını kaybetmiş)."
+
+#. install.sh refuses
+#: install.sh
+msgid "Run: sh g010sa.sh convert (it puts the reset back)."
+msgstr "Çalıştırın: sh g010sa.sh convert (sıfırlamayı geri koyar)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A's conversion is written but not started yet: reboot, then run install.sh again."
+msgstr "Bu Nokia G-010S-A'nın dönüşümü yazıldı ancak henüz başlatılmadı: yeniden başlatın, ardından install.sh betiğini yeniden çalıştırın."
+
+#. install.sh refuses
+#: install.sh
+msgid "--no-start, --no-settings and --replace-other go with --free-slot on a module that runs Peter-Pon r708 or newer."
+msgstr "--no-start, --no-settings ve --replace-other, Peter-Pon r708 veya daha yenisini çalıştıran bir modülde --free-slot ile birlikte kullanılır."
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into, so --free-slot cannot be done here."
+msgstr "Bu modülün tek bir sistem yazılımı görüntüsü var: kurulacak başka görüntü yok, bu nedenle --free-slot burada yapılamaz."
+
+#. install.sh refuses
+#: install.sh
+msgid "Without --free-slot, install.sh upgrades the running firmware in place (it keeps the settings)."
+msgstr "--free-slot olmadan install.sh çalışan sistem yazılımını yerinde yükseltir (ayarları korur)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into."
+msgstr "Bu modülün tek bir sistem yazılımı görüntüsü var: kurulacak başka görüntü yok."
+
+#. install.sh refuses
+#: install.sh
+msgid "To upgrade the firmware it runs: sysupgrade /tmp/<the .bin file> (it keeps the settings)."
+msgstr "Çalıştırdığı sistem yazılımını yükseltmek için: sysupgrade /tmp/<the .bin file> (ayarları korur)."
+
+#. install.sh refuses
+#: install.sh
+msgid "The kernel command line names no booted image (mtdparts= without linux/image0/image1) — not a flash boot of the expected layout; refusing."
+msgstr "Çekirdek komut satırı, başlatılan bir görüntü belirtmiyor (linux/image0/image1 olmadan mtdparts=) — beklenen yerleşimle bir flash önyüklemesi değil; reddedildi."
+
+#. install.sh refuses
+#: install.sh
+msgid "/proc/mtd has no \"linux\" (the running image) — refusing."
+msgstr "/proc/mtd içinde \"linux\" (çalışan görüntü) yok — reddedildi."
+
+#. install.sh refuses
+#: install.sh
+msgid "mtd not found."
+msgstr "mtd programı bulunamadı."
+
+#. install.sh refuses
+#: install.sh
+msgid "No firmware found: copy Peter-Pon's ...-erofs-sysupgrade.bin to the module as /tmp/fw.bin first (from your PC: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+msgstr "Sistem yazılımı bulunamadı: önce Peter-Pon'un ...-erofs-sysupgrade.bin dosyasını modüle /tmp/fw.bin olarak kopyalayın (PC'nizden: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This firmware has no /etc/fw_env.config: the U-Boot settings layout cannot be checked — refusing."
+msgstr "Bu sistem yazılımında /etc/fw_env.config yok: U-Boot ayarlarının yerleşimi denetlenemiyor — reddedildi."
+
+#. install.sh refuses
+#: install.sh
+msgid "Send the maintainer: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+msgstr "Proje sorumlusuna şunu gönderin: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+
+#. install.sh refuses
+#: install.sh
+msgid "This looks like the RAM/initramfs image — flash the ...-erofs-sysupgrade.bin."
+msgstr "Bu, RAM/initramfs görüntüsüne benziyor — ...-erofs-sysupgrade.bin dosyasını yazın."
+
+#. install.sh refuses
+#: install.sh
+msgid "The image has no rootfs after the kernel — not a sysupgrade image."
+msgstr "Görüntüde çekirdekten sonra rootfs yok — bir sysupgrade görüntüsü değil."
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup belongs to the free-slot install — add --free-slot (an in-place upgrade keeps the other image as it is)."
+msgstr "--backup boş bölüme kuruluma aittir — --free-slot ekleyin (yerinde yükseltme diğer görüntüyü olduğu gibi bırakır)."
+
+#. install.sh refuses
+#: install.sh
+msgid "The running firmware did not answer (omng flash_map upgrade plan)."
+msgstr "Çalışan sistem yazılımı yanıt vermedi (omng flash_map upgrade plan)."
+
+#. install.sh refuses
+#: install.sh
+msgid "A flash job of the running firmware (a copy, a change of the image sizes or a flash test) is running."
+msgstr "Çalışan sistem yazılımının bir flash işi sürüyor (bir kopyalama, görüntü boyutlarının değiştirilmesi veya bir flash testi)."
+
+#. install.sh refuses
+#: install.sh
+msgid "Run this again when it has finished."
+msgstr "Bittiğinde bunu yeniden çalıştırın."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot setting select_image: the two-image choice with the boot counter reset."
+msgstr "select_image önyükleme ayarı: önyükleme sayacı sıfırlamasıyla iki görüntü arasında seçim."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The record of the nine verified copies and boot_fail 0, in the boot settings."
+msgstr "Doğrulanan dokuz kopyanın kaydı ve boot_fail 0, önyükleme ayarlarında."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The stock firmware's logger stopped and its mounts released."
+msgstr "Orijinal sistem yazılımının günlükçüsü durduruldu ve bağlama noktaları bırakıldı."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: its part of Peter-Pon, read back."
+msgstr "%s: Peter-Pon'un ona ait kısmı, geri okundu."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: the two-image layout, Peter-Pon in image 1 starts."
+msgstr "Önyükleme ayarları, tek yazma: iki görüntülü yerleşim, görüntü 1 içindeki Peter-Pon başlar."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Image 0: written back from its PC copy, read back."
+msgstr "Görüntü 0: PC'deki kopyasından geri yazıldı, geri okundu."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: committed_image 0, image0_is_valid 1, Nokia's map."
+msgstr "Önyükleme ayarları, tek yazma: committed_image 0, image0_is_valid 1, Nokia'nın haritası."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: written back from its PC copy, read back."
+msgstr "%s: PC'deki kopyasından geri yazıldı, geri okundu."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Partition uboot_env: the backup's copy written back (512 KiB), read back."
+msgstr "uboot_env bölümü: yedekteki kopya geri yazıldı (512 KiB), geri okundu."
+
+#. the plan: what g010sa.sh writes
+#: g010sa.sh
+msgid "Peter-Pon's part of the new image 1"
+msgstr "Peter-Pon'un yeni görüntü 1 içindeki kısmı"
+
+#. g010sa.sh refuses · pmg3000.sh refuses
+#: g010sa.sh pmg3000.sh
+msgid "Run it as root — nothing was written."
+msgstr "root olarak çalıştırın — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/proc/mtd has no uboot_env — nothing was written."
+msgstr "/proc/mtd içinde uboot_env yok — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "uboot_env is not 512 KiB — nothing was written."
+msgstr "uboot_env 512 KiB değil — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware has no /etc/fw_env.config — nothing was written."
+msgstr "Bu sistem yazılımında /etc/fw_env.config yok — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/etc/fw_env.config does not hold the two copies at 0x0 and 0x40000 — nothing was written."
+msgstr "/etc/fw_env.config, 0x0 ve 0x40000 konumlarındaki iki kopyayı içermiyor — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-sysupgrade.bin) copied to /tmp."
+msgstr "convert tek bir bağımsız değişken alır: Peter-Pon'un /tmp içine kopyalanmış sistem yazılımı görüntüsü (…-sysupgrade.bin)."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s): the conversion needs one env write for all its settings — nothing was written."
+msgstr "Bu sistem yazılımının fw_setenv programında betik kipi (-s) yok: dönüştürme, tüm önyükleme ayarları için tek bir yazma gerektirir — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This module has no laser calibration (goi_config) in its U-Boot settings: refusing — nothing was written."
+msgstr "Bu modülün U-Boot ayarlarında lazer kalibrasyonu (goi_config) yok: reddedildi — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s) — nothing was written."
+msgstr "Bu sistem yazılımının fw_setenv programında betik kipi (-s) yok — hiçbir şey yazılmadı."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This start runs image 0 on the converted layout; stage 1 runs from image 1."
+msgstr "Bu başlangıç, dönüştürülmüş yerleşimde görüntü 0'ı çalıştırıyor; 1. aşama görüntü 1'den çalışır."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Start image 1 first: fw_setenv committed_image 1 ; reboot — nothing was written."
+msgstr "Önce görüntü 1'i başlatın: fw_setenv committed_image 1 ; reboot — hiçbir şey yazılmadı."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The rest of Peter-Pon, read back whole."
+msgstr "Peter-Pon'un geri kalanı, bütünüyle geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot chain in the boot loader settings, read back."
+msgstr "Önyükleyici ayarlarındaki önyükleme zinciri, geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Config: the backup's copy, read back."
+msgstr "Config: yedekteki kopya, geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot loader settings: the backup's copy, read back."
+msgstr "Önyükleyici ayarları: yedekteki kopya, geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageB: the backup's copy, read back."
+msgstr "ImageB: yedekteki kopya, geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageA: the backup's copy, read back."
+msgstr "ImageA: yedekteki kopya, geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The record of the six verified backup copies, in the boot loader settings."
+msgstr "Doğrulanan altı yedek kopyanın kaydı, önyükleyici ayarlarında."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Peter-Pon's first part in Image%s, read back."
+msgstr "Peter-Pon'un ilk kısmı, Image%s içinde, geri okundu."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: the rest of Peter-Pon over Image%s, then the boot chain, then the restart."
+msgstr "Bellekten: Peter-Pon'un geri kalanı Image%s üzerine, ardından önyükleme zinciri, ardından yeniden başlatma."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The way back, from memory: Config, the boot loader settings, ImageB, ImageA, then the restart."
+msgstr "Geri dönüş yolu, bellekten: Config, önyükleyici ayarları, ImageB, ImageA, ardından yeniden başlatma."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: %s written from the backup, then the restart."
+msgstr "Bellekten: %s yedekten yazılır, ardından yeniden başlatma."
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's first part"
+msgstr "Peter-Pon'un ilk kısmı"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's second part"
+msgstr "Peter-Pon'un ikinci kısmı"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the record of the six verified backup copies"
+msgstr "doğrulanan altı yedek kopyanın kaydıyla önyükleyici ayarları"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the rest of Peter-Pon"
+msgstr "Peter-Pon'un geri kalanı"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the end of Peter-Pon"
+msgstr "Peter-Pon'un sonu"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the boot chain"
+msgstr "önyükleme zinciriyle önyükleyici ayarları"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A file name with a quote in it — nothing was written in this step."
+msgstr "İçinde tırnak işareti olan bir dosya adı — bu adımda hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "This step runs from memory: copy this tool to /tmp and run it from there (sh /tmp/pmg3000.sh …) — nothing was written in this step."
+msgstr "Bu adım bellekten çalışır: bu aracı /tmp içine kopyalayın ve oradan çalıştırın (sh /tmp/pmg3000.sh …) — bu adımda hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "On Peter-Pon recovery takes no argument (it reads the kernel on the flash)."
+msgstr "Peter-Pon üzerinde recovery bağımsız değişken almaz (çekirdeği flash'tan okur)."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The partition linux does not start with a kernel: nothing to print."
+msgstr "linux bölümü bir çekirdekle başlamıyor: yazdırılacak bir şey yok."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A firmware and layout this tool does not know."
+msgstr "Bu aracın tanımadığı bir sistem yazılımı ve yerleşim."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-erofs-sysupgrade.bin) copied to /tmp."
+msgstr "convert tek bir bağımsız değişken alır: Peter-Pon'un /tmp içine kopyalanmış sistem yazılımı görüntüsü (…-erofs-sysupgrade.bin)."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The kernel's command line does not say which image runs (no ACTIVE=): not started by tw_boot — nothing was written."
+msgstr "Çekirdeğin komut satırı hangi görüntünün çalıştığını söylemiyor (ACTIVE= yok): tw_boot ile başlatılmamış — hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The boot loader partition changed since its copy was verified — nothing was written."
+msgstr "Önyükleyici bölümü, kopyası doğrulandığından beri değişti — hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this output."
+msgstr "Bu çıktıyı proje sorumlusuna gönderin."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The module's calibration record (SECTION_EGIS) changed since its copy was verified — nothing was written."
+msgstr "Modülün kalibrasyon kaydı (SECTION_EGIS), kopyası doğrulandığından beri değişti — hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Neither imagea.bin nor imageb.bin is an image the boot loader would start: the way back would leave the module without firmware — nothing was written."
+msgstr "Ne imagea.bin ne de imageb.bin önyükleyicinin başlatacağı bir görüntü: geri dönüş yolu modülü sistem yazılımsız bırakırdı — hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "imageb.bin is not an image the boot loader would start (the way back makes ImageB startable first) — nothing was written."
+msgstr "imageb.bin önyükleyicinin başlatacağı bir görüntü değil (geri dönüş yolu önce ImageB'yi başlatılabilir yapar) — hiçbir şey yazılmadı."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this line."
+msgstr "Bu satırı proje sorumlusuna gönderin."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "EXPERIMENTAL."
+msgstr "DENEYSEL."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Peter-Pon runs on real modules in this single-image layout; the conversion steps are tested on a simulated module only."
+msgstr "Peter-Pon, bu tek görüntülü yerleşimde gerçek modüllerde çalışıyor; dönüştürme adımları ise yalnızca benzetilmiş bir modülde denendi."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Before you start, connect a serial adapter (3.3 V TTL, 115200 8N1) to the module's UART pins and have a terminal program that can send a file with YMODEM: it is the only way back from a power cut at the wrong moment."
+msgstr "Başlamadan önce modülün UART pinlerine bir seri adaptör (3,3 V TTL, 115200 8N1) bağlayın ve YMODEM ile dosya gönderebilen bir terminal programı hazır bulundurun: yanlış anda güç kesilirse tek geri dönüş yolu budur."

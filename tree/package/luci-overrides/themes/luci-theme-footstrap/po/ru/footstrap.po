@@ -22,7 +22,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:490
 msgctxt "footstrap"
 msgid "Acrylic"
-msgstr "Акрил"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:407
 msgctxt "footstrap"
@@ -57,7 +57,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:492
 msgctxt "footstrap"
 msgid "Blur"
-msgstr "Размытие"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:536
 msgctxt "footstrap"
@@ -75,7 +75,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:481
 msgctxt "footstrap"
 msgid "Card opacity"
-msgstr "Непрозрачность карточек"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:533
 msgctxt "footstrap"
@@ -108,7 +108,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:310
 msgctxt "footstrap"
 msgid "Colour scheme"
-msgstr "Цветовая схема"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:405
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:657
@@ -119,7 +119,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:500
 msgctxt "footstrap"
 msgid "Colours the page so you can tell routers apart."
-msgstr "Окрашивает страницу, чтобы маршрутизаторы можно было различать."
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:356
 msgctxt "footstrap"
@@ -156,8 +156,6 @@ msgstr ""
 msgctxt "footstrap"
 msgid "Could not save to the router. Reload the page and try again."
 msgstr ""
-"Не удалось сохранить на маршрутизаторе. Перезагрузите страницу и попробуйте "
-"снова."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:528
 msgctxt "footstrap"
@@ -192,7 +190,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:488
 msgctxt "footstrap"
 msgid "Flat"
-msgstr "Плоский"
+msgstr ""
 
 #: themes/luci-theme-footstrap/root/usr/share/luci/menu.d/luci-theme-footstrap.json:3
 msgid "Footstrap"
@@ -201,7 +199,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:186
 msgctxt "footstrap"
 msgid "Footstrap needs OpenWrt 24.10.3 or newer."
-msgstr "Для Footstrap нужна OpenWrt 24.10.3 или новее."
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:636
 msgctxt "footstrap"
@@ -219,7 +217,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:489
 msgctxt "footstrap"
 msgid "Frosted"
-msgstr "Матовый"
+msgstr ""
 
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:205
 msgid "Go to firmware upgrade..."
@@ -290,7 +288,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:487
 msgctxt "footstrap"
 msgid "Material"
-msgstr "Материал"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-overview.js:16
 msgid "Memory"
@@ -304,12 +302,12 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:485
 msgctxt "footstrap"
 msgid "Menu opacity"
-msgstr "Непрозрачность меню"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:311
 msgctxt "footstrap"
 msgid "Mode"
-msgstr "Режим"
+msgstr ""
 
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:203
 msgid ""
@@ -339,17 +337,17 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:352
 msgctxt "footstrap"
 msgid "On click"
-msgstr "По щелчку"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:351
 msgctxt "footstrap"
 msgid "On hover"
-msgstr "При наведении"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:350
 msgctxt "footstrap"
 msgid "Open submenus"
-msgstr "Открывать подменю"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-search.js:147
 msgctxt "footstrap"
@@ -516,7 +514,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:363
 msgctxt "footstrap"
 msgid "Text size"
-msgstr "Размер текста"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:19
 msgctxt "footstrap"
@@ -561,16 +559,11 @@ msgid ""
 "the router's opacity is not used here. Set it in this browser to turn the "
 "glass on anyway."
 msgstr ""
-"Система запрашивает меньше прозрачности (в Windows: «Эффекты прозрачности»), "
-"поэтому непрозрачность, заданная на маршрутизаторе, здесь не используется. "
-"Задайте её в этом браузере, чтобы всё равно включить эффект стекла."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:295
 msgctxt "footstrap"
 msgid "The system asks for more contrast, so surfaces stay solid."
 msgstr ""
-"Система запрашивает повышенную контрастность, поэтому поверхности остаются "
-"непрозрачными."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:406
 msgctxt "footstrap"
@@ -590,9 +583,6 @@ msgid ""
 "here lasts until you reload. Saving to the router still works and applies to "
 "every browser."
 msgstr ""
-"Браузер не сохраняет настройки (данные сайта заблокированы), поэтому "
-"изменения здесь действуют до перезагрузки страницы. Сохранение на "
-"маршрутизаторе по-прежнему работает и применяется ко всем браузерам."
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:631
 msgctxt "footstrap"
@@ -602,7 +592,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:498
 msgctxt "footstrap"
 msgid "Tint"
-msgstr "Оттенок"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:505
 msgctxt "footstrap"
@@ -627,7 +617,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:480
 msgctxt "footstrap"
 msgid "Transparency"
-msgstr "Прозрачность"
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/fs-assets.js:12
 msgctxt "footstrap"
@@ -642,7 +632,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:279
 msgctxt "footstrap"
 msgid "Use the palette's"
-msgstr "Использовать цвета палитры"
+msgstr ""
 
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut:72
 msgid "Username"
@@ -666,7 +656,7 @@ msgstr ""
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:282
 msgctxt "footstrap"
 msgid "Your own surface colours on the Colours tab override the palette."
-msgstr "Ваши цвета поверхностей на вкладке «Цвета» заменяют цвета палитры."
+msgstr ""
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:535
 msgctxt "footstrap"

@@ -59,6 +59,10 @@ struct omcid_equip_hooks {
 void omcid_equip_hooks_set(const struct omcid_equip_hooks *h);   /* copied; NULL clears every hook. A clock_us hook
                                                                   * read here is the SysUpTime origin. */
 bool omcid_equip_uptime_us(u64 *us);   /* false: no clock hook */
+/* ONU2-G SysUpTime, in 10 ms: since the hooks were set, or since the last re-registration that stood for a restart the OLT asked
+ * for (its Reboot, its Activate: omcid_equip_restarted). The clock above, which omcid's own records use, never moves back */
+void omcid_equip_restarted(void);
+u32  omcid_equip_sysuptime(void);
 const struct omcid_equip_hooks *omcid_equip_hooks_get(void);
 struct omcid_olt_id;
 void omcid_equip_olt_type(const struct omcid_olt_id *id, bool vendor_in_write);

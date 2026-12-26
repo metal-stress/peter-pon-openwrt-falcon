@@ -38,6 +38,12 @@
         "erase_ms": "int|diagnostic",
         "at_s": "int|diagnostic",
         "by": "str|diagnostic"
+      },
+      "earlier": {
+        "__nullable__": true,
+        "failed": "int|diagnostic",
+        "repeated": "int|diagnostic",
+        "copy": "int|diagnostic"
       }
     },
     "cred_change": {
@@ -146,6 +152,7 @@
         "pending_save": "bool|diagnostic"
       },
       "policy": {"allow_host_boot_env": "bool|diagnostic", "save_min_gap_s": "int|diagnostic"},
+      "router_eeprom": {"setting": "str?|diagnostic", "now": "str?|diagnostic", "stored": "str?|diagnostic"},
       "write_protect": {
         "enabled": "bool|diagnostic",
         "sdk_set": "bool?|diagnostic",
@@ -1145,6 +1152,7 @@
                                    "reasons": ["list", "str|diagnostic", null], "ms": "int?|diagnostic",
                                    "result": "str?|diagnostic", "line": "str?|diagnostic", "credentials": "str?|diagnostic",
                                    "dying_gasp_result": "str?|diagnostic"}},
+      "olt_restarts": {"__nullable__": true, "count": "int|diagnostic", "first_s": "int|diagnostic", "last_s": "int|diagnostic"},
       "last_reload": {"__nullable__": true, "mono_s": "int|diagnostic", "by": "str?|diagnostic",
                       "live": ["list", "str|diagnostic", null],
                       "refused": ["list", {"key": "str?|diagnostic", "why": "str?|diagnostic"}, null],
@@ -1170,12 +1178,12 @@
                  "stalls": "int|diagnostic", "stalls_routine": "int|diagnostic", "o5_silences": "int|diagnostic"}
     },
     "persona": {"__installed__": "base.local", "v": "int|diagnostic", "key": "str|personal", "model_key": "str|diagnostic",
-                "name": "str?|diagnostic", "label": "str?|personal", "oem": "str?|authored",
+                "name": "str?|authored", "label": "str?|personal", "oem": "str?|authored",
                 "base": {"by": "str|diagnostic", "local": "bool|diagnostic", "key": "str?|diagnostic", "ident_pad": "str|diagnostic",
-                         "build": {"__nullable__": true, "presented": "str|personal", "shape_of": "str|diagnostic",
+                         "build": {"__nullable__": true, "presented": "str|personal", "shape_of": "str|authored",
                                    "why": "str|diagnostic", "held": "bool|diagnostic"},
-                         "option": {"value": "str?|diagnostic", "rejected": "bool|diagnostic"},
-                         "table": {"__nullable__": true, "device": "str|diagnostic", "error": "str|diagnostic"},
+                         "option": {"value": "str?|authored", "rejected": "bool|diagnostic"},
+                         "table": {"__nullable__": true, "device": "str|authored", "error": "str|diagnostic"},
                          "matched": {"__nullable__": true, "device": "str|personal", "label": "str?|personal",
                                      "vendor_id": "str?|diagnostic", "equipment_id_prefix": "str?|personal"},
                          "identity_match": "bool?|diagnostic",
@@ -1224,7 +1232,7 @@
                                            "lines": "int|diagnostic"}, null],
                 "library": {"file": "str|diagnostic", "loaded": "bool|diagnostic", "error": "str?|diagnostic",
                             "devices": "int|diagnostic", "stacks": "int|diagnostic",
-                            "local": ["list", {"file": "str|diagnostic", "name": "str?|diagnostic",
+                            "local": ["list", {"file": "str|personal", "name": "str?|personal",
                                                "loaded": "bool|diagnostic", "error": "str?|diagnostic"}, null]},
                 "not_delivered": ["list", {"class": "int|diagnostic", "name": "str?|authored"}, null],
                 "accepted_unapplied": "int|diagnostic",
@@ -1358,10 +1366,11 @@
       "requests_cut": "bool|diagnostic",
       "original_is_model": "str|diagnostic"
     },
-    "olt_asked": {
+    "olt_asked": {"__installed__": "persona_installed",
       "since_s": "int|diagnostic",
       "rule": "str|diagnostic",
-      "persona": "str?|diagnostic",
+      "persona": "str?|authored",
+      "persona_installed": "bool|diagnostic",
       "requests": "int|diagnostic",
       "retransmitted": "int|diagnostic",
       "mib_resets": "int|diagnostic",
@@ -1385,13 +1394,13 @@
     },
     "library": {
       "v": "int|diagnostic",
-      "devices": ["list", {"__installed__": "installed", "name": "str|diagnostic", "label": "str?|personal", "oem": "str?|authored",
+      "devices": ["list", {"__installed__": "installed", "name": "str|authored", "was": ["list", "str|diagnostic", null], "label": "str?|personal", "oem": "str?|authored",
                            "family": "str?|diagnostic", "grade": "str|diagnostic",
                            "evidence_from": ["list", "str|diagnostic", null, "nullable"], "lines": "int|diagnostic",
                            "operators": ["list", "str|authored", null],
                            "auto": "bool|diagnostic", "installed": "bool|diagnostic",
                            "service_point": {"__nullable__": true, "class": "int?|diagnostic", "words": "str?|diagnostic"},
-                           "cells": ["list", {"id": "str|diagnostic", "value": "str?|diagnostic", "state": "str|diagnostic"}, null],
+                           "cells": ["list", {"__optional__": true, "id": "str|diagnostic", "value": "str?|diagnostic", "state": "str|diagnostic", "inferred": "bool|diagnostic", "vendor_code": "str|diagnostic"}, null],
                            "router_advice": "bool|diagnostic",
                            "instances": {"known": "str|diagnostic"},
                            "g": "int?|diagnostic", "l": "str?|diagnostic", "s": "str?|diagnostic", "k": "int?|diagnostic",
@@ -1685,7 +1694,9 @@
     "assist_facts": {
       "__optional__": true,
       "copies": "int?|diagnostic",
+      "earlier": "int?|diagnostic",
       "deactivations": "int?|diagnostic",
+      "every_min": "int?|diagnostic",
       "refused_writes": "int?|diagnostic",
       "delivered": "int?|diagnostic", "not_delivered": "int?|diagnostic", "unclear": "int?|diagnostic",
       "key": "str?|diagnostic",

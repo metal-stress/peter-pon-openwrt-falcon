@@ -85,8 +85,8 @@ bool tested_board_note(const char *board_id, char *text, size_t cap, const char 
 		if (board_id && !strcmp(b->id, board_id)) {
 			if (listed(TESTED_BOARDS, b->id))
 				return false;
-			snprintf(text, cap, "This program has not yet been tested on a real %s. The installation itself is done by the "
-				 "release's script, as when it is run by hand.", b->name);
+			snprintf(text, cap, N_("This program has not yet been tested on a real %s. The installation itself is done by the "
+				 "release's script, as when it is run by hand."), b->name);
 			return true;
 		}
 	return false;

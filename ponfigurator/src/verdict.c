@@ -672,7 +672,7 @@ int probe_eval(const struct facts *f, const struct probe_opts *o, struct buf *js
 	bool known = !strcmp(board_verdict, "certain") || !strcmp(board_verdict, "likely");
 	if (!strcmp(w.family, "peterpon")) {
 		v = V_PETERPON;
-		buf_printf(&why, "Peter-Pon %s runs on this module", w.revision[0] ? w.revision : "(no revision named)");
+		buf_printf(&why, "Peter-Pon %s runs on this module", w.revision[0] ? w.revision : N_("(its release not named)"));
 	} else if (supported_board(board_id) && known && env_ok && sl.running) {
 		v = V_SUPPORTED;
 		script = !strcmp(board_id, "tw") ? "pmg3000.sh" : !strcmp(board_id, "cig") && !converted ? "g010sa.sh" : "install.sh";
@@ -796,12 +796,30 @@ int probe_eval(const struct facts *f, const struct probe_opts *o, struct buf *js
 	kv_str(&sb, "description", w.description[0] ? w.description : NULL, true);
 	kv_str(&sb, "kernel", w.kernel[0] ? w.kernel : NULL, true);
 	kv_tri(&sb, "root_erofs", f->r[PF_MOUNTS].ok ? w.rom_erofs : -1, true);
-	/* the language Peter-Pon's settings name for its pages (null: none of those a release carries) */
+	/* the language Peter-Pon's settings name for its pages (null: none, the browser says), and those its pages have besides
+	 * English: its catalogues, NAME.CODE.lmo */
 	const char *ll = strstr(buf_str(&f->r[PF_IDENT_CONFIG].out), "luci.main.lang ");
 	char lang[12] = "";
 	if (ll)
 		lang_of_setting(ll + 15, strcspn(ll + 15, "\n"), lang, sizeof lang);
 	kv_str(&sb, "pages_language", lang[0] ? lang : NULL, true);
+	char have[LANGS_LEN] = "", code[16];
+	for (const char *l = buf_str(&f->r[PF_IDENT_CONFIG].out); l && *l; l = strchr(l, '\n') ? strchr(l, '\n') + 1 : NULL) {
+		size_t n = strcspn(l, "\n"), at = n > 4 ? n - 4 : 0;
+		if (strncmp(l, "lmo ", 4) || strncmp(l + at, ".lmo", 4))
+			continue;
+		while (at > 4 && l[at - 1] != '.')
+			at--;
+		snprintf(code, sizeof code, "%.*s", (int)(n - 4 - at), l + at);
+		if (at > 4 && code[0] && !code[strspn(code, "abcdefghijklmnopqrstuvwxyz-")])
+			lang_put(have, sizeof have, code);
+	}
+	sb_puts(&sb, ",\"languages\":[");
+	for (const char *c = have; lang_next(&c, code, sizeof code);) {
+		sb_puts(&sb, c - have > (ptrdiff_t)strlen(code) ? "," : "");
+		omng_json_str(&sb, code);
+	}
+	sb_puts(&sb, "]");
 	sb_puts(&sb, "}");
 
 	sb_puts(&sb, ",\"slots\":{");

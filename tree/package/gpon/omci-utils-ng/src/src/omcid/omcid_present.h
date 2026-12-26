@@ -11,6 +11,8 @@ struct omcid_present_ent {
 			       * a class the module never uploads); the upload reads this alone (omcid_mib.c shown_uploaded) */
 	u16  unknown;         /* the attributes of the image no source gave (zero: VALUE UNKNOWN) */
 	u16  unknown_bytes;   /* their bytes */
+	u16  wrote;           /* the attributes the OLT wrote since the MIB was built: any other value is the model's, what the OLT reads and
+			       * nothing it asked for */
 	u16  run_cls, run_id;
 	struct me me;         /* class_id + instance = the id the OLT sees; cls = the layout; data = the image */
 };
@@ -44,8 +46,6 @@ bool omcid_present_pon_type(u8 type);
 void omcid_present_over_upload(const struct mib *mib, const struct me *me, u8 *data);
 void omcid_present_over_out(struct mib *mib, const struct omci_msg *m, struct omci_rsp *r);
 void omcid_present_over_taken(const struct omci_msg *m, const struct omci_rsp *r);
-struct omcid_rb_ops;
-void omcid_present_unit_render(struct omci_ctx *ctx, struct mib *mib, const struct omcid_rb_ops *rb);
 struct omcid_rb_ops;
 void omcid_present_render(const struct omcid_rb_ops *rb);
 

@@ -1305,6 +1305,11 @@ function template_from(inp) {
 	const v = dig(in_force(inp, 'shape.template'), 'from');
 	return (type(v) == 'string') ? v : null;
 }
+// the OLT is shown the stock ONT's own equipment: persona.base.instances.source `oem` — the model's text is the shape in force, or
+// the rows it states are —, and no template the owner named stands in its place
+function presents_model(inp) {
+	return dig(persona_doc(inp), 'base', 'instances', 'source') == 'oem' && template_from(inp) != 'unit';
+}
 function stored_requests(inp) {
 	const p = persona_doc(inp);
 	const out = [];
@@ -1892,7 +1897,7 @@ function uni_type_decider(inp) {
 	return (template_from(inp) == 'unit') ? 'template' : null;
 }
 // the value in force of a shape option — its row `shape.<opt>` (present, null included: `pon_slot` null = the
-// template's, `ip_hosts` null under the base's own template while none are added) -> { v }: the port type its word, the slot and
+// template's) -> { v }: the port type its word, the slot and
 // the IP hosts a number (the row holds the text an owner types: decimal); no row (no omcid document, an older omcid) -> null: the
 // caller reads the option as stored
 const SHAPE_NUMBER = { pon_slot: true, ip_hosts: true };
@@ -2855,7 +2860,7 @@ function find_uni_type(inp, out) {
 	const ut_sh = shape_value(inp, 'uni_type'), ut_by = uni_type_decider(inp);
 	const ut_from = template_from(inp);
 	const rpc = dig(inp.svcmap, 'router_point', 'class');
-	const ours = (ut_sh && type(ut_sh.v) == 'string') ? kind_of(ut_sh.v) : (ut_from != 'unit' && ut_from != 'model') ?
+	const ours = (ut_sh && type(ut_sh.v) == 'string') ? kind_of(ut_sh.v) : (ut_from != 'unit' && !presents_model(inp)) ?
 		     kind_of(g.uni_type) : (rpc == 329) ? 'veip' : 'pptp';
 	const st = stored_index(inp.stored);
 	let want = null, ok = 0, failed = 0, stored = 0;
@@ -3119,7 +3124,7 @@ function find_omcid(inp, out) {
 
 function find_persona(inp, out) {
 	const p = persona_doc(inp);
-	if (!p || type(p.name) != 'string' || p.name == '' || template_from(inp) != 'model')
+	if (!p || type(p.name) != 'string' || p.name == '' || !presents_model(inp))
 		return;
 	const nd = [];
 	for (let c in (type(p.not_delivered) == 'array' ? p.not_delivered : []))
@@ -3407,6 +3412,12 @@ function find_boot_settings(inp, out) {
 	const w = BOOT_SETTINGS[(state == 'write_failed' && copies == 1) ? 'write_failed_one' : state];
 	if (w)
 		push(out, finding('fw.boot_settings', w.severity, null, 'fw.boot_settings', { state: state, copies: copies }, w.text, w.detail));
+	// the settings are sound now; the flash did not take a write at the first try in this start or an earlier one
+	const n = (dig(u, 'earlier', 'failed') ?? 0) + (dig(u, 'earlier', 'repeated') ?? 0);
+	if (state == 'ok' && n > 0)
+		push(out, finding('fw.boot_settings', 'info', null, 'fw.boot_settings', { state: state, copies: copies, earlier: n },
+			'The flash did not always store the boot settings at the first try',
+			sprintf('Writes that needed another try, over all starts: %d. The settings are sound now. Keep a backup on a PC (System > Backup / Flash Firmware). If the number grows, send us a PON Logger report.', n)));
 }
 
 function find_guard(inp, out) {
@@ -3775,6 +3786,22 @@ function find_deact_loop(inp, out, dl) {
 		  ...auto_tried(inp) ]));
 }
 
+// the OLT sends its restart command (OMCI Reboot) again and again: omcid.json olt_restarts, counted since omcid started
+const OLT_RESTARTS_MIN = 3, OLT_RESTARTS_RECENT_S = 3600;
+function find_olt_restarts(inp, out) {
+	const r = dig(live(inp, 'omcid'), 's', 'olt_restarts');
+	const n = num(dig(r, 'count')), t0 = num(dig(r, 'first_s')), t1 = num(dig(r, 'last_s'));
+	if (n == null || t0 == null || t1 == null || n < OLT_RESTARTS_MIN || inp.now_s - t1 > OLT_RESTARTS_RECENT_S)
+		return;
+	const every = max(1, int((t1 - t0) / (n - 1) / 60 + 0.5));
+	push(out, finding('omci.olt_restarts', 'warn', 'omci', 'omci.olt_restarts', { count: n, every_min: every },
+		sprintf('The OLT restarts this module about every %d minutes.', every),
+		'The internet stops for a few seconds each time, longer when the module has to restart fully. The OLT does not say why. ' +
+		'Send a PON Logger report, so the cause can be found.',
+		[ evidence('ev.olt_restarts', { count: n, first_s: t0, last_s: t1 },
+			sprintf('The OLT sent its restart command %d times in %d minutes.', n, int((t1 - t0) / 60 + 0.5))) ]));
+}
+
 const VALUE_PERSONAL = { 'gpon.onu.olt_fw_version': true };
 function fix_change(inp, r) {
 	const c = (type(r.uci) == 'array' && type(r.uci[0]) == 'array' && length(r.uci[0]) >= 5) ? r.uci[0] : null;
@@ -3842,6 +3869,7 @@ function diagnose(inp) {
 	const dl = deact_loop(inp);                        // the deactivation loop (assist.json `loops`)
 	find_deact_omcc(inp, findings, dl);
 	find_deact_loop(inp, findings, dl);
+	find_olt_restarts(inp, findings);
 	find_host_serial(inp, findings);
 	find_ranging_loop(inp, findings);
 	find_header_clip(inp, findings);

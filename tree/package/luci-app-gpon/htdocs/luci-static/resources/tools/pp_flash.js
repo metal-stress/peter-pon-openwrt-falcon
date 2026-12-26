@@ -307,7 +307,7 @@ function tools(o) {
 			bar.push(btn(st.doc ? _('Check again') : _('Check (read only)'), function() { svStart(s, null); }, st.doc ? 'cbi-button-neutral' : 'cbi-button-action'));
 			bar.push(btn(_('Compare with a firmware file…'), function() { svUpload(s); }));
 			if (!st.doc && !st.error)
-				bar.push(E('span', { 'class': 'ppf-st' }, [ _('Reads the whole image and checks it, about 25 s. Nothing is written.') ]));
+				bar.push(E('span', { 'class': 'ppf-st' }, [ _('Reads the whole image and checks it, about 10 s. Nothing is written.') ]));
 		}
 		const kids = [ E('div', { 'class': 'ppf-bar' }, bar) ];
 		if (st.error)

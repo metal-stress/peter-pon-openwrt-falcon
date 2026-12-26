@@ -22,19 +22,19 @@
 #include <string.h>
 
 const struct su_item su_items[SU_N] = {
-	[SU_ADDRESS] = { "address", "network.lct.ipaddr", "address", false, false, false },
-	[SU_NETMASK] = { "netmask", "network.lct.netmask", "netmask", false, false, false },
-	[SU_GATEWAY] = { "gateway", "network.lct.gateway", "gateway", false, false, true },
-	[SU_DNS] = { "dns", "network.lct.dns", "name servers", false, false, true },
-	[SU_ROOTPW] = { "root_password", NULL, "module password", true, true, false },
-	[SU_MODEL] = { "model", "gpon.onu.persona", "ONT model", false, false, true },
-	[SU_SERIAL] = { "serial", "gpon.onu.nSerial", "GPON serial number", true, false, true },
-	[SU_PLOAM_FMT] = { "ploam_password_format", "gpon.onu.ploam_password_fmt", "PLOAM password format (text or hex)", false,
+	[SU_ADDRESS] = { "address", "network.lct.ipaddr", N_("address"), false, false, false },
+	[SU_NETMASK] = { "netmask", "network.lct.netmask", N_("netmask"), false, false, false },
+	[SU_GATEWAY] = { "gateway", "network.lct.gateway", N_("gateway"), false, false, true },
+	[SU_DNS] = { "dns", "network.lct.dns", N_("name servers"), false, false, true },
+	[SU_ROOTPW] = { "root_password", NULL, N_("module password"), true, true, false },
+	[SU_MODEL] = { "model", "gpon.onu.persona", N_("ONT model"), false, false, true },
+	[SU_SERIAL] = { "serial", "gpon.onu.nSerial", N_("GPON serial number"), true, false, true },
+	[SU_PLOAM_FMT] = { "ploam_password_format", "gpon.onu.ploam_password_fmt", N_("PLOAM password format (text or hex)"), false,
 			   false, true },
-	[SU_PLOAM] = { "ploam_password", "gpon.onu.ploam_password", "PLOAM password", true, true, true },
-	[SU_LOID] = { "loid", "gpon.onu.omci_loid", "LOID", true, false, true },
-	[SU_LOIDPW] = { "loid_password", "gpon.onu.omci_lpwd", "LOID password", true, true, true },
-	[SU_MAC] = { "mac", "network.host_dev.macaddr", "MAC address (toward the OLT)", true, false, true },
+	[SU_PLOAM] = { "ploam_password", "gpon.onu.ploam_password", N_("PLOAM password"), true, true, true },
+	[SU_LOID] = { "loid", "gpon.onu.omci_loid", N_("LOID"), true, false, true },
+	[SU_LOIDPW] = { "loid_password", "gpon.onu.omci_lpwd", N_("LOID password"), true, true, true },
+	[SU_MAC] = { "mac", "network.host_dev.macaddr", N_("MAC address (toward the OLT)"), true, false, true },
 };
 
 #define T_SU 30000u
@@ -90,18 +90,20 @@ int su_set(struct su_values *v, const char *key, const char *value, char *err, s
 {
 	int i = item_of(key);
 	if (i < 0) {
-		snprintf(err, errlen, "'%s' is not a set-up key (the keys: address netmask gateway dns root_password model serial "
-			 "ploam_password_format ploam_password loid loid_password mac)", key);
+		snprintf(err, errlen, C_("'%s' is not a set-up key (the keys: address netmask gateway dns root_password model serial "
+			 "ploam_password_format ploam_password loid loid_password mac)"), key);
 		return RC_USAGE;
 	}
 	if (v->given[i]) {
-		snprintf(err, errlen, "%s is given twice", key);
+		snprintf(err, errlen, C_("%s is given twice"), key);
 		return RC_USAGE;
 	}
 	for (const unsigned char *c = (const unsigned char *)value; *c; c++)
 		if (*c < 0x20 || *c == 0x7f || *c == '\'' || *c == '\\') {
 			snprintf(err, errlen, "%s holds a quote, a backslash or a control character, which the module's settings cannot "
-				 "carry%s", su_items[i].label, i == SU_PLOAM ? " (give such a PLOAM password in its hex form)" : "");
+				 "carry", su_items[i].label);
+			if (i == SU_PLOAM)
+				say_more(err, errlen, N_("Give such a PLOAM password in its hex form"));
 			return RC_USAGE;
 		}
 	if (!*value && !su_items[i].removable) {
@@ -143,7 +145,7 @@ int su_parse_file(const char *path, struct su_values *v, char *err, size_t errle
 		if (*k && *k != '#') {
 			char *eq = strchr(k, '=');
 			if (!eq) {
-				snprintf(err, errlen, "%s line %d is not KEY=VALUE", path, line);
+				snprintf(err, errlen, C_("%s line %d is not KEY=VALUE"), path, line);
 				rc = RC_USAGE;
 				break;
 			}
@@ -153,7 +155,7 @@ int su_parse_file(const char *path, struct su_values *v, char *err, size_t errle
 				*--ke = 0;
 			char e2[400];
 			if (su_set(v, k, eq + 1, e2, sizeof e2)) {
-				snprintf(err, errlen, "%s line %d: %s", path, line, e2);
+				snprintf(err, errlen, C_("%s line %d: %s"), path, line, e2);
 				rc = RC_USAGE;
 			}
 		}
@@ -224,7 +226,7 @@ int su_state_read(struct transport *t, bool show, struct su_state *s, char *err,
 	int k = tr_run(t, buf_str(&cmd), NULL, 0, T_SU, &r);
 	buf_free(&cmd);
 	if (k || r.timed_out) {
-		snprintf(err, errlen, "the module's settings could not be read: %s", k ? t->err : "no answer in time");
+		snprintf(err, errlen, "the module's settings could not be read: %s", k ? t->err : N_("no answer in time"));
 		tr_res_free(&r);
 		return RC_FAIL;
 	}
@@ -407,8 +409,9 @@ int su_apply(struct transport *t, const char *address, const char *login, const 
 		int k = tr_run(t, TR_PATH_SET "config_onu key_check", in.p, in.n, T_SU, &r);
 		buf_wipe(&in);
 		if (k || r.timed_out || (r.rc != 0 && r.rc != 1)) {
-			snprintf(err, errlen, "the module's check of the values did not run (%s): nothing was stored",
-				 k ? t->err : r.timed_out ? "no answer in time" : "it checked nothing");
+			snprintf(err, errlen, "the module's check of the values did not run: %s",
+				 k ? t->err : r.timed_out ? N_("no answer in time") : N_("it checked nothing"));
+			say_more(err, errlen, N_("Nothing was stored"));
 			tr_res_free(&r);
 			return RC_FAIL;
 		}
@@ -457,7 +460,8 @@ int su_apply(struct transport *t, const char *address, const char *login, const 
 		buf_wipe(&r.out);
 		tr_res_free(&r);
 		if (why.n) {
-			snprintf(err, errlen, "the module refuses %s — nothing was stored", buf_str(&why));
+			snprintf(err, errlen, C_("the module refuses %s"), buf_str(&why));   /* (the pages: from the list below) */
+			say_more(err, errlen, N_("Nothing was stored"));
 			buf_reset(result);
 			buf_printf(result, "{\"refused\":[%s]}", buf_str(&list));
 			buf_free(&why);
@@ -467,8 +471,8 @@ int su_apply(struct transport *t, const char *address, const char *login, const 
 		buf_free(&list);
 		if (ended) {
 			/* a refusal always names its value: a check that ends with a code and names none did not run to its end */
-			snprintf(err, errlen, "the module's own check of the values did not run (it ended with code %d and named no value): nothing was "
-				 "stored", ended);
+			snprintf(err, errlen, "the module's own check of the values did not run: it ended with code %d and named no value. Nothing "
+				 "was stored", ended);
 			buf_free(&why);
 			return RC_FAIL;
 		}
@@ -507,8 +511,9 @@ int su_apply(struct transport *t, const char *address, const char *login, const 
 		int k = tr_run(t, TR_PATH_SET "uci batch", bt.p, bt.n, T_SU, &r);
 		buf_wipe(&bt);
 		if (k || r.timed_out || r.rc != 0) {
-			snprintf(err, errlen, "storing the settings failed (%s): what the module holds is unknown — run set-up again to read "
-				 "its state", k ? t->err : r.timed_out ? "no answer in time" : "the module refused a line");
+			snprintf(err, errlen, "storing the settings failed: %s", k ? t->err : r.timed_out ? N_("no answer in time")
+				 : N_("the module refused a line"));
+			say_more(err, errlen, N_("What the module holds is unknown: run set-up again to read its state"));
 			tr_res_free(&r);
 			return RC_FAIL;
 		}
@@ -530,8 +535,9 @@ int su_apply(struct transport *t, const char *address, const char *login, const 
 		bool ok = !k && !r.timed_out && r.rc == 0;
 		tr_res_free(&r);
 		if (!ok) {
-			snprintf(err, errlen, "the module password was not set%s", gpon || net ? "; the other settings are "
-				 "stored but not yet applied — run set-up again" : "");
+			snprintf(err, errlen, "the module password was not set");
+			if (gpon || net)
+				say_more(err, errlen, N_("The other settings are stored but not yet applied: run set-up again"));
 			return RC_FAIL;
 		}
 		/* root logs in with it from here on, also when a later step fails: the caller hears of it either way */
@@ -629,12 +635,11 @@ int su_apply(struct transport *t, const char *address, const char *login, const 
 			sleep_ms(3000);
 		}
 		if (!reconnected) {
-			snprintf(err, errlen, "the settings are stored and applied, and the module moved to %s (netmask %s%s%s), where it did "
+			snprintf(err, errlen, "the settings are stored and applied, and the module moved to %s (netmask %s), where it did "
 				 "not answer within %u s. Reach it from a computer on that network: give this computer an address in "
-				 "the same subnet (or connect it where the router serves that subnet), then run: " PONF_NAME " detect %s",
+				 "the same subnet, or connect it where the router serves that subnet.\nThen run: " PONF_NAME " detect %s",
 				 v->v[SU_ADDRESS], v->given[SU_NETMASK] ? v->v[SU_NETMASK] : before.value[SU_NETMASK] ? before.value[SU_NETMASK] : "?",
-				 v->given[SU_GATEWAY] && v->v[SU_GATEWAY][0] ? ", gateway " : "",
-				 v->given[SU_GATEWAY] ? v->v[SU_GATEWAY] : "", RECONNECT_S, v->v[SU_ADDRESS]);
+				 RECONNECT_S, v->v[SU_ADDRESS]);
 			buf_free(&readback);
 			return RC_FAIL;
 		}
@@ -700,9 +705,9 @@ int su_open(struct transport *t, const char *address, const char *login, const c
 	if (rc)
 		return rc;
 	if (strcmp(pv.verdict, "peterpon")) {
-		snprintf(err, errlen, "set-up is for a module that runs Peter-Pon; this one runs %s: nothing was written",
-			 !strcmp(pv.family, "vendor_sdk") ? "the vendor's firmware or a community build of it" : !strcmp(pv.family, "openwrt")
-			 ? "a community OpenWrt build" : "a firmware this program does not know");
+		snprintf(err, errlen, "set-up is for a module that runs Peter-Pon, and this one runs %s. Nothing was written",
+			 !strcmp(pv.family, "vendor_sdk") ? N_("the vendor's firmware or a community build of it") : !strcmp(pv.family, "openwrt")
+			 ? N_("a community OpenWrt build") : N_("a firmware this program does not know"));
 		tr_close(t);
 		return RC_REFUSED;
 	}

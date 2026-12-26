@@ -167,7 +167,7 @@ def('lane.loss_down', { label: _('Link outages'), desc: _('Losses of the link to
 /* the upstream pause (mod_onu /proc/driver/onu/us_pause): one state code */
 def('lane.pause', { label: _('Upload hold-back'), desc: _('Whether the module holds the router back with PAUSE frames while its upload queue fills, and whether the router accepts them.'),
 	fmt: 'enum', enums: { 0: _('Off'), 1: _('On: the router accepts PAUSE frames'), 2: _('On: PAUSE frames sent without agreement (the link is not negotiated)'),
-		3: _('No effect: the router does not accept PAUSE frames'), 4: _('Not used at 1 Gbit/s'), 5: _('Waiting for the link'),
+		3: _('No effect: the router does not accept PAUSE frames'), 5: _('Waiting for the link'),
 		6: _('Off: the thresholds set are not valid') },
 	kind: 'state', colour: 3, axis: 'count', min: 0, max: 6, bands: { states: { 3: 'warn', 6: 'warn' }, other: 'ok' } });
 def('uni.duplex', { label: _('Duplex'), desc: _('Whether the link to the router sends both ways at once.'),

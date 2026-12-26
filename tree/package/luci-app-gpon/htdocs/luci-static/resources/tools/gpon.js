@@ -6,6 +6,8 @@
 'require uci';
 'require ui';
 'require poll';
+'require dom';
+'require request';
 'require tools.pp_theme as ppt';
 
 
@@ -40,6 +42,37 @@ function profileGet(held) {
 	});
 }
 const callProfileLibrary = rpc.declare({ object: 'luci.gpon', method: 'profile_library' });
+
+/* a document that is the same on every module of this build, from the web server (/luci-static/resources/gpon/): under the version
+ * the page's scripts have, so the browser keeps it as it keeps them and asks again only when the firmware is another. fresh: the
+ * module has just said that it is there — asked past the browser's cache, which may hold the start page the web server answers
+ * for an address that has no file -> Promise(the parsed document | null: not there, or not a document) */
+function publicDoc(name, fresh) {
+	const v = L.env.resource_version;
+	return request.get(L.resource('gpon/' + name) + (v ? '?v=' + v : ''), { cache: true, timeout: 20000,
+		headers: fresh ? { 'Cache-Control': 'no-cache' } : {} }).then(function(r) {
+		return r.ok ? r.json() : null;
+	}).catch(function() { return null; });
+}
+
+/* the text of a document the module could not put there -> the parsed document | null */
+function docText(t) {
+	try { return JSON.parse(t); } catch (e) { return null; }
+}
+
+/* the model library: the shipped models (a public document) and the ones installed on this module (luci.gpon profile_library)
+ * -> Promise({ v, devices, makers, families, … } | { error }) */
+function profileLibrary() {
+	return L.resolveDefault(callProfileLibrary(), null).then(function(a) {
+		if (!a || a.error)
+			return { error: (a && a.error) || 'unreadable' };
+		return (a.file ? publicDoc('public/' + a.file) : Promise.resolve(docText(a.doc))).then(function(d) {
+			return d || (a.file ? publicDoc('public/' + a.file, true) : null);
+		}).then(function(d) {
+			return (d && Array.isArray(d.devices)) ? Object.assign({}, d, { devices: d.devices.concat(a.devices || []) }) : { error: 'unreadable' };
+		});
+	});
+}
 const callProfileExport = rpc.declare({ object: 'luci.gpon', method: 'profile_export', params: [ 'operator', 'country' ] });
 const callProfileImportPlan = rpc.declare({ object: 'luci.gpon', method: 'profile_import_plan', params: [ 'text' ] });
 const callProfileImportTry = rpc.declare({ object: 'luci.gpon', method: 'profile_import_try', params: [ 'text' ], nobatch: true });
@@ -1075,8 +1108,15 @@ function keyDef(key) {
 	return Array.isArray(d) ? d : [ null ];
 }
 
+/* the option table: the public document keys-<the build's identifier>.json — the identifier ends the scripts' version —; the module
+ * is asked only when the web server has none yet (the first page after a start), and then names or hands over the table */
 function loadKeyForms() {
-	return L.resolveDefault(callKeyForms(), {}).then(function(r) {
+	const id = String(L.env.resource_version || '').replace(/^.*-/, '');
+	return (id ? publicDoc('public/keys-' + id + '.json') : Promise.resolve(null)).then(function(d) {
+		return d || L.resolveDefault(callKeyForms(), {}).then(function(a) {
+			return a.file ? publicDoc('public/' + a.file, true) : docText(a.doc);
+		});
+	}).then(function(r) {
 		keyForms = (r && r.forms && typeof r.forms === 'object') ? r.forms : null;
 		keyTexts = (keyForms && r.texts && typeof r.texts === 'object') ? r.texts : null;
 		keyDefs = (keyForms && r.defs && typeof r.defs === 'object') ? r.defs : null;
@@ -1152,9 +1192,13 @@ function kvTable(rows) {
 
 /* what the module says about its boot loader settings' copies, from their state and how many the board keeps (`luci.gpon status`
  * boot_settings; the assistant's finding fw.boot_settings has the same two as facts): { level, title, text }, or null = nothing to
- * say. A board that keeps ONE copy must not be restarted once a write failed */
+ * say. A board that keeps ONE copy must not be restarted once a write failed. `earlier` (the finding's alone): how often, over all
+ * starts, the flash did not take a write at the first try */
 function bootSettings(b) {
 	switch (b && b.state) {
+	case 'ok':
+		return b.earlier ? { level: 'info', title: _('The flash did not always store the boot settings at the first try'),
+			text: _('Writes that needed another try, over all starts: %d. The settings are sound now. Keep a backup on a PC (System > Backup / Flash Firmware). If the number grows, send us a PON Logger report.').format(b.earlier) } : null;
 	case 'copy_bad':
 		return { level: 'warn', title: _('Only one good copy of the boot settings is left'),
 			text: _('The second copy is damaged and could not be written again. Nothing is lost: the module uses the good one. Make a backup now (System > Backup / Flash Firmware), keep it on a PC, and do not switch or resize the boot slots.') };
@@ -2382,7 +2426,7 @@ function dialog(o) {
 	const row = [];
 	sorted.forEach(function(a, i) {
 		const b = E('button', { 'type': 'button', 'class': 'btn' + (a.icon ? ' gpa-btn' : '') + (a.cls ? ' ' + a.cls : ''),
-			'disabled': a.disabled ? '' : null,
+			'disabled': a.disabled ? '' : null, 'data-modal-cancel': a.cancel ? '' : null,
 			'click': function(ev) {
 				if (a.cancel) {
 					dlgClose(rec);
@@ -2625,6 +2669,8 @@ function moduleWords(m) {
 
 function cellSource(m) {
 	m = m || {};
+	if (m.serial_letters)
+		return _('the first four letters of the serial number');
 	if (m.state === 'per unit')
 		return _('from this unit (%s)').format(String(m.words || ''));
 	if (m.state === 'not known')
@@ -2639,6 +2685,17 @@ function cellSource(m) {
 function cellSourceNode(m) {
 	const t = cellSource(m), w = (m && m.inferred) ? ((typeof m.inferred === 'string') ? m.inferred : m.words) : null;
 	return E('span', { 'class': 'gpon-cell-src' }, (w != null && w !== '') ? [ t, ' ', tipBadge(String(w)) ] : [ t ]);
+}
+
+/* a common value the model does not state: what the owner does about it, the model's words on it as the tip (image 1's software
+ * version is none of these: it follows image 0's) */
+function cellUnstated(c) {
+	return !!(c.common && c.id !== 'sw_version_1' && c.model && !c.model.serial_letters && (c.model.state === 'per unit' || c.model.state === 'not known'));
+}
+
+function cellUnstatedNode(m) {
+	return E('span', { 'class': 'gpon-cell-src' }, [ _('not known for this model: type the value of the operator\'s ONT') ]
+		.concat(m.words ? [ ' ', tipBadge(String(m.words)) ] : []));
 }
 
 function cellSourceAdds(c) {
@@ -2719,9 +2776,10 @@ const CellWidget = ui.AbstractElement.extend({
 		if (!m)
 			return [ E('span', { 'class': 'gpon-cell-src' }, [ _('The GPON service is not running: the model\'s value is not known now.') ]) ];
 		if (!on)
-			return [ cellSourceNode(m), cellRuns(this.cell) || '' ];
+			return [ cellUnstated(this.cell) ? cellUnstatedNode(m) : cellSourceNode(m), cellRuns(this.cell) || '' ];
 		kids.push(E('span', { 'class': 'gpon-cell-src' }, (m.state === 'value' && m.source !== 'module')
-			? [ _('Model:'), ' ' ].concat(cellValue(m, this.o.expert, this.choices)) : [ _('Model:'), ' ', cellSource(m) ]));
+			? [ _('Model:'), ' ' ].concat(cellValue(m, this.o.expert, this.choices))
+			: [ _('Model:'), ' ', cellSource(cellUnstated(this.cell) ? { state: 'not known' } : m) ]));
 		if (this.cell.same === true && this.getTyped() === String(this.o.value == null ? '' : this.o.value))
 			kids.push(chip('info', null, _('same as the model')));
 		return kids;
@@ -2829,7 +2887,7 @@ const CellWidget = ui.AbstractElement.extend({
 				cellSourceAdds(c) ? E('div', {}, [ cellSourceNode(c.model) ]) : '',
 				cellRuns(c) || '',
 				o.link ? E('div', { 'class': 'gpon-cell-src' }, [ E('a', { 'href': o.link.href }, [ o.link.text ]) ]) : '' ]);
-			L.dom.bindClassInstance(this.node, this);
+			dom.bindClassInstance(this.node, this);
 			return this.node;
 		}
 		this.edit = this.editor();
@@ -2851,7 +2909,7 @@ const CellWidget = ui.AbstractElement.extend({
 			swNode || '', E('div', { 'class': 'gpon-cell-line' }, [ this.ro, this.edit, this.hexBox ]), this.below ]);
 		this.setUpdateEvents(this.inp, 'keyup', 'blur', 'change');
 		this.setChangeEvents(this.inp, 'change');
-		L.dom.bindClassInstance(this.node, this);
+		dom.bindClassInstance(this.node, this);
 		this.draw();
 		return this.node;
 	},
@@ -2925,7 +2983,7 @@ function identityHow() {
 		E('p', {}, [ _('For each setting, a value on this unit takes precedence over the custom profile. The custom profile takes precedence over the model.') ]),
 		E('p', {}, [ _('The built-in models stay unchanged. Values set on this module are stored separately and override only the corresponding model values.') ]),
 		E('p', {}, [ _('The serial number, the PLOAM password, the LOID and its password are not part of the identity. They are set on ONU Configuration › Authentication and no model or profile changes them.') ]),
-		E('p', {}, [ _('A value "from this unit" is specific to this module. "Not known for this model" means the model has no recorded value. The module sends the value for the model family or its own value.') ]),
+		E('p', {}, [ _('A value "from this unit" is specific to this module. "Not known for this model" means the model has no recorded value. The module sends the value for the model family or its own value; an Equipment ID is left empty.') ]),
 		E('p', {}, [ _('To go back, switch a value off: the model\'s value applies again. Deleting the custom profile returns every value it holds to the model\'s.') ])
 	], { 'class': 'gpon-how' });
 }
@@ -3410,12 +3468,21 @@ function saveFile(name, data, mime) {
 
 const callProfilePreview = rpc.declare({ object: 'luci.gpon', method: 'profile_preview', params: [ 'set' ] });
 const callProfileTry = rpc.declare({ object: 'luci.gpon', method: 'profile_try', params: [ 'set', 'dry', 'i_understand' ], nobatch: true });
-const callOltAsked = rpc.declare({ object: 'luci.gpon', method: 'olt_asked' });
+const callOltAsked = rpc.declare({ object: 'luci.gpon', method: 'olt_asked', params: [ 'known_key' ] });
+
+/* THE read of what the OLT asked (luci.gpon olt_asked; one way, as profileGet): held = the answer this page holds (null: none)
+ * -> Promise(the answer | null) — the held one with the module's time of now while the ledger has not moved */
+function oltAsked(held) {
+	const k = (held && typeof held.key === 'string') ? held.key : undefined;
+	return L.resolveDefault(callOltAsked(k), null).then(function(r) {
+		return (r && r.unchanged === true && k != null && r.key === k) ? Object.assign({}, held, { now_s: r.now_s }) : r;
+	});
+}
 
 return baseclass.extend({
 	callProfilePreview: callProfilePreview,
 	callProfileTry: callProfileTry,
-	callOltAsked: callOltAsked,
+	oltAsked: oltAsked,
 	callStatus: callStatus,
 	callInfo: callInfo,
 	board: board,
@@ -3434,7 +3501,8 @@ return baseclass.extend({
 	callServices: callServices,
 	profileGet: profileGet,
 	callOmcidState: callOmcidState,
-	callProfileLibrary: callProfileLibrary,
+	profileLibrary: profileLibrary,
+	publicDoc: publicDoc,
 	callProfileExport: callProfileExport,
 	callProfileImportPlan: callProfileImportPlan,
 	callProfileImportTry: callProfileImportTry,

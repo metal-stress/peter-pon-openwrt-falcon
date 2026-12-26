@@ -3,6 +3,7 @@
 'require view';
 'require uci';
 'require ui';
+'require dom';
 'require tools.gpon as gpon';
 'require tools.pp_pages as ppg';
 'require tools.pp_models as ppmod';
@@ -24,21 +25,18 @@ const PROFILE_OPTS = {
 };
 /* PROFILE-OPTS END */
 
-const callProfileSchema = rpc.declare({ object: 'luci.gpon', method: 'profile_schema' });
 const callProfileDocGet = rpc.declare({ object: 'luci.gpon', method: 'profile_doc_get', params: [ 'name' ] });
 const callProfileDocPut = rpc.declare({ object: 'luci.gpon', method: 'profile_doc_put', params: [ 'name', 'doc', 'dry_run' ] });
-/* luci.gpon profile_schema with its two documents parsed (the module sends schema_doc and layouts_doc as text) -> Promise({ ok,
- * schema, layouts, model, unit_cells, error } | null) */
-function schemaGet() {
-	return L.resolveDefault(callProfileSchema(), null).then(function(a) {
-		if (!a || a.ok !== true)
-			return a ? { ok: false, error: a.error } : null;
-		try {
-			return { ok: true, schema: JSON.parse(a.schema_doc), layouts: JSON.parse(a.layouts_doc), model: a.model,
-				unit_cells: a.unit_cells, error: null };
-		} catch (e) {
-			return { ok: false, error: _('The editor\'s schema cannot be read.') };
-		}
+/* the editor's schema and the class layouts of the model in force: shipped documents (gpon.publicDoc), the model's table named by
+ * the library -> Promise({ ok, schema, layouts, error }) */
+function schemaGet(persona) {
+	return Promise.all([ gpon.publicDoc('profile_schema.json'), gpon.publicDoc('me751.json'),
+		persona ? ppmod.library(persona).then(function(lib) {
+			const d = ((lib && lib.devices) || []).filter(function(x) { return x && x.name === persona.name; }).pop();
+			return (d && d.oem_table) ? gpon.publicDoc('oem_tables/' + d.oem_table + '.json') : null;
+		}) : null ]).then(function(r) {
+		return r[0] ? { ok: true, schema: r[0], layouts: ppd.layoutsOf(r[2], r[1]), error: null }
+			: { ok: false, error: _('The editor\'s schema cannot be read.') };
 	});
 }
 /* door 1 compares a file of the original ONT with what the module presents (the MIB page's call: the model in force's MIB) */
@@ -155,7 +153,7 @@ return view.extend({
 			L.resolveDefault(gpon.callApplyCaps(), {}),
 			gpon.profileGet(null),
 			L.resolveDefault(gpon.callAgentPage(), null),
-			L.resolveDefault(gpon.callOltAsked(), null),
+			gpon.oltAsked(null),
 			L.resolveDefault(uci.changes(), {})
 		]);
 	},
@@ -392,7 +390,7 @@ return view.extend({
 		const tpl = c.id === 'shape.template';
 		const node = gpon.cellRow(c, { home: true, expert: expert, help: this.helpOf(c), value: this.homeValue(c), choices: this.choicesOf(c),
 			later: tpl && !this.mt, bits: this.bitsOf(c) });
-		const w = L.dom.findClassInstance(node);
+		const w = dom.findClassInstance(node);
 		const sync = function() { self.setHome(c, w.getValue()); };
 		node.addEventListener('widget-change', sync);
 		if (tpl && !this.mt) {
@@ -512,7 +510,8 @@ return view.extend({
 	},
 
 	libDevice: function(name) {
-		return (this.lib && Array.isArray(this.lib.devices)) ? this.lib.devices.filter(function(d) { return d && d.name === name; })[0] || null : null;
+		return (this.lib && Array.isArray(this.lib.devices)) ? this.lib.devices.filter(function(d) {
+			return d && (d.name === name || (Array.isArray(d.was) && d.was.indexOf(name) >= 0)); })[0] || null : null;
 	},
 
 	baseText: function(base) {
@@ -617,7 +616,7 @@ return view.extend({
 		this.doc = { from: o.from, label: o.label || '', create: !!o.create, loading: true, error: null };
 		this.drawProfiles();
 		this.drawRows();
-		const schema = this.schemaAns ? Promise.resolve(this.schemaAns) : schemaGet();
+		const schema = this.schemaAns ? Promise.resolve(this.schemaAns) : schemaGet(this.now);
 		const get = o.from ? L.resolveDefault(callProfileDocGet(o.from), null) : Promise.resolve(null);
 		return Promise.all([ schema, get ]).then(function(r) {
 			if (seq !== self.docSeq || !self.doc)
@@ -1082,6 +1081,7 @@ return view.extend({
 		return ppg.section({ id: 'share', icon: 'download', title: _('Share'), body: [
 			E('div', { 'class': 'gpp-acts' }, [ dl, ul, file ]),
 			E('p', { 'class': 'gpp-help' }, [ _('A downloaded identity never carries the serial number, passwords, LOID or addresses.') ]),
+			E('p', { 'class': 'gpp-help' }, [ _('Later versions of this firmware can still read the file.') ]),
 			this.shareOut ] });
 	},
 
@@ -1208,6 +1208,9 @@ return view.extend({
 			}
 			const kids = [ E('p', {}, [ E('strong', {}, [ _('Model:') ]), ' ', String(p.label || p.name || ''),
 				p.base ? ' ' + _('(based on %s)').format(self.baseText(String(p.base))) : '' ]) ];
+			/* a file of an older firmware whose model was replaced (the plan's `note`) */
+			if (p.note)
+				kids.push(E('p', { 'data-note': 'renewed' }, [ _('The model this profile was made for has been replaced by a newer one: the profile\'s own values are used on the new model, its old entity list is left out.') ]));
 			/* the values set on this unit that replace the file's model (the plan's overrides[], gpon.overridesNote's count and rows) and
 			 * the settings the module refuses — each by its option's name and the reason, never the refused text */
 			const ov = gpon.overridesNote({ plan: Array.isArray(p.overrides) ? p.overrides : [] });
@@ -1479,7 +1482,7 @@ return view.extend({
 		const first = this.running ? this.refreshPreview(true) : Promise.resolve();
 		Promise.resolve(first).then(function() { window.setTimeout(function() { self.fromHash(); }, 0); });
 		/* the editor's schema after the page (the words "From this line" answers with; the editor reads it again only if this failed) */
-		schemaGet().then(function(sc) {
+		schemaGet(this.now).then(function(sc) {
 			if (sc && sc.ok === true) {
 				self.schemaAns = self.schemaAns || sc;
 				self.drawLine();

@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Peter-Pon r708\n"
+"Project-Id-Version: Peter-Pon r709\n"
 "Report-Msgid-Bugs-To: https://github.com/metal-stress/peter-pon-openwrt-falcon/issues\n"
 "POT-Creation-Date: 2026-11-12 11:52+0000\n"
-"PO-Revision-Date: 2026-12-24 03:32+0000\n"
+"PO-Revision-Date: 2026-12-25 22:23+0000\n"
 "Last-Translator: Peter-Pon <https://github.com/metal-stress/peter-pon-openwrt-falcon>\n"
 "Language: tr\n"
 "Language-Team: Peter-Pon <https://github.com/metal-stress/peter-pon-openwrt-falcon>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Peterpon-Template: d1cda1889cf6619c\n"
+"X-Peterpon-Template: 8790d7e6dc86339d\n"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 #, python-format
@@ -826,6 +826,11 @@ msgstr ""
 "Orijinal sürücülerden %s sapma ve hatalarının %s düzeltmesi, her biri "
 "nedeniyle birlikte kayıt altında."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "%s down / %s up"
+msgstr "%s indirme / %s yükleme"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
 msgid "%s each"
@@ -904,6 +909,11 @@ msgid ""
 msgstr ""
 "%s paket listesi tutmuyor (orijinal sistem yazılımında yok), bu nedenle "
 "paketler karşılaştırılamaz."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "%s modem"
+msgstr "%s modem"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 #, python-format
@@ -1305,6 +1315,18 @@ msgstr "+ etiket"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "+ the SFP EEPROM engine"
 msgstr "+ SFP EEPROM motoru"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "-- add MAC --"
+msgstr "-- MAC ekle --"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "-- add MAC or MAC range --"
+msgstr "-- MAC veya MAC aralığı ekle --"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "-- default --"
+msgstr "-- varsayılan --"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "/etc/config/gpon cannot be read."
@@ -1859,6 +1881,11 @@ msgstr ""
 msgid "A second always-reachable address."
 msgstr "Her zaman ulaşılabilir ikinci bir adres."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "A section named \"%s\" already exists"
+msgstr ""
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "A service is set up, but nothing it sends reaches the OLT."
 msgstr "Bir hizmet kurulu, ancak gönderdiği hiçbir şey OLT'ye ulaşmıyor."
@@ -1906,11 +1933,11 @@ msgstr "Bir deneme açık: önce koruyun veya geri alın."
 msgid ""
 "A value \"from this unit\" is specific to this module. \"Not known for this "
 "model\" means the model has no recorded value. The module sends the value "
-"for the model family or its own value."
+"for the model family or its own value; an Equipment ID is left empty."
 msgstr ""
 "\"Bu cihazdan\" bir değer bu modüle özgüdür. \"Bu model için bilinmiyor\", "
 "modelin kayıtlı bir değeri olmadığı anlamına gelir. Modül, model ailesinin "
-"değerini veya kendi değerini gönderir."
+"değerini veya kendi değerini gönderir; Equipment ID ise boş bırakılır."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "A value is refused."
@@ -1995,6 +2022,10 @@ msgstr "Bir girdi ekle"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Add an item"
 msgstr "Bir öğe ekle"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Add execute permission to directories"
+msgstr "Dizinlere yürütme izni ekle"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "Add this answer"
@@ -2172,6 +2203,10 @@ msgstr ""
 "Fiberden yönlendiriciye kadar tüm kontroller başarılı. Herhangi bir işlem "
 "gerekmez."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "All instances"
+msgstr "Tüm örnekler"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "All latched GTC alarms added up, since the GTC started."
 msgstr "GTC başladığından beri kaydedilen tüm GTC alarmlarının toplamı."
@@ -2226,6 +2261,10 @@ msgstr "Alloc-ID %d"
 msgid "Allow an AI agent to use this module"
 msgstr "Bir yapay zekâ aracısının bu modülü kullanmasına izin ver"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Allow browsing directories"
+msgstr "Dizinlere göz atmaya izin ver"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "Allow read-only monitoring"
 msgstr "Salt okunur izlemeye izin ver"
@@ -2266,6 +2305,10 @@ msgstr "Her zaman başlık ofsetiyle"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Always without an offset"
 msgstr "Her zaman ofsetsiz"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Amber"
+msgstr "Kehribar"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid ""
@@ -2453,6 +2496,10 @@ msgstr "Kaydet & Uygula ile hemen uygulanır."
 msgid "Applies after a reboot."
 msgstr "Yeniden başlatmadan sonra uygulanır."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Applies after a restart of the module."
+msgstr "Modül yeniden başlatıldıktan sonra uygulanır."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Apply"
@@ -2559,6 +2606,14 @@ msgstr "Orijinal sistem yazılımı gibi"
 msgid "As the stock ONT"
 msgstr "Orijinal ONT gibi"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Ask the device to renew its lease now; the lease is forgotten if the device "
+"does not respond"
+msgstr ""
+"Aygıttan kiralamasını şimdi yenilemesini iste; aygıt yanıt vermezse kiralama "
+"silinir"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
 msgid "Assistant: %s (%s)"
@@ -2652,6 +2707,35 @@ msgstr "Otomatik Yeniden Başlatmalar"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
+"Automatic and On both hold the router back. This has an effect when the "
+"router accepts PAUSE frames (flow control) on the port the module is in. The "
+"module asks for that when the link is negotiated, and a router that offers "
+"it switches it on by itself. Where the router declines, or the link is not "
+"negotiated and the router ignores the frames, PAUSE reception has to be "
+"switched on at the router. Choose Off if the router's link becomes unstable."
+msgstr ""
+"Otomatik ve Açık, ikisi de yönlendiriciyi bekletir. Yönlendirici modülün "
+"takılı olduğu portta PAUSE çerçevelerini (akış kontrolü) kabul ettiğinde "
+"etkisi olur. Modül bağlantı müzakere edildiğinde bunu ister ve bunu sunan "
+"bir yönlendirici kendiliğinden açar. Yönlendirici reddederse ya da bağlantı "
+"müzakere edilmiyorsa ve yönlendirici çerçeveleri yok sayıyorsa, PAUSE alımı "
+"yönlendiricide açılmalıdır. Yönlendiricinin bağlantısı kararsız hâle gelirse "
+"Kapalı'yı seçin."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Automatic channel selection skips the DFS channels. These need a radar check "
+"of 1 to 10 minutes before the access point starts, and the access point has "
+"to leave the channel when a radar is detected. Where all 5 GHz channels are "
+"DFS channels, no channel is found then."
+msgstr ""
+"Otomatik kanal seçimi DFS kanallarını atlar. Bu kanallar, erişim noktası "
+"başlamadan önce 1 ila 10 dakikalık bir radar denetimi gerektirir ve radar "
+"algılandığında erişim noktasının kanaldan ayrılması gerekir. Tüm 5 GHz "
+"kanallarının DFS kanalı olduğu yerlerde bu durumda kanal bulunamaz."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
 "Automatic chooses the model from the Vendor ID and Equipment ID, and the "
 "module answers the OLT as that model does. Choose another only if the OLT "
 "refuses the module with the automatic choice. A model whose IDs differ from "
@@ -2696,29 +2780,6 @@ msgstr ""
 "değişiklikten sonra yönlendiriciyi yeniden başlatın veya hızı "
 "yönlendiricinin bağlantı noktasında ayarlayın. Değişiklik bir denemedir: "
 "modüle artık erişilemediği için onu saklamazsanız kendiliğinden geri alınır."
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"Automatic uses it when the link to the router runs at 2.5 Gbit/s. It has an "
-"effect when the router accepts PAUSE frames (flow control) on the port the "
-"module is in. The module asks for that when the link is negotiated, and a "
-"router that offers it switches it on by itself. Where the router declines, "
-"or the link is not negotiated and the router ignores the frames, PAUSE "
-"reception has to be switched on at the router. On a 1 Gbit/s link choose On "
-"only if the line's download speed is not above 1 Gbit/s: a faster download "
-"would fill the module's memory too and hold the router back. Choose Off if "
-"the router's link becomes unstable."
-msgstr ""
-"Otomatik, yönlendiriciye bağlantı 2,5 Gbit/s hızında çalıştığında bunu "
-"kullanır. Yönlendirici modülün takılı olduğu portta PAUSE çerçevelerini "
-"(akış kontrolü) kabul ettiğinde etkisi olur. Modül bağlantı müzakere "
-"edildiğinde bunu ister ve bunu sunan bir yönlendirici kendiliğinden açar. "
-"Yönlendirici reddederse ya da bağlantı müzakere edilmiyorsa ve yönlendirici "
-"çerçeveleri yok sayıyorsa, PAUSE alımı yönlendiricide açılmalıdır. 1 Gbit/s "
-"bağlantıda Açık'ı yalnızca hattın indirme hızı 1 Gbit/s'nin üzerinde değilse "
-"seçin: daha hızlı bir indirme de modülün belleğini doldurur ve "
-"yönlendiriciyi bekletir. Yönlendiricinin bağlantısı kararsız hâle gelirse "
-"Kapalı'yı seçin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Available"
@@ -2799,6 +2860,10 @@ msgstr "Bit hataları (BIP)"
 msgid "Bit errors in the downstream frames, per second (BIP-8)."
 msgstr "Aşağı akış çerçevelerindeki bit hataları, saniye başına (BIP-8)."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Blue"
+msgstr "Mavi"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Board"
@@ -2832,6 +2897,10 @@ msgid ""
 msgstr ""
 "Her iki CPU ve EEPROM motoru 32 KiB komut önbelleğinin tamamını paylaşır; "
 "orijinal sistem yazılımı Linux'a 8 KiB'lık tek bir yol bırakıyordu."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Both apply to the same interfaces."
+msgstr "İkisi de aynı arayüzler için geçerli."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Both copies of the boot settings were rewritten and read back."
@@ -2891,6 +2960,10 @@ msgstr "Köprü durumu"
 #, python-format
 msgid "Brief losses without a link drop (%d) · link drops (%d)"
 msgstr "Bağlantı kopmadan kısa kayıplar (%d) · bağlantı kopmaları (%d)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Brightness"
+msgstr "Parlaklık"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "Broadcast"
@@ -3167,6 +3240,10 @@ msgstr "Yardımcının yaptığı değişiklikler"
 msgid "Changes on trial"
 msgstr "Denenen değişiklikler"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Changes the administrator password for accessing the device"
+msgstr "Aygıta erişim için yönetici parolasını değiştirir"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Change…"
 msgstr "Değiştir…"
@@ -3216,6 +3293,13 @@ msgstr "Denetle (salt okunur)"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Check again"
 msgstr "Yeniden denetle"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Check that the DSL cable is plugged into this device and into the wall "
+"socket."
+msgstr ""
+"DSL kablosunun bu aygıta ve duvar prizine takılı olduğunu kontrol edin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Check that the fibre is plugged in firmly, clean and not bent."
@@ -3508,6 +3592,10 @@ msgstr "Kod hataları: %s"
 msgid "Code words forward error correction could not repair, per second."
 msgstr "İleri hata düzeltmenin onaramadığı kod sözcükleri, saniye başına."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Color"
+msgstr "Renk"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Coloured zones: the normal receive range (ITU-T class B+)."
 msgstr "Renkli bölgeler: normal alım aralığı (ITU-T sınıf B+)."
@@ -3587,9 +3675,17 @@ msgstr "Yapılandırma kontrolü"
 msgid "Confirm and retry"
 msgstr "Onayla ve yeniden dene"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Connected for"
+msgstr "Bağlantı süresi"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Connected — waiting for the router"
 msgstr "Bağlandı — yönlendirici bekleniyor"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Connecting"
+msgstr "Bağlanıyor"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Connecting to the OLT…"
@@ -3799,6 +3895,10 @@ msgctxt "an OLT request"
 msgid "Create"
 msgstr "Oluştur"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Create Folder"
+msgstr "Klasör Oluştur"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "Create a custom profile"
 msgstr "Özel profil oluştur"
@@ -3819,6 +3919,10 @@ msgstr "Kimlik bilgileri"
 msgid "Credits"
 msgstr "Teşekkürler"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Current directory:"
+msgstr "Geçerli dizin:"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Custom"
 msgstr "Özel"
@@ -3826,6 +3930,10 @@ msgstr "Özel"
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Custom profiles"
 msgstr "Özel profiller"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Customize permissions"
+msgstr "İzinleri özelleştir"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -3836,6 +3944,11 @@ msgstr "DHCP istemci kimliği %s."
 #, python-format
 msgid "DHCP vendor class %s."
 msgstr "DHCP üretici sınıfı %s."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "DSLAM (%s)"
+msgstr "DSLAM (%s)"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Damaged."
@@ -3929,6 +4042,10 @@ msgctxt "an OLT request"
 msgid "Delete"
 msgstr "Sil"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Delete file…"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Delete the copy"
 msgstr "Kopyayı sil"
@@ -4013,6 +4130,30 @@ msgstr "Doğrudan (belleğe eşlenmiş, dört veri hattı)"
 msgid "Direct (memory-mapped, two data lines)"
 msgstr "Doğrudan (belleğe eşlenmiş, iki veri hattı)"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Directories"
+msgstr "Dizinler"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Directory to store the hosts file (IP address to hostname mapping) of this "
+"interface in, e.g. for a separate DNS server instance. If unspecified, the "
+"global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a "
+"subdirectory of the global one is recommended (odhcpd only)."
+msgstr ""
+"Bu arayüzün hosts dosyasının (IP adresinden ana bilgisayar adına eşleme) "
+"saklanacağı dizin; ör. ayrı bir DNS sunucusu örneği için. Belirtilmezse "
+"genel hosts dizini (Ağ &gt; DHCP &gt; odhcpd) kullanılır. Aksi hâlde genel "
+"dizinin bir alt dizini önerilir (yalnızca odhcpd)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Directory to store the lease files in (one file per interface, their "
+"contents are internal to <code>odhcpd</code>)."
+msgstr ""
+"Kiralama dosyalarının saklanacağı dizin (her arayüz için bir dosya; "
+"içerikleri <code>odhcpd</code> için dahilidir)."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Disabled by the operator"
 msgstr "Operatör tarafından devre dışı bırakıldı"
@@ -4039,9 +4180,21 @@ msgstr ""
 "Operatörün kendi cihazının bağlantısını kesin. Burada bir şey girmeniz "
 "gerekmez."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Disconnected"
+msgstr "Bağlantı kesildi"
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Discovery power stepping"
 msgstr "Keşif sırasında güç kademelendirme"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Dnsmasq instance to which this DHCP server is bound. If unspecified, the "
+"section is valid for all dnsmasq instances."
+msgstr ""
+"Bu DHCP sunucusunun bağlı olduğu dnsmasq örneği. Belirtilmezse bölüm tüm "
+"dnsmasq örnekleri için geçerlidir."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Do not announce it"
@@ -4074,6 +4227,10 @@ msgstr ""
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Done, with nothing (result 0)"
 msgstr "Tamamlandı, hiçbir şey yapılmadan (sonuç 0)"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Done, with the values it has (result 0)"
+msgstr "Tamamlandı, elindeki değerlerle (sonuç 0)"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
@@ -4136,6 +4293,10 @@ msgstr "İndir ve sakla, asla kurma"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "Download report"
 msgstr "Raporu indir"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Download speed in use"
+msgstr "Kullanılan indirme hızı"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid ""
@@ -4474,6 +4635,10 @@ msgstr "Bunları değiştirmek için özel bir profili düzenleyin."
 msgid "Edit boot settings…"
 msgstr "Önyükleme ayarlarını düzenle…"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Edit the static lease of this device"
+msgstr "Bu aygıtın statik kiralamasını düzenle"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 #, python-format
 msgid "Editing %s"
@@ -4556,6 +4721,10 @@ msgstr "Denemeyi bitirir ve profili tutar"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Engine discards"
 msgstr "Motorun attıkları"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Enter a MAC address or a range"
+msgstr "Bir MAC adresi veya aralık girin"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Enter a VLAN ID from 0 to 4094, \"u\", or \"x\"."
@@ -4818,6 +4987,20 @@ msgstr ""
 "et\" olmadan her ileti türünü ve taşıdığı hizmet ayarlarını korur; kimlik ve "
 "adres değerleri maskelenir."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Every SFP module gives the router a small data page: maker, type, speed and "
+"live readings. The router reads it over an I2C bus. Some routers use the "
+"same bus for other parts of their own. If that bus locks up with the module "
+"fitted, \"Off\" keeps the module away from it. The internet service itself "
+"does not use this bus."
+msgstr ""
+"Her SFP modülü yönlendiriciye küçük bir veri sayfası sunar: üretici, tür, "
+"hız ve canlı okumalar. Yönlendirici bunu bir I2C veri yolu üzerinden okur. "
+"Bazı yönlendiriciler aynı veri yolunu kendi başka parçaları için de "
+"kullanır. Modül takılıyken bu veri yolu kilitleniyorsa \"Kapalı\" modülü "
+"ondan uzak tutar. İnternet hizmetinin kendisi bu veri yolunu kullanmaz."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid ""
 "Every block of the area is tested, one half at a time; then both copies of "
@@ -4885,6 +5068,14 @@ msgstr ""
 #, python-format
 msgid "Every value (%d)"
 msgstr "Tüm değerler (%d)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Everyone"
+msgstr "Herkes"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Everyone: read/write"
+msgstr "Herkes: okuma/yazma"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
@@ -4972,6 +5163,14 @@ msgstr "Örnekler"
 msgid "Exceptions lost"
 msgstr "Kaybolan istisnalar"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Exclude DFS channels"
+msgstr "DFS kanallarını hariç tut"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Execute"
+msgstr "Yürüt"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid ""
 "Expected 4 characters followed by 8 hex digits (e.g. HWTC1234ABCD), or 16 "
@@ -4979,6 +5178,15 @@ msgid ""
 msgstr ""
 "4 karakter ve ardından 8 onaltılık rakam (ör. HWTC1234ABCD) ya da 16 "
 "onaltılık rakam bekleniyor."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Expecting a preset or \"file/directory\" octal pair (e.g. 0640/0750)"
+msgstr ""
+"Bir ön ayar veya \"dosya/dizin\" sekizlik çifti bekleniyor (ör. 0640/0750)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Expecting a preset or octal permission mask (e.g. 0640)"
+msgstr "Bir ön ayar veya sekizlik izin maskesi bekleniyor (ör. 0640)"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -5048,6 +5256,10 @@ msgstr "FEC düzeltmeleri"
 msgid "FEC failures"
 msgstr "FEC başarısızlıkları"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "FT roam"
+msgstr "FT dolaşımı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Fact Rows"
 msgstr "Bilgi Satırları"
@@ -5059,6 +5271,10 @@ msgstr "Fabrika boyutları"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Factory unique ID:"
 msgstr "Fabrika benzersiz kimliği:"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Failed to generate the mount configuration"
+msgstr "Bağlama yapılandırması oluşturulamadı"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 #, python-format
@@ -5355,6 +5571,10 @@ msgstr ""
 "Durum › Sistem Günlüğü'ne kaydet. Günlük, GPON monitörünün başlatıldıktan "
 "sonraki ilk beş turundaki komutlarını da içerir. Aksi halde kapalı bırakın."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Forbidden"
+msgstr "Yasak"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_goi.js
 msgid "Force Overwrite"
 msgstr "Zorla Üzerine Yaz"
@@ -5366,6 +5586,22 @@ msgid ""
 msgstr ""
 "Otomatik şema yerine BW-map başlangıç ofseti şemasını (başlık ofsetiyle, "
 "ofsetsiz ya da yalnızca devre dışı bırakmada değişen) zorlar."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Forget addresses"
+msgstr "Adresleri sil"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Forget lease"
+msgstr "Kiralamayı sil"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Forget the addresses the device has registered; it registers them again if "
+"it still uses them"
+msgstr ""
+"Aygıtın kaydettirdiği adresleri sil; aygıt bunları hâlâ kullanıyorsa yeniden "
+"kaydettirir"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
@@ -5714,6 +5950,14 @@ msgstr "GitHub'ın yetkilendirilmiş uygulamaları"
 msgid "Given together with the LOID."
 msgstr "LOID ile birlikte verilir."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Global directory to store hosts files in (IP address to hostname mapping, "
+"one file per interface)."
+msgstr ""
+"Hosts dosyalarının saklanacağı genel dizin (IP adresinden ana bilgisayar "
+"adına eşleme, her arayüz için bir dosya)."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Gpkt/s"
 msgstr "Gpkt/s"
@@ -5742,6 +5986,18 @@ msgid ""
 msgstr ""
 "Şu anda verilen: %d çerçeve üzerinden, dakikada bir ölçülür. Tüm Alloc-"
 "ID'ler birlikte: %s; OLT'nin verdiği toplam yukarı yön: %s."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Green"
+msgstr "Yeşil"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Group"
+msgstr "Grup"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Group only"
+msgstr "Yalnızca grup"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgctxt "link duplex"
@@ -5862,6 +6118,10 @@ msgstr "Home Assistant"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Host May Change Boot Settings"
 msgstr "Ana Bilgisayar Önyükleme Ayarlarını Değiştirebilir"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Hosts directory"
+msgstr "Hosts dizini"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "How TV reaches the router is chosen on the Connection page."
@@ -6407,6 +6667,10 @@ msgstr ""
 msgid "Information"
 msgstr "Bilgi"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Infrared"
+msgstr "Kızılötesi"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Ingress buffer in use"
 msgstr "Kullanılan giriş arabelleği"
@@ -6441,9 +6705,17 @@ msgid "Inspect both images to compare them."
 msgstr "Karşılaştırmak için iki görüntüyü de inceleyin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Install it anyway"
+msgstr "Yine de kur"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 #, python-format
 msgid "Install the firmware %s"
 msgstr "%s sistem yazılımını kur"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Install this file?"
+msgstr "Bu dosya kurulsun mu?"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
 msgid "Installed on this module from a profile file."
@@ -6502,6 +6774,14 @@ msgstr "Sağlam: bilinen bir önyükleyiciyle eşleşiyor (%s)."
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Intact: it matches a known boot loader."
 msgstr "Sağlam: bilinen bir önyükleyiciyle eşleşiyor."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd "
+"offers it on all interfaces."
+msgstr ""
+"odhcpd'nin bu statik kiralamayı sunduğu arayüzler. Belirtilmezse odhcpd onu "
+"tüm arayüzlerde sunar."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "Internet"
@@ -6584,6 +6864,10 @@ msgstr ""
 "Geçersiz giriş \"%s\". 2:41,3:43,4:u,5:44@5,x:46 gibi çiftler kullanın (VLAN "
 "0-4094, \"u\" = etiketsiz, \"@0-8\" = öncelik, \"x:V\" = VLAN V iletilmez; "
 "bir kez ve başka bir çiftte de yer almadan)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Invalid set name"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Is the operator's own ONT this model?"
@@ -7083,10 +7367,18 @@ msgctxt "alarm state"
 msgid "Latched"
 msgstr "Kilitli"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Late change counter"
+msgstr "Gecikmeli değişiklik sayacı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 msgid "Later"
 msgstr "Daha sonra"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
+msgid "Later versions of this firmware can still read the file."
+msgstr "Bu sistem yazılımının sonraki sürümleri de dosyayı okuyabilir."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Launch power change visible to the OLT"
@@ -7096,9 +7388,17 @@ msgstr "OLT'nin gördüğü çıkış gücü değişikliği"
 msgid "Learned MAC addresses"
 msgstr "Öğrenilen MAC adresleri"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Lease directory"
+msgstr "Kiralama dizini"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Leave at once when the router leaves"
 msgstr "Yönlendirici ayrılınca hemen ayrıl"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Leave empty to use the maximum brightness supported by the LED."
+msgstr "LED'in desteklediği en yüksek parlaklığı kullanmak için boş bırakın."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
@@ -7222,6 +7522,14 @@ msgstr "Modüle Giden LAN Trafiğini Sınırla"
 msgid "Limit Operator Traffic to the Module"
 msgstr "Modüle Giden Operatör Trafiğini Sınırla"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Limit matching to %{limit.inv?%{gt}}<var>%{limit.num}</var> packets per "
+"<var>%{limit.unit}</var>%{limit.burst? burst <var>%{limit.burst}</var>}"
+msgstr ""
+"Eşleşmeyi <var>%{limit.unit}</var> başına %{limit.inv?%{gt}}<var>%{limit.num}"
+"</var> paketle sınırla%{limit.burst?, patlama <var>%{limit.burst}</var>}"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Limit to these OLT types (leave all unticked for every OLT)"
 msgstr "Bu OLT türleriyle sınırla (tüm OLT'ler için hiçbirini işaretlemeyin)"
@@ -7271,6 +7579,14 @@ msgstr ""
 "saniyede yaklaşık 1.000 çerçevelik sınırı sayfaları takıltabilir. \"Kapalı\" "
 "(varsayılan) sınır koymaz. \"Açık\" aşağıdaki iki değeri uygular. Kaydet & "
 "Uygula ile hemen uygulanır."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Limits traffic matching to the specified rate. Prefix with ! to match "
+"packets exceeding the rate."
+msgstr ""
+"Trafik eşleşmesini belirtilen hızla sınırlar. Hızı aşan paketleri "
+"eşleştirmek için başına ! koyun."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Line details (optional)"
@@ -7781,6 +8097,10 @@ msgstr "Yaşlanmayı reddeden bir GPON modülünde modern OpenWrt."
 msgid "Modulation, %s"
 msgstr "Modülasyon, %s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Module Data for the Router"
+msgstr "Yönlendirici için modül verileri"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Module EEPROM"
@@ -7873,6 +8193,14 @@ msgstr ""
 "Çok noktaya yayın, genellikle TV: OLT her kanalı ona katılan abonelere "
 "gönderir."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Must match the nft table family that holds the set, as shown by nft list "
+"sets."
+msgstr ""
+"nft list sets komutunun gösterdiği gibi, kümeyi barındıran nft tablo "
+"ailesiyle eşleşmelidir."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "My line does not work as it should"
 msgstr "Hattım olması gerektiği gibi çalışmıyor"
@@ -7935,6 +8263,10 @@ msgstr ""
 msgid "New argument"
 msgstr "Yeni bağımsız değişken"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "New folder name"
+msgstr "Yeni klasör adı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "New profile"
 msgstr "Yeni profil"
@@ -7984,6 +8316,10 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "No T-CONT is set up yet."
 msgstr "Henüz hiçbir T-CONT kurulmadı."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "No access"
+msgstr "Erişim yok"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid ""
@@ -8206,6 +8542,10 @@ msgstr "Çekirdekten sonra kök dosya sistemi yok."
 msgid "No samples yet"
 msgstr "Henüz örnek yok"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "No self-generated addresses found"
+msgstr "Kendiliğinden oluşturulmuş adres bulunamadı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "No service is set up yet."
 msgstr "Henüz hiçbir hizmet kurulmadı."
@@ -8230,6 +8570,10 @@ msgstr "Başta veya sonda boşluk olmamalı."
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "No state yet: the logger has not run since boot."
 msgstr "Henüz durum yok: günlükçü önyüklemeden beri çalışmadı."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "No subdirectories"
+msgstr "Alt dizin yok"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "No time to stop autoboot"
@@ -8262,6 +8606,10 @@ msgstr "Seri bağlantıdan kurtarma yolu yok"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "No."
 msgstr "No."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Noise margin"
+msgstr "Gürültü marjı"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
@@ -8422,6 +8770,10 @@ msgstr "Yüklenmedi"
 msgid "Not kept: %s"
 msgstr "Tutulmadı: %s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid "Not known for this model:"
+msgstr "Bu model için bilinmiyor:"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "Not known to this page"
 msgstr "Bu sayfanın bilmediği"
@@ -8429,6 +8781,14 @@ msgstr "Bu sayfanın bilmediği"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "Not known yet whether this service reaches the router."
 msgstr "Bu hizmetin yönlendiriciye ulaşıp ulaşmadığı henüz bilinmiyor."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+msgid ""
+"Not known yet: the router has not read the module, and the module could not "
+"tell whether the board has its own EEPROM chip."
+msgstr ""
+"Henüz bilinmiyor: yönlendirici modülü okumadı ve modül, kartın kendi EEPROM "
+"yongası olup olmadığını belirleyemedi."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "Not known: the GPON service is not running."
@@ -8472,6 +8832,10 @@ msgstr "Henüz ulaşılmadı"
 msgid "Not reached yet: the step before this one has to work first."
 msgstr "Henüz ulaşılmadı: önce bir önceki adımın çalışması gerekir."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid "Not readable"
+msgstr "Okunamıyor"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 #, python-format
 msgid "Not removed: %s"
@@ -8486,6 +8850,12 @@ msgstr "Kaldırılmadı: kullanımdaki model bu."
 msgid "Not removed: the custom profile %s is based on it."
 msgid_plural "Not removed: the custom profiles %s are based on it."
 msgstr[0] "Kaldırılmadı: buna dayanan özel profil var: %s."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Not signed: a private build, or a file with a language built in."
+msgstr ""
+"İmzasız: kaynak koddan kendiniz yaptığınız bir derleme veya içine dil "
+"eklenmiş bir dosya."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Not started"
@@ -8514,10 +8884,6 @@ msgid ""
 msgstr ""
 "Denenmedi: modül son zamanlarda çok sık yeniden kaydoldu. Daha sonra yeniden "
 "deneyin."
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
-msgid "Not used at 1 Gbit/s"
-msgstr "1 Gbit/s'de kullanılmaz"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #, python-format
@@ -8860,6 +9226,7 @@ msgid "Of the bytes U-Boot uses (the rest of the partition is empty)."
 msgstr "U-Boot'un kullandığı baytların (bölümün geri kalanı boş)."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/status/include/15_gpon.js
@@ -8910,6 +9277,10 @@ msgstr "Açık"
 #, python-format
 msgid "On %s"
 msgstr "%s tabanlı"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "On (default)"
+msgstr "Açık (varsayılan)"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "On event queue overflow"
@@ -9096,6 +9467,14 @@ msgstr "GTC'nin donanım sayaçlarından biri başa döndü."
 msgid "One of the module's settings needs attention"
 msgstr "Modülün ayarlarından birine bakılması gerekiyor"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "One of them has an IPv4 address outside the DHCP pools."
+msgstr "Birinin IPv4 adresi DHCP havuzlarının dışında."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "One of them ignores the host."
+msgstr "Biri ana bilgisayarı yok sayıyor."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "One of them would be ignored or would contradict the other."
 msgstr "Bunlardan biri yok sayılır veya diğeriyle çelişir."
@@ -9144,6 +9523,10 @@ msgstr ""
 "onarın (env'i seçin). Aksi halde bir sonraki değişiklik diğer kopyanın "
 "üzerine yazar."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Only forget leases of devices which are gone."
+msgstr "Yalnızca artık ağda olmayan aygıtların kiralamalarını silin."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slots.js
 #, python-format
 msgid "Only in %s"
@@ -9177,6 +9560,10 @@ msgid ""
 msgstr ""
 "Önyükleyici ayarlarının iki kopyasından yalnızca biri sağlam ve bu işlem "
 "onları birkaç kez yazar. Yükseltmek için çalışan sürümün üzerine kurun."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Only one of them has an IPv4 address."
+msgstr "Yalnızca birinin IPv4 adresi var."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Only printable ASCII characters; write any other byte as \"\\xHH\"."
@@ -9366,6 +9753,14 @@ msgstr "Bunlar diğer sayfalara aittir: orada değiştirin."
 msgid "Other shapers on the module"
 msgstr "Modüldeki diğer biçimlendiriciler"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Others"
+msgstr "Diğerleri"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Others only"
+msgstr "Yalnızca diğerleri"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_pages.js
 #, python-format
 msgid "Out of range: %d"
@@ -9396,6 +9791,30 @@ msgstr "Aşırı yük, şunun üstünde"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Override"
 msgstr "Geçersiz kıl"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner & group"
+msgstr "Sahip ve grup"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner & group: read/write"
+msgstr "Sahip ve grup: okuma/yazma"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner & group: read/write, others: read-only"
+msgstr "Sahip ve grup: okuma/yazma, diğerleri: salt okunur"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner only"
+msgstr "Yalnızca sahip"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner only: read/write"
+msgstr "Yalnızca sahip: okuma/yazma"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Owner: read/write, others: read-only"
+msgstr "Sahip: okuma/yazma, diğerleri: salt okunur"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -9621,6 +10040,10 @@ msgstr "Geçiş %d / %d · blok %d / %d · %s"
 msgid "Pass the LCT address to the kernel (image %d)"
 msgstr "LCT adresini çekirdeğe aktar (imaj %d)"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Passwords do not match."
+msgstr "Parolalar eşleşmiyor."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/mib.js
 msgid ""
 "Passwords, the LOID, serial numbers, MAC and IP addresses and the identities "
@@ -9780,9 +10203,17 @@ msgstr ""
 msgid "Picks the model from the Vendor ID and Equipment ID."
 msgstr "Modeli Vendor ID ve Equipment ID'den seçer."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Pink"
+msgstr "Pembe"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "Pins set before booting (preboot)"
 msgstr "Önyüklemeden önce ayarlanan pinler (preboot)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Please contact your administrator."
+msgstr "Lütfen yöneticinize başvurun."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Port filters"
@@ -9817,19 +10248,10 @@ msgstr "Güç yönetimi"
 msgid "Power saving"
 msgstr "Güç tasarrufu"
 
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"Power saving is reported in the newer layout; the module itself never sleeps."
-msgstr "Güç tasarrufu yeni düzende bildirilir; modülün kendisi asla uyumaz."
-
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Power saving state"
 msgstr "Güç tasarrufu durumu"
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid "Power saving, newer layout"
-msgstr "Güç tasarrufu, yeni düzen"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Power shedding"
@@ -9908,6 +10330,10 @@ msgstr "En çok bellek kullanan süreçler"
 msgid "Processing error (result 1)"
 msgstr "İşleme hatası (sonuç 1)"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Processing error on a read (result 1)"
+msgstr "Okumada işleme hatası (sonuç 1)"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Processor"
 msgstr "İşlemci"
@@ -9946,6 +10372,14 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Protection settings"
 msgstr "Koruma ayarları"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Purple"
+msgstr "Mor"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Puts back the model's own; you can change it again"
@@ -10054,6 +10488,10 @@ msgstr "Şimdi Yeniden Kaydol"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Re-register with the OLT"
 msgstr "OLT'ye yeniden kaydol"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Read"
+msgstr "Okuma"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
@@ -10310,9 +10748,9 @@ msgstr ""
 "kbit/s olarak okur, yani 125 ile çarpar."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
-msgid "Reads the whole image and checks it, about 25 s. Nothing is written."
+msgid "Reads the whole image and checks it, about 10 s. Nothing is written."
 msgstr ""
-"Görüntünün tamamını okur ve denetler, yaklaşık 25 sn. Hiçbir şey yazılmaz."
+"Görüntünün tamamını okur ve denetler, yaklaşık 10 sn. Hiçbir şey yazılmaz."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slots.js
 msgid ""
@@ -10523,6 +10961,10 @@ msgstr ""
 "Bir bağlantı sorununun sonradan teşhis edilebilmesi için GPON tarafının "
 "yaptıklarını kaydeder."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Red"
+msgstr "Kırmızı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
 "Red means active. Amber means the condition occurred since the link started "
@@ -10633,6 +11075,10 @@ msgstr "Burada ayarlanan tüm değerleri kaldır"
 #, python-format
 msgid "Removed (%d)"
 msgstr "Kaldırıldı (%d)"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Renew lease"
+msgstr "Kiralamayı yenile"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "Repair"
@@ -10827,6 +11273,17 @@ msgstr "Kural dışı (rogue) ONU"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slots.js
 msgid "Root filesystem"
 msgstr "Kök dosya sistemi"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"Router Lifetime published in <abbr title=\"Router Advertisement, ICMPv6 Type "
+"134\">RA</abbr> messages. 0 means that this router is not a default router. "
+"Values above 9000 seconds might not work with some older hosts."
+msgstr ""
+"<abbr title=\"Router Advertisement, ICMPv6 Type 134\">RA</abbr> iletilerinde "
+"yayımlanan yönlendirici ömrü. 0, bu yönlendiricinin varsayılan yönlendirici "
+"olmadığı anlamına gelir. 9000 saniyenin üzerindeki değerler bazı eski ana "
+"bilgisayarlarda çalışmayabilir."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Router VLAN"
@@ -11146,6 +11603,14 @@ msgstr "Okuma anında çıkış kuyruklarının tuttuğu bölümler."
 msgid "Segments the ingress queues hold at the moment of the reading."
 msgstr "Okuma anında giriş kuyruklarının tuttuğu bölümler."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Select Directory"
+msgstr "Dizin Seç"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Select Folder"
+msgstr "Klasör Seç"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Select a box in the drawing or a row of the list."
 msgstr "Çizimde bir kutu veya listede bir satır seçin."
@@ -11153,6 +11618,10 @@ msgstr "Çizimde bir kutu veya listede bir satır seçin."
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/flash_map.js
 msgid "Select a part of the flash to see what you can do with it."
 msgstr "Neler yapabileceğinizi görmek için flaşın bir bölümünü seçin."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Self-generated IPv6 Addresses"
+msgstr "Kendiliğinden Oluşturulan IPv6 Adresleri"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Send"
@@ -11684,6 +12153,10 @@ msgstr "Sinyal kayboldu, kurtarılıyor"
 msgid "Signal-Loss Window"
 msgstr "Sinyal Kaybı Aralığı"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "Signed by the Peter-Pon project."
+msgstr "Peter-Pon projesi tarafından imzalandı."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 #, python-format
 msgid "Signed in to GitHub as %s."
@@ -11894,6 +12367,10 @@ msgctxt "where a value comes from"
 msgid "Source"
 msgstr "Kaynak"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Source MAC address (range)"
+msgstr "Kaynak MAC adresi (aralığı)"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 msgid "Source code"
 msgstr "Kaynak kodu"
@@ -11970,6 +12447,14 @@ msgstr "Başlat…"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/status/include/15_gpon.js
 msgid "State"
 msgstr "Durum"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Static"
+msgstr "Statik"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Static (kernel: none)"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Status bits the router sees"
@@ -12095,6 +12580,17 @@ msgstr "Modu değiştir"
 msgid "Switch the mode now?"
 msgstr "Mod şimdi değiştirilsin mi?"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid ""
+"Switch this off only if the router's I2C bus locks up with the module "
+"fitted. The router then reads no module data: it may show the port as empty, "
+"refuse the module, or need the port speed set by hand."
+msgstr ""
+"Bunu yalnızca modül takılıyken yönlendiricinin I2C veri yolu kilitleniyorsa "
+"kapatın. Bu durumda yönlendirici hiçbir modül verisi okumaz: portu boş "
+"gösterebilir, modülü reddedebilir veya port hızının elle ayarlanmasını "
+"gerektirebilir."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Switch to the home-gateway port type"
 msgstr "Ev ağ geçidi port türüne geç"
@@ -12135,6 +12631,10 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "System"
 msgstr "Sistem"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "System log size"
+msgstr "Sistem günlüğü boyutu"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -12652,6 +13152,10 @@ msgstr ""
 msgid "The GitHub sign-in is no longer valid."
 msgstr "GitHub oturumu artık geçerli değil."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The LED stays in the configured default state, on or off."
+msgstr ""
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
 "The LOID password (also called check code). Only used together with LOID "
@@ -12667,6 +13171,10 @@ msgid ""
 msgstr ""
 "Modülün gönderdiği LOID: ONU Yapılandırması sayfasında kaydedilen, yoksa "
 "modülde saklanan."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The MAC address %h is already used by another static lease."
+msgstr "%h MAC adresi zaten başka bir statik kiralama tarafından kullanılıyor."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
@@ -13887,6 +14395,16 @@ msgstr "Kartlar modülün değil, MIB şablonunun satıcı kodunu bildirir."
 msgid "The change"
 msgstr "Değişiklik"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"The change counter the OLT reads takes in its latest writes six seconds "
+"after the last one, as this model's does. The module itself applies every "
+"write at once."
+msgstr ""
+"OLT'nin okuduğu değişiklik sayacı, bu modelde olduğu gibi, OLT'nin en son "
+"yazmalarını sonuncusundan altı saniye sonra hesaba katar. Modülün kendisi "
+"her yazmayı hemen uygular."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The change is still being made: this page shows it when it is done."
 msgstr "Değişiklik hâlâ yapılıyor: tamamlandığında bu sayfa gösterir."
@@ -14130,12 +14648,27 @@ msgstr ""
 "Karanlık temel ölçüm kaydedildi, ardından silindi. Yeniden kaydetmek için "
 "fiber takılı değilken günlükçüyü durdurup başlatın."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The default fw4 table uses inet (IPv4+6)."
+msgstr "Varsayılan fw4 tablosu inet (IPv4+6) kullanır."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid ""
 "The delay the operator assigned when it measured the distance (as the GTC "
 "reports it)."
 msgstr ""
 "Operatörün mesafeyi ölçerken atadığı gecikme (GTC'nin bildirdiği şekliyle)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The device does not support being asked to renew; forget the lease"
+msgstr "Aygıt yenileme isteğini desteklemiyor; kiralamayı sil"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"The device has been asked to renew its lease; forget the lease without "
+"waiting for it"
+msgstr ""
+"Aygıttan kiralamasını yenilemesi istendi; onu beklemeden kiralamayı sil"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The download did not finish. The operator may send it again."
@@ -14322,6 +14855,14 @@ msgstr ""
 "Dosyada bu modülün kendi değerleri — %s (%s) — aranmadı: paylaşmadan önce "
 "kontrol edin."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"The files are rewritten whenever a lease changes: a directory on volatile "
+"storage (e.g. under <code>/tmp</code>) avoids flash wear."
+msgstr ""
+"Dosyalar her kiralama değişikliğinde yeniden yazılır: geçici depolamadaki "
+"bir dizin (ör. <code>/tmp</code> altında) flash'ın yıpranmasını önler."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The finding below names the answer it rejects."
 msgstr "Aşağıdaki bulgu, reddettiği yanıtı belirtir."
@@ -14424,6 +14965,10 @@ msgstr "Flaş okunamadı."
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash_words.js
 msgid "The flash device is not the one examined."
 msgstr "Flaş aygıtı incelenen aygıt değil."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "The flash did not always store the boot settings at the first try"
+msgstr "Flash, önyükleme ayarlarını her zaman ilk denemede kaydetmedi"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid ""
@@ -14665,6 +15210,17 @@ msgstr ""
 "Sonraki adımlar, üstteki adım çalıştığında kontrol edilir. Sayfa her 10 "
 "saniyede bir yeniden kontrol eder."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"The lease is forgotten at once and its address can be given to another "
+"device. The device itself is not told: if it is still connected, it keeps "
+"using the address until it renews its lease, which can cause address "
+"conflicts."
+msgstr ""
+"Kiralama hemen silinir ve adresi başka bir aygıta verilebilir. Aygıtın "
+"kendisine haber verilmez: hâlâ bağlıysa kiralamasını yenileyene kadar adresi "
+"kullanmayı sürdürür ve bu, adres çakışmalarına neden olabilir."
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "The lengths of the stock ONT's extended answers."
 msgstr "Orijinal ONT'nin genişletilmiş yanıtlarının uzunlukları."
@@ -14891,6 +15447,15 @@ msgstr "Modelde bu varlık zaten var. Değerlerini değiştirmek için onu aray�
 msgid "The model shows these and the original does not"
 msgstr "Model bunları gösteriyor, orijinal göstermiyor"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
+msgid ""
+"The model this profile was made for has been replaced by a newer one: the "
+"profile's own values are used on the new model, its old entity list is left "
+"out."
+msgstr ""
+"Bu profilin yapıldığı modelin yerini daha yeni bir model aldı: profilin "
+"kendi değerleri yeni modelde kullanılır, eski varlık listesi kullanılmaz."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "The model's own layout decides this; choose another model to change it."
 msgstr ""
@@ -14911,6 +15476,10 @@ msgstr "Modelin değeri"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
 msgid "The model's values:"
 msgstr "Modelin değerleri:"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The modem is negotiating with the provider side."
+msgstr "Modem, sağlayıcı tarafıyla anlaşıyor."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "The module"
@@ -15219,6 +15788,22 @@ msgid ""
 msgstr ""
 "Modül trafiği yalnızca bir izleme sayfası açıkken sayar. Sonuçlar birkaç "
 "saniye içinde burada görünür."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+msgid ""
+"The module data for the router is switched off (GPON > ONU Configuration > "
+"Module EEPROM): the router reads nothing from the module."
+msgstr ""
+"Yönlendirici için modül verileri kapalı (GPON > ONU Yapılandırması > Modül "
+"EEPROM'u): yönlendirici modülden hiçbir şey okumaz."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid ""
+"The module data for the router is switched off: the router reads nothing "
+"from the module."
+msgstr ""
+"Yönlendirici için modül verileri kapalı: yönlendirici modülden hiçbir şey "
+"okumaz."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "The module did not answer in time."
@@ -16109,6 +16694,19 @@ msgid "The operator sends it on VLAN %d. Choose what the router gets."
 msgstr ""
 "Operatör bunu VLAN %d üzerinden gönderir. Yönlendiricinin ne alacağını seçin."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+msgid "The operator set this service up for another port of its own ONT."
+msgstr "Operatör bu hizmeti kendi ONT'sinin başka bir portu için kurdu."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+#, python-format
+msgid ""
+"The operator set this service up for another port of its own ONT. It reaches "
+"the router with VLAN %d."
+msgstr ""
+"Operatör bu hizmeti kendi ONT'sinin başka bir portu için kurdu. "
+"Yönlendiriciye VLAN %d ile ulaşır."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid ""
 "The operator set up no channel for that priority, so the upload is lost and "
@@ -16632,14 +17230,6 @@ msgid ""
 msgstr ""
 "Yönlendirici bu hizmeti çift etiketli alır: dış VLAN %d, içeride VLAN %d. "
 "Modül, operatöre göndermeden önce dış etiketi kaldırır."
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
-msgid ""
-"The router has not read the module yet. If the board has its own EEPROM "
-"chip, the router gets that chip's identity, not this one."
-msgstr ""
-"Yönlendirici modülü henüz okumadı. Kartın kendi EEPROM yongası varsa "
-"yönlendirici bu kimliği değil, o yonganın kimliğini alır."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid ""
@@ -17362,10 +17952,18 @@ msgstr ""
 "Yanlış birim, yüklemeleri amaçlanan hızın 1/125'ine sınırlayabilir veya "
 "sınırsız bırakabilir."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "The zone name is already used by another zone"
+msgstr "Bölge adı zaten başka bir bölge tarafından kullanılıyor"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 #, python-format
 msgid "Then the OLT: %s."
 msgstr "Ardından OLT: %s."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "There are no self-generated addresses"
+msgstr "Kendiliğinden oluşturulmuş adres yok"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/flash.js
 msgid "There is no other image to erase."
@@ -17485,6 +18083,10 @@ msgstr ""
 msgid "This check needs the connection assistant."
 msgstr "Bu kontrol bağlantı yardımcısını gerektirir."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "This device"
+msgstr "Bu aygıt"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #, python-format
 msgid "This file appears to come from %s rather than %s. Compare anyway?"
@@ -17502,6 +18104,10 @@ msgstr "Bu dosyanın kaynağı:"
 msgid "This file is not this module's calibration, or it was changed."
 msgstr "Bu dosya bu modülün kalibrasyonu değil ya da değiştirilmiş."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid "This file is signed with a key this module does not know."
+msgstr "Bu dosya, bu modülün tanımadığı bir anahtarla imzalanmış."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "This file is too large to be sealed (at most 2 MB)."
 msgstr "Bu dosya mühürlenemeyecek kadar büyük (en fazla 2 MB)."
@@ -17514,6 +18120,14 @@ msgid ""
 msgstr ""
 "Bu dosya tarayıcıdan gönderilemeyecek kadar büyük (%d KB, en fazla 48 KB). "
 "Modüle kopyalayın ve şunu çalıştırın: omng profile import FILE"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
+msgid ""
+"This file was changed or damaged after it was signed. Download it again if "
+"you did not change it."
+msgstr ""
+"Bu dosya imzalandıktan sonra değiştirilmiş veya bozulmuş. Siz "
+"değiştirmediyseniz yeniden indirin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/flash.js
 msgid "This firmware has no settings partition to erase."
@@ -17635,6 +18249,10 @@ msgid ""
 msgstr ""
 "Bu, OLT'nin kendi kuralıdır, bu modüldeki bir ayar değildir. Her hizmetin "
 "kendi satırı, yönlendiriciye ulaşıp ulaşmadığını belirtir."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "This lease is static, but its configuration was not found"
+msgstr "Bu kiralama statik, ancak yapılandırması bulunamadı"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_fidelity.js
 #, python-format
@@ -18166,6 +18784,14 @@ msgstr "Bir değer yazın veya modelinkini kullanmak için bunu kapatın."
 msgid "Type the bytes in hex, such as 2f."
 msgstr "Baytları onaltılık olarak yazın, örneğin 2f."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid ""
+"Type the values of the operator's ONT on ONU Configuration › What the OLT "
+"sees."
+msgstr ""
+"Operatörün ONT'sinin değerlerini ONU Yapılandırması › OLT'nin gördükleri "
+"bölümünde yazın."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "U-Boot / firmware"
 msgstr "U-Boot / sistem yazılımı"
@@ -18283,6 +18909,15 @@ msgstr "UNI Türü"
 msgid "UNI type"
 msgstr "UNI Türü"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Ultraviolet"
+msgstr "Morötesi"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "Unable to remove the lease: %s"
+msgstr "Kiralama kaldırılamadı: %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Uncorrectable errors and drops"
 msgstr "Düzeltilemeyen hatalar ve düşürmeler"
@@ -18355,6 +18990,10 @@ msgstr "Bilinmeyen sınıf"
 msgid "Unknown entity (result 4)"
 msgstr "Bilinmeyen varlık (sonuç 4)"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Unknown error"
+msgstr "Bilinmeyen hata"
+
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Unknown instance (result 5)"
 msgstr "Bilinmeyen örnek (sonuç 5)"
@@ -18390,6 +19029,10 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid "Unlock editing for this visit"
 msgstr "Bu ziyaret için düzenlemenin kilidini aç"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Unnamed set"
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid ""
@@ -18457,9 +19100,18 @@ msgstr "OLT'den gelen yükleme sınırı: %s"
 msgid "Upload limit from the OLT: %s Mbit/s"
 msgstr "OLT'den gelen yükleme sınırı: %s Mbit/s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
+#, python-format
+msgid "Upload limits from the OLT: %s"
+msgstr "OLT'den gelen yükleme sınırları: %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Upload shapers on the module"
 msgstr "Modüldeki yükleme biçimlendiricileri"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Upload speed in use"
+msgstr "Kullanılan yükleme hızı"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Uploads to far servers are much slower than to near ones."
@@ -18589,6 +19241,11 @@ msgstr ""
 "yeniden başlar, bu yüzden yanlış bir adres yeniden başlatmalara yol "
 "açabilir. Baştaki sıfırlardan kaçının. Monitör 010.0.0.1 gibi adresleri "
 "atlar."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Use digits only. With a leading zero, use octal digits (0-7)."
+msgstr ""
+"Yalnızca rakam kullanın. Başta sıfır varsa sekizlik rakamlar (0-7) kullanın."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid "Use it"
@@ -18775,6 +19432,11 @@ msgstr[0] ""
 "%s VLAN'ları modülün ilettiği hizmetler üzerinden zaten yönlendiriciye "
 "ulaşıyor. Ek kurulum üzerinden hiçbir şey geçmediği için işlem gerekmez."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
+#, python-format
+msgid "VLAN %s: %s Mbit/s"
+msgstr "VLAN %s: %s Mbit/s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "VLAN IDs currently programmed in the packet engine (GPE)."
 msgstr "Paket motorunda (GPE) şu anda programlı VLAN kimlikleri."
@@ -18957,6 +19619,10 @@ msgstr "Çok yüksek"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_widgets.js
 msgid "Very low"
 msgstr "Çok düşük"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Violet"
+msgstr "Menekşe"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Virtual Ethernet port (VEIP)"
@@ -19549,6 +20215,10 @@ msgstr ""
 "Modül henüz kaydolmamışken OLT, modülün çıkış gücünün değiştiğini görür. "
 "Başka hiçbir şey değişmez. Bu geri alınabilir."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "White"
+msgstr "Beyaz"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Who uses it"
 msgstr "Kim kullanıyor"
@@ -19570,6 +20240,11 @@ msgstr ""
 "Modülün en son neden yeniden başladığı, U-Boot'un bu önyüklemede kaydettiği "
 "şekliyle: açılış, reset pini, watchdog, operatör veya yazılım tarafından "
 "yeniden başlatma (monitörün yazdığı nedenle birlikte)."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+#, python-format
+msgid "Wi-Fi %d"
+msgstr "Wi-Fi %d"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid ""
@@ -19609,6 +20284,22 @@ msgid ""
 msgstr ""
 "VEIP ve otomatik şablonla, VEIP'i (ME 329) 0x0E01 olarak numaralandırır ve "
 "TCP/UDP yapılandırma işaretçisini 0xFFFF yapar."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"With inet, dnsmasq uses the UCI family option if set, otherwise infers it "
+"from the set name or type."
+msgstr ""
+"inet ile dnsmasq, ayarlandıysa UCI family seçeneğini kullanır; aksi hâlde "
+"onu kümenin adından veya türünden çıkarır."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, "
+"respectively."
+msgstr ""
+"ip veya ip6 ile dnsmasq, kümeye sırasıyla yalnızca IPv4 veya IPv6 "
+"adreslerini ekler."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 msgid "With its own settings"
@@ -19650,6 +20341,11 @@ msgstr ""
 "Değer 1 iken ve modülde kayıtlı bir durdurma yoksa bir sonraki önyükleme "
 "ONU'yu PON dışında, O7 durumunda tutar. Bilerek ayarlanmadıysa kaldırın."
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+#, python-format
+msgid "Without an EEPROM chip on the board, the router reads: %s"
+msgstr "Kartta EEPROM yongası yoksa yönlendirici şunu okur: %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/uboot.js
 msgid ""
 "Without it the EEPROM emulation cannot run: the host cannot read the module."
@@ -19675,6 +20371,7 @@ msgid "Worth trying now"
 msgstr "Şimdi denemeye değer"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_goi.js
+#: package/luci-app-gpon/msgids/luci_core.js
 msgid "Write"
 msgstr "Yaz"
 
@@ -19699,6 +20396,17 @@ msgstr "Yazmalar"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Writes by the router"
 msgstr "Yönlendiricinin yazdıkları"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+#, python-format
+msgid ""
+"Writes that needed another try, over all starts: %d. The settings are sound "
+"now. Keep a backup on a PC (System > Backup / Flash Firmware). If the number "
+"grows, send us a PON Logger report."
+msgstr ""
+"Yeniden denenmesi gereken yazmalar, tüm başlangıçlarda: %d. Ayarlar şu anda "
+"sağlam. PC'de bir yedek bulundurun (Sistem > Yedekleme/Sistem Yazılımı "
+"Yükleme). Sayı artarsa bize bir PON Logger raporu gönderin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 msgid ""
@@ -19737,10 +20445,18 @@ msgstr "Yongaya yazıldı."
 msgid "YYMMDD, optionally followed by a 1-2 character lot code."
 msgstr "YYAAGG, isteğe bağlı olarak ardından 1-2 karakterlik bir parti kodu."
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "Yellow"
+msgstr "Sarı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_report.js
 msgid "Yes"
 msgstr "Evet"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "You do not have access to any page of this menu."
+msgstr "Bu menünün hiçbir sayfasına erişiminiz yok."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Zoom in"
@@ -19749,6 +20465,14 @@ msgstr "Yakınlaştır"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "Zoom out"
 msgstr "Uzaklaştır"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"a DUID of an even number (20 to 260) of hexadecimal characters, optionally "
+"followed by \"%\" and an IAID of 1 to 8 hexadecimal characters"
+msgstr ""
+"çift sayıda (20 ila 260) onaltılık karakterden oluşan bir DUID, isteğe bağlı "
+"olarak ardından \"%\" ve 1 ila 8 onaltılık karakterlik bir IAID"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "a fibre box with a separate router (PPTP)"
@@ -19920,6 +20644,11 @@ msgstr "alarm bitleri ayarlı"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
 msgid "alarm latch polling is ON"
 msgstr "alarm kilidi yoklaması AÇIK"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgctxt "interfaces"
+msgid "all"
+msgstr "tüm"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #, python-format
@@ -20279,6 +21008,10 @@ msgstr "operatörün yaptığı her değişikliği sayar"
 msgid "credential"
 msgstr "kimlik bilgisi"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "custom"
+msgstr "özel"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "custom profile"
 msgstr "özel profil"
@@ -20303,6 +21036,10 @@ msgstr "varsayılan"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_qos.js
 msgid "direction differs"
 msgstr "yön farklı"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "directories not browsable"
+msgstr "dizinlere göz atılamaz"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "disabled"
@@ -20485,6 +21222,10 @@ msgstr "tam olarak %s"
 msgid "excluded from the MIB upload"
 msgstr "MIB yüklemesinin dışında tutulur"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "execute-only"
+msgstr "yalnızca yürütme"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgctxt "what an export holds"
 msgid "factory serial number"
@@ -20642,6 +21383,10 @@ msgstr "%s kaynağından"
 msgid "from a variable"
 msgstr "bir değişkenden"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+msgid "from another port of the operator's ONT"
+msgstr "operatörün ONT'sinin başka bir portundan"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "from the MAC address"
 msgstr "MAC adresinden"
@@ -20681,6 +21426,10 @@ msgstr "yaklaşık %s içinde dolar"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/status/include/15_gpon.js
 msgid "good"
 msgstr "iyi"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "group"
+msgstr "grup"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_qos.js
 #, python-format
@@ -20952,6 +21701,23 @@ msgid ""
 msgstr ""
 "kernel%d_from_sf_std eksik veya değiştirilmiş. Hızlı çekirdek okuması "
 "başarısız olursa modül yeniden denemeden U-Boot'ta durur."
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"kiB: Sets maximum log buffer size independently of maximum log file size; "
+"default is the same maximum as for the log file size"
+msgstr ""
+"KiB: En büyük günlük arabelleği boyutunu en büyük günlük dosyası boyutundan "
+"bağımsız olarak ayarlar; varsayılan, günlük dosyası boyutuyla aynı üst "
+"sınırdır"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid ""
+"kiB: Sets maximum log file and maximum log buffer size, unless maximum log "
+"buffer size is specified separately"
+msgstr ""
+"KiB: En büyük günlük arabelleği boyutu ayrıca belirtilmedikçe en büyük "
+"günlük dosyası ve günlük arabelleği boyutunu ayarlar"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "kpkt/s"
@@ -21492,6 +22258,10 @@ msgstr "bu GEM portunun yönünde değil"
 msgid "not known for this model"
 msgstr "bu model için bilinmiyor"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "not known for this model: type the value of the operator's ONT"
+msgstr "bu model için bilinmiyor: operatörün ONT'sinin değerini yazın"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "not known now"
 msgstr "şu anda bilinmiyor"
@@ -21727,6 +22497,10 @@ msgstr "sıra değişti"
 #, python-format
 msgid "other: %s"
 msgstr "diğer: %s"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "others"
+msgstr "diğerleri"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -21974,8 +22748,21 @@ msgstr "şimdi okundu"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/logger.js
+#: package/luci-app-gpon/msgids/luci_core.js
 msgid "read-only"
 msgstr "salt okunur"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "read/execute"
+msgstr "okuma/yürütme"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "read/write"
+msgstr "okuma/yazma"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "read/write/execute"
+msgstr "okuma/yazma/yürütme"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "readable"
@@ -22208,6 +22995,14 @@ msgstr "kuruldu"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
 msgid "set up for another port of the operator's ONT"
 msgstr "operatörün ONT'sinin başka bir portu için kuruldu"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon_svg.js
+msgid ""
+"set up for another port of the operator's ONT; the VLAN rules of the "
+"router's port would change its VLAN"
+msgstr ""
+"operatörün ONT'sinin başka bir portu için kuruldu; yönlendirici portunun "
+"VLAN kuralları onun VLAN'ını değiştirirdi"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "setting up…"
@@ -22496,6 +23291,11 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "the firmware header checksum is wrong"
 msgstr "sistem yazılımı başlığının sağlama toplamı yanlış"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_models.js
+msgid "the first four letters of the serial number"
+msgstr "seri numarasının ilk dört harfi"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "the flash corrected no bit while reading"
@@ -23059,6 +23859,22 @@ msgstr "yukarı akış · T-CONT %s · öncelik %d"
 msgid "valid"
 msgstr "geçerli"
 
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid IPv4 address or address with prefix length"
+msgstr "geçerli IPv4 adresi veya önek uzunluğu olan adres"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid IPv4 netmask"
+msgstr "geçerli IPv4 ağ maskesi"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid MAC address range"
+msgstr "geçerli MAC adresi aralığı"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "valid multicast MAC address range"
+msgstr "geçerli çok noktaya yayın MAC adresi aralığı"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_profile_doc.js
 #, python-format
 msgid "value %d"
@@ -23156,6 +23972,14 @@ msgstr "yazılabilir"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_flash.js
 msgid "write failed"
 msgstr "yazma başarısız oldu"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "write-only"
+msgstr "yalnızca yazma"
+
+#: package/luci-app-gpon/msgids/luci_core.js
+msgid "write/execute"
+msgstr "yazma/yürütme"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_slotjob.js
 msgid "writing the firmware"

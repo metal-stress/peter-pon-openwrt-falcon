@@ -55,6 +55,8 @@ static const struct ue_name UE_NAMES[] = {
 	/* what mod_sfp_i2c serves before the boot's load — derived (the EEPROM monitor rewrites it when what the module
 	 * serves changes): never in a backup, deleted by a reset (the next start writes it again) */
 	{ "sfp_snapshot", UE_C_RUNTIME },
+	/* sfp_eeprom.default.router_eeprom as mod_sfp_i2c reads it at its start: derived from /etc/config by the EEPROM monitor, like it */
+	{ "sfp_i2c_mode", UE_C_RUNTIME },
 	/* vendor leftovers */
 	{ "swlog_0", UE_C_LEFTOVER }, { "recordPointer", UE_C_LEFTOVER }, { "ssh_username", UE_C_LEFTOVER },
 	{ "ssh_password", UE_C_LEFTOVER }, { "ssh_public_key", UE_C_LEFTOVER },

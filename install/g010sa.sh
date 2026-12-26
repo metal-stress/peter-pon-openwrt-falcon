@@ -129,7 +129,7 @@ PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/libexec/omci-ng:/opt/lantiq/bin:$PATH   
 export PATH
 
 ME=g010sa
-VERSION=9
+VERSION=10
 # the printed PC commands' login placeholder, worded as g010sa_pc.sh says it
 LOGIN_NOTE="<login>: the login of the firmware the stick runs now (root on Peter-Pon; ONTUSER on Nokia's own firmware)"
 DIR=/tmp/g010sa
@@ -205,6 +205,19 @@ err()  { echo "[$ME] $*" >&2; }
 # die RC SENTENCE [COMMAND]: COMMAND = the one command the sentence names (the machine record's; the sentence is unchanged)
 die()  { echo "[$ME] ERROR: $2" >&2; pp_refused "$1" "$2" "${3:-}"; exit "$1"; }
 md5of() { md5sum | cut -d' ' -f1; }
+# whose file the image is, as our own firmware's upgrade check says it (Peter-Pon r709 and later); no other firmware can tell. It is
+# told, and nothing is refused for it
+sig_say() {
+	_sg=""
+	if grep -qs '^fwtool_signature()' /lib/upgrade/fwtool.sh; then _sg=$(. /lib/upgrade/fwtool.sh && fwtool_signature "$IMAGE" 2>/dev/null) || _sg=""; fi
+	case "$_sg" in
+		signed*) say "signature: signed by the Peter-Pon project" ;;
+		unsigned) say "signature: none (a private build, or a file with a language built in)" ;;
+		changed) say "WARNING: this file was changed or damaged after it was signed" ;;
+		unknown_key*) say "WARNING: this file is signed with a key this module does not know" ;;
+		*) say "signature: not checked here (Peter-Pon r709 or later can)" ;;
+	esac
+}
 
 # ---------------------------------------------------------------- --machine: the records (the table in the header)
 # One line each on stdout, "@pp " and a JSON object, printed beside the human lines from the same variables. They go to fd 3, a
@@ -1285,6 +1298,7 @@ if [ "$CMD" = convert ]; then
 	pp_facts image1
 	say "v$VERSION · Nokia G-010S-A · image0 runs · its backup: verified ($([ -n "$MARK" ] && echo "recorded in the U-Boot settings" || echo "this start"))"
 	say "our firmware: $IMAGE ($IMG_SIZE B, md5 $IMG_MD5)"
+	sig_say
 	say "the plan:"
 	[ -n "$MARK" ] || say "  M  record the md5 of the nine verified copies in the U-Boot settings (g010sa_backup), and the boot counter back to 0 (boot_fail)"
 	[ -z "$REL_MPS" ] || say "  $(release_plan)"

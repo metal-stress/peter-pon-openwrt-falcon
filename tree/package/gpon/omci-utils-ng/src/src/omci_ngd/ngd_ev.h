@@ -100,6 +100,9 @@ enum { NGD_DIR_DS = 0, NGD_DIR_US = 1 };
 enum { NGD_IDENT_NONE = 0, NGD_IDENT_SN = 1, NGD_IDENT_TEXT = 2 };
 enum { NGD_CRED_NONE = 0, NGD_CRED_PASSWORD = 1, NGD_CRED_KEY = 2 };
 
+/* elapsed = the driver's ploam_state_data_get.elapsed_msec: NOT an elapsed time but the moment the state was set, ms since the
+ * kernel started, mod 2^32. Published as driver_ms (and, v1's key kept, elapsed_ms) and placed on the mono_ms axis as
+ * driver_mono_ms (ngd_ev_driver_mono). pl_seq = pl_n when the entry was pushed. */
 struct ngd_ev_tl { u64 t_ms; u32 state, prev, elapsed; u8 initial, pad_[3]; u32 pl_seq; };
 struct ngd_ev_pl {
 	u64 t_ms, last_ms;
@@ -238,7 +241,11 @@ bool ngd_ev_rx_dip(struct ngd_ev *m, const struct ngd_live_ring *R, u32 c_rx, u3
 /* Re-evaluate servo_active at time now; returns true (and sets dirty) when it flipped. */
 bool ngd_ev_tick(struct ngd_ev *m, u64 now_ms);
 
-#define NGD_DRV_MS_SKEW 300000u
+/* The driver's PLOAM-state clock (struct ngd_ev_tl.elapsed: ms since the start mod 2^32, up to the tick) on the CLOCK_MONOTONIC
+ * millisecond axis, given the mono time the daemon read it at. The stamp is older than the read: the read time minus the 32-bit
+ * distance back to it. A stamp up to NGD_DRV_MS_SLACK AFTER the read (the two clocks tick apart) is clamped to the read time.
+ * Returns false (null in the document) when the stamp is further after the read (the clocks disagree), before boot (the distance
+ * exceeds read_ms), or 2^31 ms (24.8 days) or more before the read (ambiguous mod 2^32). */
 #define NGD_DRV_MS_SLACK 1000u
 bool ngd_ev_driver_mono(u32 driver_ms, u64 read_ms, u64 *out);
 

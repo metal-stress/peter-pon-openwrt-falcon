@@ -307,7 +307,7 @@ int tr_ssh_open(struct transport *t, const char *host, const char *port, const c
 	const char *key = getenv(PONF_KEY_ENV);
 	const char *how;
 	if (key && *key && has_method(list, "publickey")) {
-		how = "the key";
+		how = N_("the key");
 		/* the public half from KEY.pub beside it when there is one (libssh2's mbedTLS backend derives it otherwise) */
 		struct buf pub = { 0 };
 		buf_printf(&pub, "%s.pub", key);
@@ -320,13 +320,13 @@ int tr_ssh_open(struct transport *t, const char *host, const char *port, const c
 				break;
 		buf_free(&pub);
 	} else if (has_method(list, "password")) {
-		how = "the password";
+		how = N_("the password");
 		while ((rc = libssh2_userauth_password_ex(h->ses, login, (unsigned)strlen(login), password ? password : "",
 							  (unsigned)strlen(password ? password : ""), NULL)) == LIBSSH2_ERROR_EAGAIN)
 			if (!ssh_wait(h, dl))
 				break;
 	} else if (has_method(list, "keyboard-interactive")) {
-		how = "the password";
+		how = N_("the password");
 		h->password = password;
 		while ((rc = libssh2_userauth_keyboard_interactive_ex(h->ses, login, (unsigned)strlen(login), kbd_answer)) ==
 		       LIBSSH2_ERROR_EAGAIN)
@@ -343,7 +343,7 @@ int tr_ssh_open(struct transport *t, const char *host, const char *port, const c
 			snprintf(t->err, sizeof t->err, "the module refused the login %s with %s", login, how);
 		else {
 			char w[64];
-			snprintf(w, sizeof w, "the login failed (libssh2 error %d)", rc);
+			snprintf(w, sizeof w, N_("the login failed (libssh2 error %d)"), rc);
 			ssh_errmsg(t, h, w);
 		}
 		tr_close(t);

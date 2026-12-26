@@ -14,10 +14,9 @@ Usage texts. `gtop`, `otop`, `onu`, `optic` and `gexdump` stand for the command-
 the file's header says so. The built-in commands `help`, `what` and `quit` of `omcid`'s and `ocal`'s command lines answer as the
 Lantiq CLI library does (lib_cli, BSD-2-Clause OR GPL-2.0-only). Every other usage text is written for this tree.
 
-Data files (JSON — the model library and the MIB documents of `src/presets/persona/` among them —, UCI configs, documentation)
+Data files (JSON — the model library among them —, UCI configs, documentation)
 carry no per-file line; `../LICENSE` covers them. The vendor's MIB templates and default EEPROM images that the build reads are
 not in this tree: the OpenWrt tree's `scripts/fetch-vendor-files.py` takes them from the user's own copy of the module's
-firmware. The files the build writes (`src/sfp_i2c/sfp_defaults.h` from those images, the MIB texts of `src/presets/persona/`
-from their documents) are not kept here either.
+firmware. The file the build writes from those images (`src/sfp_i2c/sfp_defaults.h`) is not kept here either.
 
 A new source file starts with its licence line; a third-party file keeps its own identifier and gets its row above.

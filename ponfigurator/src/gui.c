@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * ponfigurator: the pages (engine.h gui_serve) — a small HTTP/1.1 server on 127.0.0.1, one request at a time, everything it
- * serves embedded in the program: the page (src/page.html), its style sheet (src/app.css) and its script (src/app.js), through
+ * ponfigurator: the pages (engine.h gui_serve) — a small HTTP/1.1 server on 127.0.0.1, one request at a time (a browser opens
+ * connections ahead of need: one that has asked nothing yet waits aside and holds nobody up), everything it serves embedded in the program: the page (src/page.html), its style sheet (src/app.css) and its script (src/app.js), through
  * build/gen/page.h.
  *
  * WHO MAY ASK: only this computer (the socket is bound to 127.0.0.1), and only a page opened from the address the program
@@ -15,21 +15,29 @@
  * THE ROUTES:
  *   GET  /  /app.css  /app.js                the page
  *   GET  /api/about                         the About page's facts (about.c: the build-time facts, the version, the system)
- *   GET  /api/version · /api/defaults        the program's version · a suggested backup folder (a new one under the user's
- *                                            home: peter-pon-backup-YYYYMMDD-HHMM) and the version
+ *   GET  /api/version · /api/defaults        the program's version · the user's home folder, the place where backups are kept
+ *                                            unless another is given (peter-pon-backups in it), whether this computer has a
+ *                                            dialog to choose one with, and the version
+ *   POST /api/dialog {"kind": "folder" | "save","start": PATH} opens the system's file dialog (dialog.h), 409 while one is open;
+ *   GET  /api/dialog                         how it stands: open, or the path chosen (null: cancelled)
  *   POST /api/detect {"address","login","password"} -> {"rc","error","detect"} (at once)
  *   POST /api/release   the archive as the body (application/octet-stream, at most RELEASE_MAX bytes; its file name in
  *                       X-Ponf-Filename, percent-encoded), kept in a private directory of the program's own (0700; removed
  *                       when another one replaces it and at the end) and opened and proven at once -> {"release_id","file",
- *                       "label","image","proven","too_old": null | {"first_release"}}; anything that is not a release: 422
- *   POST /api/backup {"address","login","password","folder"[, "release" | "release_id"]} and POST /api/setup {"address",
+ *                       "label","image","signature" (release.h release_signature_id: the page asks before it uses one that does
+ *                       not fit),"languages","proven","too_old": null | {"first_release"}}; anything that is not a release: 422
+ *   POST /api/backup {"address","login","password","place"[, "release" | "release_id"]} and POST /api/setup {"address",
  *        "login","password","show","values":{KEY: VALUE, …}} (the --from file's keys; without "values" only the state is read)
  *        -> {"job":ID}, then GET /api/job?id=ID -> the job's state, its live steps and wait, progress lines and result (jobs.c);
  *        409 while another job runs
- *   POST /api/install {"address","login","password","release" | "release_id","backup","dry_run","where","start","carry"}
- *        -> {"job"} (the plan; where / start / carry: install.h THE CHOICES) and
+ *   POST /api/install {"address","login","password","release" | "release_id","backup","dry_run","where","start","carry",
+ *        "language": [CODE, …] | "languages": [CODE, …]} -> {"job"} (the plan; where / start / carry: install.h THE CHOICES;
+ *        language: the pages' (or none) and those besides it; languages: without a change of the pages' own, those besides it;
+ *        neither: what the module has) and
  *   POST /api/start {"address","login","password","image"} -> {"job"} (the plan of the firmware's slot switch alone), then
  *   POST /api/install/confirm {"job": PLAN} -> {"job"} (the run of that plan, on its session)
+ *   POST /api/firmware {"release" | "release_id","languages":[CODE, …],"file"} -> {"job"}: the firmware file with these
+ *        languages built in (langfw.h), the first the pages' (or none), written to the new file "file"; no module
  *   POST /api/quit
  * The password and the values live in the request's buffer (and the job, until it ends) and are wiped after; they are never
  * logged.
@@ -38,7 +46,10 @@
 #include "jobs.h"
 #include "setup.h"
 #include "release.h"
-#include "lang.h"
+#include "langfw.h"
+#include "dialog.h"
+#include "i18n.h"
+#include "priv.h"
 #include "json/json.h"
 #include "omng_status.h"
 #include "page.h"
@@ -46,10 +57,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
-#include <time.h>
 
 #define REQ_MAX (128u << 10)
 #define RELEASE_MAX (64u << 20)
+/* The pages' port, unless --port says one: always the same, so that the browser knows the pages again and keeps what it remembers
+ * for them (the place of the backups, the language). Below the ports systems give out by themselves; when it is taken, any free one */
+#define USUAL_PORT 25671
+#define IDLE_MAX 32                         /* connections that have asked nothing yet */
 
 static const char CSP[] = "Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
 			  "img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'\r\n";
@@ -72,10 +86,8 @@ static int g_rel_id;
 
 static void release_drop(void)
 {
-	if (g_rel_file[0])
-		remove_path(g_rel_file);
 	if (g_rel_dir[0])
-		remove_path(g_rel_dir);
+		priv_drop(g_rel_dir);
 	g_rel_file[0] = g_rel_dir[0] = 0;
 }
 
@@ -148,8 +160,11 @@ static int read_head(sock_t s, struct req *r)
 	char b[8192];
 	uint64_t dl = now_ms() + 15000;
 	for (;;) {
-		if (now_ms() > dl || net_wait(s, true, false, 1000) < 0)
+		int w = net_wait(s, true, false, 1000);
+		if (now_ms() > dl || w < 0)
 			return -1;
+		if (!w)
+			continue;
 		long n = net_recv(s, b, sizeof b);
 		if (n <= 0)
 			return -1;
@@ -200,8 +215,11 @@ static int read_body(sock_t s, struct req *r)
 	char b[8192];
 	uint64_t dl = now_ms() + 15000;
 	while (r->raw.n < r->body_off + r->clen) {
-		if (now_ms() > dl || net_wait(s, true, false, 1000) < 0)
+		int w = net_wait(s, true, false, 1000);
+		if (now_ms() > dl || w < 0)
 			return -1;
+		if (!w)
+			continue;
 		long n = net_recv(s, b, sizeof b);
 		if (n <= 0)
 			return -1;
@@ -359,12 +377,12 @@ static void api_job(sock_t s, struct req *r, int kind)
 	memset(&sv, 0, sizeof sv);
 	bool named = false;
 	if (!doc.n || !jv_is(doc, '{') || !jv_get_str(doc, "address", address, sizeof address) || !address[0] ||
-	    (kind == JOB_BACKUP && (!jv_get_str(doc, "folder", folder, sizeof folder) || !folder[0]))) {
-		json_reply(s, 400, "{\"error\":%s}\n", kind == JOB_BACKUP ? "the request needs address and backup folder" : "the request needs address");
+	    (kind == JOB_BACKUP && (!jv_get_str(doc, "place", folder, sizeof folder) || !folder[0]))) {
+		json_reply(s, 400, "{\"error\":%s}\n", kind == JOB_BACKUP ? "the request needs address and place" : "the request needs address");
 		return;
 	}
 	if (kind == JOB_BACKUP && !release_of(doc, release, sizeof release, &named)) {
-		json_reply(s, 404, "{\"error\":%s}\n", "Choose the release again.");
+		json_reply(s, 404, "{\"error\":%s}\n", N_("Choose the release again."));
 		return;
 	}
 	jv_get_str(doc, "login", login, sizeof login);
@@ -401,7 +419,7 @@ static void api_job(sock_t s, struct req *r, int kind)
 		pw[i] = 0;
 	if (id < 0) {
 		su_values_free(&sv);
-		json_reply(s, 409, "{\"error\":%s}\n", "Another task is still running. Wait for it to finish.");
+		json_reply(s, 409, "{\"error\":%s}\n", N_("Another task is still running. Wait for it to finish."));
 		return;
 	}
 	memset(&sv, 0, sizeof sv);                  /* moved into the job */
@@ -410,8 +428,23 @@ static void api_job(sock_t s, struct req *r, int kind)
 	respond(s, 200, "application/json", out, (size_t)n, NULL);
 }
 
+/* a member that is an array of language codes, as a list (lang.h); false when it is not there */
+static bool langs_of(struct jv doc, const char *key, char *list, size_t cap)
+{
+	struct jv a, v;
+	struct jit it;
+	char code[16];
+	list[0] = 0;
+	if (!jv_get(doc, key, &a) || !jit_start(a, &it))
+		return false;
+	while (jit_next(&it, NULL, &v))
+		if (jv_str(v, code, sizeof code))
+			snprintf(list + strlen(list), cap - strlen(list), "%s%s", list[0] ? "," : "", code);
+	return true;
+}
+
 /* POST /api/install {address, login, password, release | release_id, backup, dry_run, where, start, carry,
- * language} -> {"job"};
+ * language | languages} -> {"job"};
  * POST /api/start {address, login, password, image} -> {"job"} (the switch alone: its plan); /api/install/confirm {"job"} */
 static void api_install(sock_t s, struct req *r, bool confirm, bool sw)
 {
@@ -426,13 +459,12 @@ static void api_install(sock_t s, struct req *r, bool confirm, bool sw)
 		}
 		id = jobs_install_confirm((int)plan);
 		if (id == -2) {
-			json_reply(s, 409, "{\"error\":%s}\n", "no plan of that job to confirm (refused, a dry run, or another job came in "
-				   "between): make the plan again");
+			json_reply(s, 409, "{\"error\":%s}\n", N_("This plan can no longer be confirmed: another task came in between. Make the plan again."));
 			return;
 		}
 	} else {
 		char address[256] = "", login[64] = "root", release[2048] = "", backup[2048] = "", where[16] = "", start[16] = "",
-		     image[16] = "", lang[16] = "";
+		     image[16] = "", lang[LANGS_LEN], langs[LANGS_LEN];
 		static char password[512];
 		bool dry = false, named = false, carry = true;
 		if (!doc.n || !jv_is(doc, '{') || !jv_get_str(doc, "address", address, sizeof address) || !address[0]) {
@@ -446,7 +478,7 @@ static void api_install(sock_t s, struct req *r, bool confirm, bool sw)
 		if (sw)
 			named = true;
 		else if (!release_of(doc, release, sizeof release, &named)) {
-			json_reply(s, 404, "{\"error\":%s}\n", "Choose the release again.");
+			json_reply(s, 404, "{\"error\":%s}\n", N_("Choose the release again."));
 			return;
 		}
 		if (!named) {
@@ -462,17 +494,73 @@ static void api_install(sock_t s, struct req *r, bool confirm, bool sw)
 			jv_bool(v, &dry);
 		jv_get_str(doc, "where", where, sizeof where);
 		jv_get_str(doc, "start", start, sizeof start);
-		jv_get_str(doc, "language", lang, sizeof lang);
+		langs_of(doc, "language", lang, sizeof lang);
+		bool with = langs_of(doc, "languages", langs, sizeof langs);
 		if (jv_get(doc, "carry", &v))
 			jv_bool(v, &carry);
 		id = jobs_install_plan(address, login[0] ? login : "root", password, sw ? NULL : release, backup, dry, where, start, !carry,
-				       lang, sw ? image : NULL);
+				       lang, with ? langs : NULL, sw ? image : NULL);
 		volatile char *pw = password;
 		for (size_t i = 0; i < sizeof password; i++)
 			pw[i] = 0;
 	}
 	if (id < 0) {
-		json_reply(s, 409, "{\"error\":%s}\n", "Another task is still running. Wait for it to finish.");
+		json_reply(s, 409, "{\"error\":%s}\n", N_("Another task is still running. Wait for it to finish."));
+		return;
+	}
+	char out[64];
+	int n = snprintf(out, sizeof out, "{\"job\":%d}\n", id);
+	respond(s, 200, "application/json", out, (size_t)n, NULL);
+}
+
+/* GET and POST /api/dialog */
+static void api_dialog(sock_t s, struct req *r)
+{
+	struct buf out = { 0 };
+	if (!strcmp(r->method, "POST")) {
+		const char *body = buf_str(&r->raw) + r->body_off;
+		struct jv doc = jv_at(body, body + r->clen);
+		char kind[16] = "", start[1200] = "";
+		if (strncmp(r->ctype, "application/json", 16)) {
+			respond_text(s, 415, "JSON only");
+			return;
+		}
+		jv_get_str(doc, "kind", kind, sizeof kind);
+		jv_get_str(doc, "start", start, sizeof start);
+		if (strcmp(kind, "folder") && strcmp(kind, "save")) {
+			json_reply(s, 400, "{\"error\":%s}\n", "the request needs kind: folder or save");
+			return;
+		}
+		if (!dialog_there() || !dialog_open(!strcmp(kind, "save") ? DIALOG_SAVE : DIALOG_FOLDER, start)) {
+			json_reply(s, 409, "{\"error\":%s}\n", dialog_there() ? N_("A dialog is open already. Look for it behind the browser's window.")
+				   : N_("This computer has no file dialog for this program. Type the path instead."));
+			return;
+		}
+	}
+	dialog_json(&out);
+	respond(s, 200, "application/json", out.p, out.n, NULL);
+	buf_free(&out);
+}
+
+/* POST /api/firmware {release | release_id, languages, file} -> {"job"} */
+static void api_firmware(sock_t s, struct req *r)
+{
+	const char *body = buf_str(&r->raw) + r->body_off;
+	struct jv doc = jv_at(body, body + r->clen);
+	char release[2048] = "", file[1200] = "", langs[LANGS_LEN];
+	bool named = false;
+	if (!doc.n || !jv_is(doc, '{') || !jv_get_str(doc, "file", file, sizeof file) || !file[0] ||
+	    !langs_of(doc, "languages", langs, sizeof langs)) {
+		json_reply(s, 400, "{\"error\":%s}\n", "the request needs a release, languages and a file");
+		return;
+	}
+	if (!release_of(doc, release, sizeof release, &named) || !named) {
+		json_reply(s, 404, "{\"error\":%s}\n", N_("Choose the release again."));
+		return;
+	}
+	int id = jobs_firmware(release, langs, file);
+	if (id < 0) {
+		json_reply(s, 409, "{\"error\":%s}\n", N_("Another task is still running. Wait for it to finish."));
 		return;
 	}
 	char out[64];
@@ -529,7 +617,7 @@ static void api_release(sock_t s, struct req *r)
 		return;
 	}
 	if (r->clen > RELEASE_MAX) {
-		json_reply(s, 413, "{\"error\":%s}\n", "this file is larger than a release can be (64 MiB): it is not one");
+		json_reply(s, 413, "{\"error\":%s}\n", N_("This file is larger than a release can be."));
 		return;
 	}
 	if (strncmp(r->ctype, "application/octet-stream", 24) || !r->filename[0]) {
@@ -541,14 +629,15 @@ static void api_release(sock_t s, struct req *r)
 	safe_name(r->filename, name, sizeof name);
 	release_drop();                             /* one release at a time: the one before is gone */
 	g_rel_id++;
-	if (private_dir(g_rel_dir, sizeof g_rel_dir)) {
+	if (priv_dir(g_rel_dir, sizeof g_rel_dir)) {
 		g_rel_dir[0] = 0;
-		json_reply(s, 500, "{\"error\":%s}\n", "no private folder could be made for the release in the system's temporary folder");
+		json_reply(s, 500, "{\"error\":%s}\n", N_("no private folder could be made in the system's temporary folder"));
 		return;
 	}
 	snprintf(g_rel_file, sizeof g_rel_file, "%s/%s", g_rel_dir, name);
+	priv_file(g_rel_dir, name);
 	FILE *f = fopen(g_rel_file, "wb");
-	bool ok = f != NULL;
+	bool ok = f != NULL, sent = true;           /* sent: the browser's side of it */
 	size_t have = r->raw.n - r->body_off;
 	if (have > r->clen)
 		have = r->clen;
@@ -557,13 +646,12 @@ static void api_release(sock_t s, struct req *r)
 	static char b[65536];
 	uint64_t dl = now_ms() + 30000;
 	while (ok && have < r->clen) {
-		if (now_ms() > dl || net_wait(s, true, false, 1000) < 0) {
-			ok = false;
-			break;
-		}
-		long n = net_recv(s, b, sizeof b);
+		int w = net_wait(s, true, false, 1000);
+		if (!w && now_ms() <= dl)
+			continue;
+		long n = w > 0 ? net_recv(s, b, sizeof b) : -1;
 		if (n <= 0) {
-			ok = false;
+			ok = sent = false;
 			break;
 		}
 		size_t k = (size_t)n > r->clen - have ? r->clen - have : (size_t)n;
@@ -575,8 +663,14 @@ static void api_release(sock_t s, struct req *r)
 		ok = false;
 	r->body_read = have == r->clen;
 	if (!ok) {
+		char why[300];
 		release_drop();
-		json_reply(s, 400, "{\"error\":%s}\n", "The release could not be read. Choose the release again.");
+		if (sent)
+			snprintf(why, sizeof why, N_("The release could not be kept in the system's temporary folder. Is there room on the disk?"));
+		else
+			snprintf(why, sizeof why, N_("The browser sent only %zu of the release's %zu bytes. Choose the release again."), have, r->clen);
+		say("%s", why);
+		json_reply(s, 400, "{\"error\":%s}\n", why);
 		return;
 	}
 	static struct release rel;
@@ -611,8 +705,8 @@ static void api_release(sock_t s, struct req *r)
 	put_json_str(&out, rel.label);
 	buf_adds(&out, ",\"image\":");
 	put_json_str(&out, rel.image);
-	buf_adds(&out, ",\"languages\":");
-	lang_list_json(&rel, &out);
+	buf_printf(&out, ",\"signature\":\"%s\",\"languages\":", release_signature_id(rel.signature));
+	langfw_list_json(&rel, &out);
 	buf_printf(&out, ",\"proven\":%u,\"too_old\":%s}\n", proven,
 		   k == REL_UNLISTED ? "{\"first_release\":\"" PONF_FIRST_RELEASE "\"}" : "null");
 	release_close(&rel);
@@ -621,42 +715,24 @@ static void api_release(sock_t s, struct req *r)
 	buf_free(&out);
 }
 
-/* GET /api/defaults: a backup folder that does not exist yet, under the user's home, and the program's version */
+/* GET /api/defaults: where backups are kept unless the user says otherwise, the home folder, and the program's version */
 static void api_defaults(sock_t s)
 {
-#ifdef _WIN32
-	const char sep = '\\';
-#else
-	const char sep = '/';
-#endif
-	char folder[1200] = "", stamp[32] = "";
-	time_t t = time(NULL);
-	struct tm *tm = localtime(&t);
-	if (tm)
-		strftime(stamp, sizeof stamp, "%Y%m%d-%H%M", tm);
 	const char *home = home_dir();
-	if (home && stamp[0])
-		for (int i = 1; i < 100; i++) {
-			if (i == 1)
-				snprintf(folder, sizeof folder, "%s%cpeter-pon-backup-%s", home, sep, stamp);
-			else
-				snprintf(folder, sizeof folder, "%s%cpeter-pon-backup-%s-%d", home, sep, stamp, i);
-			struct buf tmp = { 0 };
-			bool exists = path_is_dir(folder) || read_file(folder, &tmp, 1) != -1;
-			buf_free(&tmp);
-			if (!exists)
-				break;
-			folder[0] = 0;
-		}
-	struct buf out = { 0 };
-	buf_adds(&out, "{\"backup_folder\":");
-	if (folder[0])
-		put_json_str(&out, folder);
-	else
-		buf_adds(&out, "null");
+	struct buf out = { 0 }, h = { 0 };
+	if (home)
+		buf_printf(&h, "%s%c", home, PATH_SEP);
+	buf_adds(&out, "{\"home\":");
+	put_json_str(&out, buf_str(&h));
+	buf_adds(&h, home ? "peter-pon-backups" : "");
+	buf_adds(&out, ",\"backup_place\":");
+	put_json_str(&out, buf_str(&h));
+	buf_printf(&out, ",\"browse\":%s,\"languages\":", dialog_there() ? "true" : "false");
+	i18n_list_json(&out);
 	buf_adds(&out, ",\"program\":\"" PONF_NAME "\",\"version\":\"" PONF_VERSION "\"}\n");
 	respond(s, 200, "application/json", out.p, out.n, NULL);
 	buf_free(&out);
+	buf_free(&h);
 }
 
 int gui_serve(unsigned short port, bool open)
@@ -668,13 +744,16 @@ int gui_serve(unsigned short port, bool open)
 		return RC_FAIL;
 	}
 	hex_of(rb, sizeof rb, g_token);
-	g_port = port;
+	g_port = port ? port : USUAL_PORT;
 	sock_t ls = net_listen_local(&g_port, err, sizeof err);
+	if (ls == SOCK_BAD && !port) {
+		g_port = 0;
+		ls = net_listen_local(&g_port, err, sizeof err);
+	}
 	if (ls == SOCK_BAD) {
 		say("%s", err);
 		return RC_FAIL;
 	}
-	atexit(release_drop);
 	char url[128];
 	snprintf(url, sizeof url, "http://127.0.0.1:%u/?t=%s", g_port, g_token);
 	printf("The pages are at %s\n(only this computer can open them; close this window or press Ctrl-C to stop the program)\n",
@@ -683,10 +762,28 @@ int gui_serve(unsigned short port, bool open)
 	if (open && !open_browser(url))
 		say("the browser did not start by itself: open the address above");
 	bool stop = false;
+	/* the listener, then the connections that have asked nothing yet, the oldest first */
+	sock_t w[1 + IDLE_MAX] = { ls };
+	int nw = 1;
 	while (!stop) {
-		sock_t c = net_accept(ls);
-		if (c == SOCK_BAD)
+		int at = net_wait_any(w, nw);
+		if (at < 0)
 			continue;
+		if (at == 0) {
+			sock_t a = net_accept(ls);
+			if (a == SOCK_BAD)
+				continue;
+			if (nw == 1 + IDLE_MAX) {
+				net_close(w[1]);
+				memmove(&w[1], &w[2], (IDLE_MAX - 1) * sizeof w[0]);
+				nw--;
+			}
+			w[nw++] = a;
+			continue;
+		}
+		sock_t c = w[at];
+		memmove(&w[at], &w[at + 1], (size_t)(nw - at - 1) * sizeof w[0]);
+		nw--;
 		struct req r;
 		if (read_head(c, &r)) {
 			buf_wipe(&r.raw);
@@ -720,9 +817,18 @@ int gui_serve(unsigned short port, bool open)
 		} else if (!strcmp(p, "/api/version")) {
 			const char *v = "{\"program\":\"" PONF_NAME "\",\"version\":\"" PONF_VERSION "\",\"schema\":\"" PONF_SCHEMA "\"}\n";
 			respond(c, 200, "application/json", v, strlen(v), NULL);
-		} else if (!strcmp(p, "/api/defaults"))
+		} else if (!strcmp(p, "/api/dialog"))
+			api_dialog(c, &r);
+		else if (!strcmp(p, "/api/defaults"))
 			api_defaults(c);
-		else if (!strcmp(p, "/api/about")) {
+		else if (!strncmp(p, "/i18n/", 6)) {
+			size_t n = 0;
+			const void *z = i18n_get(p + 6, &n);
+			if (z)
+				respond(c, 200, "application/json", z, n, "Content-Encoding: gzip\r\n");
+			else
+				respond_text(c, 404, "no such page");
+		} else if (!strcmp(p, "/api/about")) {
 			struct buf out = { 0 };
 			about_json(&out);
 			respond(c, 200, "application/json", out.p, out.n, NULL);
@@ -739,7 +845,7 @@ int gui_serve(unsigned short port, bool open)
 			buf_free(&out);
 		} else if (!strcmp(p, "/api/detect") || !strcmp(p, "/api/quit") || !strcmp(p, "/api/backup") ||
 			   !strcmp(p, "/api/setup") || !strcmp(p, "/api/install") || !strcmp(p, "/api/install/confirm") ||
-			   !strcmp(p, "/api/start") || !strcmp(p, "/api/job/stop")) {
+			   !strcmp(p, "/api/start") || !strcmp(p, "/api/firmware") || !strcmp(p, "/api/job/stop")) {
 			if (strcmp(r.method, "POST"))
 				respond_text(c, 405, "POST only");
 			else if (strncmp(r.ctype, "application/json", 16))
@@ -755,6 +861,8 @@ int gui_serve(unsigned short port, bool open)
 				api_install(c, &r, false, false);
 			else if (!strcmp(p, "/api/start"))
 				api_install(c, &r, false, true);
+			else if (!strcmp(p, "/api/firmware"))
+				api_firmware(c, &r);
 			else if (!strcmp(p, "/api/install/confirm"))
 				api_install(c, &r, true, false);
 			else if (!strcmp(p, "/api/job/stop")) {
@@ -762,10 +870,10 @@ int gui_serve(unsigned short port, bool open)
 				if (jobs_stop((int)jv_get_s64(jv_at(body, body + r.clen), "job", 0)))
 					respond(c, 200, "application/json", "{\"stopping\":true}\n", 18, NULL);
 				else
-					json_reply(c, 409, "{\"error\":%s}\n", "This task cannot be stopped now.");
+					json_reply(c, 409, "{\"error\":%s}\n", N_("This task cannot be stopped now."));
 			}
 			else if (jobs_busy())
-				json_reply(c, 409, "{\"rc\":1,\"error\":%s,\"detect\":null}\n", "Another task is still running. Wait for it to finish.");
+				json_reply(c, 409, "{\"rc\":1,\"error\":%s,\"detect\":null}\n", N_("Another task is still running. Wait for it to finish."));
 			else
 				api_detect(c, &r);
 		} else
@@ -774,8 +882,10 @@ int gui_serve(unsigned short port, bool open)
 		buf_wipe(&r.raw);
 		net_close(c);
 	}
-	net_close(ls);
+	while (nw)
+		net_close(w[--nw]);
 	jobs_quit();
+	dialog_quit();
 	release_drop();
 	return RC_OK;
 }

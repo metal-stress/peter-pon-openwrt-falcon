@@ -26,7 +26,7 @@
 #include <syslog.h>
 #include <sys/stat.h>
 
-#define SFP_STATUS_VERSION "omci-utils-ng sfp_i2c 1.9"
+#define SFP_STATUS_VERSION "omci-utils-ng sfp_i2c 1.10"
 
 
 #define FIO_OPTIC_EVENT_SET 0x8004dc01u
@@ -116,6 +116,9 @@ static struct {
 	                                * it — the start, a reload, a published identity field that moved — so a run of them is one look */
 	struct sfp_chip_view chip;     /* the status `chip_write`: refreshed at start, on SIGHUP and after a write; its driver lines at every
 	                               * stats sample (vpe1_sample: the same read) */
+	int re_want, re_now;           /* the router's access to the EEPROM (sfp_i2c.h SFP_RE_*): the setting, read at start and on SIGHUP,
+	                                * and what the module started with */
+	u64 re_at;                     /* when the environment is asked again to hold re_want (0 = nothing waits: it does, or its write failed) */
 	u64 now;                       /* monotonic ms, read ONCE per loop iteration */
 	u64 t0;
 } D;
@@ -598,6 +601,7 @@ static void json_str(strbuf *sb, const u8 *p, u32 n)
 	json_esc(sb, p, end);
 }
 /* what a bank answers the router (sfp_i2c_tc.h: 0xFF off, 0x80 | address listening, else the address served) */
+#define RE_OFF_WORDS "off by the owner's setting"
 static const char *bank_word(u8 a)
 {
 	return a == 0xFF ? "off" : (a & 0x80) ? "not decided yet (the router has not read)" : "served";
@@ -691,6 +695,21 @@ static void chip_put(strbuf *sb)
 	sb_puts(sb, ",\n");
 }
 
+/* `"router_eeprom": { … },` (tail): setting = the owner's, now = what the module started with, stored = what it finds at its next
+ * start; setting and now differ until then */
+static const char *re_word(int m) { return m == SFP_RE_OFF ? "\"off\"" : m == SFP_RE_FULL ? "\"full\"" : "null"; }
+static void re_put(strbuf *sb)
+{
+	sb_printf(sb, "  \"router_eeprom\": { \"setting\": %s, \"now\": %s, \"stored\": %s },\n", re_word(D.re_want), re_word(D.re_now),
+		  re_word(sfp_re_stored()));
+}
+/* the environment made to hold the setting; not readable now = asked again after a wait */
+static void re_sync(void)
+{
+	D.re_at = sfp_re_sync(D.re_want) < 0 ? mono_ms() + SFP_SNAP_SETTLE_MS : 0;
+	D.tail_dirty = true;
+}
+
 static void status_publish(bool force)
 {
 	#define HEAD_MAX 1792u
@@ -759,6 +778,7 @@ static void status_publish(bool force)
 			     es.last_at, (D.dirty[0] || D.dirty[1] || D.dirty[2]) ? "true" : "false");
 		sb_printf(&sb, "  \"policy\": { \"allow_host_boot_env\": %s, \"save_min_gap_s\": %u },\n",
 			     D.allow_boot_env ? "true" : "false", SAVE_MIN_GAP_MS / 1000);
+		re_put(&sb);
 		wp_put(&sb);
 		chip_put(&sb);
 		if (!sb_ok(&sb)) return;
@@ -767,11 +787,13 @@ static void status_publish(bool force)
 	}
 	/* the head: a plain appender (strbuf's per-call bookkeeping was the largest idle item after the printf rebuild) */
 	char *head = doc + tail_len, *w = head;
+	bool re_off = D.re_now == SFP_RE_OFF;     /* nothing answers the router, by the user's own setting, so not "another device does" */
 	#define PS(str) do { for (const char *q_ = (str); *q_; ) *w++ = *q_++; } while (0)
 	#define PU(v) do { char t_[11]; int n_ = 0; u32 v_ = (v); do t_[n_++] = (char)('0' + v_ % 10); while ((v_ /= 10)); \
 			   while (n_) *w++ = t_[--n_]; } while (0)
-	PS("  \"status_period_s\": 5,\n  \"eeprom_addr\": ["); PU(D.addr[0]); PS(", "); PU(D.addr[1]);
-	PS("], \"eeprom_state\": [\""); PS(bank_word(D.addr[0])); PS("\", \""); PS(bank_word(D.addr[1]));
+	PS("  \"status_period_s\": 5,\n  \"eeprom_addr\": ["); PU(re_off ? 0xFFu : D.addr[0]); PS(", "); PU(re_off ? 0xFFu : D.addr[1]);
+	PS("], \"eeprom_state\": [\""); PS(re_off ? RE_OFF_WORDS : bank_word(D.addr[0])); PS("\", \"");
+	PS(re_off ? RE_OFF_WORDS : bank_word(D.addr[1]));
 	PS("\"], \"processing\": "); PS(D.processing_ok ? "true" : "false");
 	PS(", \"ploam_state\": "); PU(D.ploam);
 	/* A2[110] from the shadow the daemon keeps on every write it makes there (start, DDM, optic events) and
@@ -890,6 +912,7 @@ static void status_tick(void)
 		D.snap_at = r < 0 ? D.now + SFP_SNAP_SETTLE_MS : 0;   /* the env or the EEPROM not readable now: again after the same
 								       * wait. A write that failed is not (sfp_snapshot_sync) */
 	}
+	if (D.re_at && D.now >= D.re_at) re_sync();
 	bool force = D.tail_dirty;
 	D.tail_dirty = false;
 	status_publish(force);
@@ -1108,6 +1131,8 @@ static void on_signal(int sig)
 		D.tail_dirty = true;                                      /* the status "policy" follows at the next pass */
 		slog(LOG_INFO, "SIGHUP: host boot-env writes %s%s (sfp_eeprom.default.allow_host_boot_env re-read)",
 			  D.allow_boot_env ? "ALLOWED" : "refused", was == D.allow_boot_env ? ", unchanged" : "");
+		D.re_want = sfp_re_want();                                /* the router's access: stored now, applies at the next start */
+		re_sync();
 		int a0 = sfp_a0_source_live();                            /* the A0h source switch, at once */
 		if (a0 >= 0) D.addr[0] = (u8)a0;
 		a0v_live();                                               /* the A0h vendor fields, at once */
@@ -1194,6 +1219,7 @@ int sfp_daemon(int ctl)
 	}
 	{
 		char s[ENV_V], o[ENV_V];                   /* the snapshot env_dg just took (one env load at start) */
+		sfp_re_note_stored();                     /* env sfp_i2c_mode, from the same read */
 		sfp_snapshot_note_stored();               /* the stored sfp_snapshot, from the same read */
 		if (env_get("temp_slope", s, sizeof s) == 0 && env_get("temp_offset", o, sizeof o) == 0) {
 			D.slope = (float)sfp_strtod(s, 0);                /* SFP-MUSL-FLOAT: musl strtod (correctly rounded) */
@@ -1212,8 +1238,12 @@ int sfp_daemon(int ctl)
 	env_invalidate();
 	int sfp[2] = { dev_sfp_fd(0), dev_sfp_fd(1) };
 	sfp_read_thresholds(D.thr);
-	D.processing_ok = load_ok && dev_processing(1) == 0;
+	D.re_now = sfp_re_now();
+	/* off: nothing serves, so nothing is switched on, and the stored snapshot stays as it is for the start after `full` */
+	D.processing_ok = load_ok && D.re_now != SFP_RE_OFF && dev_processing(1) == 0;
 	D.snap_at = D.processing_ok ? mono_ms() + SFP_SNAP_SETTLE_MS : 0;
+	D.re_want = sfp_re_want();
+	re_sync();
 	identity_refresh();
 	D.a0orig_valid = sfp_a0v_original(D.a0orig);                     /* the record of the original A0 fields */
 	D.thr_rest = sfp_thr_restored(&D.thr_rest_at, &D.thr_rest_stored);    /* this boot's -d yes left a marker */

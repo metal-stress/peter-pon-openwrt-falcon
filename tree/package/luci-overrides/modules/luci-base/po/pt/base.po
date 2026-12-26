@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Peterpon-Template: cef293ecdcefd355\n"
+"X-Peterpon-Template: 456003a2a836c948\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:219
 msgid "!known (not known)"
@@ -15680,6 +15680,11 @@ msgstr "Usar servidores DNS personalizados"
 #: protocols/luci-proto-qmi/htdocs/luci-static/resources/protocol/qmi.js:128
 msgid "Use default gateway"
 msgstr "Usar o gateway predefinido"
+
+#: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1496
+msgid "Use digits only. With a leading zero, use octal digits (0-7)."
+msgstr ""
+"Use apenas algarismos. Com um zero à esquerda, use algarismos octais (0-7)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1323
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/ipip6.js:73

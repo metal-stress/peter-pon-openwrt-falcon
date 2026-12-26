@@ -23,12 +23,18 @@ They are built from:
   Mbed TLS 3.6.8 (Apache-2.0 OR GPL-2.0-or-later; used here under GPL-2.0-or-later: libssh2's cryptography, MD5)
     https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.8/mbedtls-3.6.8.tar.bz2
     sha256 bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
-  zlib 1.3.2 (Zlib; libssh2's compression)
+  zlib 1.3.2 (Zlib; libssh2's compression, the firmware's package records)
     https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.xz
     sha256 d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
-  xz 5.8.4 (0BSD; its liblzma: the release .7z's LZMA / LZMA2 decoding)
+  xz 5.8.4 (0BSD; its liblzma: the release .7z's decoding, the compression of the firmware's file system)
     https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.bz2
     sha256 3340ae48f88665abc78d71dc43446fb3f7e70b48fd59844ac0e14958cef6e00b
+  erofs-utils 1.9.4 (GPL-2.0-or-later OR MIT; the firmware's file system, read and built: the firmware build's own mkfs.erofs)
+    https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git (git f36cadb5c563995ab3aa8572a60ed6b721b9557d)
+    erofs-utils-1.9.4.tar.zst, as OpenWrt's build makes and keeps it (tools/erofs-utils):
+    sha256 322cc1862aed67a511519c5c82140b44b2f67de74e5e0ff5204312ec54e858b4
+    with the firmware build's own patches to it (the order the firmware's files are packed in: tree/tools/erofs-utils/patches/)
+    and patches/erofs-utils-1.9.4-llp64.patch
   dropbear 2026.95 (MIT; its curve25519.c only, TweetNaCl as dropbear keeps it: Ed25519 and X25519 for libssh2)
     https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.95.tar.bz2
     sha256 931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36
@@ -41,6 +47,11 @@ No vendor file, vendor program or firmware image is inside the programs or this 
 without the vendor's default EEPROM images (SFP_IMG_NO_DEFAULTS), and the release the program installs is a file the user
 supplies.
 
-To build: put the archives of libssh2, Mbed TLS, zlib, xz and dropbear (their addresses and sha256 above) in one directory
-and unpack Zig 0.17.1, then
+To build: put the archives of libssh2, Mbed TLS, zlib, xz, erofs-utils and dropbear (their addresses and sha256 above) in one
+directory and unpack Zig 0.17.1 (tools/fetch_toolchain.py fetches and checks it), then
   make -C ponfigurator ZIG=<Zig's zig> DL=<that directory> all
+
+The languages come from the release archive (images/lang/languages.tar), never from the program. To make that file for a
+firmware you built (openwrt/ is the folder setup.sh made):
+  OPENWRT_DIR=openwrt python3 ponfigurator/tools/mkpayload.py --image <its ...-erofs-sysupgrade.bin> \
+      --lang-dir <a folder with its luci-i18n-peterpon-*.apk> --out languages.tar

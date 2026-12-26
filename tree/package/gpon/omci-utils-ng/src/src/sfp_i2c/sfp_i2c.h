@@ -58,6 +58,23 @@ bool sfp_a0_unapply(u8 *img);
 /* SFP-WP: sfp_eeprom.default.write_protect -> 1 / 0 (an invalid value logged, read as 0); the SDK set into one
  * minor's wp[] (0 or the failing ioctl's rc) */
 int sfp_wp_config(bool to_stderr);
+/* THE ROUTER'S ACCESS TO THE EEPROM, sfp_eeprom.default.router_eeprom: full (the default) or off = the module never touches the two
+ * lines of the router's I2C bus. mod_sfp_i2c must know it before it asks that bus, long before /etc/config can be read: it takes it
+ * at its start from the U-Boot environment, variable sfp_i2c_mode (`off`; absent = full), which only the EEPROM monitor writes, and
+ * only when it differs. A change therefore applies at the module's next start.
+ * sfp_re_want: the setting (SFP_RE_FULL / SFP_RE_OFF; a value that is neither is logged and read as full).
+ * sfp_re_note_stored: what the environment holds, from the env snapshot the caller's process has (no env access of its own).
+ * sfp_re_stored: that, or SFP_RE_UNKNOWN while the environment could not be read.
+ * sfp_re_sync(want): the environment made to say `want`. 0 = it does; -1 = not readable now, to be tried again; 1 = the write was
+ *   refused or failed (logged): tried again at the next reload or start only.
+ * sfp_re_now: what the module started with (its stats view). */
+#define SFP_RE_VAR "sfp_i2c_mode"
+enum { SFP_RE_UNKNOWN = -1, SFP_RE_FULL = 0, SFP_RE_OFF = 1 };
+int sfp_re_want(void);
+void sfp_re_note_stored(void);
+int sfp_re_stored(void);
+int sfp_re_sync(int want);
+int sfp_re_now(void);
 /* sfp_eeprom.default.a0_source applied at once on the monitor's reload (SIGHUP); the A0h address left, -1 unread */
 int sfp_a0_source_live(void);
 bool sfp_load_needed(void);

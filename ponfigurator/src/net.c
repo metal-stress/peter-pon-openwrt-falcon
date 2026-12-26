@@ -69,6 +69,22 @@ int net_wait(sock_t s, bool want_read, bool want_write, unsigned timeout_ms)
 	return n < 0 ? (sock_err() == EINTR ? 0 : -1) : n > 0;
 }
 
+int net_wait_any(const sock_t *s, int n)
+{
+	fd_set r;
+	int top = 0;
+	FD_ZERO(&r);
+	for (int i = 0; i < n; i++) {
+		FD_SET(s[i], &r);
+		top = (int)s[i] > top ? (int)s[i] : top;
+	}
+	if (select(top + 1, &r, NULL, NULL, NULL) > 0)
+		for (int i = 0; i < n; i++)
+			if (FD_ISSET(s[i], &r))
+				return i;
+	return -1;
+}
+
 /* a non-blocking connect's end: 1 it ended (connected or failed: SO_ERROR says which), 0 the time ran out, -1 select failed.
  * Linux and macOS report a failed connect as WRITABLE; Windows reports it in the EXCEPT set only (a refused port would
  * otherwise wait the whole timeout), so both sets are watched */
@@ -173,6 +189,10 @@ sock_t net_listen_local(unsigned short *port, char *err, size_t errlen)
 	a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);        /* 127.0.0.1 only: nothing on the network can reach the pages */
 	a.sin_port = htons(*port);
 	socklen_t al = sizeof a;
+#ifndef _WIN32
+	int one = 1;                                       /* (the port of a program that has just ended is free again) */
+	setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
+#endif
 	if (bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 8) || getsockname(s, (struct sockaddr *)&a, &al)) {
 		snprintf(err, errlen, "cannot listen on 127.0.0.1 port %u", *port);
 		net_close(s);

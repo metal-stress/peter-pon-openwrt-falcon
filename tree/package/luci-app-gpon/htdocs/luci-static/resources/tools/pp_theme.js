@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 'use strict';
 'require baseclass';
+'require dom';
 
 
 const SERIES_LIGHT = [ '#2563eb', '#db2777', '#0d9488', '#b45309', '#7c3aed', '#16a34a', '#0e7490', '#dc2626' ];
@@ -889,7 +890,7 @@ function content(node, children) {
 			keep.at = reference(view, sc) || false;
 	}
 	const had = !!(node && node.firstChild);
-	const r = L.dom.content(node, children);
+	const r = dom.content(node, children);
 	if (fresh && !had && !(node && node.firstChild))
 		settle();                                   /* nothing changed in the document: no observer call will come */
 	return r;

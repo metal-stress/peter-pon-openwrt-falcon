@@ -36,7 +36,7 @@ const callApply = rpc.declare({ object: 'luci.gpon', method: 'assist_apply', par
 const callUndo = rpc.declare({ object: 'luci.gpon', method: 'assist_undo', params: [ 'id', 'force' ], nobatch: true });
 const callGuard = rpc.declare({ object: 'luci.gpon', method: 'guard_set', params: [ 'enabled' ], nobatch: true });
 const callRescue = rpc.declare({ object: 'luci.gpon', method: 'rescue_get', params: [ 'refresh' ] });
-const callAssistRescue = rpc.declare({ object: 'luci.gpon', method: 'assist_rescue_get', params: [ 'refresh' ] });
+const callAssistRescue = rpc.declare({ object: 'luci.gpon', method: 'assist_rescue_get', params: [ 'refresh', 'known_key' ] });
 const callRescueTry = rpc.declare({ object: 'luci.gpon', method: 'rescue_try', params: [ 'key', 'value', 'confirm' ], nobatch: true });
 const callRescueUndo = rpc.declare({ object: 'luci.gpon', method: 'rescue_undo', params: [ 'key', 'force' ], nobatch: true });
 const callOltReq = rpc.declare({ object: 'luci.gpon', method: 'olt_requests' });
@@ -1399,12 +1399,16 @@ function deliveryWords(c, v) {
 		: (c.choice === 'wrapped') ? qinqWords('wrapped', c.vid, v, 'got') : _('VLAN %d').format(c.vid);
 }
 
-/* the diagnosis and the last-resort list over THAT diagnosis -> Promise([assist answer, rescue answer]): one call that evaluates the
- * diagnosis once; a module without it answers through the two calls (a failed diagnosis stays { error }, an unavailable list null) */
-function diagnosis(force) {
-	return L.resolveDefault(callAssistRescue(!!force), null).then(function(r) {
+/* the diagnosis and the last-resort list over THAT diagnosis -> Promise([assist answer, rescue answer, key]): one call that evaluates
+ * the diagnosis once; held = the last answer: while the module says it is unchanged it is the answer again, not sent; a module without
+ * it answers through the two calls (a failed diagnosis stays { error }, an unavailable list null) */
+function diagnosis(force, held) {
+	const k = (held && typeof held[2] === 'string') ? held[2] : undefined;
+	return L.resolveDefault(callAssistRescue(!!force, k), null).then(function(r) {
+		if (r && r.unchanged === true && k != null && r.key === k)
+			return held;
 		if (r && typeof r === 'object' && r.assist && typeof r.assist === 'object' && r.rescue && typeof r.rescue === 'object')
-			return [ r.assist, r.rescue ];
+			return [ r.assist, r.rescue, r.key ];
 		return Promise.all([ L.resolveDefault(callAssist(!!force), { error: 'failed' }), L.resolveDefault(callRescue(false), null) ]);
 	});
 }
@@ -1416,8 +1420,8 @@ return view.extend({
 		return Promise.all([ diag.then(function(d) { return d[0]; }), L.resolveDefault(gpon.callServices(), { error: 'failed' }),
 			mode, L.resolveDefault(callOltReq(), null), gpon.loadKeyForms(), gpon.profileGet(null),
 			L.resolveDefault(uci.load('gpon').then(function() { return true; }), false), L.resolveDefault(callTv(), null),
-			mode.then(function(expert) { return (expert === true) ? L.resolveDefault(gpon.callOltAsked(), null) : null; }),
-			diag.then(function(d) { return d[1]; }) ]);
+			mode.then(function(expert) { return (expert === true) ? gpon.oltAsked(null) : null; }),
+			diag.then(function(d) { return d[1]; }), diag ]);
 	},
 
 	/* ---------------------------------------------------------------- state */
@@ -1880,7 +1884,7 @@ return view.extend({
 	uploadLimit: function(m, svcs) {
 		const td = (m && m.td_unit && typeof m.td_unit === 'object') ? m.td_unit : null;
 		const mbit = function(k) { const v = Math.round(k / 100) / 10; return (v >= 100) ? String(Math.round(v)) : String(v); };
-		const lims = [], sent = [];
+		const lims = [], sent = [], per = [];
 		svcs.forEach(function(sv) {
 			if (!sv || sv.mc || sv.role === 'multicast' || sv.role === 'broadcast' || sv.delivered !== 'yes')
 				return;
@@ -1888,6 +1892,9 @@ return view.extend({
 				const r = g && g.rate_up;
 				if (!r || !(num(r.pir) > 0) || num(r.pir_kbps) == null)
 					return;
+				const vids = (sv.plan && Array.isArray(sv.plan.vids)) ? sv.plan.vids.join(', ') : '';
+				if (!per.some(function(p) { return p.vids === vids && p.kbps === num(r.pir_kbps); }))
+					per.push({ vids: vids, kbps: num(r.pir_kbps) });
 				if (lims.indexOf(num(r.pir_kbps)) < 0)
 					lims.push(num(r.pir_kbps));
 				if (sent.indexOf(num(r.pir)) < 0)
@@ -1898,7 +1905,11 @@ return view.extend({
 			return null;
 		lims.sort(function(a, b) { return a - b; });
 		sent.sort(function(a, b) { return a - b; });
-		const head = _('Upload limit from the OLT: %s').format(lims.map(function(k) { return _('%s Mbit/s').format(mbit(k)); }).join(', '));
+		per.sort(function(a, b) { return b.kbps - a.kbps; });
+		const head = (lims.length > 1)
+			? _('Upload limits from the OLT: %s').format(per.map(function(p) {
+				return p.vids ? _('VLAN %s: %s Mbit/s').format(p.vids, mbit(p.kbps)) : _('%s Mbit/s').format(mbit(p.kbps)); }).join(' · '))
+			: _('Upload limit from the OLT: %s').format(_('%s Mbit/s').format(mbit(lims[0])));
 		const unit = (td && td.unit === 'kbit') ? _('The OLT\'s speed limits are read in kbit/s') : _('The OLT\'s speed limits are read in bytes per second');
 		const pa = this.persona || {};
 		const who = !td ? _('chosen by the module: the OLT has not named itself yet')
@@ -1915,7 +1926,7 @@ return view.extend({
 			E('div', { 'class': 'gpa-muted gpa-small' }, [ _('As sent by the OLT: %s (%s Mbit/s if the unit is bytes per second, %s Mbit/s if kbit/s).').format(
 				sent.join(', '), sent.map(function(v) { return mbit(gpon.tdKbit(v, false)); }).join(', '), sent.map(function(v) { return mbit(gpon.tdKbit(v, true)); }).join(', ')) ])
 		];
-		if (lims[0] < 20000)
+		if (lims[lims.length - 1] < 20000)
 			return gpon.notice('warn', kids, { title: head, icon: 'alert', code: 'upload_limit' });
 		return E('div', { 'class': 'gpc-note', 'data-code': 'upload_limit' }, [ E('strong', {}, [ head ]) ].concat(kids));
 	},
@@ -3207,10 +3218,11 @@ return view.extend({
 
 	refresh: function(force) {
 		const self = this;
-		const diag = diagnosis(force);
+		const diag = diagnosis(force, this.diag);
 		return Promise.all([ diag.then(function(d) { return d[0]; }), L.resolveDefault(gpon.callServices(), { error: 'failed' }),
 			L.resolveDefault(callOltReq(), null), gpon.profileGet(self.pg), L.resolveDefault(callTv(), null),
-			self.expert ? L.resolveDefault(gpon.callOltAsked(), null) : null, diag.then(function(d) { return d[1]; }) ]).then(function(r) {
+			self.expert ? gpon.oltAsked(self.asked) : null, diag.then(function(d) { return d[1]; }), diag ]).then(function(r) {
+			self.diag = r[7];
 			/* profile_get: the persona omcid answers the OLT as — what this page draws of it; the page's held answer goes with
 			 * the ask, and an unchanged document comes back as that same answer, unread (gpon.profileGet) */
 			self.pg = r[3];
@@ -3240,6 +3252,7 @@ return view.extend({
 		this.tv = data[7];
 		this.asked = data[8];
 		this.rescue = data[9];
+		this.diag = data[10];
 		this.uciOk = data[6] === true;   /* the delivery choices read and stage gpon.onu uvlan / tvlan */
 		this.key = JSON.stringify([ assistKey(data[0]), data[1], data[3], this.persona, tvKey(data[7]), askKey(data[8]), rescueKey(data[9]) ]);
 		this.open = {};

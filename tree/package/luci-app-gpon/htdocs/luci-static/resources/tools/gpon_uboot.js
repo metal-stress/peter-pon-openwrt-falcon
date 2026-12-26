@@ -556,6 +556,7 @@ const CATALOGUE = {
 	sfp_a0_low_128: C('elsewhere', 'secret', 'sfp_i2c (the emulated EEPROM)'),
 	sfp_a2_info: C('elsewhere', 'secret', 'sfp_i2c (the emulated EEPROM)'),
 	sfp_snapshot: C('elsewhere', 'secret', 'the EEPROM monitor; read by mod_sfp_i2c before the boot\'s load'),
+	sfp_i2c_mode: C('elsewhere', 'managed', 'the EEPROM monitor (sfp_eeprom.default.router_eeprom); read by mod_sfp_i2c at its start'),
 	omci_loid: C('elsewhere', 'secret', 'config_onu / sfp_i2c (ONU Configuration)'),
 	omci_lpwd: C('elsewhere', 'secret', 'config_onu / sfp_i2c (ONU Configuration)'),
 	'serial#': C('elsewhere', 'secret', 'U-Boot'),

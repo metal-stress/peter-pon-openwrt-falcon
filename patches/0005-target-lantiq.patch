@@ -1536,10 +1536,10 @@ index 4051b5ada47667bd2a24b59303ba6a278651d97b..bb2ae7d307501ff076321991ca059bb7
  DEFAULT_PACKAGES+= kmod-leds-gpio \
  	kmod-gpio-button-hotplug
 diff --git a/target/linux/lantiq/image/falcon.mk b/target/linux/lantiq/image/falcon.mk
-index 6269cf6858563555e1413d954d4e74f822827e81..e253c4e8d69bfbefe02392047799b358c4c185a5 100644
+index 6269cf6858563555e1413d954d4e74f822827e81..649881ff9d0b410b67f38abd86cfaf4be3ea525a 100644
 --- a/target/linux/lantiq/image/falcon.mk
 +++ b/target/linux/lantiq/image/falcon.mk
-@@ -1,3 +1,36 @@
+@@ -1,3 +1,39 @@
 +# Peter-Pon: the release label of the uImage name (Device/huawei_ma5671a), from its one home; a tree without it says "dev"
 +-include $(TOPDIR)/package/gpon/omci-utils-ng/peterpon_release.mk
 +
@@ -1560,12 +1560,15 @@ index 6269cf6858563555e1413d954d4e74f822827e81..e253c4e8d69bfbefe02392047799b358
 +# writes the read-ahead list /usr/share/boot_readahead.list into it (the list's @readahead..@lan part, read on CPU 1 by
 +# lib/preinit/01_boot_readahead); mkfs.erofs then takes the resolved list (--order-hints, from our erofs-utils patch; without
 +# that option mkfs.erofs writes the same image as upstream's).
++# --max-extent-bytes: no cluster unpacks to more than 4 MiB. That is what the slot check keeps unpacked at a time (omci-utils-ng
++# slot_verify, SV_CACHE_CAP), this release's and the one that writes this image into its other slot: a larger cluster is unpacked
++# again for every file in it, and the check runs out of time.
 +define Image/mkfs/erofs
 +	$(STAGING_DIR_HOST)/bin/python3 -I $(CURDIR)/erofs_order_resolve.py \
 +		--readahead /usr/share/boot_readahead.list \
 +		$(CURDIR)/erofs-boot-order.txt $(call mkfs_target_dir,$(1)) $@.order
 +	env -u SOURCE_DATE_EPOCH $(STAGING_DIR_HOST)/bin/mkfs.erofs -z$(EROFSCOMP) \
-+		-C$(EROFS_PCLUSTERSIZE) $(EROFSOPT) --order-hints=$@.order \
++		-C$(EROFS_PCLUSTERSIZE) --max-extent-bytes=4194304 $(EROFSOPT) --order-hints=$@.order \
 +		$@ $(call mkfs_target_dir,$(1))
 +endef
 +else
@@ -1576,7 +1579,7 @@ index 6269cf6858563555e1413d954d4e74f822827e81..e253c4e8d69bfbefe02392047799b358
  define Device/lantiq_easy88388
    DEVICE_VENDOR := Lantiq
    DEVICE_MODEL := EASY88388 Falcon FTTDP8 Reference Board
-@@ -93,3 +126,64 @@ define Device/lantiq_falcon-sfp
+@@ -93,3 +129,64 @@ define Device/lantiq_falcon-sfp
    IMAGE_SIZE := 7424k
  endef
  TARGET_DEVICES += lantiq_falcon-sfp

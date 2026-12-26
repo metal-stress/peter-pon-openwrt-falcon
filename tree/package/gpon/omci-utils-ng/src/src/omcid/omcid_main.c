@@ -32,6 +32,7 @@
 #include "omcid_svc.h"               /* the Service Map, the local intent */
 #include "omcid_tv.h"                /* the TV / multicast overview (tv.json, ubus `tv`) */
 #include "omcid_asked.h"             /* what the OLT asked and how it was answered (olt_asked.json, ubus `olt_asked`) */
+#include "omcid_restart.h"           /* what follows the OLT's Reboot */
 #include "omcid_onu3g.h"             /* ME 441's restart reason reads the last reset (omcid_sys_boot.c) */
 #include "omcid_untag.h"             /* the router-frame observer's exception bits, cleared at the exit */
 #include "omcid_persona.h"           /* the persona the configured identity names */
@@ -59,6 +60,7 @@
 #include <poll.h>
 #include <signal.h>
 #include <syslog.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <sys/ioctl.h>
 #include <dirent.h>
@@ -244,17 +246,9 @@ static int tmpl_load(struct omci_ctx *ctx, struct mib *mib)
 	struct omcid_mibfile_res res;
 	struct omcid_mib_xform *xf = g_cfg.from_uci ? &g_cfg.xf : NULL;
 	bool first = g_doc.loaded < 0;
-	const char *ptext;
-	u32 plen;
 	long n;
 	int rc;
 	say("[omcid] Reading MIB configuration from '%s'...", path);
-	/* "persona:<name>" = the running persona's own template, embedded (omcid_persona.h) — no file */
-	if ((ptext = omcid_persona_template(path, &plen)) != NULL && plen < sizeof g_tmpl) {
-		n = (long)plen;
-		memcpy(g_tmpl, ptext, (size_t)n);
-		g_tmpl[n] = 0;
-	} else
 	n = io_read_file(path, g_tmpl, sizeof g_tmpl);
 	if (n == -EFBIG) {
 		/* (3.4x the largest shipped template, 18.6 KB) */
@@ -612,14 +606,27 @@ static void tests_run(u64 now)
 	}
 }
 
+/* the OLT's Reboot: the module signs in again, or restarts (omcid_restart.h) */
+static int hook_reboot(void *user, u32 delay_ms)
+{
+	struct omcid_rst_counts n;
+	int rc = omcid_rst_command(mono_ms(), delay_ms);
+	(void)user;
+	omcid_rst_counts(&n);
+	g_doc.or_n = n.n;
+	g_doc.or_first_s = n.first_s;
+	g_doc.or_last_s = n.last_s;
+	doc_write();
+	return rc;
+}
+
 /* reboot mechanism of omci-utils-ng
  * (src/common/omng_reboot.h: clean reboot, watchdog stop, sysrq-b) through its applet, which detaches and returns */
-static int hook_reboot(void *user, u32 delay_ms)
+static int rst_restart(void *user, u32 delay_ms, const char *why)
 {
 	char d[12];
 	/* --why: the reason in syslog and in the kernel-log line that survives the reboot */
-	const char *argv[] = { "omng", "reboot_unit", "--who", "omcid", "--why", "the OLT sent an OMCI reboot command", "--delay", d,
-			       NULL };
+	const char *argv[] = { "omng", "reboot_unit", "--who", "omcid", "--why", why, "--delay", d, NULL };
 	struct proc_io io = { PROC_NULL, PROC_NULL, PROC_NULL };
 	int pid, st;
 	(void)user;
@@ -630,6 +637,36 @@ static int hook_reboot(void *user, u32 delay_ms)
 	st = proc_wait(pid, 10000);
 	return st == 0 ? 0 : -1;
 }
+
+static bool rst_line_up(void *user)
+{
+	u32 st[3] = { 0, 0, 0 };
+	(void)user;
+	return omci_api_issue_fd(&g_ctx, OMCID_FD_ONU, OMCID_IOC_PLOAM_STATE_GET, st, sizeof st) == 0 && st[0] == 5;
+}
+
+/* the previous start of the module ended in a restart of omcid's own (its line in the kernel log that outlives a restart) */
+static bool rst_by_olt(void *user)
+{
+	struct omcid_onu3g_boot b;
+	(void)user;
+	return omcid_sys_boot_facts(&g_ctx, &b) && str_eq(b.who, "omcid");
+}
+
+/* every flash job holds this lock while it runs, the flash test too */
+static bool rst_flash_busy(void *user)
+{
+	int fd = open(OMNG_FLASH_LOCK, O_RDONLY | O_CLOEXEC);
+	bool held;
+	(void)user;
+	if (fd < 0)
+		return false;
+	held = flock(fd, LOCK_SH | LOCK_NB) < 0 && errno == EWOULDBLOCK;
+	close(fd);
+	return held;
+}
+
+static const struct omcid_rst_ops g_rst_ops = { NULL, rst_restart, rst_line_up, rst_by_olt, rst_flash_busy };
 
 static const struct omcid_equip_hooks g_equip_hooks = {
 	.user = NULL,
@@ -1053,8 +1090,15 @@ static int start_fallback(int rc)
 /* step 2 (the line still on): the old MIB's destroys, and the deferred Test results of the MEs they drop */
 static void rr_teardown(void *user)
 {
+	bool activated = g_rereg_due != 0, command = omcid_rst_begin(&g_mib, mono_ms());
 	(void)user;
 	tests_drop();
+	if (activated || command) {        /* it stands for a restart the OLT asked for: the OLT reads what follows one */
+		omcid_equip_restarted();
+		omcid_onu3g_restarted();
+		if (!activated)
+			omcid_swimage_restarted();
+	}
 	g_rereg_due = 0;   /* a pending ME 7 re-registration (the Activate's "reboot") is this one: not a second */
 	g_olt_rereg = false;   /* and so is a pending change of mode's (its build takes the kept OLT) */
 	omcid_rereg_teardown(&g_ctx, &g_mib);
@@ -1569,6 +1613,7 @@ static void lib_keep(void)
 }
 
 #define LIB_UNREAD "[omcid] The device profiles cannot be read (%s): every OLT request is answered by the default rules."
+#define LIB_PART   "[omcid] A part of the device profiles cannot be read (%s): the others are used."
 #define LIB_LOCAL  "[omcid] The local profile %s%s is not used (%s): the other device profiles are."
 /* THE START READS THE DEVICE IN FORCE, THE LOOP THE OTHERS. Reading every device of the library and writing the picker's list cost
  * most of a start, before the PON line could be enabled, and nothing the OLT sees needs them. So a start whose library is the
@@ -1582,8 +1627,16 @@ static u64 g_lib_rest_ms;        /* ... and the loop reads them from this time o
 static const struct omcid_library *lib_open(void)
 {
 	return access(OMCID_LIB_REPLACED, F_OK) == 0 ?
-	       omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_TEMPLATES, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL) :
-	       omcid_library_start(OMCID_LIB_SHIPPED, OMCID_LIB_TEMPLATES, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
+	       omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL) :
+	       omcid_library_start(OMCID_LIB_SHIPPED, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
+}
+
+static void lib_say(const struct omcid_library *lib)
+{
+	if (!lib->loaded)
+		say(LIB_UNREAD, lib->error[0] ? lib->error : "no library");
+	else if (lib->error[0])
+		say(LIB_PART, lib->error);
 }
 
 /* one step of the rest; returns when the next is due (0 = nothing is left) */
@@ -1596,31 +1649,31 @@ static u64 lib_rest_tick(u64 now)
 		return g_lib_rest_ms;
 	g_lib_rest = false;
 	lib = omcid_library_current();
-	if (!lib->loaded)
-		say(LIB_UNREAD, lib->error[0] ? lib->error : "no library");
+	lib_say(lib);
 	lib_doc_write(lib);
 	return 0;
 }
 
 static void lib_refresh(bool start)
 {
-	const struct omcid_library *lib = start ? lib_open() : omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_TEMPLATES,
-							       OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
+	const struct omcid_library *lib = start ? lib_open() : omcid_library_reload(OMCID_LIB_SHIPPED,
+							      OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
 	static const struct omcid_library *said;
+	static char said_error[OMCID_LIB_WHY_MAX];   /* (the same library may be current with another file error: a reload that took nothing) */
 	bool rest = g_lib_rest;
 	lib_keep();
 	g_lib_rest = start && omcid_library_unread();
-	if (lib == said && !rest)
+	if (lib == said && str_eq(lib->error, said_error) && !rest)
 		return;
 	if (!g_lib_rest)
 		lib_doc_write(lib);   /* the picker's list, at each library load */
-	if (lib == said)
+	if (lib == said && str_eq(lib->error, said_error))
 		return;
 	said = lib;
-	_Static_assert(sizeof LIB_UNREAD + sizeof lib->error <= SAY_MAX && sizeof LIB_LOCAL + sizeof OMCID_LIB_LOCAL_DIR +
+	strlcpy(said_error, lib->error, sizeof said_error);
+	_Static_assert(sizeof LIB_UNREAD + sizeof lib->error <= SAY_MAX && sizeof LIB_PART + sizeof lib->error <= SAY_MAX && sizeof LIB_LOCAL + sizeof OMCID_LIB_LOCAL_DIR +
 		       sizeof lib->local[0].file + sizeof lib->local[0].error <= SAY_MAX, "the library's lines, whole");
-	if (!lib->loaded)
-		say(LIB_UNREAD, lib->error[0] ? lib->error : "no library");
+	lib_say(lib);
 	for (u32 i = 0; i < lib->nlocal; i++)
 		if (!lib->local[i].loaded)
 			say(LIB_LOCAL, OMCID_LIB_LOCAL_DIR, lib->local[i].file, lib->local[i].error);
@@ -1778,10 +1831,10 @@ static int check_profile(int argc, char **argv)
 		dprintf(2, "omcid: no memory for the answer\n");
 		return 2;
 	}
-	lib = omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_TEMPLATES, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
+	lib = omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
 	memset(&res, 0, sizeof res);
-	ok = lib->loaded;
-	err = lib->error[0] ? lib->error : NULL;
+	ok = lib->loaded && (argc >= 3 || !lib->error[0]);   /* (a device that cannot be read is no fault of the file checked) */
+	err = !ok && lib->error[0] ? lib->error : NULL;
 	if (argc >= 3) {
 		long n = io_read_file(argv[2], buf, buf_cap);
 		if (n <= 0) {
@@ -1822,7 +1875,7 @@ static int check_profile(int argc, char **argv)
 		}
 	}
 	if (resolve && ok && rc < 0) {
-		const struct omcid_library *view = omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_TEMPLATES, OMCID_LIB_LOCAL_DIR,
+		const struct omcid_library *view = omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_LOCAL_DIR,
 									 cand_read, cand_list, &cd);
 		for (u32 i = 0; i < view->nlocal; i++)
 			if (!strcmp(view->local[i].file, cd.file) && !view->local[i].loaded) {
@@ -1885,7 +1938,7 @@ static int profile_export(int argc, char **argv)
 		dprintf(2, "usage: omcid --profile-export [--persona NAME]\n");
 		return 2;
 	}
-	(void)omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_TEMPLATES, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
+	(void)omcid_library_refresh(OMCID_LIB_SHIPPED, OMCID_LIB_LOCAL_DIR, lib_read, lib_list, NULL);
 	if (argc == 4) {
 		/* (a name of the persona grammar alone: the draft's own reader judges the rest — omng_draft_parse) */
 		for (const char *q = argv[3]; *q; q++)
@@ -1935,6 +1988,8 @@ static int library_names(int argc)
 		io_write_str(1, "d ");
 		io_write_str(1, lib->p[i].name);
 		io_write_str(1, "\n");
+		for (u32 k = 0; k < lib->p[i].nwas; k++)
+			dprintf(1, "w %s %s\n", lib->p[i].was[k], lib->p[i].name);
 	}
 	return 0;
 }
@@ -2028,8 +2083,17 @@ int main(int argc, char **argv)
 		rc = opts_from(&g_cfg, &g_opts, &sb);
 	else
 		rc = omcid_opts_parse(&g_opts, argc, argv, &sb);
-	if (sb.len)
-		io_write_str(1, msg);
+	if (rc && sb.len)
+		io_write_str(1, msg);   /* help, version, a value that ends the start: whoever typed the command reads it */
+	/* a start says them in the log, not on standard output: omcid starts before the log service, which never sees that */
+	for (char *l = msg, *nl; !rc && sb.len && *l; l = nl + 1) {
+		if ((nl = strchr(l, '\n')))
+			*nl = 0;
+		if (*l)
+			say("%s", l);
+		if (!nl)
+			break;
+	}
 	if (rc)
 		return 0;
 	{
@@ -2071,6 +2135,7 @@ int main(int argc, char **argv)
 	g_ctx.run.hook = hook;
 	g_ctx.run.now_ms = now_ms;
 	g_ctx.run.before_line = laser_first;
+	omcid_rst_ops_set(&g_rst_ops);
 	omcid_equip_hooks_set(&g_equip_hooks);   /* before the MIB: the ONU-G / ONU2-G inits read the EEPROM / env */
 	omcid_olt_hooks_set(&g_olt_hooks);       /* the kept OLT (read at the first build of a persona stating modes) */
 	omcid_soe_hooks_set(&g_soe_hooks);       /* the upstream timing record and the driver's view */
@@ -2214,8 +2279,8 @@ int main(int argc, char **argv)
 				deadline = d;
 			if (g_rereg_due && g_rereg_due < deadline)
 				deadline = g_rereg_due;
-			if (g_nrq)
-				deadline = now;                             /* a queued reload / re-registration: at once */
+			if (g_nrq || g_olt_rereg)
+				deadline = now;                             /* a queued reload / re-registration, the OLT's change: at once */
 			if (omcid_core_queued() && omcid_notify_enabled())
 				deadline = now;                             /* `pe 1`: drain at once */
 			if (api_more)
@@ -2268,10 +2333,10 @@ int main(int argc, char **argv)
 				while (omcid_glue_ubus_take(&gr) == 1)
 					rq_push(gr.kind == OMCID_GLUE_REQ_RELOAD ? RQ_RELOAD : RQ_REREG, gr.by, gr.reason, gr.dry_run != 0,
 						gr.credentials != 0, true, gr.slot);
-				if (g_rereg_due && mono_ms() >= g_rereg_due) {
-					g_rereg_due = 0;
+				if (g_rereg_due && mono_ms() >= g_rereg_due)   /* (its teardown clears it) */
 					rq_push(RQ_REREG, "olt-fw-activate", g_rereg_why, false, false, false, 0);
-				}
+				else if (omcid_rst_tick(&g_mib, mono_ms()))
+					rq_push(RQ_REREG, "olt-reboot", NULL, false, false, false, 0);
 				if (g_olt_rereg) {   /* the base's mode changed with the OLT (omcid_olt.h) */
 					g_olt_rereg = false;
 					rq_push(RQ_REREG, "olt-change", NULL, false, false, false, 0);

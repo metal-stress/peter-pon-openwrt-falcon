@@ -195,7 +195,7 @@ const struct ngd_live_row ngd_live_rows[] = {
 	R("lane.rx_err_ps",     RT, NGD_LS_HOST_LANE, W32, F, NGD_OP_HL_RX_ERR, 0, 1000, 1, NULL, NULL),
 	R("lane.loss_absorbed", ST, NGD_LS_HOST_LANE, 0, F, NGD_OP_HL_ABSORBED, 0, 1, 1, NULL, NULL),
 	R("lane.loss_down",     ST, NGD_LS_HOST_LANE, 0, F, NGD_OP_HL_DOWN, 0, 1, 1, NULL, NULL),
-	/* the upstream pause (/proc/driver/onu/us_pause): off, accepted, sent unasked, declined, not at this speed, waiting, refused
+	/* the upstream pause (/proc/driver/onu/us_pause): off, accepted, sent unasked, declined, waiting, refused
 	 * marks — ngd_up_state */
 	R("lane.pause",         ST, NGD_LS_US_PAUSE, 0, F, NGD_OP_UP_STATE, 0, 1, 1, NULL, NULL),
 	/* the egress queues' own discards per direction (milli-frames per second, as every _ps): what tmu.drop_ps does not see — that
@@ -1935,7 +1935,7 @@ int ngd_up_state(const char *s, u32 n)
 	}
 	if (ver != 1 || !mode[0] || in_force < 0) return -1;
 	if (!strcmp(mode, "off")) return 0;
-	if (in_force == 0) return !strcmp(why, "1g") ? 4 : !strcmp(why, "marks") ? 6 : -1;
+	if (in_force == 0) return !strcmp(why, "marks") ? 6 : -1;
 	if (!strcmp(link, "negotiated")) return !strcmp(flow, "tx") ? 1 : -1;
 	if (!strcmp(link, "not_negotiated")) return !strcmp(flow, "tx") ? 2 : -1;
 	if (!strcmp(link, "router_declined")) return 3;

@@ -30,9 +30,9 @@ void progress_event(const struct progress *p, const char *kind, const char *json
 void stopped_words(const char *folder, bool complete, char *err, size_t errlen)
 {
 	bool made = folder && path_is_dir(folder) && !dir_empty(folder);
-	snprintf(err, errlen, "Stopped. Nothing was written to the module's flash.%s%s%s", made ? complete ? " The backup in " :
-		 " The backup folder " : "", made ? folder : "", !made ? "" : complete ? " is complete." : " is not a complete backup: give a "
-		 "new folder next time.");
+	snprintf(err, errlen, !made ? N_("Stopped. Nothing was written to the module's flash.")
+		 : complete ? N_("Stopped. Nothing was written to the module's flash. The backup in %s is complete.")
+		 : N_("Stopped. Nothing was written to the module's flash. The backup folder %s is not a complete backup."), folder);
 }
 
 static void view_of(const struct buf *json, struct probe_view *v)
@@ -52,7 +52,8 @@ int engine_open(struct transport *t, struct facts *f, const char *address, const
 		struct buf *json, struct buf *text, struct probe_view *v, char *err, size_t errlen)
 {
 	if (tr_open(t, address, login, password, ENGINE_TIMEOUT_MS)) {
-		snprintf(err, errlen, "could not reach the module: %s (nothing was written)", t->err);
+		snprintf(err, errlen, "could not reach the module: %s", t->err);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		tr_close(t);
 		return RC_FAIL;
 	}
@@ -63,8 +64,8 @@ int engine_open(struct transport *t, struct facts *f, const char *address, const
 	f->host_key_type = t->host_key_type;
 	f->host_key_sha256 = t->host_key_sha256;
 	if (probe_gather(t, f)) {
-		snprintf(err, errlen, "the connection to the module was lost while it was being read: %s (nothing was written: the "
-			 "probe only reads)", t->err);
+		snprintf(err, errlen, "the connection to the module was lost while it was being read: %s", t->err);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		if (bar_stopping())
 			stopped_words(NULL, false, err, errlen);
 		tr_close(t);

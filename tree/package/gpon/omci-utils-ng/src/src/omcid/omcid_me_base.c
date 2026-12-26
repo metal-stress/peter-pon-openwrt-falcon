@@ -98,6 +98,10 @@ u8 omcid_get_result(u16 mask, u16 undef, u16 failed, u16 *amask, u16 *opt, u16 *
 	if (!undef && !failed)
 		return (u8)OMCI_MR_OK;
 	u8 gu = omcid_persona_slot(OMCID_POL_GET_UNDEFINED);   /* ONE slot, one word */
+	if (gu == OMCID_GU_0) {
+		*exec = 0;
+		return (u8)OMCI_MR_OK;
+	}
 	if (undef && gu == OMCID_GU_9_MASKS) {
 		*amask = (u16)(*amask & ~failed);
 		*opt = undef;
@@ -138,7 +142,8 @@ enum omci_result omci_generic_get_failed(struct omci_ctx *ctx, struct mib *mib, 
 	u32 nv = 0, max = req->extended ? 1959u : OMCI_BASELINE_GET_VALUES_MAX;
 	u8 result;
 	u16 valid = mib ? omcid_me_valid_mask(mib, me->cls) : 0xFFFFu;
-	bool masked = omcid_persona_slot(OMCID_POL_GET_UNDEFINED) == OMCID_GU_9_MASKS;   /* the answer names what it returns */
+	const u8 gu = omcid_persona_slot(OMCID_POL_GET_UNDEFINED);
+	bool masked = gu == OMCID_GU_9_MASKS || gu == OMCID_GU_0;   /* the answer holds what the class has alone */
 	(void)ctx;
 	if (req->content_len < 2) {
 		omci_rsp_put_u8(rsp, (u8)OMCI_MR_PROC_ERR);
@@ -303,7 +308,7 @@ static enum omci_result onu_data_get(struct omci_ctx *ctx, struct mib *mib, stru
 				     const struct omci_msg *req, struct omci_rsp *rsp)
 {
 	struct me tmp = *me;
-	tmp.data[0] = mib_data_sync_get(mib);
+	tmp.data[0] = mib_data_sync_shown(ctx, mib);
 	return omci_generic_get(ctx, mib, &tmp, req, rsp);
 }
 

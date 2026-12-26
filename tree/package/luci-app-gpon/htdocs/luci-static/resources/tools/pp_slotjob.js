@@ -168,10 +168,8 @@ function startNow(how, name) {
 
 /* the label of a model of this firmware's library, for a name the other firmware does not know */
 function modelLabel(name) {
-	return L.resolveDefault(gpon.callProfileLibrary(), null).then(function(a) {
-		let d = null;
-		try { d = JSON.parse((a || {}).doc); } catch (e) { }
-		const x = (((d || {}).devices) || []).filter(function(m) { return m && m.name === name; })[0];
+	return gpon.profileLibrary().then(function(d) {
+		const x = (d.devices || []).filter(function(m) { return m && m.name === name; })[0];
 		return (x && x.label) || name;
 	});
 }
@@ -242,6 +240,41 @@ function writing(name, keep, left) {
 	});
 }
 
+/* whose file it is, as the module's own upgrade check says (fwtool.sh). It informs: any file that can be started can be installed */
+function signatureOf(plan) {
+	const job = jobOf(plan);
+	return (job && job.image && job.image.signature && job.image.signature.state) || null;
+}
+
+function signatureNode(plan) {
+	switch (signatureOf(plan)) {
+	case 'signed': return P(_('Signed by the Peter-Pon project.'));
+	case 'unsigned': return P(_('Not signed: a private build, or a file with a language built in.'));
+	case 'changed': return P(_('This file was changed or damaged after it was signed. Download it again if you did not change it.'), 'alert-message warning');
+	case 'unknown_key': return P(_('This file is signed with a key this module does not know.'), 'alert-message warning');
+	}
+	return '';
+}
+
+/* an image the module refuses anyway is not asked about here: LuCI's dialog shows why, and has its own box to force it */
+function asks(plan) {
+	return [ 'changed', 'unknown_key' ].indexOf(signatureOf(plan)) >= 0 && !jobOf(plan).image.code;
+}
+
+function signatureLine(plan) {
+	return asks(plan) ? '' : signatureNode(plan);
+}
+
+function signatureAsk(plan) {
+	if (!asks(plan))
+		return Promise.resolve(true);
+	return new Promise(function(resolve) {
+		let yes = false;
+		gpon.dialog({ title: _('Install this file?'), body: signatureNode(plan), onClose: function() { if (!yes) resolve(false); },
+			actions: [ { label: _('Cancel'), cancel: true }, { label: _('Install it anyway'), cls: 'cbi-button-negative important', fn: function() { yes = true; resolve(true); } } ] });
+	});
+}
+
 /* false: this module has nothing to choose (one slot, a RAM boot, an image LuCI's own dialog has to judge) */
 const NO_CHOICE = [ 'one_slot', 'single_slot', 'ram_boot', 'no_mtd', 'no_uboot_mtdparts', 'running_unknown', 'layout_unsupported', 'image' ];
 
@@ -289,6 +322,7 @@ function upgradeDialog(o) {
 		};
 		dlg = gpon.dialog({ title: _('Install the firmware %s').format(name), onClose: function() { if (!gone) { o.cancel(); resolve(true); } },
 			body: [
+				signatureLine(plan),
 				chooser('gsj-way', [
 					{ id: 'other', title: _('Into the other slot'), off: hard ? refusalText(hard) : null, more: more,
 						text: [ secs, ' ', _('The running firmware stays as the one to go back to.') ].concat(
@@ -345,5 +379,7 @@ return baseclass.extend({
 	restarting: restarting,
 	startDialog: startDialog,
 	upgradeDialog: upgradeDialog,
+	signatureAsk: signatureAsk,
+	signatureLine: signatureLine,
 	jobNotice: jobNotice
 });

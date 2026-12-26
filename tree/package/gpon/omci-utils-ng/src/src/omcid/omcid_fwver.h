@@ -27,6 +27,7 @@
 #define OMCID_FWVER_FMT_MSTC      10u  /* "mitrastar_header": MitraStar's "6\0\0\0MSTC" header */
 #define OMCID_FWVER_FMT_SERCOMM   11u  /* "sercomm_tail": Sercomm's 2100ff03 image, its version the image's last bytes */
 #define OMCID_FWVER_FMT_DLINK     12u  /* "dlink_tar": D-Link's tar package (first member fwu.sh), its version in the last member */
+#define OMCID_FWVER_FMT_TW        13u  /* "tw_slot": a T&W slot image (Zyxel PMG3000-D20B .img), its 512-byte header first */
 /* where the version came from (sw_download.version_source) */
 #define OMCID_FWVER_SRC_NONE           0u
 #define OMCID_FWVER_SRC_UIMAGE_TRAILER 1u
@@ -65,8 +66,8 @@ struct omcid_fwver {
 	u32  fs_size;                 /* its size field (the filesystem's length: > the image's = a truncated push) */
 	u32  files;                   /* its fsid.files */
 	u8   version[OMCID_FWVER_LEN];   /* NUL-padded */
-	bool derived;                 /* the version was DERIVED from a longer release string (HWNP), not read as such */
-	char release[24];             /* HWNP: the item table's release string as found (information; "" none) */
+	bool derived;                 /* the version was DERIVED from a longer release string (HWNP, T&W), not read as such */
+	char release[24];             /* HWNP: the item table's release string, T&W: the header's version, as found (information; "" none) */
 };
 
 /* the bytes of the image: up to n at offset off into buf; returns the count (short only at the image's end), < 0 an error */

@@ -2238,7 +2238,37 @@ function instancesOf(schema, doc, cls) {
 	return out.sort(function(a, b) { return a - b; });
 }
 
+/* the class layouts the editor names attributes by: every class of the model's OEM table (its document's `classes`: class, name,
+ * attrs [{n, size, access}]; the module's table gives the names and types, which the OEM's lacks), then every class of the
+ * module's own table (me751.json: attrs [name, size, access, type]) the OEM table does not state. tab, me: the documents, null =
+ * none -> { CLASS: { name, from: 'table' | 'module', attrs: [{ n, name, size, type, access }] } } */
+function layoutsOf(tab, me) {
+	const out = {}, mec = (me && me.classes) || {};
+	const own = function(c) {
+		const k = mec[c] || {};
+		return { name: k.name || null, attrs: (k.attrs || []).filter(Array.isArray).map(function(a, i) {
+			return { n: i + 1, name: a[0], size: a[1], type: a[3], access: a[2] };
+		}) };
+	};
+	((tab && tab.classes) || []).forEach(function(t) {
+		if (!t || typeof t.class !== 'number' || out[t.class])
+			return;
+		const m = own(t.class), by = {};
+		m.attrs.forEach(function(a) { by[a.n] = a; });
+		out[t.class] = { name: m.name || t.name || null, from: 'table', attrs: (t.attrs || []).filter(Boolean).map(function(a) {
+			const x = by[a.n] || {};
+			return { n: a.n, name: x.name || null, size: a.size, type: x.type || null, access: a.access };
+		}) };
+	});
+	Object.keys(mec).forEach(function(c) {
+		if (!out[c])
+			out[c] = Object.assign({ from: 'module' }, own(c));
+	});
+	return out;
+}
+
 return baseclass.extend({
+	layoutsOf: layoutsOf,
 	instancesOf: instancesOf,
 	studio: studio,
 	changes: changes,

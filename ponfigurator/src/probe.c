@@ -129,7 +129,8 @@ int probe_gather(struct transport *t, struct facts *f)
 		if (ask(t, f, PF_SFP_STATS, "cat /proc/driver/sfp_i2c/stats") ||
 		    ask(t, f, PF_CHIP_A0, "cat /proc/driver/sfp_i2c/chip_a0") ||
 		    ask(t, f, PF_IDENT_CONFIG, "for k in " IDENT_OPTIONS "; do if [ -n \"$(uci -q get \"$k\")\" ]; then echo \"$k set\"; "
-						 "else echo \"$k unset\"; fi; done; echo \"luci.main.lang $(uci -q get luci.main.lang)\""))
+						 "else echo \"$k unset\"; fi; done; echo \"luci.main.lang $(uci -q get luci.main.lang)\"; "
+						 "for f in /usr/lib/lua/luci/i18n/*.lmo; do echo \"lmo ${f##*/}\"; done"))
 			return -1;
 	}
 

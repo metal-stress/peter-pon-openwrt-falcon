@@ -120,7 +120,7 @@ PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/libexec/omci-ng:/opt/lantiq/bin:/usr/loc
 export PATH
 
 ME=pmg3000
-VERSION=5
+VERSION=6
 # what the machine records say of this tool's state (the guide's own words)
 EXPERIMENTAL_TEXT="EXPERIMENTAL. Peter-Pon runs on real modules in this single-image layout; the conversion steps are tested on a simulated module only. Before you start, connect a serial adapter (3.3 V TTL, 115200 8N1) to the module's UART pins and have a terminal program that can send a file with YMODEM: it is the only way back from a power cut at the wrong moment."
 DIR=/tmp/pmg3000
@@ -150,6 +150,19 @@ err()  { echo "[$ME] $*" >&2; }
 # die RC SENTENCE [COMMAND]: COMMAND = the one command the sentence names (the machine record's; the sentence is unchanged)
 die()  { echo "[$ME] ERROR: $2" >&2; pp_refused "$1" "$2" "${3:-}"; exit "$1"; }
 md5of() { md5sum | cut -d' ' -f1; }
+# whose file the image is, as our own firmware's upgrade check says it (Peter-Pon r709 and later); no other firmware can tell. It is
+# told, and nothing is refused for it
+sig_say() {
+	_sg=""
+	if grep -qs '^fwtool_signature()' /lib/upgrade/fwtool.sh; then _sg=$(. /lib/upgrade/fwtool.sh && fwtool_signature "$IMAGE" 2>/dev/null) || _sg=""; fi
+	case "$_sg" in
+		signed*) say "signature: signed by the Peter-Pon project" ;;
+		unsigned) say "signature: none (a private build, or a file with a language built in)" ;;
+		changed) say "WARNING: this file was changed or damaged after it was signed" ;;
+		unknown_key*) say "WARNING: this file is signed with a key this module does not know" ;;
+		*) say "signature: not checked here (Peter-Pon r709 or later can)" ;;
+	esac
+}
 
 # ---------------------------------------------------------------- --machine: the records (the table in the header)
 # One line each on stdout, "@pp " and a JSON object, printed beside the human lines from the same variables. They go to fd 3, a
@@ -1257,6 +1270,7 @@ if [ "$CMD" = convert ]; then
 	pp_facts linux
 	say "v$VERSION · Zyxel PMG3000-D20B · the vendor firmware runs from Image$RUN · its backup: verified ($([ -n "$MARK" ] && echo "recorded in the boot loader settings" || echo "this start"))"
 	say "our firmware: $IMAGE ($IMG_SIZE B, $IMG_BLOCKS blocks, md5 $IMG_MD5)"
+	sig_say
 	say "the plan:"
 	say "  M  one write of the boot loader settings block: the md5 of the six verified copies (pmg3000_backup); nothing else changes"
 	say "  W1 our firmware's part in Image$OTHER, the slot the vendor firmware is not running from — a power cut here starts the vendor firmware again"

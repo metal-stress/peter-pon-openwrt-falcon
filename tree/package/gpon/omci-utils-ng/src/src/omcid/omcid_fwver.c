@@ -608,7 +608,7 @@ const char *omcid_fwver_format_name(u8 f)
 {
 	static const char *const n[] = { NULL, "uimage", "cramfs", "unknown", "hwnp", "zte_header", "copyright_header",
 					 "skyworth_hdr2", "skyworth_g7220", "vsol_header", "mitrastar_header", "sercomm_tail",
-					 "dlink_tar" };
+					 "dlink_tar", "tw_slot" };
 	return f < ARRAY_LEN(n) ? n[f] : NULL;
 }
 

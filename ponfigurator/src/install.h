@@ -6,7 +6,7 @@
  * THE FOUR SITUATIONS (the probe decides which; the script decides everything else):
  *   upgrade     Peter-Pon runs: `install.sh IMAGE` (the in-place upgrade, settings kept). A backup is offered, not required.
  *   free_slot   the MA5671A's board family on another firmware: `install.sh IMAGE --free-slot`. A backup is REQUIRED first (the
- *               folder is the only copy of the unit's calibration and identity): made when --backup FOLDER is given, else
+ *               folder is the only copy of the unit's calibration and identity): made when --backup PLACE is given, else
  *               refused.
  *   g010sa      a Nokia G-010S-A on Nokia's layout: `g010sa.sh convert IMAGE`. Its backup IS the helper's protocol (the script's
  *               read + verify-backup), which is also the proof convert asks for; not needed when the script's facts say the
@@ -20,7 +20,10 @@
  * program then runs plan.restart_command, the command the script's lines name) or "none" — and after a restart the module is
  * waited for at plan.address (bounded), probed again, and the closing says what runs now, the script's way back and the next
  * step (set-up). A connection lost before the end record: the last step seen, the plan's undo, how to look; exit 1; nothing is
- * ever written again by this program to recover.
+ * ever written again by this program to recover. THE HAND-OVER is no such loss: in the last step of an upgrade in place
+ * (sysupgrade) and of the Zyxel's conversion (the part that runs from memory) the module ends every session itself, and whether
+ * the script's last records still arrive is chance. From that step on the program waits for the restart either way, and what the
+ * module runs then says how it went.
  * WHAT IS READ: the records only (the scripts' human lines are for a person at the module). A script whose records lack a
  * field this program reads is older than PONF_FIRST_RELEASE, and refused as too old, naming it.
  * THE REVISIONS: on Peter-Pon (facts.ours), the plan document carries the revision running (facts.release) and the one offered
@@ -38,9 +41,11 @@
  * --no-carry and --start keep are the script's --no-settings and --no-start, so nothing is left to do after it. When the module
  * or the release is older (in the sources: OLDER THAN R708), this program carries the settings: OpenWrt's settings archive taken
  * into the backup folder before, restored after the new image's first start, then a restart that applies them.
- * THE PAGES' LANGUAGE (lang.h): an upgrade drops the language package, so the plan ends with the one the module's settings name
- * (or the one chosen), added once the new release runs. Only a language chosen here changes that setting. Its failure is said and
- * never makes the installation a failed one.
+ * THE PAGES' LANGUAGES (langfw.h): those chosen, or those the module's pages have now and the one its settings name, are built
+ * into the firmware before anything is sent to the module; the file built is the firmware of this installation, for every script
+ * and check, and the plan begins with it and its checksum. The plan names each language the module has and the new firmware will
+ * not. A module whose settings go along and name another language than the one chosen for its pages gets that setting once the new
+ * firmware runs (lang.h lang_use); its failure is said and never makes the installation a failed one.
  * THE SWITCH alone (start): on Peter-Pon with two slots, the firmware's slot switch (luci.gpon slot_switch), its plan from the
  * firmware's own slot state (luci.gpon slot), one confirmation.
  * RESUMING: nothing is kept between runs; started again on a module half-way, the probe and the script's own dry run say where
@@ -52,18 +57,20 @@
 #include "engine.h"
 #include "release.h"
 #include "lang.h"
+#include "langfw.h"
 #include "tr.h"
 
 #define INSTALL_WAIT_S 600u         /* the wait for the module after a restart */
 
 struct install_opts {
 	const char *release;
-	const char *backup;         /* a new or empty folder, or NULL */
+	const char *backup;         /* the place where backups are kept (engine.h), or NULL */
 	bool dry_run;
 	const char *where;          /* other | inplace | both, NULL: the first this module allows */
 	const char *start;          /* new | keep, NULL: new */
 	bool no_carry;              /* the other image of a Peter-Pon module: do not carry this image's settings */
-	const char *lang;           /* the pages' language: a code or none, NULL: the one the module's settings name */
+	const char *lang;           /* the languages (lang.h: a list, the first the pages' or none), NULL: the module's setting stays */
+	const char *langs;          /* lang NULL: the languages the firmware gets besides that one, NULL: those the module has */
 	const char *switch_to;      /* the switch alone (start ADDRESS IMAGE): the image to start; release unused */
 };
 
@@ -97,7 +104,8 @@ struct inst {
 	bool stays;                                 /* ... and the image that runs still starts: no restart */
 	char run_slot[16], other_slot[16];          /* image0 / image1 ("" unknown) */
 	char run_holds[96], other_holds[96];        /* what each holds, in words */
-	char folder[1100];                          /* the backup folder (the settings archive goes there) */
+	bool place;                                 /* a place for backups was given */
+	char folder[1100];                          /* this run's own folder in it, once made (the settings archive goes there too) */
 	char archive[1200];                         /* the settings archive's file, "" none */
 	struct buf members;                         /* its member names, one per line */
 	struct buf switch_slot;                     /* the switch alone: the firmware's slot state (luci.gpon slot) */
@@ -110,9 +118,13 @@ struct inst {
 	char back_switch[16];                       /* the way back is the switch again, to this image ("" not that) */
 	char back_none[16];                         /* no way back is needed: this image (the one that runs) still starts next
 						     * once every step ran — the copy kept, or the switch back after --start keep */
-	char lang[12];                              /* the pages' language added last (lang.h: a code, PAGES_ENGLISH), "" nothing to do */
-	bool lang_later;                            /* the new release does not start in this run: nothing to add it to yet */
-	bool lang_set;                              /* the user chose it: it becomes the pages' language too */
+	struct langfw fw;                           /* the firmware with languages built in; its name "": the release's own file */
+	char lang_use[12];                          /* the language the settings are set to at the end (lang.h), "" nothing to do */
+	bool lang_refused;                          /* the languages are what was refused: the console says how to name others */
+	bool lang_later;                            /* the new firmware does not start in this run: that is the user's to do */
+	/* the languages the module has (lang.h: lists) and the new firmware will not: not chosen, not in the release, and in the
+	 * release as packages only (one without language data) */
+	char lang_left[LANGS_LEN], lang_none[LANGS_LEN], lang_lost[LANGS_LEN];
 	bool other_fw;                              /* the module runs another firmware than Peter-Pon (the vendor's, a build of it) */
 };
 
@@ -122,8 +134,10 @@ void seq_plan_json(const struct inst *in, struct buf *doc);
 void seq_plan_text(const struct inst *in, struct buf *t);
 /* after the script's dry run: what the plan IS (in->copy), the image that starts next, the switch that makes --start true */
 void seq_resolve(struct inst *in);
-/* then the pages' language: in->lang, in->lang_set; RC_OK, RC_REFUSED (a language the release has not) */
-int seq_language(struct inst *in, const struct install_opts *o, char *err, size_t errlen);
+/* the languages' part: before the script, the firmware built with them (probed: the module was read, so its own are known; those
+ * chosen need no module, and are built before the connection); then, from the plan, in->lang_use and what is not taken along */
+int seq_language_build(struct inst *in, const struct install_opts *o, bool probed, const struct progress *p, char *err, size_t errlen);
+void seq_language(struct inst *in, const struct install_opts *o);
 /* the boot setting the program's own image switch writes (committed_image: now -> to, at plan step *step): false when none */
 bool seq_switch_setting(const struct inst *in, char *now, char *to, unsigned *step);
 int seq_settings_save(struct inst *in, const struct progress *p, char *err, size_t errlen);
@@ -136,8 +150,8 @@ int seq_switch_run(struct inst *in, const struct progress *p, struct buf *doc, c
 /* install.c — the open connection's module names the start it runs in: into in->boot_id (every new connection of a run) */
 void inst_boot_id(struct inst *in);
 /* install.c — wait for the module at addr after a restart (bounded): 0 and its probe document in after (empty_pw: it answered
- * only to root with no password), -1 it did not answer. A module that still shows in->boot_id has not restarted yet: it is asked
- * again; one that does not name its start is taken as it answers. usual_s: how long it usually takes, 0 not known */
+ * only to root with no password), -1 it did not answer, -2 it still answers and has not restarted. A module that still shows
+ * in->boot_id has not restarted yet: it is asked again; one that does not name its start is taken as it answers. usual_s: how long it usually takes, 0 not known */
 int inst_wait(struct inst *in, const char *addr, unsigned usual_s, const struct progress *p, struct buf *after, bool *empty_pw);
 /* install.c — the run's bar begins (bar.h): its steps are the confirmed plan's, the restart and the steps after the script */
 void install_bar(const struct inst *in);

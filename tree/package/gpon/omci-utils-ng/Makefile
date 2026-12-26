@@ -112,7 +112,8 @@ PETERPON_IOP_VERSION := Final_v2021_12_28_c2 / 2026.08.14
 PETERPON_REPO_URL ?= https://github.com/metal-stress/peter-pon-openwrt-falcon
 PETERPON_GH_CLIENT_ID ?= Ov23lim3zMZaPHRAA2FP
 PETERPON_NAME := Peter-Pon
-# the page files' identifier (src/common/pages_id.sh over PETERPON_PAGE_DIRS). LuCI's page URLs carry it beside the release
+# the page files' identifier (src/common/pages_id.sh over PETERPON_PAGE_DIRS), its first half; the install recipe below adds a dot
+# and the second, over the documents the pages fetch. LuCI's page URLs carry it beside the release
 # label and the build date (the luci-base override's patch to ucode/runtime.uc): two builds whose pages
 # differ never share those URLs, whatever date each was given — a build outside the release script is given none. A value
 # from the environment is used as given; the second line computes it once (an exported variable is expanded for every
@@ -155,12 +156,11 @@ define Package/omci-utils-ng/install
 	# src/presets/lib_dist.py in `make release` (its goal `library`) from src/presets/ (engines.json, devices.d/, models/,
 	# labels.json) with the provenance texts dropped; the OEM tables and the compiled rows it names are installed below. The
 	# owner's changes are gpon.onu options and his custom profile (a gpon section u_NAME); an installed model is ONE document
-	# /etc/omci-ng/models/x_<name>.json (`omng profile import`: its model, rows and template inline; src/omcid/omcid_library.h
+	# /etc/omci-ng/models/x_<name>.json (`omng profile import`: its model and rows inline; src/omcid/omcid_library.h
 	# OMCID_LIB_LOCAL_DIR), kept by sysupgrade with /etc/omci-ng/.
-	$(INSTALL_DIR) $(1)/usr/share/omci-ng/persona
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/build/personas.json $(1)/usr/share/omci-ng/personas.json
 	# the custom-profile editor's schema (src/presets/profile_schema.py: the statements a profile document may carry,
-	# generated from the compiler's and the loader's registries; luci.gpon profile_schema serves it)
+	# generated from the compiler's and the loader's registries; the web server hands it out: luci-app-gpon's link)
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/build/profile_schema.json $(1)/usr/share/omci-ng/profile_schema.json
 	# each OEM table document is its own file, named by its OEM binary's sha256; omcid reads only the one the persona in
 	# force names (missing = no model persona, said in omcid.json persona.base.table).
@@ -171,8 +171,6 @@ define Package/omci-utils-ng/install
 	# writes it always, EMPTY while no model has rows, where an install glob would fail the build.
 	$(INSTALL_DIR) $(1)/usr/share/omci-ng/mib_rows
 	$(CP) $(PKG_BUILD_DIR)/build/mib_rows/. $(1)/usr/share/omci-ng/mib_rows/
-	# every template, never one by name: a template the library names but the image lacks fails the WHOLE library
-	$(INSTALL_DATA) $(PKG_BUILD_DIR)/src/presets/persona/*.ini $(1)/usr/share/omci-ng/persona/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/omci_ngd/files/omci_ngd.init $(1)/etc/init.d/omci_ngd
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/monitor/files/monitor.init $(1)/etc/init.d/monitor
 	# the LLDP / MNDP announcements' service — an instance (`/usr/sbin/omng lldp_mndp run`, no link) only while
@@ -237,6 +235,11 @@ define Package/omci-utils-ng/install
 	$(INSTALL_CONF) $(PKG_BUILD_DIR)/src/agent/files/omci_agent.config $(1)/etc/config/omci_agent
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/agent/files/omci_agent.init $(1)/etc/init.d/omci_agent
 	# (the Connection Assistant, the MIB viewer, qos_prov and kb: Package/omci-utils-ng-assist)
+	# the page identifier's second half, from the files as they are installed: the program whose option table the pages fetch, then
+	# the targets of luci-app-gpon's links in the links' name order. A changed document is then never asked for under a name a
+	# browser has kept (checked on the image: a target left out here, or changed without a new identifier, fails)
+	sh $(PKG_BUILD_DIR)/src/common/pages_id.sh --add-to $(1)/etc/peterpon_release $(1)/usr/sbin/omng $(PKG_BUILD_DIR)/src/mib/me751.json \
+		$(1)/usr/share/omci-ng/oem_tables $(1)/usr/share/omci-ng/profile_schema.json
 endef
 
 define Package/omci-utils-ng/conffiles

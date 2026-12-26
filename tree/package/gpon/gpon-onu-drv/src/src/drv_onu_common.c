@@ -423,10 +423,12 @@ void onu_ploam_state_change(struct onu_control *ctrl,
 {
 	struct ploam_state_data_get param;
 
-	onu_lofev_fsm_note(curr_state, previous_state, elapsed_msec);
+	const uint32_t change_ms = onu_ploam_change_ms(elapsed_msec);
+
+	onu_lofev_fsm_note(curr_state, previous_state, change_ms);
 	param.curr_state = curr_state;
 	param.previous_state = previous_state;
-	param.elapsed_msec = elapsed_msec;
+	param.elapsed_msec = change_ms;
 
 	event_add(ctrl, ONU_EVENT_STATE_CHANGE,
 		  &param, sizeof(param));

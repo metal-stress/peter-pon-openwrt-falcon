@@ -5,7 +5,7 @@ include $(INCLUDE_DIR)/kernel.mk
 PKG_NAME:=gpon_sfp_i2c_drv
 PKG_VERSION:=2.2.1
 PKG_RELEASE:=7
-PP_DRIVER_REV:=r705
+PP_DRIVER_REV:=r709
 
 PKG_MAINTAINER:=Peter Pon <336728588+metal-stress@users.noreply.github.com>
 # Two licences in one package: mod_sfp_i2c is GPL-2.0-only OR BSD-2-Clause (the original module's "Dual BSD/GPL",
@@ -55,7 +55,7 @@ endef
 # the module only where a kernel tree with module support is named (GPON_KO_TREE): the falcon kernel itself has none
 define Build/Compile
 	$(if $(GPON_KO_TREE),+$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)" CFLAGS_MODULE="-O2 -mno-dsp -include gpon_gpio.h" modules)
-	# the engine: freestanding, linked at vpe1_load_addr (src/engine/build_engine.sh, src/engine/engine.ld)
+	# the engine: src/engine/sfp_i2c_tc.S (generated from sfp_i2c_tc.c beside it: build_engine.sh), linked at vpe1_load_addr (engine.ld)
 	$(PKG_BUILD_DIR)/engine/build_engine.sh "$(TARGET_CC_NOCACHE)" "$(TARGET_CROSS)objcopy" $(PKG_BUILD_DIR)
 endef
 

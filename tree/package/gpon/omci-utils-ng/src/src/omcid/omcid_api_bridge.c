@@ -361,6 +361,28 @@ static int bridge_flooding_modify(struct omci_ctx *ctx, bool is_uni, u8 lan_port
 	return ret;
 }
 
+/* bridge port `bp`'s flooding slots in bridge `bridge_idx` cleared (egress index 127,
+ * the enable off: as bridge_init leaves a slot). The vendor's program only ever adds a slot: a port whose ME 47 names another bridge stayed in
+ * the flooding list of the one it left, so frames of that bridge were still offered to it — and to whichever port got its index
+ * after its delete. One read, a write only where a slot is cleared */
+static void bridge_flood_leave(struct omci_ctx *ctx, u32 bridge_idx, u32 bp)
+{
+	struct gpe_table_entry e;
+	u32 en, was;
+	if (omci_api_table_read(ctx, OMCID_GPE_TBL_BRIDGE, bridge_idx, OMCID_GPE_SZ_BRIDGE, &e) != 0)
+		return;
+	en = was = gte_get(&e, BR_FLOODING_EN);
+	for (u32 i = 0; i < OMCID_BRIDGE_FLOOD_SLOTS; i++)
+		if ((en & (1u << i)) && gte_bridge_egress_get(&e, i) == bp) {
+			gte_bridge_egress_set(&e, i, 127u);
+			en &= ~(1u << i);
+		}
+	if (en == was)
+		return;
+	gte_set(&e, BR_FLOODING_EN, en);
+	(void)omci_api_table_write(ctx, OMCID_GPE_SZ_BRIDGE, &e);
+}
+
 static void lan_slot_take(struct omci_ctx *ctx, u8 lan, u32 bridge_idx)
 {
 	for (u32 b = 0; b < OMCID_GPE_MAX_BRIDGES; b++) {
@@ -948,6 +970,8 @@ int omci_api_mac_bridge_port_config_data_update(struct omci_ctx *ctx, u16 me_id,
 	if (rc != OMCI_API_SUCCESS)
 		return rc;
 	keep = existed && bp_read(ctx, bp, &old) == OMCI_API_SUCCESS && gte_get(&old, BP_VALID);
+	if (keep && gte_get(&old, BP_BRIDGE_INDEX) != bridge_idx)
+		bridge_flood_leave(ctx, gte_get(&old, BP_BRIDGE_INDEX), bp);
 	(void)bridge_port_add(ctx, bp, bridge_idx, keep ? &old : NULL);
 	(void)bp_meter_add(ctx, bp, me_id, inbound_td_ptr, true);
 	(void)bp_meter_add(ctx, bp, me_id, outbound_td_ptr, false);
@@ -1048,6 +1072,13 @@ int omci_api_mac_bridge_port_config_data_destroy(struct omci_ctx *ctx, u16 me_id
 		return OMCI_API_ERROR;
 	if (tp_type == 6 && omcid_overlay_is_local(47, me_id))
 		gem_port_bp_unlist(ctx, bp);
+	{
+		struct gpe_table_entry e;
+		u8 olt[2];
+		/* a port the module joined to the router's bridge leaves its flooding list with its delete: the OLT never put it there */
+		if (omcid_overlay_olt_value(47, me_id, 1, olt, sizeof olt) && bp_read(ctx, bp, &e) == OMCI_API_SUCCESS && gte_get(&e, BP_VALID))
+			bridge_flood_leave(ctx, gte_get(&e, BP_BRIDGE_INDEX), bp);
+	}
 	(void)bp_meter_delete(ctx, bp, me_id, true);
 	(void)bp_meter_delete(ctx, bp, me_id, false);
 	(void)bridge_port_delete(ctx, bp);

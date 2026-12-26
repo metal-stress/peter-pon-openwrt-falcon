@@ -73,6 +73,29 @@ static inline u32 omio_tr_mark(u8 *map, u32 lo, u32 hi, u32 lim)
 	return 1;
 }
 
+/* the values of an extended ONU-G Set, AVC (values at c0 + 2) or Get answer (at c0 + 7, after its optional and execution masks):
+ * the serial, the LOID and its password marked as in a baseline message, and with them the checksum behind the content. Only a
+ * message that can be read in one way is walked: attributes of known size, all of them inside the content, those two masks and
+ * whatever follows the values zero. Anything else is marked whole */
+static inline u32 omio_tr_onu_ext(const u8 *b, u8 *map, u32 mask, u32 vstart, u32 pre, u32 lim)
+{
+	u32 sec, known, off = vstart + pre, end = 10u + ((u32)b[8] << 8 | b[9]), z = 0, f = 0;
+	const u8 *size = omio_tr_layout(OMIO_CLASS_ONU, &sec, &known);
+	for (u32 a = 0; a < 13u; a++) if (mask & (0x8000u >> a)) off += size[a];
+	if ((mask & ~known) || end > lim || off > end) return omio_tr_mark(map, vstart, lim, lim);
+	for (u32 i = vstart; i < vstart + pre; i++) z |= b[i];
+	for (u32 i = off; i < end; i++) z |= b[i];
+	if (z) return omio_tr_mark(map, vstart, lim, lim);
+	off = vstart + pre;
+	for (u32 a = 0; a < 13u; a++) {
+		if (!(mask & (0x8000u >> a))) continue;
+		if (sec & (0x8000u >> a)) f |= omio_tr_mark(map, off, off + size[a], lim);
+		off += size[a];
+	}
+	if (f) omio_tr_mark(map, end, lim, lim);
+	return f;
+}
+
 /* the values of class cls starting at vstart (mask = its attribute mask, or 0x10000 = "no mask in this message type":
  * every value byte), up to end; ext = extended; lim = the bytes b holds */
 static inline u32 omio_tr_values(const u8 *b, u8 *map, u32 cls, u32 mask, u32 vstart, u32 end, u32 ext, u32 lim)
@@ -83,7 +106,9 @@ static inline u32 omio_tr_values(const u8 *b, u8 *map, u32 cls, u32 mask, u32 vs
 	if (omio_tr_whole(cls)) return omio_tr_mark(map, vstart, end, lim);
 	size = omio_tr_layout(cls, &sec, &known);
 	if (!size) return 0;
-	if (ext) return omio_tr_mark(map, vstart, end, lim);                 /* extended: the layout is not walked */
+	if (ext && cls == OMIO_CLASS_ONU && !(mask & 0x10000u))
+		return omio_tr_onu_ext(b, map, mask, vstart, (b[2] & OMIO_MT_ACTION) == OMIO_ACT_GET ? 4u : 0u, lim);
+	if (ext) return omio_tr_mark(map, vstart, end, lim);                 /* the others: not walked */
 	if (mask & 0x10000u) return omio_tr_mark(map, vstart, end, lim);     /* no mask (create, get next): every value */
 	off = vstart;
 	for (u32 bits = mask & known; bits && off < end; bits &= ~(0x8000u >> a)) {      /* set bits of the known ones, in order */

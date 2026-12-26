@@ -19,7 +19,7 @@ struct omcid_library;            /* omcid_library.h */
 
 /* where a value came from (the status document's "source") */
 enum omcid_src { OMCID_SRC_DEFAULT = 0, OMCID_SRC_AUTO, OMCID_SRC_UCI, OMCID_SRC_ARGV,
-                 OMCID_SRC_PERSONA,     /* the base's (the device in force: its template, its IOP mask) */
+                 OMCID_SRC_PERSONA,     /* the base's (the device in force: the template it names, its IOP mask) */
                  OMCID_SRC_LINE };
 enum { OMCID_LEARN_NONE = 0, OMCID_LEARN_IN_FORCE, OMCID_LEARN_OTHER_MODEL, OMCID_LEARN_OWNER, OMCID_LEARN_REFUSED };
 const char *omcid_learn_state_name(u8 st);
@@ -53,7 +53,7 @@ struct omcid_ident {
 	u8   vendor[4];               /* _CONFIG: ONU-G attr 1, ME 6 attr 5 */
 	bool pad_space;               /* ident_pad in force is 'space' (R3: the owner's option, else the base's, else nul) */
 	bool equip_pad;               /* ident_pad 'space' over the equipment id (wins over equip_src) */
-	u8   equip[20];               /* _CONFIG or equip_pad: ONU2-G attr 1 */
+	u8   equip[20];               /* _CONFIG or equip_pad: ONU2-G attr 1 (zeros: a model's not known one) */
 	bool version_set;             /* ONU-G attr 2 */
 	u8   version[14];
 	int  tm;                      /* ONU-G attr 4 as presented: -1 = the template's */
@@ -164,7 +164,7 @@ struct omcid_cfg {
 	char wbuf[512];
 	/* the MIB template (Phase 1) */
 	char tmpl[192];              /* the path omcid loads */
-	u8   tmpl_src;               /* AUTO | UCI | ARGV | PERSONA (the base's: its own template, or the module's it names) */
+	u8   tmpl_src;               /* AUTO | UCI | ARGV | PERSONA (the module's template the base names) */
 	char mib_uci[GK_MIB_FILE_MAX + 2];   /* gpon.onu.mib_file as read ("" = unset): one byte past THE validator's longest, so a
 					      * longer text reads long enough to be refused, never loaded cut */
 	bool mib_bad;                /* mib_file set but no name THE validator takes: not loaded, the automatic choice (logged) */
@@ -290,6 +290,7 @@ struct omcid_doc_state {
 	char fb_template[72];        /* the failed configuration's template (basename) */
 	u32  fb_omcc;                /* its -o */
 	const char *log_in_use;
+	u32  or_n, or_first_s, or_last_s;   /* the OLT's Reboot commands since omcid started (omcid_restart.h), CLOCK_MONOTONIC s */
 	bool rl_have, rl_rereg;      /* the last reload (not a plain reregister) and whether it re-registered */
 	u32  rl_mono_s;
 	char rl_by[40];

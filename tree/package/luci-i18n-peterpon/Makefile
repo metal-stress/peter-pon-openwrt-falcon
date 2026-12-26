@@ -25,15 +25,19 @@ PP_CATS:=$(PKG_BUILD_DIR)/catalogues.txt
 # the stock packages one language's package replaces: read when it is packed (after Build/Compile wrote PP_CATS)
 pp_replaces=$(shell awk -v l='$(1)' '$$1 == l { print $$2 }' $(PP_CATS) 2>/dev/null)
 
-# the catalogues of one language into a package's i18n dir, as luci.mk's LuciTranslation compiles them
+# the catalogues of one language into a package's i18n dir, compiled as luci.mk's LuciTranslation compiles them, each message in one
+# of them alone (one_owner.awk): ours own what they translate (the GPON pages, then the theme), then LuCI's base, then the others
 # 1: the package's install dir  2: po language dir  3: LuCI code
 define pp_install_lmo
-	awk -v l='$(2)' '$$$$1 == l { print $$$$3 }' $(PP_CATS) | while read -r src; do \
-		for po in $(TOPDIR)/$$$$src/po/$(2)/*.po; do \
-			[ -f "$$$$po" ] || continue; \
-			b=$$$${po##*/}; po2lmo "$$$$po" $(1)/usr/lib/lua/luci/i18n/$$$${b%.po}.$(3).lmo || exit 1; \
-		done; \
-	done
+	mkdir -p $(PKG_BUILD_DIR)/po-$(3)
+	awk -v l='$(2)' '$$$$1 == l { print ($$$$3 ~ /\/luci-app-gpon$$$$/ ? 1 : $$$$3 ~ /\/themes\// ? 2 : $$$$3 ~ /\/luci-base$$$$/ ? 3 : 4), $$$$3 }' $(PP_CATS) | \
+		LC_ALL=C sort | while read -r rank src; do \
+			for po in $(TOPDIR)/$$$$src/po/$(2)/*.po; do [ ! -f "$$$$po" ] || echo "$$$$po"; done; \
+		done > $(PKG_BUILD_DIR)/po-$(3).list
+	LC_ALL=C awk -v out=$(PKG_BUILD_DIR)/po-$(3) -f ./one_owner.awk $$$$(cat $(PKG_BUILD_DIR)/po-$(3).list)
+	while read -r po; do \
+		b=$$$${po##*/}; po2lmo $(PKG_BUILD_DIR)/po-$(3)/$$$$b $(1)/usr/lib/lua/luci/i18n/$$$${b%.po}.$(3).lmo || exit 1; \
+	done < $(PKG_BUILD_DIR)/po-$(3).list
 endef
 
 define Build/Prepare

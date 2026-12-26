@@ -20,7 +20,7 @@ QEMU       ?= qemu-mips-static
 HOSTCC     ?= gcc
 # the vendor's MIB templates, as the OpenWrt tree's scripts/fetch-vendor-files.py supplies them (this tree carries none):
 # tools/vendor_mibs.py finds them beside this tree; VENDOR_MIBS=DIR names them (the package build passes its own). The persona
-# library's compiler reads two, and src/presets/mib_text.py the module's own template
+# library's compiler reads two
 VENDOR_MIBS ?=
 export OMNG_VENDOR_MIBS := $(VENDOR_MIBS)
 # the vendor's default EEPROM images (sfp_default_a0.bin, sfp_default_a2.bin), supplied the same way into the OpenWrt tree's

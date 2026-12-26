@@ -9,6 +9,7 @@
 #define SV_VERSION        "1"
 #define SV_MAX_DIRS       8192u
 #define SV_MAX_ENTRIES    4096u                   /* entries of ONE directory */
+#define SV_MAX_FILES      16384u                  /* files and links of the tree */
 #define SV_DIRPATH_POOL   (256u << 10)
 #define SV_NAME_POOL      (256u << 10)
 #define SV_FAIL_LIST      8u

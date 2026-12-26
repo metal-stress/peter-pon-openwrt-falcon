@@ -20,24 +20,24 @@ A GPON SFP module is a complete fibre terminal and a small Linux computer. The v
   Every setting is in UCI, services run under procd, an upgrade keeps your settings, and on the 16 MiB modules two firmware
   slots give you a way back (the 8 MiB Zyxel PMG3000-D20B has room for one). The web pages answer over HTTP and HTTPS.
 - **Drivers:** the vendor's five GPON drivers, ported to the new kernel and built into it. About 100 of their bugs are fixed,
-  memory-safety holes among them, and they differ from the vendor's behaviour in 120-odd deliberate places.
+  memory-safety holes among them, and they differ from the vendor's behaviour in 130-odd deliberate places.
 - **Hardware:** Linux uses both of the chip's virtual processors (the vendor's firmware gives one of them to its EEPROM
   program), all six packet processors are used (the vendor's uses four), and the EEPROM your router reads is served by our own
   engine.
-- **OMCI:** our own daemon. To the OLT the module is the operator's own ONT: a library of 29 ONT models (the ONT Profile page says how
-  far each is known), 84 more known by their identity, and custom profiles you can share. Each service is delivered the way you choose: as the OLT set it up, untagged,
+- **OMCI:** our own daemon. To the OLT the module is the operator's own ONT: a library of 33 ONT models (the ONT Profile page says how
+  far each is known), 81 more known by their identity, and custom profiles you can share. Each service is delivered the way you choose: as the OLT set it up, untagged,
   on another VLAN, or QinQ. Firmware an OLT pushes is never installed.
 - **It finds and repairs:** the connection assistant knows 163 conditions, says what stops a line and applies the fix it knows,
   with undo.
 - **Web interface:** GPON pages for the status with a live drawing of the fibre, Connection, ONT Profile, ONU Configuration,
-  PON Logger, Flash, Under the hood and About. English, and seven more languages as separate packages.
+  PON Logger, Flash, Under the hood and About. English, and seven more languages that ponfigurator builds into the firmware.
 - **Tools:** one program for everything (`omng`), the PON Logger (reports with personal data masked by default), a report
   form that opens an issue here, and an API for scripts and AI agents (`omng agent`).
 - **From a PC:** [ponfigurator](ponfigurator/README.md) (Linux, Windows, macOS; pages in the browser, or a console) reads the
   module, makes the backup, shows what will be written, installs Peter-Pon after one confirmation and sets the module up. It has run
   on a real MA5671A, from Linux and from Windows, and a user has installed with it on a real Nokia G-010S-A; not yet on a real
   Zyxel PMG3000-D20B, nor on a Mac.
-  [add-languages](lang_repack/README.md) (Linux, Windows) builds a language of the web interface into a copy of the firmware file.
+  It also builds languages of the web interface into the firmware, while it installs or as a file of its own.
 - **Fast to start, restart and upgrade:** the module answers on the LAN 14 s after the boot loader starts it, against 53 s for
   a community build of the vendor's firmware on the same module, while running far more. After a restart it answers again
   in 17 s, and the internet runs until the last moment. An upgrade writes only what changed, or goes into the other firmware slot,
@@ -120,10 +120,11 @@ The build writes the firmware to `bin/targets/lantiq/falcon/openwrt-lantiq-falco
 image for every supported module). The seven translations are separate packages, not part of the image:
 `bin/packages/mips_34kc_16k/base/luci-i18n-peterpon-<language>-*.apk` (ar, it, ms, pt, ru, tr, zh-cn). To add one, open
 System › Software › Upload Package... on the module and choose its file; install it again after each upgrade. If the pages
-stay in English, choose the language on System › System › Language and Style.
+stay in English, choose the language on System › System › Language and Style. From a release archive, ponfigurator builds
+languages into the firmware file itself.
 
-The two PC programs have their own source and build steps, outside the firmware build: [ponfigurator/](ponfigurator/) (its
-`SOURCES.txt`) and [lang_repack/](lang_repack/) (its `README.md`). Both are built with one pinned Zig toolchain.
+The PC program has its own source and build steps, outside the firmware build: [ponfigurator/](ponfigurator/) (its
+`SOURCES.txt`). It is built with one pinned Zig toolchain.
 
 ## Install or upgrade
 
@@ -166,6 +167,31 @@ Either way the module restarts by itself within a few minutes; after a first ins
 the script printed, user `root`. It is the boot loader's own address (its `ipaddr` setting, 192.168.1.10 unless it was
 changed) when the boot loader passes it to the firmware, and 192.168.1.1 when it passes none.
 
+## Is it our file?
+
+From r709 on, the firmware file and the release archive are signed. The module says whose file it is before an upgrade (on the
+page, and in `sysupgrade`), and so does ponfigurator: signed by this project, not signed (a build of your own, or a file with a
+language built in), or changed after it was signed. Nothing is refused for its signature: your own build installs as easily.
+
+The public keys are in `tree/package/base-files/files/usr/share/firmware-keys/`, one file per key, named by its fingerprint:
+
+| Key | Fingerprint |
+|---|---|
+| release | `b3c90d58523a6796` |
+| reserve, used only if the first is ever lost or stolen | `b4abe13ad2ca7aba` |
+
+To check a release by hand, in its unpacked folder, with OpenWrt's `usign` (the build above makes it: `staging_dir/host/bin/usign`)
+and `KEY` in place of the release key's file:
+
+```sh
+usign -V -m images/SHA256SUMS -p KEY
+(cd images && sha256sum -c SHA256SUMS)
+```
+
+The first prints `OK` when the list is ours, the second checks the firmware and the scripts against that list. `images/lang/` and
+`ponfigurator/` have a list and a signature of their own. A firmware file alone: `sysupgrade --test FILE` on a module that runs
+r709 or later.
+
 ## A problem, or an idea
 
 A question is answered fastest on [our Discord server](https://discord.gg/QAzWsfbXxh); a fault or an idea can be an issue here.
@@ -196,7 +222,7 @@ not in this repository, and none of these licences covers them.
 | The EEPROM driver (`gpon-sfp-i2c-drv`), written to stand for the vendor's module | GPL-2.0-only OR BSD-2-Clause, as that module declares; its EEPROM engine (`src/engine/`) GPL-2.0-only |
 | The OMCI daemon and tools, the EEPROM engine, the logger, our kernel patches and build files, the watchcat override | GPL-2.0-only |
 | Two imported pieces the OMCI tools link (`package/gpon/omci-utils-ng/src`): the XZ decoder (`src/slot_inspect/xz-embedded`) and musl's SHA-512 crypt (`lib/sha512crypt`) | 0BSD and MIT, as their files say |
-| The two PC programs (`ponfigurator/`, `lang_repack/`) | GPL-2.0-only; what they link is listed in each folder's `SOURCES.txt` |
+| The PC program (`ponfigurator/`) | GPL-2.0-only; what it links is listed in its `SOURCES.txt` |
 | The LuCI pages, the translations, and our changes to LuCI and to its Footstrap theme | Apache-2.0, as LuCI |
 | This README, the guides under `docs/` and the pictures under `media/` | CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`): copy, adapt and republish them with credit to Peter-Pon and a link to this repository |
 

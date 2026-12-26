@@ -5,7 +5,7 @@ import { readfile, open, stat, lsdir, mkdir, unlink, rename, chmod } from 'fs';
 return function(H) {
 // the plugin's helpers and constants (luci.gpon tools_helpers) in ONE declaration, lower-case first: a test's
 // `^const NAME = …;$` rewrite of a plugin constant then finds the plugin's own line only
-const be32 = H.be32, crc32 = H.crc32, envmap = H.envmap, every = H.every, exec_argv = H.exec_argv, file_age = H.file_age,
+const be32 = H.be32, crc32 = H.crc32, every = H.every, exec_argv = H.exec_argv, file_age = H.file_age,
 	jparse = H.jparse, log_note = H.log_note, mono = H.mono, mt_num = H.mt_num, mt_table = H.mt_table, omng_doc = H.omng_doc, onu_reg = H.onu_reg, read_at = H.read_at,
 	run = H.run, shellquote = H.shellquote, slot_names = H.slot_names, spawn_bg = H.spawn_bg, stamp = H.stamp,
 	stamp_age = H.stamp_age, status = H.status, tmp_free = H.tmp_free, tmp_new = H.tmp_new, uptime = H.uptime, ONU = H.ONU,
@@ -23,7 +23,7 @@ const UBOOT_KERNEL_APPEND = 'rootfstype=erofs mem=63M mem=1008K@0x3f04000';
 const UBOOT_SECRETS = { nSerial: true, nPassword: true, gSerial: true, ethaddr: true, goi_config: true, goi_calibrated: true,
 	sfp_a0_low_128: true, sfp_a2_info: true, sfp_snapshot: true, omci_loid: true, omci_lpwd: true, 'serial#': true, ssh_username: true,
 	ssh_password: true, ssh_public_key: true };
-const UBOOT_KNOWN = [ 'bootdelay', 'baudrate', 'committed_image', 'image0_is_valid', 'image1_is_valid', 'max_kernel_size',
+const UBOOT_KNOWN = [ 'sfp_i2c_mode', 'bootdelay', 'baudrate', 'committed_image', 'image0_is_valid', 'image1_is_valid', 'max_kernel_size',
 	'flashargs', 'addmisc', 'boot_image0', 'boot_image1', 'addip', 'addmtdparts0', 'addmtdparts1', 'kernel0_from_sf',
 	'kernel1_from_sf', 'kernel0_from_sf_std', 'kernel1_from_sf_std', 'kernel0_offs', 'kernel1_offs', 'image0_addr', 'image1_addr', 'ram_addr', 'machtype', 'bootcmd',
 	'flash_flash', 'select_image', 'boot_image', 'boot_image_err', 'preboot', 'ipaddr', 'netmask', 'gatewayip', 'serverip',
@@ -158,38 +158,6 @@ function uboot_health() {
 	const r = uboot_exec([ 'uboot_state' ], 30);
 	const h = jparse(trim(r.out));
 	return (type(h) == 'object') ? h : { readable: false, error: sprintf('config_onu uboot_state: rc %d', r.rc) };
-}
-
-// the ONU page's partition switch: which slot boots, which one is committed, and whether the OTHER one is bootable — config_onu's
-// verdict (uboot_health; other_reason = its reason code, other_kind = ours / stock / empty / bad / absent: the page words them)
-function slot_state() {
-	const s = slot_names();
-	const env = envmap(run(UBOOT_PRINTENV + ' bootcmd committed_image image0_is_valid image1_is_valid'));
-	// a bootcmd that starts one slot directly: committed_image is not read
-	const direct = match(env.bootcmd ?? '', /^run boot_image([01])$/);
-	const r = {
-		flash: s.flash,
-		current: s.flash ? s.current : 'ram',
-		other: s.other,
-		single: s.single,                                      // the single-slot layout — no other slot
-		committed: direct ? 'image' + direct[1] : env.committed_image != null ? 'image' + env.committed_image : null,
-		image0_is_valid: env.image0_is_valid,
-		image1_is_valid: env.image1_is_valid,
-		other_ok: false,
-		other_kind: 'absent',
-		other_reason: s.single ? 'single_slot' : null
-	};
-	if (s.other) {
-		const n = (s.other == 'image0') ? 0 : 1;
-		const f = filter(uboot_health().slots ?? [], (x) => type(x) == 'object' && x.slot === n)[0];
-		if (f && f.present) {
-			r.other_ok = f.ok === true;
-			r.other_name = f.name || null;
-			r.other_kind = f.kind;
-			r.other_reason = r.other_ok ? null : (f.reason || null);
-		}
-	}
-	return r;
 }
 
 function uboot_state() {
@@ -1288,5 +1256,5 @@ function profile_remove(name) {
 	return profile_reply(exec_argv(BIN_OMNG, [ 'profile', 'remove', name, '--json' ], { secs: 10 }), 'the removal');
 }
 // PROFILE-END
-return { clock_info, flash_backup_plan, flash_copy_plan, flash_copy_start, flash_health, flash_job_status, flash_layout_plan, flash_layout_start, flash_map, flash_part, flash_start, flash_start_plan, flash_test_call, flash_test_status, flash_upgrade_plan, flash_upgrade_start, goi_decode, light_limits, mac_table, profile_doc_get, profile_doc_put, profile_export, profile_import_plan, profile_import_try, profile_remove, profile_try, slot_inspect, slot_state, slot_verify_result, slot_verify_start, stick_id, uboot_apply, uboot_inspect, uboot_state, uboot_undo, uboot_value, unit_env_calgate_download, unit_env_calgate_verify, unit_env_envtest_go, unit_env_envtest_plan, unit_env_reset_cancel, unit_env_reset_go, unit_env_reset_plan, unit_env_restore_plan, unit_env_restore_report };
+return { clock_info, flash_backup_plan, flash_copy_plan, flash_copy_start, flash_health, flash_job_status, flash_layout_plan, flash_layout_start, flash_map, flash_part, flash_start, flash_start_plan, flash_test_call, flash_test_status, flash_upgrade_plan, flash_upgrade_start, goi_decode, light_limits, mac_table, profile_doc_get, profile_doc_put, profile_export, profile_import_plan, profile_import_try, profile_remove, profile_try, slot_inspect, slot_verify_result, slot_verify_start, stick_id, uboot_apply, uboot_inspect, uboot_state, uboot_undo, uboot_value, unit_env_calgate_download, unit_env_calgate_verify, unit_env_envtest_go, unit_env_envtest_plan, unit_env_reset_cancel, unit_env_reset_go, unit_env_reset_plan, unit_env_restore_plan, unit_env_restore_report };
 };

@@ -30,8 +30,9 @@ struct job {
 	char err[2400];
 	char *address, *login, *password, *folder, *release;
 	bool dry_run;
-	char where[8], start[8], lang[12], switch_to[16];   /* the install's choices; switch_to: the switch alone */
-	bool no_carry;
+	char where[8], start[8], lang[LANGS_LEN], langs[LANGS_LEN], switch_to[16];  /* the install's choices (lang: the firmware
+				     * file's languages, too); switch_to: the switch alone */
+	bool no_carry, with_langs;
 	struct su_values v;
 	bool with_values, show;
 	struct buf steps;         /* the step records so far, a JSON array's members */
@@ -110,7 +111,7 @@ static void run(void *arg)
 		rc = engine_setup(j->address, j->login, j->password, j->with_values ? &j->v : NULL, j->show, &p, &res, err, sizeof err);
 	else if (j->kind == JOB_INSTALL_PLAN) {
 		struct install_opts o = { j->release, j->folder, j->dry_run, j->where[0] ? j->where : NULL, j->start[0] ? j->start : NULL,
-					  j->no_carry, j->lang[0] ? j->lang : NULL, j->switch_to[0] ? j->switch_to : NULL };
+					  j->no_carry, j->lang[0] ? j->lang : NULL, j->with_langs ? j->langs : NULL, j->switch_to[0] ? j->switch_to : NULL };
 		rc = install_plan(&g_inst, j->address, j->login, j->password, &o, &p, &res, err, sizeof err);
 		mutex_lock(&g_mu);
 		if (rc || j->dry_run)
@@ -118,7 +119,9 @@ static void run(void *arg)
 		else
 			g_inst_plan = j->id;
 		mutex_unlock(&g_mu);
-	} else {
+	} else if (j->kind == JOB_FIRMWARE)
+		rc = engine_firmware(j->release, j->lang, j->folder, &p, &res, err, sizeof err);
+	else {
 		rc = install_run(&g_inst, &p, &res, err, sizeof err);
 		mutex_lock(&g_mu);
 		install_free(&g_inst);
@@ -162,7 +165,7 @@ static bool job_thread(struct job *j)
 	if (j->kind == JOB_INSTALL_RUN)
 		install_bar(&g_inst);
 	else
-		bar_start(BAR_READING, j->release && !j->switch_to[0] ? "Opening the release" : "Reading the module");
+		bar_start(j->kind == JOB_FIRMWARE ? BAR_ALONE : BAR_READING, j->release && !j->switch_to[0] ? N_("Opening the release") : N_("Reading the module"));
 	bool ok = thread_start(run, j);
 	if (!ok) {
 		bar_end(false);
@@ -177,7 +180,7 @@ static bool job_thread(struct job *j)
 
 int jobs_install_plan(const char *address, const char *login, const char *password, const char *release, const char *backup,
 		      bool dry_run, const char *where, const char *start, bool no_carry, const char *lang,
-		      const char *switch_to)
+		      const char *langs, const char *switch_to)
 {
 	init();
 	mutex_lock(&g_mu);
@@ -199,6 +202,8 @@ int jobs_install_plan(const char *address, const char *login, const char *passwo
 	snprintf(j->where, sizeof j->where, "%s", where ? where : "");
 	snprintf(j->start, sizeof j->start, "%s", start ? start : "");
 	snprintf(j->lang, sizeof j->lang, "%s", lang ? lang : "");
+	snprintf(j->langs, sizeof j->langs, "%s", langs ? langs : "");
+	j->with_langs = langs != NULL;
 	snprintf(j->switch_to, sizeof j->switch_to, "%s", switch_to ? switch_to : "");
 	j->no_carry = no_carry;
 	int id = j->id;
@@ -256,6 +261,28 @@ int jobs_start(int kind, const char *address, const char *login, const char *pas
 	return id;
 }
 
+int jobs_firmware(const char *release, const char *langs, const char *file)
+{
+	init();
+	mutex_lock(&g_mu);
+	if (g_job.running) {
+		mutex_unlock(&g_mu);
+		return -1;
+	}
+	if (g_inst_plan) {                          /* another job ends a plan's session */
+		install_free(&g_inst);
+		g_inst_plan = 0;
+	}
+	struct job *j = job_new(JOB_FIRMWARE);
+	j->release = xstrdup(release);
+	j->folder = xstrdup(file);
+	snprintf(j->lang, sizeof j->lang, "%s", langs);
+	int id = j->id;
+	mutex_unlock(&g_mu);
+	job_thread(j);
+	return id;
+}
+
 bool jobs_stop(int id)
 {
 	init();
@@ -290,7 +317,7 @@ int jobs_status(int id, struct buf *out)
 	omng_json_str(&sb, j->err);
 	buf_reset(out);
 	buf_printf(out, "{\"id\":%d,\"kind\":\"%s\",\"state\":\"%s\",\"rc\":", j->id, j->kind == JOB_BACKUP ? "backup"
-		   : j->kind == JOB_SETUP ? "setup" : j->kind == JOB_INSTALL_PLAN ? "install_plan" : "install",
+		   : j->kind == JOB_SETUP ? "setup" : j->kind == JOB_INSTALL_PLAN ? "install_plan" : j->kind == JOB_FIRMWARE ? "firmware" : "install",
 		   j->running ? "running" : "done");
 	if (j->running)
 		buf_adds(out, "null");

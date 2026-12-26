@@ -11,9 +11,13 @@
  * images/SHA256SUMS first — a member the file does not list is NOT used (refused, never trusted); the image is also held to
  * IMAGES.manifest's size and md5, and slot_inspect (omci-utils-ng, the module's own reader of a firmware image) must find a
  * Peter-Pon kernel (its uImage name, its data CRC) and, in its root file system, /etc/peterpon_release naming the label.
+ * WHOSE IT IS (r->signature), before anything of it is used: images/SHA256SUMS.sig and images/lang/SHA256SUMS.sig are signatures over
+ * those two lists (sign.h), so with them every file the program uses is signed. It informs and forbids nothing: a release without
+ * them (r708 and older, a build of one's own) is taken as it is, and one whose lists do not fit theirs is asked about once, by the
+ * console and by the pages, before it is used.
  * The archive's own checks (each zip member's CRC-32, each 7z stream's CRC) are made on extraction as well.
  * .7z: this program's own container reader (rel_7z.c) over liblzma's raw decoders (LZMA, LZMA2, the BCJ / delta filters); a
- * block it cannot decode (BCJ2: the published archives use it for the two add-languages programs only) leaves those members
+ * block it cannot decode (BCJ2: the first releases' archives use it for two programs this one does not read) leaves those members
  * unavailable and is no error. .zip: stored and deflate members (zlib); no ZIP64, no encryption.
  */
 #ifndef PONF_RELEASE_H
@@ -34,6 +38,14 @@ struct rel_member {
 	bool readable;              /* 7z: its block's coders are ones this program decodes */
 };
 
+/* whose the release is */
+enum {
+	REL_UNSIGNED,
+	REL_SIGNED,                 /* by the project, every list of it */
+	REL_CHANGED,                /* a list that does not fit its signature, or has none while the other has one */
+	REL_KEY_UNKNOWN,            /* signed with a key this program does not have */
+};
+
 struct sz;                      /* rel_7z.c's archive state */
 struct release {
 	int kind;
@@ -47,7 +59,8 @@ struct release {
 	char label[32], image[160], image_md5[40], kernel[48], built[40];
 	uint64_t image_size;
 	struct buf sha256sums;      /* images/SHA256SUMS */
-	struct buf lang_sums;       /* images/lang/SHA256SUMS: the language packages' own list (empty: the release has none) */
+	int signature;              /* REL_UNSIGNED … */
+	struct buf lang_sums;       /* images/lang/SHA256SUMS: the languages' own list (empty: the release has none) */
 	/* the image as slot_inspect read it */
 	char uimage_name[40], revision[32];
 	char image_sha256[65];
@@ -63,6 +76,16 @@ enum {
 /* open and prove the release: RC_OK, or RC_REFUSED with the reason in err (not a release, a member missing or not proven, not
  * Peter-Pon's), or RC_FAIL (the file cannot be read) */
 int release_open(const char *path, struct release *r, char *err, size_t errlen);
+/* its signature alone, read before the release is used: REL_UNSIGNED …, or -1 (it does not open: release_open says why) */
+int release_whose(const char *path);
+/* "signed" | "unsigned" | "changed" | "unknown_key" */
+const char *release_signature_id(int signature);
+/* one sentence for a person */
+const char *release_signature_words(int signature);
+static inline bool release_doubtful(int signature)
+{
+	return signature == REL_CHANGED || signature == REL_KEY_UNKNOWN;
+}
 /* does the release's checksum list name this member of images/ */
 bool release_lists(const struct release *r, const char *name);
 /* a member of images/ (e.g. "install.sh"; "lang/…" by that folder's own list), proven against SHA256SUMS: REL_OK and its bytes in out, else REL_* (err says it) */

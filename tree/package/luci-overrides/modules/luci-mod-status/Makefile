@@ -17,6 +17,7 @@ define Build/Prepare/luci-mod-status
 		$(LUCI_STATUS_RES)/view/status/wireless.js \
 		$(LUCI_STATUS_RES)/view/status/include/60_wifi.js \
 		$(LUCI_STATUS_RES)/view/status/include/50_dsl.js \
+		$(LUCI_STATUS_RES)/view/status/css/dsl.css \
 		$(LUCI_STATUS_RES)/view/status/load.js \
 		$(LUCI_STATUS_RES)/view/status/bandwidth.js \
 		$(LUCI_STATUS_RES)/view/status/connections.js \
@@ -26,7 +27,7 @@ define Build/Prepare/luci-mod-status
 		$(LUCI_STATUS_RES)/svg/load.svg \
 		$(LUCI_STATUS_RES)/svg/bandwidth.svg \
 		$(LUCI_STATUS_RES)/svg/connections.svg
-	rmdir --ignore-fail-on-non-empty $(LUCI_STATUS_RES)/svg
+	rmdir --ignore-fail-on-non-empty $(LUCI_STATUS_RES)/svg $(LUCI_STATUS_RES)/view/status/css
 endef
 
 include $(LUCI_OVERRIDE_FEED)/Makefile

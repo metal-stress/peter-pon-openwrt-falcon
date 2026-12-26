@@ -193,7 +193,7 @@ static int room(struct transport *t, const char *path, const char *q, size_t n)
 	if (rc)
 		return -1;
 	if (kb >= 0 && (n + 1023) / 1024 > (unsigned long long)kb) {
-		snprintf(t->err, sizeof t->err, "it does not fit in the module's memory (it needs %llu KB, %lld KB are free). Restart the "
+		snprintf(t->err, sizeof t->err, "it does not fit in the module's memory: it needs %llu KB, and %lld KB are free. Restart the "
 			 "module and run this again", (unsigned long long)(n + 1023) / 1024, kb);
 		return -2;
 	}
@@ -305,9 +305,10 @@ int tr_stream(struct transport *t, const char *path, tr_sink sink, void *sctx, u
 	*bytes = k.n;
 	if (r.rc != 0 || k.stop || !md5_line(buf_str(&r.err), md5)) {
 		tr_err_text(&r, e, sizeof e);
-		snprintf(t->err, sizeof t->err, "reading %s on the module %s%s%s", path,
-			 k.stop ? "was stopped here" : r.rc == 97 ? "failed: no fifo in its /tmp"
-			 : "failed", e[0] ? ": " : "", e);
+		if (r.rc == 97)
+			snprintf(e, sizeof e, N_("it has no fifo in its /tmp"));
+		snprintf(t->err, sizeof t->err, k.stop ? "reading %s on the module was stopped here%s%s" : "reading %s on the module failed%s%s", path,
+			 e[0] ? ": " : "", e);
 		tr_res_free(&r);
 		return -2;
 	}

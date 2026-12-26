@@ -186,9 +186,7 @@ enum omci_result omcid_equip_volatile_read(struct omci_ctx *ctx, const struct me
 		if (mask & 0x4000u)
 			data[20] = omcid_omcc_presented();
 		if (mask & 0x0040u) {
-			u64 us = 0;
-			u32 cs = omcid_equip_uptime_us(&us) ? (u32)(us / 10000u) : 0u;
-			set_be32(data + 31, cs);
+			set_be32(data + 31, omcid_equip_sysuptime());
 		}
 		break;
 	case 263:   /* ANI-G */
@@ -828,10 +826,10 @@ static void dyn_pwr_init(struct mib *mib, struct me *me)
 	(void)mib;
 	me->data[0] = 0x3;
 }
-bool omcid_dyn_pwr_later(void) { return omcid_layout_now(336) == 2u; }
+bool omcid_dyn_pwr_second(void) { return omcid_layout_now(336) == 2u; }
 static void dyn_pwr_cap_bound(struct mib *mib, struct me *me)
 {
-	u8 allowed = omcid_dyn_pwr_later() ? 0x7u : 0x3u;
+	u8 allowed = omcid_dyn_pwr_second() ? 0x7u : 0x3u;
 	(void)mib;
 	if (me->data[0] & (u8)~allowed) {
 		omcid_oltreq_log(OMCID_LOG_WARNING, "[omcid] ME 336: Power Reduction Management Capability is set as 0x%02X, but "
@@ -969,7 +967,7 @@ const struct me_class *omcid_class_variant_at(const struct me_class *cls, u8 n)
 
 const struct me_class *omcid_class_variant(const struct me_class *cls)
 {
-	return (cls == &me_dyn_pwr && omcid_dyn_pwr_later()) ? &me_dyn_pwr_a4 : cls;
+	return (cls == &me_dyn_pwr && omcid_dyn_pwr_second()) ? &me_dyn_pwr_a4 : cls;
 }
 
 /* =============================================================================== Test result frames */
@@ -1022,9 +1020,10 @@ int omcid_equip_test_result(struct omci_ctx *ctx, u16 class_id, u16 instance, u1
 
 u32 omcid_selfdesc_me_type_table(struct mib *mib, u8 *buf, u32 cap)
 {
-	u32 n = omcid_persona_me_types(buf, cap);   /* the persona's OEM list (omcid_persona.h), else ours */
-	if (n)
-		return n;
+	int own = omcid_persona_me_types(buf, cap);   /* the persona's OEM list (omcid_persona.h), an empty one too; -1: ours */
+	u32 n = 0;
+	if (own >= 0)
+		return (u32)own;
 	for (u32 i = 0; i < omcid_vendor_class_order_n; i++) {
 		u16 id = omcid_vendor_class_order[i];
 		bool dup = false;

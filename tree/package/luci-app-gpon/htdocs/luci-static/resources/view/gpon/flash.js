@@ -214,19 +214,36 @@ return view.extend({
 	handleSysupgrade: function(storage_size, has_rootfs_data, ev) {
 		const self = this, b = ev.target;
 		/* LuCI's own flow with the reply of an upload already made: it asks ui.uploadFile once, first thing */
-		const stockFlow = function(reply) {
-			const up = ui.uploadFile;
+		const stockFlow = function(reply, whose) {
+			const up = ui.uploadFile, show = ui.showModal;
+			/* (LuCI's own text, looked up through an alias: it is not one of ours to translate) */
+			const luciTr = _, question = luciTr('Flash image?');
 			ui.uploadFile = function() { return Promise.resolve(reply); };
-			try { return self.stock.handleSysupgrade.call(self, storage_size, has_rootfs_data, { target: b }); }
+			ui.showModal = function(title, body) {
+				const a = Array.prototype.slice.call(arguments);
+				if (title === question && Array.isArray(body))
+					a[1] = [ whose ].concat(body);
+				return show.apply(ui, a);
+			};
+			try {
+				return Promise.resolve(self.stock.handleSysupgrade.call(self, storage_size, has_rootfs_data, { target: b }))
+					.finally(function() { ui.showModal = show; });
+			}
 			finally { ui.uploadFile = up; }
 		};
 		return ui.uploadFile('/tmp/firmware.bin', b.firstChild).then(function(reply) {
 			b.firstChild.data = _('Checking image…');
 			gpon.dialog({ title: _('Checking image…'), body: E('p', { 'class': 'spinning' }, [ _('Reading the uploaded image…') ]) });
 			return L.resolveDefault(ppj.callUpgradePlan(true, false), null).then(function(plan) {
-				return ppj.upgradeDialog({ plan: plan, over: function() { return stockFlow(reply); },
-					cancel: function() { return fs.remove('/tmp/firmware.bin'); }, left: function() { ppj.jobNotice(self.jobBox); } });
-			}).then(function(asked) { return asked === false ? stockFlow(reply) : asked; });
+				const drop = function() { return fs.remove('/tmp/firmware.bin'); };
+				return ppj.signatureAsk(plan).then(function(yes) {
+					if (!yes)
+						return drop();
+					return ppj.upgradeDialog({ plan: plan, over: function() { return stockFlow(reply, ''); },
+						cancel: drop, left: function() { ppj.jobNotice(self.jobBox); } })
+						.then(function(asked) { return asked === false ? stockFlow(reply, ppj.signatureLine(plan)) : asked; });
+				});
+			});
 		}).catch(function(e) { ui.addNotification(null, E('p', {}, [ e.message ])); })
 			.finally(function() { b.firstChild.data = _('Flash image...'); });
 	},

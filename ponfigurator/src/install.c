@@ -37,8 +37,12 @@ void install_free(struct inst *in)
 	buf_free(&in->text);
 	buf_free(&in->members);
 	buf_free(&in->switch_slot);
+	langfw_free(&in->fw);
 	memset(in, 0, sizeof *in);
 }
+
+/* what to do when the module came out of the installation as it went in */
+#define AGAIN N_("run this installation again: its plan says what is left")
 
 /* ---------------------------------------------------------------------------------------------------- the records */
 struct recs {
@@ -208,8 +212,8 @@ static void put_str(struct buf *out, const char *s)
 }
 
 /* the connection lost before the script wrote anything, on a module that runs another firmware: what usually cuts it there */
-#define LOST_BEFORE "The connection was lost before anything was written. A module on the vendor's firmware restarts by itself " \
-	"every few minutes while no fibre is connected: wait until it answers again and run the installation again."
+#define LOST_BEFORE N_("The connection was lost before anything was written. A module on the vendor's firmware restarts by itself " \
+	"every few minutes while no fibre is connected: wait until it answers again and run the installation again.")
 
 /* ---------------------------------------------------------------------------------------------------- the plan, in words */
 static void short_val(struct jv v, char *out, size_t cap)
@@ -249,6 +253,7 @@ static void plan_words(struct inst *in)
 			   !strcmp(in->offered_is, "same") ? (in->copy ? "the SAME release (the firmware copies the running one into the "
 			   "other image)" : "the SAME release (it will be installed again)")
 			   : !strcmp(in->offered_is, "older") ? "OLDER than the one running" : "newer");
+	buf_printf(t, "  the release %s: %s\n", in->rel.label, release_signature_words(in->rel.signature));
 	if (jv_get(pl, "steps", &a) && jit_start(a, &it)) {
 		buf_adds(t, "  its stages, in order:\n");
 		while (jit_next(&it, NULL, &v)) {
@@ -297,9 +302,9 @@ static void plan_words(struct inst *in)
 	else
 		buf_adds(t, "  the restart: the module is not restarted. Restart it when you want that image to start.\n");
 	if (in->backup.n)
-		buf_adds(t, "  made first: the backup (read only), as above\n");
+		buf_printf(t, "  made first: the backup, in %s\n", in->folder);
 	else if (in->backup_required)
-		buf_adds(t, "  before it: a backup of every partition (required here: --backup BACKUP_FOLDER)\n");
+		buf_adds(t, "  before it: a backup of every partition (required here: --backup PLACE)\n");
 	buf_printf(t, "  the module answers afterwards at: %s\n", addr[0] ? addr : "the address it has now");
 	bool undo = false;
 	if (in->back_switch[0]) {
@@ -347,16 +352,17 @@ static int refusal(struct inst *in, char *err, size_t errlen)
 	get_str(&in->refused, "command", command, sizeof command);
 	/* (the pages have that choice beside the refusal) */
 	const char *here = in->own_write && strstr(reason, "over the running version") ? " (here: --where inplace)" : "";
-	snprintf(err, errlen, "The installation was refused: %s%s%s%s (nothing was written)", reason, here,
-		 command[0] ? " — on the module, over SSH: " : "", command);
+	/* (the console's: the pages read the record itself) */
+	snprintf(err, errlen, C_("The installation was refused: %s%s%s%s"), reason, here, command[0] ? " — on the module, over SSH: " : "", command);
+	say_more(err, errlen, NOTHING_WRITTEN);
 	return RC_REFUSED;
 }
 
 static int too_old(const struct inst *in, const char *why, char *err, size_t errlen)
 {
 	(void)why;                                  /* (which record field it lacks: not a person's business) */
-	snprintf(err, errlen, "Peter-Pon %s is older than " PONF_FIRST_RELEASE ", the oldest release this program installs. Nothing "
-		 "was written", in->rel.label);
+	snprintf(err, errlen, "Peter-Pon %s is older than %s, the oldest release this program installs. Nothing was written",
+		 in->rel.label, PONF_FIRST_RELEASE);
 	return RC_REFUSED;
 }
 
@@ -428,9 +434,10 @@ static int cut_short(const struct tr_res *r, const char *what, char *err, size_t
 	char e[300];
 	tr_err_text(r, e, sizeof e);
 	if (r->timed_out)
-		snprintf(err, errlen, "%s did not finish in time (nothing was written)", what);
+		snprintf(err, errlen, "%s did not finish in time", what);
 	else
-		snprintf(err, errlen, "%s ended with code %d before it was complete%s%s (nothing was written)", what, r->rc, e[0] ? ": " : "", e);
+		snprintf(err, errlen, "%s ended with code %d before it was complete%s%s", what, r->rc, e[0] ? ": " : "", e);
+	say_more(err, errlen, NOTHING_WRITTEN);
 	return RC_FAIL;
 }
 
@@ -443,10 +450,11 @@ static int helper_status(struct inst *in, const char *remote, const struct progr
 	int nrec = run_records(in, cmd, T_DRY, p, &r, &lost);
 	bool well = !r.timed_out && r.rc == 0;
 	if (!well)
-		cut_short(&r, "reading the installation's status", err, errlen);
+		cut_short(&r, N_("reading the installation's status"), err, errlen);
 	tr_res_free(&r);
 	if (lost) {
-		snprintf(err, errlen, "the connection was lost while the installation's status was read: %s (nothing was written)", in->t.err);
+		snprintf(err, errlen, "the connection was lost while the installation's status was read: %s", in->t.err);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		return RC_FAIL;
 	}
 	if (!nrec) {
@@ -458,7 +466,7 @@ static int helper_status(struct inst *in, const char *remote, const struct progr
 	records_missing(in, what, sizeof what);
 	if (what[0]) {
 		char why[200];
-		snprintf(why, sizeof why, "%s's records lack %s", in->script, what);
+		snprintf(why, sizeof why, C_("%s's records lack %s"), in->script, what);
 		return too_old(in, why, err, errlen);
 	}
 	if (!well)
@@ -482,8 +490,8 @@ static bool from_r708(const struct inst *in)
 /* OLDER THAN R708 */
 static int carry_needs_folder(char *err, size_t errlen)
 {
-	snprintf(err, errlen, "this image's settings are carried through the backup folder: give --backup BACKUP_FOLDER (a new or "
-		 "empty folder; the saved settings hold this module's identity: keep the folder, and do not share it), or --no-carry. "
+	snprintf(err, errlen, "this image's settings are carried through a backup folder: give --backup PLACE, where backups "
+		 "are kept (the saved settings hold this module's identity: keep them, and do not share them), or --no-carry. "
 		 "Nothing was written");
 	return RC_REFUSED;
 }
@@ -494,7 +502,7 @@ static void plan_bar(const struct inst *in, const struct install_opts *o, bool b
 	char w[24];
 	if (backup_checked)
 		bar_after("ready", 65536, "Checking that the backup is complete");
-	bar_after("image", in->rel.image_size, "Sending Peter-Pon to the module's memory");
+	bar_after("image", in->fw.name[0] ? in->fw.img.n : in->rel.image_size, "Sending Peter-Pon to the module's memory");
 	bar_after("dry", 262144, "Making the plan");
 	img_words(in->run_slot, false, w, sizeof w);
 	if (in->carry && !o->dry_run)
@@ -509,9 +517,14 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	snprintf(in->login, sizeof in->login, "%s", login);
 	in->password = xstrdup(password ? password : "");
 
+	in->place = o->backup != NULL;
+	int rc;
+	if (o->backup && (rc = backup_place(o->backup, err, errlen)))
+		return rc;
+
 	/* the release, proven */
 	progress_say(p, "opening the release %s", o->release);
-	int rc = release_open(o->release, &in->rel, err, errlen);
+	rc = release_open(o->release, &in->rel, err, errlen);
 	in->rel_open = true;
 	if (rc)
 		return rc;
@@ -521,6 +534,11 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	if (k == REL_UNLISTED)
 		return too_old(in, "its SHA256SUMS does not list its scripts, and they print no machine records (--machine)", err, errlen);
 	progress_say(p, "  release %s, its firmware image verified by its checksums", in->rel.label);
+	progress_say(p, "  %s", release_signature_words(in->rel.signature));
+
+	/* languages chosen, built into the firmware before the module is spoken to (a vendor's firmware may restart meanwhile) */
+	if ((rc = seq_language_build(in, o, false, p, err, errlen)))
+		return rc;
 
 	/* the probe */
 	bar_prepare("Reading the module");
@@ -547,7 +565,8 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 		snprintf(in->situation, sizeof in->situation, "%s", !strcmp(script, "install.sh") ? "free_slot"
 			 : !strcmp(script, "g010sa.sh") ? "g010sa" : "pmg3000");
 	} else {
-		snprintf(err, errlen, "this program installs nothing on this module: %s (nothing was written)", why);
+		snprintf(err, errlen, "this program installs nothing on this module: %s", why);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		facts_free(&f);
 		return RC_REFUSED;
 	}
@@ -562,7 +581,6 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 		     in->other_fw ? "the vendor's firmware or a community build runs" : "Peter-Pon runs");
 	bool helper = !strcmp(in->situation, "g010sa") || !strcmp(in->situation, "pmg3000");
 	/* where it goes, what starts after, whether the settings are carried: only what this module offers */
-	snprintf(in->folder, sizeof in->folder, "%s", o->backup ? o->backup : "");
 	if ((rc = seq_choose(in, o, err, errlen))) {
 		facts_free(&f);
 		return rc;
@@ -581,12 +599,17 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 		return carry_needs_folder(err, errlen);
 	}
 	if (!strcmp(in->situation, "free_slot") && !o->backup && !o->dry_run) {
-		snprintf(err, errlen, "a backup comes first on this module: give --backup BACKUP_FOLDER (a new or empty folder on this "
-			 "computer). "
+		snprintf(err, errlen, "a backup comes first on this module: give --backup PLACE, where backups are kept on this computer. "
 			 "It is the only copy of this module's laser calibration and identity, and the way back to its firmware. "
 			 "Nothing was written");
 		facts_free(&f);
 		return RC_REFUSED;
+	}
+
+	/* the languages the module has, built into the firmware */
+	if ((rc = seq_language_build(in, o, true, p, err, errlen))) {
+		facts_free(&f);
+		return rc;
 	}
 
 	/* the script, proven, onto the module */
@@ -598,7 +621,8 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	char remote[64];
 	snprintf(remote, sizeof remote, "/tmp/%s", in->script);
 	if (tr_send(&in->t, stext.p, stext.n, remote)) {
-		snprintf(err, errlen, "the installation could not be sent to the module: %s (nothing was written)", in->t.err);
+		snprintf(err, errlen, "the installation could not be sent to the module: %s", in->t.err);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		buf_free(&stext);
 		facts_free(&f);
 		return RC_FAIL;
@@ -618,14 +642,16 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 		if (!complete) {
 			if (!o->backup) {
 				snprintf(err, errlen, "a backup comes first, and the conversion verifies it on the module before it converts: give "
-					 "--backup BACKUP_FOLDER (a new or empty folder on this computer). It is the only copy of this module's "
+					 "--backup PLACE, where backups are kept on this computer. It is the only copy of this module's "
 					 "calibration and identity, and the way back to its firmware. Nothing was written");
 				buf_free(&stext);
 				facts_free(&f);
 				return RC_REFUSED;
 			}
 			plan_bar(in, o, true);
-			rc = backup_helper(&in->t, in->script, &stext, o->backup, p, &in->backup, err, errlen);
+			rc = backup_folder(&in->t, &f, &v, o->backup, in->folder, sizeof in->folder, err, errlen);
+			if (!rc)
+				rc = backup_helper(&in->t, in->script, &stext, in->folder, p, &in->backup, err, errlen);
 			/* the script's own word that its convert has what it needs now */
 			if (!rc)
 				bar_step("ready");
@@ -633,8 +659,8 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 				s64 need = jv_get_s64(jdoc(&in->facts), "backup.required", -1);
 				struct jv ver;
 				unsigned nv = jv_get(jdoc(&in->facts), "backup.verified", &ver) ? jv_count(ver) : 0;
-				snprintf(err, errlen, "the backup is in %s, but the conversion does not count it complete (%u of %lld copies "
-					 "verified on the module). Nothing was written to the flash", o->backup, nv, (long long)need);
+				snprintf(err, errlen, "the backup is in %s, but the conversion does not count it complete: it has verified %u of "
+					 "%lld copies on the module. Nothing was written to the flash", in->folder, nv, (long long)need);
 				rc = RC_FAIL;
 			}
 		} else {
@@ -644,8 +670,8 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 		}
 	} else {
 		plan_bar(in, o, false);
-		if (o->backup && !o->dry_run)
-			rc = backup_on(&in->t, &f, &v, address, o->backup, p, &in->backup, err, errlen);
+		if (o->backup && !o->dry_run && !(rc = backup_folder(&in->t, &f, &v, o->backup, in->folder, sizeof in->folder, err, errlen)))
+			rc = backup_on(&in->t, &f, &v, address, in->folder, p, &in->backup, err, errlen);
 	}
 	/* a dry run reads nothing more than the plan needs: the free-slot and upgrade backups are made before the real run */
 	in->backup_required = !strcmp(in->situation, "free_slot");
@@ -654,17 +680,22 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	if (rc)
 		return rc;
 
-	/* the image, proven, onto the module */
+	/* the image, proven (or built from it, and proven then), onto the module */
 	struct buf img = { 0 };
-	if ((k = release_get(&in->rel, in->rel.image, &img, err, errlen)))
-		return k == REL_BROKEN ? RC_FAIL : RC_REFUSED;
-	snprintf(in->image_remote, sizeof in->image_remote, "/tmp/%s", in->rel.image);
+	const struct buf *im = &in->fw.img;
+	if (!in->fw.name[0]) {
+		if ((k = release_get(&in->rel, in->rel.image, &img, err, errlen)))
+			return k == REL_BROKEN ? RC_FAIL : RC_REFUSED;
+		im = &img;
+	}
+	snprintf(in->image_remote, sizeof in->image_remote, "/tmp/%s", in->fw.name[0] ? in->fw.name : in->rel.image);
 	bar_step("image");
-	bar_measure(BAR_SENT, img.n);
-	k = tr_send(&in->t, img.p, img.n, in->image_remote);
+	bar_measure(BAR_SENT, im->n);
+	k = tr_send(&in->t, im->p, im->n, in->image_remote);
 	buf_free(&img);
 	if (k) {
-		snprintf(err, errlen, "the firmware image could not be sent: %s (nothing was written to the flash)", in->t.err);
+		snprintf(err, errlen, "the firmware image could not be sent: %s", in->t.err);
+		say_more(err, errlen, N_("Nothing was written to the flash"));
 		return RC_FAIL;
 	}
 
@@ -688,10 +719,11 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	bool well = !r.timed_out && r.rc == 0 && in->end.n;
 	char short_of[500] = "";
 	if (!well)
-		cut_short(&r, "the installation's dry run", short_of, sizeof short_of);
+		cut_short(&r, N_("the installation's dry run"), short_of, sizeof short_of);
 	tr_res_free(&r);
 	if (lost) {
-		snprintf(err, errlen, "the connection was lost during the dry run: %s (nothing was written)", in->t.err);
+		snprintf(err, errlen, "the connection was lost during the dry run: %s", in->t.err);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		return RC_FAIL;
 	}
 	char what[200];
@@ -711,7 +743,8 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 		char head[400] = "", now[400] = "";
 		get_str(&in->end, "heading", head, sizeof head);
 		get_str(&in->end, "now", now, sizeof now);
-		snprintf(err, errlen, "the installation gave no plan: %s%s%s (nothing was written)", head, now[0] ? "; " : "", now);
+		snprintf(err, errlen, "the installation gave no plan: %s%s%s", head, now[0] ? "; " : "", now);
+		say_more(err, errlen, NOTHING_WRITTEN);
 		return RC_REFUSED;
 	}
 	if (!well) {
@@ -721,8 +754,7 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	}
 	/* what the plan IS (the script's copy carries the settings itself), the image that starts next, the switch after it */
 	seq_resolve(in);
-	if ((rc = seq_language(in, o, err, errlen)))
-		return rc;
+	seq_language(in, o);
 	if (!in->carry)
 		bar_drop("carry");
 	if (in->carry && !o->backup && !o->dry_run)
@@ -763,6 +795,8 @@ static int plan_inner(struct inst *in, const char *address, const char *login, c
 	put_str(doc, in->rel.label);
 	buf_adds(doc, ",\"image\":");
 	put_str(doc, in->rel.image);
+	buf_adds(doc, ",\"signature\":");
+	put_str(doc, release_signature_id(in->rel.signature));
 	buf_adds(doc, "},\"probe\":{\"verdict\":");
 	put_member(doc, &in->probe, "verdict");
 	buf_adds(doc, ",\"board\":");
@@ -839,12 +873,12 @@ int install_plan(struct inst *in, const char *address, const char *login, const 
 		rc = RC_FAIL;                               /* (also when it had just been made) */
 		buf_reset(doc);
 		buf_reset(&in->refused);
-		stopped_words(o->backup, in->backup.n > 0, err, errlen);
+		stopped_words(in->folder[0] ? in->folder : NULL, in->backup.n > 0, err, errlen);
 	}
 	if (rc || o->dry_run)
 		inst_unsend(in);
 	if (rc == RC_FAIL && in->open && in->t.lost && in->other_fw)
-		snprintf(err, errlen, "%s%s", in->t.still ? "Nothing moved for a minute. " : "", LOST_BEFORE);
+		snprintf(err, errlen, "%s%s", in->t.still ? N_("Nothing moved for a minute. ") : "", LOST_BEFORE);
 	if (rc == RC_REFUSED && in->refused.n) {
 		/* the script's own refusal, as its record states it: the page shows its sentence and its one command */
 		buf_reset(doc);
@@ -899,11 +933,11 @@ void inst_unsend(struct inst *in)
 static void step_words(const char *id, const char *text, char *out, size_t cap)
 {
 	static const struct { const char *id, *words; } STEP[] = {
-		{ "watchdog", "Switching off the restart without fibre" }, { "write_env", "Writing the boot settings" },
-		{ "check_env", "Checking the boot settings" }, { "handover", "Starting the upgrade" },
-		{ "copy", "The firmware copies itself, with its settings" }, { "M", "Recording the checked backup" },
-		{ "U", "Stopping the vendor firmware's logger" }, { "E", "Writing the boot settings" },
-		{ "W1", "Writing the first part of Peter-Pon" }, { "W23", "Starting the rest from the module's memory" },
+		{ "watchdog", N_("Switching off the restart without fibre") }, { "write_env", N_("Writing the boot settings") },
+		{ "check_env", N_("Checking the boot settings") }, { "handover", N_("Starting the upgrade") },
+		{ "copy", N_("The firmware copies itself, with its settings") }, { "M", N_("Recording the checked backup") },
+		{ "U", N_("Stopping the vendor firmware's logger") }, { "E", N_("Writing the boot settings") },
+		{ "W1", N_("Writing the first part of Peter-Pon") }, { "W23", N_("Starting the rest from the module's memory") },
 	};
 	for (size_t i = 0; i < sizeof STEP / sizeof STEP[0]; i++)
 		if (!strcmp(id, STEP[i].id)) {
@@ -913,7 +947,7 @@ static void step_words(const char *id, const char *text, char *out, size_t cap)
 	if (!strncmp(id, "W:", 2)) {
 		char w[40];
 		img_words(id + 2, false, w, sizeof w);
-		snprintf(out, cap, "Writing %s%s", strncmp(w, "image ", 6) ? "partition " : "", w);
+		snprintf(out, cap, strncmp(w, "image ", 6) ? N_("Writing partition %s") : N_("Writing %s"), w);
 		return;
 	}
 	snprintf(out, cap, "%.*s", (int)(strlen(text) - (text[0] && text[strlen(text) - 1] == '.')), text);
@@ -924,6 +958,14 @@ static bool writes_by_itself(const struct inst *in)
 {
 	return (!strcmp(in->situation, "upgrade") && !strcmp(in->restart_by, "script") && strcmp(in->where, "other")) ||
 	       !strcmp(in->situation, "pmg3000");
+}
+
+/* the script's last step has begun, the one in which the module ends every session itself (install.h THE HAND-OVER) */
+static bool handed_over(const struct inst *in)
+{
+	const char *id = !strcmp(in->situation, "pmg3000") ? "W23" : "handover";
+	size_t n = strlen(id);
+	return writes_by_itself(in) && !strncmp(in->last_step, id, n) && (!strcmp(in->last_step + n, " start") || !strcmp(in->last_step + n, " done"));
 }
 
 void install_bar(const struct inst *in)
@@ -949,7 +991,7 @@ void install_bar(const struct inst *in)
 			if (!strcmp(id, "write_slot")) {
 				char to[24];
 				img_words(in->other_slot, false, to, sizeof to);
-				snprintf(w, sizeof w, "Writing %s", to[0] ? to : "the image");
+				snprintf(w, sizeof w, N_("Writing %s"), to[0] ? to : N_("the image"));
 			} else
 				step_words(id, text, w, sizeof w);
 			bar_add(id, 1, "%s", w);
@@ -959,8 +1001,11 @@ void install_bar(const struct inst *in)
 		get_str(&in->plan, "address", addr, sizeof addr);
 		moved_to(in->address, addr, at, sizeof at);
 		bool sim = !strncmp(at, "sim:", 4);
-		bar_add("wait", 1, "%s%s%s", writes_by_itself(in) ? "The module writes and restarts by itself" : "The module restarts",
-			sim ? "" : ": waiting for it at ", sim ? "" : at);
+		if (writes_by_itself(in))
+			bar_add("wait", 1, sim ? "The module writes and restarts by itself" : "The module writes and restarts by itself. "
+				"Waiting for it at %s", at);
+		else
+			bar_add("wait", 1, sim ? "The module restarts" : "The module restarts. Waiting for it at %s", at);
 	}
 	bar_add("look", 1, "Reading what the module runs now");
 	seq_bar(in);
@@ -998,11 +1043,13 @@ int inst_wait(struct inst *in, const char *addr, unsigned usual_s, const struct 
 				rc = 0;
 				break;
 			}
+			rc = -2;
 			tr_close(&in->t);                 /* the start before the restart still answers */
 			if (!still)
 				progress_say(p, "  the module has not restarted yet");
 			still = true;
-		}
+		} else
+			rc = -1;
 		sleep_ms(5000);
 	}
 	buf_free(&atext);
@@ -1022,6 +1069,9 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 	bool lost;
 	run_records(in, cmd, T_RUN, p, &r, &lost);
 	int run_rc = r.rc;                          /* (the script's copy hands over to the firmware's engine: its exit code) */
+	bool handed = !in->end.n && !r.timed_out && handed_over(in);
+	/* (the copy's result is the engine's exit code, which comes after the script's end record) */
+	bool cut = (!in->end.n && !handed) || (in->copy && lost);
 	tr_res_free(&r);
 	char undo[1200] = "";
 	struct jv a, v;
@@ -1053,7 +1103,7 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 		rc = RC_FAIL;
 		goto doc;
 	}
-	if (!in->end.n) {
+	if (cut) {
 		/* lost before the end record: what the script guarantees at that point is its plan's undo */
 		char ls[300] = "";
 		if (in->last_step[0]) {
@@ -1061,10 +1111,11 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 			snprintf(lid, sizeof lid, "%.*s", (int)strcspn(in->last_step, " "), in->last_step);
 			step_text(in, lid, ls, sizeof ls);
 		}
-		snprintf(err, errlen, "The connection to the module was lost during the installation. Last step reported: %s. The module "
+		/* (the console's: the pages say it from the record) */
+		snprintf(err, errlen, C_("The connection to the module was lost during the installation. Last step reported: %s. The module "
 			 "may still finish or stop by itself; this program writes nothing more. Do not power off the module. When it "
 			 "answers again, check it: " PONF_NAME " detect %s (then run this installation again: its plan says what is left). "
-			 "The way back the plan names (on the module, over SSH): %s", ls[0] ? ls : "none", in->address,
+			 "The way back the plan names (on the module, over SSH): %s"), ls[0] ? ls : "none", in->address,
 			 undo[0] ? undo : "none named");
 		rc = RC_FAIL;
 		goto doc;
@@ -1073,19 +1124,27 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 		rc = refusal(in, err, errlen);
 		goto doc;
 	}
+	if (handed) {
+		progress_say(p, "  the connection ended as the module took over");
+		snprintf(heading, sizeof heading, N_("the module took it over"));
+		snprintf(now, sizeof now, N_("it may still be writing. Do not power it off"));
+		snprintf(next, sizeof next, N_("wait a few more minutes, then check it"));
+		snprintf(back, sizeof back, "%s", undo);
+	}
 	/* (no code: the script handed its place to the firmware's copy, whose own code is looked at below) */
-	if (strcmp(rcs, "0") && !(in->copy && !strcmp(rcs, "null"))) {
-		snprintf(err, errlen, "The installation stopped: %s%s%s.\nNow: %s\nNext: %s%s%s", heading, error[0] ? " — " : "",
+	if (!handed && strcmp(rcs, "0") && !(in->copy && !strcmp(rcs, "null"))) {
+		snprintf(err, errlen, C_("The installation stopped: %s%s%s.\nNow: %s\nNext: %s%s%s"), heading, error[0] ? " — " : "",
 			 error, now, next, back[0] ? "\nThe way back (on the module, over SSH): " : "", back);
 		rc = RC_FAIL;
 		goto doc;
 	}
 	if (in->copy && run_rc != 0) {
-		char ow[24], rw[24];
+		char ow[24], cw[24], rw[24];
 		img_words(in->other_slot, false, ow, sizeof ow);
+		img_words(in->other_slot, true, cw, sizeof cw);
 		img_words(in->run_slot, true, rw, sizeof rw);
-		snprintf(err, errlen, "The firmware's copy into %s did not finish (its exit code %d): %s is not marked bootable. %s runs and "
-			 "starts next, as before.", ow, run_rc, ow, rw);
+		snprintf(err, errlen, "The firmware's copy into %s did not finish (its exit code %d). %s is not marked bootable. %s runs and "
+			 "starts next, as before.", ow, run_rc, cw, rw);
 		rc = RC_FAIL;
 		goto doc;
 	}
@@ -1110,11 +1169,19 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 		bool itself = writes_by_itself(in);
 		bar_step("wait");
 		bar_phase(itself ? BAR_WRITING : BAR_RESTARTING);
-		reachable = !inst_wait(in, newaddr, itself && !strcmp(in->board, "sps") ? BAR_USUAL_UPGRADE_S : 0, p, &after, &empty_pw);
+		int w = inst_wait(in, newaddr, itself && !strcmp(in->board, "sps") ? BAR_USUAL_UPGRADE_S : 0, p, &after, &empty_pw);
+		reachable = !w;
+		if (w == -2) {
+			snprintf(err, errlen, "The installation ended: %s.\nThe module still answers at %s and has not restarted within %u s.\nNow: %s"
+				 "\nNext: %s\nTo check it: " PONF_NAME " detect %s", heading[0] ? heading : N_("done"), newaddr, INSTALL_WAIT_S,
+				 N_("it runs the firmware it ran before"), AGAIN, newaddr);
+			rc = RC_FAIL;
+			goto doc;
+		}
 		if (!reachable) {
-			snprintf(err, errlen, "The installation ended (%s). The module did not answer at %s within %u s.\nNow: %s\nNext: %s "
-				 "To check it: " PONF_NAME " detect %s%s%s", heading[0] ? heading : "done", newaddr, INSTALL_WAIT_S, now,
-				 next, newaddr, back[0] ? "\nThe way back (on the module, over SSH): " : "", back);
+			snprintf(err, errlen, "The installation ended: %s.\nThe module did not answer at %s within %u s.\nNow: %s\nNext: %s"
+				 "\nTo check it: " PONF_NAME " detect %s%s%s", heading[0] ? heading : N_("done"), newaddr, INSTALL_WAIT_S, now,
+				 next, newaddr, back[0] ? N_("\nThe way back (on the module, over SSH): ") : "", back);
 			rc = RC_FAIL;
 			goto doc;
 		}
@@ -1130,8 +1197,8 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 			reachable = true;
 			facts_free(&f);
 		} else {
-			snprintf(err, errlen, "The installation ended (%s), but the module did not answer afterwards: %s. The steps after it were "
-				 "not made.\nNow: %s\nNext: %s\nTo check it: " PONF_NAME " detect %s", heading[0] ? heading : "done", e2, now, next,
+			snprintf(err, errlen, "The installation ended: %s.\nThe module did not answer afterwards: %s\nThe steps after it were "
+				 "not made.\nNow: %s\nNext: %s\nTo check it: " PONF_NAME " detect %s", heading[0] ? heading : N_("done"), e2, now, next,
 				 in->address);
 			rc = RC_FAIL;
 			goto doc;
@@ -1147,11 +1214,18 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 		/* every situation installs Peter-Pon: a module that answers with anything else did not start what the script set */
 		const char *runs = in->stays ? in->revision : in->rel.label;
 		if (strcmp(fam, "peterpon") || strcmp(rev, runs)) {
-			snprintf(err, errlen, "The installation ended (%s), but the module answers running %s %s from %s, not Peter-Pon %s."
-				 "\nNow: %s\nNext: %s%s%s\nTo check it: " PONF_NAME " detect %s", heading[0] ? heading : "done",
-				 !strcmp(fam, "peterpon") ? "Peter-Pon" : !strcmp(fam, "vendor_sdk") ? "the vendor's firmware or a community build"
-				 : !strcmp(fam, "openwrt") ? "a community OpenWrt build" : "a firmware this program does not know", rev,
-				 slot[0] ? slot : "?", runs, now, next, back[0] ? "\nThe way back (on the module, over SSH): " : "", back,
+			/* (an upgrade in place that came back as it was: what the script said of the restart to come is past) */
+			if (writes_by_itself(in) && !strcmp(fam, "peterpon") && !strcmp(rev, in->revision) && (!slot[0] || !strcmp(slot, in->run_slot))) {
+				snprintf(now, sizeof now, N_("it runs the firmware it ran before"));
+				snprintf(next, sizeof next, AGAIN);
+				back[0] = 0;
+			}
+			snprintf(err, errlen, "The installation ended: %s.\nThe module answers from %s and does not run Peter-Pon %s, but %s %s."
+				 "\nNow: %s\nNext: %s%s%s\nTo check it: " PONF_NAME " detect %s", heading[0] ? heading : N_("done"),
+				 slot[0] ? slot : "?", runs, !strcmp(fam, "peterpon") ? "Peter-Pon" : !strcmp(fam, "vendor_sdk")
+				 ? N_("the vendor's firmware or a community build") : !strcmp(fam, "openwrt") ? N_("a community OpenWrt build")
+				 : N_("a firmware this program does not know"), rev,
+				 now, next, back[0] ? N_("\nThe way back (on the module, over SSH): ") : "", back,
 				 newaddr[0] ? newaddr : in->address);
 			rc = RC_FAIL;
 			goto doc;
@@ -1171,6 +1245,8 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 			progress_say(p, "  %s now holds Peter-Pon %s%s, read back", ow, in->rel.label, in->keeps ? ", with this image's settings" : "");
 		}
 		progress_say(p, "now: %s %s runs from %s", !strcmp(fam, "peterpon") ? "Peter-Pon" : fam, rev, sw);
+		if (in->fw.name[0])
+			progress_say(p, "  the pages of Peter-Pon %s have these languages besides English: %s", in->rel.label, in->fw.langs);
 		/* the steps the plan states after the script: the settings carried, the firmware's copy, the slot switch */
 		rc = seq_after(in, newaddr[0] ? newaddr : in->address, p, &later, &after, err, errlen);
 		/* backed up: a backup made by this run, or one the script counts complete and requires (as the page says it) */
@@ -1191,6 +1267,8 @@ int install_run(struct inst *in, const struct progress *p, struct buf *doc, char
 		} else if (back[0])
 			/* (a step after the script failed — the switch back among them: the script's own command is what is true now) */
 			progress_say(p, "the way back (on the module, over SSH): %s", back);
+		if (in->folder[0])
+			progress_say(p, "the backup: %s", in->folder);
 		progress_say(p, "next: set it up — " PONF_NAME " setup %s", newaddr[0] ? newaddr : in->address);
 	}
 doc:
@@ -1208,7 +1286,7 @@ doc:
 	buf_adds(doc, ",\"refused\":");
 	put_raw(doc, &in->refused);
 	buf_printf(doc, ",\"lost_before_writing\":%s", !in->end.n && !in->last_step[0] && in->other_fw ? "true" : "false");
-	buf_printf(doc, ",\"lost\":%s,\"restart\":{\"expected\":%s,\"by_program\":%s,\"waited\":%s,\"address\":", in->end.n ? "false" : "true",
+	buf_printf(doc, ",\"lost\":%s,\"restart\":{\"expected\":%s,\"by_program\":%s,\"waited\":%s,\"address\":", cut ? "true" : "false",
 		   restart ? "true" : "false", by_us ? "true" : "false", waited ? "true" : "false");
 	put_str(doc, newaddr[0] ? newaddr : in->address);
 	/* empty_password: the module answered only to root with no password (a fresh Peter-Pon: the set-up logs in so) */
@@ -1226,6 +1304,12 @@ doc:
 		buf_adds(doc, "null");
 	buf_adds(doc, ",\"undo\":");
 	put_member(doc, &in->plan, "undo");
+	/* the languages built into the firmware, by name */
+	buf_adds(doc, ",\"languages\":");
+	if (in->fw.name[0])
+		put_str(doc, in->fw.langs);
+	else
+		buf_adds(doc, "null");
 	/* the steps after the script, as they went: [{id, state, text}] */
 	buf_adds(doc, ",\"later\":[");
 	buf_add(doc, later.p, later.n);
@@ -1241,11 +1325,15 @@ doc:
 	return rc;
 }
 
-int engine_backup_release(const char *address, const char *login, const char *password, const char *folder,
+int engine_backup_release(const char *address, const char *login, const char *password, const char *place,
 			  const char *release, const struct progress *p, struct buf *result, char *err, size_t errlen)
 {
 	static struct release rel;
-	int rc = release_open(release, &rel, err, errlen);
+	char folder[1100];
+	memset(&rel, 0, sizeof rel);
+	int rc = backup_place(place, err, errlen);
+	if (!rc)
+		rc = release_open(release, &rel, err, errlen);
 	if (rc) {
 		release_close(&rel);
 		return rc;
@@ -1258,7 +1346,10 @@ int engine_backup_release(const char *address, const char *login, const char *pa
 	if (!rc) {
 		char script[32] = "";
 		get_str(&pj, "verdict.script", script, sizeof script);
-		if (!strcmp(v.verdict, "supported") && (!strcmp(script, "g010sa.sh") || !strcmp(script, "pmg3000.sh"))) {
+		rc = backup_folder(&t, &f, &v, place, folder, sizeof folder, err, errlen);
+		if (rc)
+			;                                   /* (no folder: nothing is read) */
+		else if (!strcmp(v.verdict, "supported") && (!strcmp(script, "g010sa.sh") || !strcmp(script, "pmg3000.sh"))) {
 			struct buf text = { 0 };
 			int k = release_get(&rel, script, &text, err, errlen);
 			rc = k == REL_OK ? backup_helper(&t, script, &text, folder, p, result, err, errlen) : k == REL_BROKEN ? RC_FAIL : RC_REFUSED;

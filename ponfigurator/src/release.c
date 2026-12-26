@@ -3,6 +3,7 @@
  * ponfigurator: the release (release.h) — open it, find its root, prove its image, hand out its members proven.
  */
 #include "release.h"
+#include "sign.h"
 #include "omng_status.h"
 #include "si.h"
 #include <stdlib.h>
@@ -109,7 +110,7 @@ int release_get(struct release *r, const char *name, struct buf *out, char *err,
 		bool there = raw_get(r, sub, &tmp, e2, sizeof e2) != REL_MISSING;
 		buf_free(&tmp);
 		if (there)
-			snprintf(err, errlen, "the release's SHA256SUMS does not list %s: it is not used", name);
+			snprintf(err, errlen, "the release's SHA256SUMS does not list %s. It is not used", name);
 		else
 			snprintf(err, errlen, "the release has no %s", name);
 		return there ? REL_UNLISTED : REL_MISSING;
@@ -251,7 +252,37 @@ static int inspect_image(struct release *r, const struct buf *img, char *err, si
 	return rc;
 }
 
-int release_open(const char *path, struct release *r, char *err, size_t errlen)
+const char *release_signature_id(int signature)
+{
+	return signature == REL_SIGNED ? "signed" : signature == REL_CHANGED ? "changed" : signature == REL_KEY_UNKNOWN ? "unknown_key" : "unsigned";
+}
+
+const char *release_signature_words(int signature)
+{
+	return signature == REL_SIGNED ? N_("Signed by the Peter-Pon project.")
+	       : signature == REL_CHANGED ? N_("This release was changed or damaged after it was signed.")
+	       : signature == REL_KEY_UNKNOWN ? N_("This release is signed with a key this program does not know.")
+	       : N_("Not signed: a release up to r708, or a private build.");
+}
+
+/* one list's signature: REL_UNSIGNED when it has none */
+static int list_signature(struct release *r, const char *sig, const struct buf *list)
+{
+	struct buf s = { 0 };
+	char e[300];
+	int k = raw_get(r, sig, &s, e, sizeof e), v = REL_CHANGED;
+	if (k == REL_MISSING)
+		v = REL_UNSIGNED;
+	else if (!k) {
+		int c = sign_check(list->p, list->n, &s);
+		v = c == SIGN_OURS ? REL_SIGNED : c == SIGN_KEY_UNKNOWN ? REL_KEY_UNKNOWN : REL_CHANGED;
+	}
+	buf_free(&s);
+	return v;
+}
+
+/* find the release and read its lists and their signatures */
+static int open_lists(const char *path, struct release *r, struct buf *man, char *err, size_t errlen)
 {
 	memset(r, 0, sizeof *r);
 	r->path = xstrdup(path);
@@ -262,7 +293,7 @@ int release_open(const char *path, struct release *r, char *err, size_t errlen)
 	} else {
 		int k = read_file(path, &r->data, REL_MAX);
 		if (k) {
-			snprintf(err, errlen, k == -1 ? "%s does not exist" : "%s could not be read (or is larger than a release)", path);
+			snprintf(err, errlen, k == -1 ? "%s does not exist" : "%s could not be read, or is larger than a release", path);
 			return k == -1 ? RC_REFUSED : RC_FAIL;
 		}
 		if (r->data.n >= 4 && !memcmp(r->data.p, "PK\3\4", 4)) {
@@ -281,16 +312,50 @@ int release_open(const char *path, struct release *r, char *err, size_t errlen)
 	if (rc)
 		return rc;
 
-	/* the manifest and the checksum list */
-	struct buf man = { 0 };
-	if (raw_get(r, MANIFEST, &man, err, errlen) || raw_get(r, SUMS, &r->sha256sums, err, errlen)) {
-		buf_free(&man);
+	/* the manifest and the checksum lists, and whose they are */
+	if (raw_get(r, MANIFEST, man, err, errlen) || raw_get(r, SUMS, &r->sha256sums, err, errlen)) {
+		buf_free(man);
 		snprintf(err, errlen, "%s is not a complete Peter-Pon release. Download the release again.", path);
 		return RC_REFUSED;
 	}
-	char sz[32] = "", e2[300];
-	if (raw_get(r, LANG_SUMS, &r->lang_sums, e2, sizeof e2))
+	char e2[300];
+	bool lang = !raw_get(r, LANG_SUMS, &r->lang_sums, e2, sizeof e2);
+	if (!lang)
 		buf_free(&r->lang_sums);            /* (a release without languages) */
+	int a = list_signature(r, SUMS ".sig", &r->sha256sums), b = list_signature(r, LANG_SUMS ".sig", &r->lang_sums);
+	if (!lang && b == REL_UNSIGNED)
+		b = a;
+	r->signature = a == b ? a : a == REL_KEY_UNKNOWN && b == REL_SIGNED ? a : b == REL_KEY_UNKNOWN && a == REL_SIGNED ? b : REL_CHANGED;
+	return RC_OK;
+}
+
+int release_whose(const char *path)
+{
+	struct release r;
+	struct buf man = { 0 };
+	char err[600];
+	int v = open_lists(path, &r, &man, err, sizeof err) ? -1 : r.signature;
+	buf_free(&man);
+	release_close(&r);
+	return v;
+}
+
+int release_open(const char *path, struct release *r, char *err, size_t errlen)
+{
+	struct buf man = { 0 };
+	int rc = open_lists(path, r, &man, err, errlen);
+	if (rc)
+		return rc;
+	/* (listed since the releases are signed) */
+	char want[65], got[65], sz[32] = "";
+	uint8_t mh[32];
+	sha256_raw(man.p ? man.p : (const uint8_t *)"", man.n, mh);
+	hex_of(mh, 32, got);
+	if (sums_for(r, "IMAGES.manifest", want) && strcmp(want, got)) {
+		snprintf(err, errlen, "IMAGES.manifest is not the file the release's SHA256SUMS names");
+		buf_free(&man);
+		return RC_REFUSED;
+	}
 	kv_get(buf_str(&man), "label", r->label, sizeof r->label);
 	kv_get(buf_str(&man), "kernel", r->kernel, sizeof r->kernel);
 	kv_get(buf_str(&man), "built", r->built, sizeof r->built);
@@ -350,6 +415,8 @@ void release_json(struct release *r, struct buf *out)
 	omng_json_str(&sb, r->kernel);
 	sb_puts(&sb, ",\"built\":");
 	omng_json_str(&sb, r->built);
+	sb_puts(&sb, ",\"signature\":");
+	omng_json_str(&sb, release_signature_id(r->signature));
 	sb_puts(&sb, ",\"image\":{\"name\":");
 	omng_json_str(&sb, r->image);
 	sb_puts(&sb, ",\"size\":");

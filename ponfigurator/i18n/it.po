@@ -1,0 +1,4138 @@
+# ponfigurator — the texts of its pages, one entry each. Fill in the msgstr lines, change nothing else, and give the file to
+#   make translation CODE=<one of: ar it ms pt ru tr zh-cn> FILE=<the file>
+#
+# %s is a value (a name, a path, an address, or another of these texts), %d a number. Keep each one; a sentence may take them
+# in another order: %1$s is the first, %2$s the second. Where a number counts things, word the sentence so that any number fits.
+# %% is a percent sign. An empty msgstr is shown in English.
+# The menu names of the module's pages (System > Software …) are written as those pages show them in your language.
+# Peter-Pon, ponfigurator, PLOAM, LOID, SSH, U-Boot, and what follows "ponfigurator" as a command stay as they are.
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Steps"
+msgstr "Passi"
+
+#. the pages: a step's name
+#: page.html
+msgid "Connect"
+msgstr "Collegamento"
+
+#. the pages: a step's name · The module: the title
+#: page.html
+msgid "The module"
+msgstr "Il modulo"
+
+#. the pages: a step's name · Install: the title · Install
+#: page.html app.js
+msgid "Install"
+msgstr "Installazione"
+
+#. the pages: a step's name · Set up: the title
+#: page.html
+msgid "Set up"
+msgstr "Configurazione"
+
+#. the pages: a step's name · Done: the title · the progress box
+#: page.html bar.c
+msgid "Done"
+msgstr "Fatto"
+
+#. the pages: a button
+#: page.html
+msgid "About"
+msgstr "Informazioni"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "The project's Discord server"
+msgstr "Il server Discord del progetto"
+
+#. the pages: a button
+#: page.html
+msgid "Close the program"
+msgstr "Chiudi il programma"
+
+#. the pages: a field's name
+#: page.html
+msgid "Language"
+msgstr "Lingua"
+
+#. Connect: the title
+#: page.html
+msgid "Connect to the module"
+msgstr "Collegarsi al modulo"
+
+#. Connect
+#: page.html
+msgid "The program only reads at this step. Nothing on the module is changed."
+msgstr "In questo passo il programma legge soltanto. Sul modulo non viene modificato nulla."
+
+#. Connect: a field's name · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Address"
+msgstr "Indirizzo"
+
+#. Connect
+#: page.html
+msgid "The module's own address on your network. Most vendor firmware uses 192.168.1.10, Peter-Pon 192.168.1.1."
+msgstr "L'indirizzo del modulo stesso sulla propria rete. La maggior parte dei firmware dei produttori usa 192.168.1.10, Peter-Pon 192.168.1.1."
+
+#. Connect: a field's name
+#: page.html
+msgid "Login"
+msgstr "Nome utente"
+
+#. Connect: a field's name
+#: page.html
+msgid "Password"
+msgstr "Password"
+
+#. Connect: a button · Set up: a button · the pages
+#: page.html app.js
+msgid "Show"
+msgstr "Mostra"
+
+#. Connect
+#: page.html
+msgid "Leave empty for a module with no password set."
+msgstr "Lasciare vuoto per un modulo senza password impostata."
+
+#. Connect: a button · the installation's end
+#: page.html app.js
+msgid "Check the module"
+msgstr "Controlla il modulo"
+
+#. Connect: a button
+#: page.html
+msgid "Only add a language to the firmware file"
+msgstr "Aggiungi solo una lingua al file del firmware"
+
+#. The module
+#: page.html
+msgid "Read from the module. Nothing was changed."
+msgstr "Letto dal modulo. Non è stato modificato nulla."
+
+#. The module: a row's name
+#: page.html
+msgid "Board"
+msgstr "Scheda"
+
+#. The module: a row's name
+#: page.html
+msgid "Flash"
+msgstr "Flash"
+
+#. The module: a row's name
+#: page.html
+msgid "Firmware"
+msgstr "Firmware"
+
+#. The module: a row's name
+#: page.html
+msgid "Identity values"
+msgstr "Valori di identità"
+
+#. The module: a row's name
+#: page.html
+msgid "SSH host key"
+msgstr "Chiave host SSH"
+
+#. The module: a button
+#: page.html
+msgid "Install Peter-Pon…"
+msgstr "Installa Peter-Pon…"
+
+#. The module: a button
+#: page.html
+msgid "Set it up…"
+msgstr "Configura…"
+
+#. The module: a button
+#: page.html
+msgid "Install a release…"
+msgstr "Installa una versione…"
+
+#. The module: a button
+#: page.html
+msgid "Switch image…"
+msgstr "Cambia immagine…"
+
+#. The module: a button · Done: a button
+#: page.html
+msgid "Another module"
+msgstr "Un altro modulo"
+
+#. Install
+#: page.html app.js
+msgid "Choose the release you downloaded. The program checks every file in it before use."
+msgstr "Scegliere la versione scaricata. Il programma controlla ogni file che contiene prima di usarlo."
+
+#. Install: a heading
+#: page.html
+msgid "Install into"
+msgstr "Installa in"
+
+#. Install: a heading
+#: page.html
+msgid "Start next"
+msgstr "Da avviare in seguito"
+
+#. Install
+#: page.html
+msgid "Carry this image's settings into the new one"
+msgstr "Trasferisci le impostazioni di questa immagine in quella nuova"
+
+#. Install: a field's name · Firmware file: a field's name
+#: page.html
+msgid "Release"
+msgstr "Versione"
+
+#. Install · Firmware file
+#: page.html
+msgid "The release as you received it (.7z or .zip)."
+msgstr "La versione così come è stata ricevuta (.7z o .zip)."
+
+#. Install · Firmware file
+#: page.html
+msgid "Use this release anyway"
+msgstr "Usa comunque questa versione"
+
+#. Install: a field's name · Done
+#: page.html app.js
+msgid "Language of the module's pages"
+msgstr "Lingua delle pagine del modulo"
+
+#. Install: a heading · Firmware file: a heading
+#: page.html
+msgid "Also include"
+msgstr "Includi anche"
+
+#. Install: a field's name
+#: page.html
+msgid "Keep backups in"
+msgstr "Conserva i backup in"
+
+#. Install: a button · Firmware file: a button
+#: page.html
+msgid "Browse…"
+msgstr "Sfoglia…"
+
+#. Install
+#: page.html app.js
+msgid "Each backup gets a folder of its own there. It is the only copy of this module's calibration and identity: keep it, and do not share it."
+msgstr "Ogni backup ha lì una cartella propria. È l'unica copia della calibrazione e dell'identità di questo modulo: conservarla e non condividerla."
+
+#. Install: a button
+#: page.html
+msgid "Show the plan"
+msgstr "Mostra il piano"
+
+#. Install: a button · Firmware file: a button · About: a button · the installation's end
+#: page.html app.js
+msgid "Back"
+msgstr "Indietro"
+
+#. Install: a heading
+#: page.html
+msgid "What will be done, in this order"
+msgstr "Che cosa verrà fatto, in quest'ordine"
+
+#. Install: a heading
+#: page.html
+msgid "Boot settings"
+msgstr "Impostazioni di avvio"
+
+#. Install: a heading
+#: page.html
+msgid "After that"
+msgstr "Dopo"
+
+#. Install: a heading
+#: page.html
+msgid "Settings"
+msgstr "Impostazioni"
+
+#. Install: a heading · Done: a row's name
+#: page.html
+msgid "The way back"
+msgstr "Come tornare indietro"
+
+#. Install
+#: page.html
+msgid "I have read the plan."
+msgstr "Ho letto il piano."
+
+#. Install: a button · Install
+#: page.html app.js
+msgid "Write to the module"
+msgstr "Scrivi sul modulo"
+
+#. Install
+#: page.html
+msgid "Do not power off the module."
+msgstr "Non togliere l'alimentazione al modulo."
+
+#. Install: a button
+#: page.html
+msgid "Continue"
+msgstr "Continua"
+
+#. Set up · the pages
+#: page.html app.js
+msgid "Only what you fill in is changed. An empty field leaves that setting as it is."
+msgstr "Viene modificato solo ciò che si compila. Un campo vuoto lascia l'impostazione com'è."
+
+#. Set up: a heading
+#: page.html
+msgid "Network"
+msgstr "Rete"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Netmask"
+msgstr "Maschera di rete"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Gateway"
+msgstr "Gateway"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Name server"
+msgstr "Server dei nomi"
+
+#. Set up: a heading · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Module password"
+msgstr "Password del modulo"
+
+#. Set up: a field's name
+#: page.html
+msgid "New password"
+msgstr "Nuova password"
+
+#. Set up: a field's name
+#: page.html
+msgid "Confirm password"
+msgstr "Conferma password"
+
+#. Set up: a heading
+#: page.html
+msgid "Identity on the PON"
+msgstr "Identità sulla PON"
+
+#. Set up
+#: page.html
+msgid "A value already on the module is not shown here. Leave a field empty to keep it. A line uses either a PLOAM password or a LOID: leave the other empty."
+msgstr "Un valore già presente sul modulo non viene mostrato qui. Lasciare vuoto un campo per mantenerlo. Una linea usa una password PLOAM oppure un LOID: lasciare vuoto l'altro."
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "ONT model"
+msgstr "Modello di ONT"
+
+#. Set up
+#: page.html
+msgid "The operator's ONT that this module presents itself as."
+msgstr "L'ONT dell'operatore come il quale si presenta questo modulo."
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Serial number"
+msgstr "Numero di serie"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "PLOAM password"
+msgstr "Password PLOAM"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID"
+msgstr "LOID"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID password"
+msgstr "Password LOID"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "MAC address"
+msgstr "Indirizzo MAC"
+
+#. Set up: a button
+#: page.html
+msgid "Apply"
+msgstr "Applica"
+
+#. Set up: a button
+#: page.html
+msgid "Skip"
+msgstr "Salta"
+
+#. Done: a row's name
+#: page.html
+msgid "Written"
+msgstr "Scritto"
+
+#. Done: a row's name
+#: page.html
+msgid "Backup"
+msgstr "Backup"
+
+#. Done: a button
+#: page.html
+msgid "Open the module's web interface"
+msgstr "Apri l'interfaccia web del modulo"
+
+#. Firmware file: the title
+#: page.html
+msgid "Add a language to the firmware file"
+msgstr "Aggiungere una lingua al file del firmware"
+
+#. Firmware file
+#: page.html
+msgid "Makes a firmware file that you write yourself, from the module's pages. No module is needed here."
+msgstr "Crea un file del firmware che si scrive da sé, dalle pagine del modulo. Qui non serve alcun modulo."
+
+#. Firmware file: a field's name
+#: page.html
+msgid "The pages open in"
+msgstr "Le pagine si aprono in"
+
+#. Firmware file: a field's name
+#: page.html
+msgid "Save as"
+msgstr "Salva come"
+
+#. Firmware file
+#: page.html
+msgid "A new file on this computer."
+msgstr "Un nuovo file su questo computer."
+
+#. Firmware file: a button
+#: page.html
+msgid "Make the file"
+msgstr "Crea il file"
+
+#. About: the title
+#: page.html
+msgid "About ponfigurator"
+msgstr "Informazioni su ponfigurator"
+
+#. About: a heading
+#: page.html
+msgid "What it is made of"
+msgstr "Di cosa è fatto"
+
+#. About
+#: page.html
+msgid "Every write to a module is made by the release's own scripts or by the module's firmware, never by this program."
+msgstr "Ogni scrittura su un modulo viene fatta dagli script della versione stessa o dal firmware del modulo, mai da questo programma."
+
+#. About: a heading
+#: page.html
+msgid "Links"
+msgstr "Link"
+
+#. About: a heading
+#: page.html
+msgid "Credits"
+msgstr "Riconoscimenti"
+
+#. About: a heading
+#: page.html
+msgid "Thanks"
+msgstr "Ringraziamenti"
+
+#. About: a heading
+#: page.html
+msgid "Licence"
+msgstr "Licenza"
+
+#. the pages: a button
+#: page.html
+msgid "Stop"
+msgstr "Ferma"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Progress"
+msgstr "Avanzamento"
+
+#. the pages
+#: app.js
+msgid "The installer's own message, in English:"
+msgstr "Il messaggio dell'installatore stesso, in inglese:"
+
+#. the pages
+#: app.js
+msgid "%s MB"
+msgstr "%s MB"
+
+#. the pages
+#: app.js
+msgid "%s KB"
+msgstr "%s KB"
+
+#. the pages · the plan: a line, or a message
+#. An image is one of the two firmware slots. This stands for %s in other sentences: one form that fits everywhere.
+#: app.js seq.c
+msgid "image %d"
+msgstr "immagine %d"
+
+#. the pages · connecting: a message · the installation: a step or a message · the pages' language: a message · a language built into the firmware file: a step or a message · after another message · the plan: a line, or a message · Set up: a step or a message · install.sh refuses
+#: app.js engine.c install.c lang.c langfw.c ponf.h seq.c setup.c install.sh
+msgid "Nothing was written."
+msgstr "Non è stato scritto nulla."
+
+#. the pages
+#: app.js
+msgid "On the module, over SSH:"
+msgstr "Sul modulo, tramite SSH:"
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will be written into the image that is not running. The firmware running now stays in the other image as the way back."
+msgstr "Peter-Pon verrà scritto nell'immagine che non è in esecuzione. Il firmware ora in esecuzione resta nell'altra immagine, per poter tornare indietro."
+
+#. The module: what the installation does
+#: app.js
+msgid "The flash layout will be converted to two images and Peter-Pon written into it. The backup made first is the way back."
+msgstr "La disposizione della flash verrà convertita a due immagini e vi verrà scritto Peter-Pon. Per tornare indietro serve il backup eseguito prima."
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will replace both of the vendor's images. The backup made first is the way back."
+msgstr "Peter-Pon sostituirà entrambe le immagini del produttore. Per tornare indietro serve il backup eseguito prima."
+
+#. The module
+#: app.js
+msgid "not a board this program knows"
+msgstr "una scheda che questo programma non conosce"
+
+#. The module
+#: app.js
+msgid "%s (likely match)"
+msgstr "%s (corrispondenza probabile)"
+
+#. The module
+#: app.js
+msgid "%s (conflicting signs)"
+msgstr "%s (indizi contraddittori)"
+
+#. The module
+#: app.js
+msgid "the vendor's firmware or a community build of it"
+msgstr "il firmware del produttore o una build della comunità basata su di esso"
+
+#. The module
+#: app.js
+msgid "a community OpenWrt build"
+msgstr "una build OpenWrt della comunità"
+
+#. The module
+#: app.js
+msgid "a firmware this program does not know"
+msgstr "un firmware che questo programma non conosce"
+
+#. The module
+#: app.js
+msgid "serial"
+msgstr "numero di serie"
+
+#. The module
+#: app.js
+msgid "Set: %s"
+msgstr "Impostati: %s"
+
+#. The module
+#: app.js
+msgid "Not set: %s"
+msgstr "Non impostati: %s"
+
+#. The module
+#: app.js
+msgid "Not read: %s"
+msgstr "Non letti: %s"
+
+#. The module
+#: app.js
+msgid "This module runs Peter-Pon."
+msgstr "Su questo modulo è in esecuzione Peter-Pon."
+
+#. The module
+#: app.js
+msgid "Release %s."
+msgstr "Versione %s."
+
+#. The module
+#: app.js
+msgid "Set it up, install a release, or switch the image that starts."
+msgstr "Configurarlo, installare una versione o cambiare l'immagine che si avvia."
+
+#. The module
+#: app.js
+msgid "Set it up, or install a release."
+msgstr "Configurarlo o installare una versione."
+
+#. The module
+#: app.js
+msgid "Peter-Pon can be installed on this module."
+msgstr "Peter-Pon può essere installato su questo modulo."
+
+#. The module
+#: app.js
+msgid "This program cannot install Peter-Pon here."
+msgstr "Questo programma non può installare Peter-Pon qui."
+
+#. The module
+#: app.js
+msgid "The probe gave no reason."
+msgstr "Il controllo non ha indicato alcun motivo."
+
+#. The module
+#: app.js
+msgid "Vendor or community firmware"
+msgstr "Firmware del produttore o della comunità"
+
+#. The module · the plan: a line, or a message
+#: app.js seq.c
+msgid "No firmware image"
+msgstr "Nessuna immagine del firmware"
+
+#. The module · Set up: what the module holds now
+#: app.js
+msgid "Not read"
+msgstr "Non letto"
+
+#. The module
+#: app.js
+msgid "Images"
+msgstr "Immagini"
+
+#. The module · The module: why it can or cannot be installed
+#: app.js verdict.c
+msgid "The running image could not be determined."
+msgstr "Non è stato possibile determinare l'immagine in esecuzione."
+
+#. The module
+#: app.js
+msgid "Image"
+msgstr "Immagine"
+
+#. The module
+#. A column's heading: what an image holds.
+#: app.js
+msgid "Holds"
+msgstr "Contiene"
+
+#. The module
+#: app.js
+msgid "runs now"
+msgstr "in esecuzione ora"
+
+#. The module
+#: app.js
+msgid "starts next"
+msgstr "si avvia in seguito"
+
+#. The module
+#: app.js
+msgid "single image"
+msgstr "immagine unica"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — this one stays as it is"
+msgstr "L'altra immagine (%s) — questa resta com'è"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — the firmware that runs now stays in %s"
+msgstr "L'altra immagine (%s) — il firmware ora in esecuzione resta qui: %s"
+
+#. Install: the choices
+#: app.js
+msgid "This image, in place — settings kept"
+msgstr "Questa immagine, sul posto — le impostazioni vengono mantenute"
+
+#. Install: the choices
+#: app.js
+msgid "Both images"
+msgstr "Entrambe le immagini"
+
+#. Install: the choices
+#: app.js
+msgid "Both images — Peter-Pon replaces the firmware that runs now too"
+msgstr "Entrambe le immagini — Peter-Pon sostituisce anche il firmware ora in esecuzione"
+
+#. Install: the choices
+#: app.js
+msgid "The new image (%s)"
+msgstr "La nuova immagine (%s)"
+
+#. Install: the choices
+#: app.js
+msgid "Keep starting %s"
+msgstr "Continua ad avviare %s"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Signed by the Peter-Pon project."
+msgstr "Firmato dal progetto Peter-Pon."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release was changed or damaged after it was signed."
+msgstr "Questa versione è stata modificata o danneggiata dopo la firma."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release is signed with a key this program does not know."
+msgstr "Questa versione è firmata con una chiave che questo programma non conosce."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Not signed: a release up to r708, or a private build."
+msgstr "Non firmata: una versione fino alla r708, o una build fatta in proprio dal codice sorgente."
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "The release could not be read. Choose the release again."
+msgstr "Non è stato possibile leggere la versione. Scegliere di nuovo la versione."
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Peter-Pon %s is too old for this program: the first release it installs is %s."
+msgstr "Peter-Pon %s è troppo vecchio per questo programma: la prima versione che installa è la %s."
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Peter-Pon %s — every file the installation uses matches its checksum (%d files)"
+msgstr "Peter-Pon %s — tutti i file usati dall'installazione corrispondono al loro checksum (%d file)"
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Download it again if you did not change it."
+msgstr "Se non siete stati voi a modificarla, scaricarla di nuovo."
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "The firmware file"
+msgstr "Il file del firmware"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "File"
+msgstr "File"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Languages"
+msgstr "Lingue"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Size"
+msgstr "Dimensione"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "%s (%d bytes)"
+msgstr "%s (%d byte)"
+
+#. Install: a refusal
+#: app.js
+msgid "The installation was refused."
+msgstr "L'installazione è stata rifiutata."
+
+#. Install: a refusal
+#: app.js
+msgid "The plan could not be made."
+msgstr "Non è stato possibile preparare il piano."
+
+#. Install: a refusal · the plan
+#: app.js
+msgid "(unset)"
+msgstr "(non impostato)"
+
+#. the plan
+#: app.js
+msgid "Tell us how it went:"
+msgstr "Fateci sapere com'è andata:"
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: the firmware copies the running one into the other image."
+msgstr "Peter-Pon %s è ora in esecuzione, e questa è la stessa versione: il firmware copia quella in esecuzione nell'altra immagine."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: it will be installed again."
+msgstr "Peter-Pon %s è ora in esecuzione, e questa è la stessa versione: verrà installata di nuovo."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is older than the one running."
+msgstr "Peter-Pon %s è ora in esecuzione. Questa versione, %s, è più vecchia di quella in esecuzione."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is newer."
+msgstr "Peter-Pon %s è ora in esecuzione. Questa versione, %s, è più recente."
+
+#. the plan · Done
+#: app.js
+msgid "nothing"
+msgstr "nulla"
+
+#. the plan
+#: app.js
+msgid "this module's own (its value is not shown)"
+msgstr "il valore proprio di questo modulo (non viene mostrato)"
+
+#. the plan
+#: app.js
+msgid "rewritten"
+msgstr "riscritto"
+
+#. the plan
+#: app.js
+msgid "show both values"
+msgstr "mostra entrambi i valori"
+
+#. the plan · the installation's end · the installation: a step or a message
+#. Before what the installer says of the module's state.
+#: app.js install.c
+msgid "now:"
+msgstr "ora:"
+
+#. the plan
+#: app.js
+msgid "then:"
+msgstr "poi:"
+
+#. the plan
+#: app.js
+msgid "by the image switch (step %d)"
+msgstr "dal cambio di immagine (passo %d)"
+
+#. the plan
+#: app.js
+msgid "%d other boot settings stay as they are."
+msgstr "Le altre impostazioni di avvio (%d) restano come sono."
+
+#. the plan
+#: app.js
+msgid "All %d boot settings stay as they are."
+msgstr "Tutte le impostazioni di avvio (%d) restano come sono."
+
+#. the plan
+#: app.js
+msgid "none"
+msgstr "nessuna"
+
+#. the plan
+#: app.js
+msgid "no boot setting is written"
+msgstr "non viene scritta alcuna impostazione di avvio"
+
+#. the plan
+#: app.js
+msgid "Not stated."
+msgstr "Non indicato."
+
+#. the plan
+#: app.js
+msgid "Which image starts next is not stated."
+msgstr "Non è indicato quale immagine si avvia in seguito."
+
+#. the plan
+#: app.js
+msgid "The new firmware starts at the next restart."
+msgstr "Il nuovo firmware si avvia al prossimo riavvio."
+
+#. the plan · the plan: a line, or a message
+#: app.js seq.c
+msgid "%s starts at the next restart."
+msgstr "Al prossimo riavvio si avvia %s."
+
+#. the plan
+#: app.js
+msgid "The module keeps running %s until it restarts. Restart it when you want %s to start."
+msgstr "Il modulo continua a eseguire %s finché non si riavvia. Riavviarlo quando si vuole che si avvii %s."
+
+#. the plan
+#: app.js
+msgid "The module restarts by itself after the write."
+msgstr "Il modulo si riavvia da solo dopo la scrittura."
+
+#. the plan
+#: app.js
+msgid "The module is not restarted. Restart it when you want that image to start."
+msgstr "Il modulo non viene riavviato. Riavviarlo quando si vuole che si avvii quell'immagine."
+
+#. the plan
+#: app.js
+msgid "It will answer on %s."
+msgstr "Risponderà all'indirizzo %s."
+
+#. the plan
+#: app.js
+msgid "It keeps the address it has now."
+msgstr "Mantiene l'indirizzo che ha ora."
+
+#. the plan · Done
+#: app.js
+msgid "Use \"Switch image…\" again to return to %s."
+msgstr "Per tornare a %s, usare di nuovo \"Cambia immagine…\"."
+
+#. the plan · Done
+#: app.js
+msgid "None needed: %s still starts next."
+msgstr "Non serve: in seguito si avvia ancora %s."
+
+#. the plan
+#: app.js
+msgid "None: this image is overwritten in place."
+msgstr "Nessuno: questa immagine viene sovrascritta sul posto."
+
+#. the plan
+#: app.js
+msgid "The installer names no way back."
+msgstr "L'installatore non indica come tornare indietro."
+
+#. the plan
+#: app.js
+msgid "Backup: %d files in %s, each verified on the module."
+msgstr "Backup: %d file in %s, ciascuno verificato sul modulo."
+
+#. the plan
+#: app.js
+msgid "Backup: made earlier and verified on the module."
+msgstr "Backup: eseguito prima e verificato sul modulo."
+
+#. the plan
+#: app.js
+msgid "Backup: none made."
+msgstr "Backup: non eseguito."
+
+#. the plan
+#: app.js
+msgid "Saved settings: %d files, %s."
+msgstr "Impostazioni salvate: %d file, %s."
+
+#. the plan
+#: app.js
+msgid "Found done already."
+msgstr "Risulta già fatto."
+
+#. the progress box
+#: app.js
+msgid "Waiting for the module."
+msgstr "In attesa del modulo."
+
+#. the progress box
+#: app.js
+msgid "The time for this step is nearly over."
+msgstr "Il tempo per questo passo sta per scadere."
+
+#. the installation's end
+#: app.js
+msgid "The image switch stopped."
+msgstr "Il cambio di immagine si è fermato."
+
+#. the installation's end
+#: app.js
+msgid "The installation stopped."
+msgstr "L'installazione si è fermata."
+
+#. the installation's end · the installation: a step or a message
+#: app.js install.c
+msgid "The connection was lost before anything was written."
+msgstr "Il collegamento è andato perso prima che venisse scritto qualcosa."
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost."
+msgstr "Il collegamento al modulo è andato perso."
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost during the installation."
+msgstr "Il collegamento al modulo è andato perso durante l'installazione."
+
+#. the installation's end
+#: app.js
+msgid "Last step reported:"
+msgstr "Ultimo passo segnalato:"
+
+#. the installation's end
+#: app.js
+msgid "No step was reported."
+msgstr "Non è stato segnalato alcun passo."
+
+#. the installation's end
+#: app.js
+msgid "The module may still finish or stop by itself; this program writes nothing more. Do not power off the module. When it answers again, check it."
+msgstr "Il modulo può ancora finire o fermarsi da solo; questo programma non scrive più nulla. Non togliere l'alimentazione al modulo. Quando risponde di nuovo, controllarlo."
+
+#. the installation's end
+#: app.js
+msgid "The way back the plan names:"
+msgstr "Come tornare indietro, secondo il piano:"
+
+#. the installation's end
+#: app.js
+msgid "The module did not come back as the plan says."
+msgstr "Il modulo non è tornato come indicato nel piano."
+
+#. the installation's end
+#: app.js
+msgid "The way back:"
+msgstr "Come tornare indietro:"
+
+#. the installation's end · the installation: a step or a message
+#. Before what the installer says to do.
+#: app.js install.c
+msgid "Next:"
+msgstr "Prossima cosa da fare:"
+
+#. the installation's end
+#: app.js
+msgid "The image switch is complete."
+msgstr "Il cambio di immagine è completo."
+
+#. the installation's end
+#: app.js
+msgid "The installation is complete."
+msgstr "L'installazione è completa."
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now %s"
+msgstr "ora %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now not set"
+msgstr "ora non impostato"
+
+#. Set up: what the module holds now · Set up: the result
+#. A setting that has a value.
+#: app.js
+msgid "set"
+msgstr "impostato"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "not set"
+msgstr "non impostato"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now: %s"
+msgstr "com'è ora: %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now (not set)"
+msgstr "com'è ora (non impostato)"
+
+#. Set up: the result
+#: app.js
+msgid "A value"
+msgstr "Un valore"
+
+#. Set up: the result
+#: app.js
+msgid "%s: the module refuses this value. Its own message, in English:"
+msgstr "%s: il modulo rifiuta questo valore. Il messaggio del modulo stesso, in inglese:"
+
+#. Set up: the result · Set up: a step or a message
+#: app.js setup.c
+msgid "Nothing was stored."
+msgstr "Non è stato memorizzato nulla."
+
+#. Set up: the result
+#: app.js
+msgid "The set-up did not run."
+msgstr "La configurazione non è stata eseguita."
+
+#. Set up: the result
+#: app.js
+msgid "The module now answers on %s."
+msgstr "Il modulo ora risponde all'indirizzo %s."
+
+#. Set up: the result
+#: app.js
+msgid "stored"
+msgstr "memorizzato"
+
+#. Set up: the result
+#: app.js
+msgid "stored and read back"
+msgstr "memorizzato e riletto"
+
+#. Set up: the result
+#: app.js
+msgid "stored, but it reads back differently"
+msgstr "memorizzato, ma il valore riletto è diverso"
+
+#. Done
+#: app.js
+msgid "its address"
+msgstr "il suo indirizzo"
+
+#. Done
+#: app.js
+msgid "The module runs Peter-Pon %s and answers on %s."
+msgstr "Sul modulo è in esecuzione Peter-Pon %s; risponde all'indirizzo %s."
+
+#. Done
+#: app.js
+msgid "The module answers on %s."
+msgstr "Il modulo risponde all'indirizzo %s."
+
+#. Done
+#: app.js
+msgid "boot setting %s"
+msgstr "impostazione di avvio %s"
+
+#. Done
+#: app.js
+msgid "boot settings %s"
+msgstr "impostazioni di avvio %s"
+
+#. Done
+#: app.js
+msgid "settings carried from %s"
+msgstr "impostazioni trasferite da %s"
+
+#. Done
+#: app.js
+msgid "copied to %s"
+msgstr "copiato in %s"
+
+#. Done
+#: app.js
+msgid "next start set to %s"
+msgstr "prossimo avvio impostato su %s"
+
+#. Done
+#: app.js
+msgid "languages: %s"
+msgstr "lingue: %s"
+
+#. Done
+#: app.js
+msgid "%d files in %s"
+msgstr "%d file in %s"
+
+#. Done
+#: app.js
+msgid "made earlier and verified on the module"
+msgstr "eseguito prima e verificato sul modulo"
+
+#. Done
+#: app.js
+msgid "none made"
+msgstr "non eseguito"
+
+#. Done
+#: app.js
+msgid "saved settings %s"
+msgstr "impostazioni salvate in %s"
+
+#. Done
+#: app.js
+msgid "Both images hold Peter-Pon %s."
+msgstr "Entrambe le immagini contengono Peter-Pon %s."
+
+#. Done
+#: app.js
+msgid "The firmware that ran before is in the backup folder."
+msgstr "Il firmware che era in esecuzione prima si trova nella cartella del backup."
+
+#. Done
+#: app.js
+msgid "The firmware that ran before was not backed up."
+msgstr "Del firmware che era in esecuzione prima non è stato eseguito il backup."
+
+#. About
+#: app.js
+msgid "%s, for %s on %s processors."
+msgstr "%s, compilato per %s, processore %s."
+
+#. About
+#: app.js
+msgid "It has not yet been tested on a real %s."
+msgstr "Non è ancora stato provato su un computer reale di questo tipo: %s."
+
+#. About
+#: app.js
+msgid "this program — %s"
+msgstr "questo programma — %s"
+
+#. About
+#: app.js
+msgid "Source code"
+msgstr "Codice sorgente"
+
+#. About
+#: app.js
+msgid "the project's public repository: the firmware and this program"
+msgstr "il repository pubblico del progetto: il firmware e questo programma"
+
+#. About
+#: app.js
+msgid "Report a problem"
+msgstr "Segnala un problema"
+
+#. About
+#: app.js
+msgid "the repository's issues"
+msgstr "le segnalazioni del repository"
+
+#. About
+#: app.js
+msgid "%s is free software under %s. The libraries it is built with keep their own licences; each text below travels with the program."
+msgstr "%s è software libero con licenza %s. Le librerie con cui è compilato mantengono le proprie licenze; ogni testo qui sotto accompagna il programma."
+
+#. Connect
+#: app.js
+msgid "Note: this %s build has not yet been tested on a real %s."
+msgstr "Nota: questa build per %s non è ancora stata provata su un computer reale di questo tipo: %s."
+
+#. the pages
+#: app.js
+msgid "ponfigurator is no longer running. Start it again and open the address it prints."
+msgstr "ponfigurator non è più in esecuzione. Avviarlo di nuovo e aprire l'indirizzo che mostra."
+
+#. the pages
+#: app.js
+msgid "Hide"
+msgstr "Nascondi"
+
+#. Install
+#: app.js
+msgid "Switch image"
+msgstr "Cambia immagine"
+
+#. Install
+#: app.js
+msgid "Review the plan below. Nothing on the module has been changed yet."
+msgstr "Esaminare il piano qui sotto. Sul modulo non è ancora stato modificato nulla."
+
+#. Install
+#: app.js
+msgid "The image switch is running."
+msgstr "Il cambio di immagine è in corso."
+
+#. Install
+#: app.js
+msgid "The installation is running."
+msgstr "L'installazione è in corso."
+
+#. Install
+#: app.js
+msgid "Unexpected local error (status %d)."
+msgstr "Errore locale imprevisto (stato %d)."
+
+#. Install
+#: app.js
+msgid "Give the module's address."
+msgstr "Indicare l'indirizzo del modulo."
+
+#. Install · the pages' language: a message
+#: app.js lang.c
+msgid "The module did not answer."
+msgstr "Il modulo non ha risposto."
+
+#. Install
+#: app.js
+msgid "This release has no language that can be added to its firmware file."
+msgstr "Questa versione non ha lingue che si possano aggiungere al suo file del firmware."
+
+#. Install
+#: app.js
+msgid "Checking %s …"
+msgstr "Controllo di %s …"
+
+#. Install
+#: app.js
+msgid "The release did not reach the program."
+msgstr "La versione non è arrivata al programma."
+
+#. Install
+#: app.js
+msgid "If ponfigurator still runs, choose the release again."
+msgstr "Se ponfigurator è ancora in esecuzione, scegliere di nuovo la versione."
+
+#. Install
+#: app.js
+msgid "The saved settings go into a folder of their own there. They hold this module's identity: keep it, and do not share it."
+msgstr "Le impostazioni salvate vanno lì in una cartella propria. Contengono l'identità di questo modulo: conservarle e non condividerle."
+
+#. Install
+#: app.js
+msgid "Optional: a copy of every flash partition, taken before the upgrade, in a folder of its own there."
+msgstr "Facoltativo: una copia di ogni partizione della flash, eseguita prima dell'aggiornamento, in una cartella propria in quel punto."
+
+#. Set up
+#: app.js
+msgid "These settings belong to %s, the one running now."
+msgstr "Queste impostazioni appartengono all'immagine ora in esecuzione: %s."
+
+#. Set up
+#: app.js
+msgid "These settings belong to the firmware that runs now."
+msgstr "Queste impostazioni appartengono al firmware ora in esecuzione."
+
+#. Set up · Set up: a step or a message
+#: app.js setup.c
+msgid "The module's settings could not be read."
+msgstr "Non è stato possibile leggere le impostazioni del modulo."
+
+#. Set up
+#: app.js
+msgid "The passwords match"
+msgstr "Le password coincidono"
+
+#. Set up
+#: app.js
+msgid "The passwords do not match"
+msgstr "Le password non coincidono"
+
+#. Set up
+#: app.js
+msgid "Nothing to change: fill in what should change."
+msgstr "Nulla da modificare: compilare ciò che deve cambiare."
+
+#. Set up
+#: app.js
+msgid "The program has stopped: this tab can be closed."
+msgstr "Il programma è terminato: questa scheda del browser può essere chiusa."
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "This program has not yet been tested on a real %s."
+msgstr "Questo programma non è ancora stato provato su un modulo reale di questo tipo: %s."
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "The installation itself is done by the release's script, as when it is run by hand."
+msgstr "L'installazione vera e propria viene fatta dallo script della versione, come quando lo si esegue a mano."
+
+#. the backup: a message
+#: backup.c
+msgid "The module's flash layout could not be read."
+msgstr "Non è stato possibile leggere la disposizione della flash del modulo."
+
+#. the backup: a message
+#: backup.c
+msgid "Nothing was read."
+msgstr "Non è stato letto nulla."
+
+#. the backup: a message
+#: backup.c
+msgid "The partition %s has no flash partition entry."
+msgstr "La partizione %s non ha una voce tra le partizioni della flash."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was hashed."
+msgstr "Il collegamento è andato perso durante il calcolo del checksum di %s."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be hashed on the module."
+msgstr "Non è stato possibile calcolare sul modulo il checksum di %s."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be written on this computer."
+msgstr "Non è stato possibile scrivere %s su questo computer."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was read."
+msgstr "Il collegamento è andato perso durante la lettura di %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be written on this computer."
+msgstr "Non è stato possibile scrivere la copia di %s su questo computer."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (%d bytes, md5 %s) is not what the module sent (%d bytes expected, md5 %s)."
+msgstr "La copia di %s (%d byte, md5 %s) non è ciò che il modulo ha inviato (attesi %d byte, md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "%s kept changing while it was read (three reads)."
+msgstr "%s ha continuato a cambiare durante la lettura (tre letture)."
+
+#. the backup: a message
+#: backup.c
+msgid "The firmware writes it while it runs."
+msgstr "Il firmware vi scrive mentre è in esecuzione."
+
+#. the backup: a message
+#: backup.c
+msgid "The module was only read, and nothing on it changed."
+msgstr "Il modulo è stato soltanto letto e nulla è cambiato su di esso."
+
+#. the backup: a message
+#: backup.c
+msgid "%s is not a complete backup: run it again."
+msgstr "%s non è un backup completo: eseguirlo di nuovo."
+
+#. the backup: a message
+#: backup.c
+msgid "%s cannot be used to keep backups."
+msgstr "%s non può essere usato per conservare i backup."
+
+#. the backup: a message
+#: backup.c
+msgid "It is not a folder and could not be made one."
+msgstr "Non è una cartella e non è stato possibile crearne una con quel nome."
+
+#. the backup: a message
+#: backup.c
+msgid "A folder for this backup could not be made in %s."
+msgstr "Non è stato possibile creare in %s una cartella per questo backup."
+
+#. the backup: a message
+#: backup.c
+msgid "Copying %s"
+msgstr "Copia di %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The checksum files could not be written in %s."
+msgstr "Non è stato possibile scrivere i file dei checksum in %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The copies are there: run the backup again."
+msgstr "Le copie ci sono: eseguire di nuovo il backup."
+
+#. the backup: a message
+#: backup.c
+msgid "it did not finish in time"
+msgstr "non è terminato in tempo"
+
+#. the backup: a message
+#: backup.c
+msgid "It ended with code %d."
+msgstr "È terminato con il codice %d."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be read on this computer."
+msgstr "Non è stato possibile leggere %s su questo computer."
+
+#. the backup: a message
+#: backup.c
+msgid "Reading what the flash holds"
+msgstr "Lettura del contenuto della flash"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps could not be sent to the module."
+msgstr "Non è stato possibile inviare al modulo i passi di backup della versione."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost."
+msgstr "Il collegamento è andato perso."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's conversion refused the backup."
+msgstr "La conversione della versione ha rifiutato il backup."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps stopped."
+msgstr "I passi di backup della versione si sono fermati."
+
+#. the backup: a message
+#: backup.c
+msgid "The release is too old for this program: the oldest release it installs is %s."
+msgstr "La versione è troppo vecchia per questo programma: la più vecchia che installa è la %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names a partition this program cannot take (%s)."
+msgstr "Il backup della versione indica una partizione che questo programma non può copiare (%s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names no partition."
+msgstr "Il backup della versione non indica alcuna partizione."
+
+#. the backup: a message
+#: backup.c
+msgid "Checking the copy of %s"
+msgstr "Controllo della copia di %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module sent (md5 %s)."
+msgstr "La copia di %s (md5 %s) non è ciò che il modulo ha inviato (md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module read a moment ago (md5 %s)."
+msgstr "La copia di %s (md5 %s) non è ciò che il modulo ha letto poco fa (md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be checked."
+msgstr "Non è stato possibile controllare la copia di %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was checked."
+msgstr "Il collegamento è andato perso durante il controllo di %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The module does not say that the copy of %s equals its flash."
+msgstr "Il modulo non conferma che la copia di %s sia uguale alla sua flash."
+
+#. the progress box
+#: bar.c
+msgid "%s of %s MB"
+msgstr "%s di %s MB"
+
+#. the progress box
+#: bar.c
+msgid "%d of %d KB"
+msgstr "%d di %d KB"
+
+#. the progress box
+#: bar.c
+msgid "If the module does not answer in the next %s, the program stops waiting and says how to check it."
+msgstr "Se il modulo non risponde entro %s, il programma smette di attendere e indica come controllarlo."
+
+#. the progress box
+#: bar.c
+msgid "Do not unplug it."
+msgstr "Non estrarlo."
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops."
+msgstr "Se nulla procede entro %s, l'operazione si ferma."
+
+#. the progress box · the installation: a step or a message · the plan: a line, or a message
+#: bar.c install.c seq.c
+msgid "Nothing was written to the flash."
+msgstr "Nella flash non è stato scritto nulla."
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops and says what to do."
+msgstr "Se nulla procede entro %s, l'operazione si ferma e indica che cosa fare."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, the program stops waiting and writes nothing more."
+msgstr "Se il modulo non ha finito entro %s, il programma smette di attendere e non scrive più nulla."
+
+#. the progress box
+#: bar.c
+msgid "The module may still be working: do not unplug it."
+msgstr "Il modulo potrebbe essere ancora al lavoro: non estrarlo."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops."
+msgstr "Se il modulo non ha finito entro %s, l'operazione si ferma."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops and says what to do."
+msgstr "Se il modulo non ha finito entro %s, l'operazione si ferma e indica che cosa fare."
+
+#. the progress box
+#. The last part is one of the steps' texts.
+#: bar.c
+msgid "Step %d of %d · %s"
+msgstr "Passo %d di %d · %s"
+
+#. the progress box
+#: bar.c
+msgid "Ended here"
+msgstr "Terminato qui"
+
+#. the progress box
+#: bar.c
+msgid "Stopping"
+msgstr "Arresto in corso"
+
+#. the progress box
+#: bar.c
+msgid "Only reading."
+msgstr "Solo lettura."
+
+#. the progress box
+#: bar.c
+msgid "You can stop at any time."
+msgstr "Si può fermare in qualsiasi momento."
+
+#. the progress box
+#: bar.c
+msgid "Writing to the module's flash."
+msgstr "Scrittura nella flash del modulo."
+
+#. the progress box
+#: bar.c
+msgid "Do not restart or unplug it."
+msgstr "Non riavviarlo e non estrarlo."
+
+#. the progress box
+#: bar.c
+msgid "The module is restarting."
+msgstr "Il modulo si sta riavviando."
+
+#. the progress box
+#: bar.c
+msgid "No module is changed."
+msgstr "Nessun modulo viene modificato."
+
+#. the progress box
+#: bar.c
+msgid "%s of at most %s"
+msgstr "%s di al massimo %s"
+
+#. the progress box
+#: bar.c
+msgid "usually about %d s"
+msgstr "di solito circa %d s"
+
+#. the progress box
+#: bar.c
+msgid "%s in this step"
+msgstr "%s in questo passo"
+
+#. the progress box
+#: bar.c
+msgid "waiting for the module, %s"
+msgstr "in attesa del modulo, %s"
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open (Windows error 0x%s)."
+msgstr "La finestra di dialogo del sistema non si è aperta (errore di Windows 0x%s)."
+
+#. the system's file dialog: a message · a message at the button pressed
+#: dialog.c gui.c
+msgid "Type the path instead."
+msgstr "Digitare invece il percorso."
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open."
+msgstr "La finestra di dialogo del sistema non si è aperta."
+
+#. connecting: a message · a language built into the firmware file: a step or a message · the connection: a message
+#: engine.c langfw.c tr.c
+msgid "Stopped."
+msgstr "Fermato."
+
+#. connecting: a message
+#: engine.c
+msgid "Nothing was written to the module's flash."
+msgstr "Nella flash del modulo non è stato scritto nulla."
+
+#. connecting: a message
+#: engine.c
+msgid "The backup in %s is complete."
+msgstr "Il backup in %s è completo."
+
+#. connecting: a message
+#: engine.c
+msgid "The backup folder %s is not a complete backup."
+msgstr "La cartella %s non contiene un backup completo."
+
+#. connecting: a message
+#: engine.c
+msgid "Could not reach the module."
+msgstr "Non è stato possibile raggiungere il modulo."
+
+#. connecting: a message
+#: engine.c
+msgid "The connection to the module was lost while it was being read."
+msgstr "Il collegamento al modulo è andato perso durante la lettura."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed does not end like apk writes it."
+msgstr "lib/apk/db/installed non termina come lo scrive apk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without its end."
+msgstr "lib/apk/db/installed: una voce senza la sua fine."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without a package name."
+msgstr "lib/apk/db/installed: una voce senza nome del pacchetto."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed is not in apk's order (%s, %s)."
+msgstr "lib/apk/db/installed non è nell'ordine di apk (%s, %s)."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's database entry for %s is damaged."
+msgstr "La voce di %s nel database della versione è danneggiata."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware already contains %s."
+msgstr "Il firmware contiene già %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world does not end like apk writes it."
+msgstr "etc/apk/world non termina come lo scrive apk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world already lists %s."
+msgstr "etc/apk/world elenca già %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/scripts.tar.gz is not the archive the build writes."
+msgstr "lib/apk/db/scripts.tar.gz non è l'archivio che scrive la build."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's scripts for %s are damaged."
+msgstr "Gli script della versione per %s sono danneggiati."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s differs from what %s needs."
+msgstr "/%s è diverso da ciò che serve a %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s is already in the firmware (%s brings it too)."
+msgstr "/%s è già nel firmware (lo porta anche %s)."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware has no apk package database."
+msgstr "Il firmware non ha un database dei pacchetti apk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware's package database is not in the form this program knows."
+msgstr "Il database dei pacchetti del firmware non è nella forma che questo programma conosce."
+
+#. fw_image.c
+#: fw_image.c
+msgid "This is not a firmware file of this kind (no uImage header)."
+msgstr "Questo non è un file del firmware di questo tipo (manca l'intestazione uImage)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel header is damaged (header checksum)."
+msgstr "L'intestazione del kernel del file del firmware è danneggiata (checksum dell'intestazione)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the kernel is cut short)."
+msgstr "Il file del firmware è troncato (il kernel è incompleto)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel is damaged (data checksum)."
+msgstr "Il kernel del file del firmware è danneggiato (checksum dei dati)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The kernel does not end on a 64 KiB boundary (not a firmware file of this release)."
+msgstr "Il kernel non termina su un limite di 64 KiB (non è un file del firmware di questa versione)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "No EROFS file system after the kernel (not a firmware file of this release)."
+msgstr "Dopo il kernel non c'è un file system EROFS (non è un file del firmware di questa versione)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The file system's block size is not one this program knows."
+msgstr "La dimensione dei blocchi del file system non è una di quelle che questo programma conosce."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the file system is cut short)."
+msgstr "Il file del firmware è troncato (il file system è incompleto)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The padding after the file system is not what the build writes (truncated or modified)."
+msgstr "Il riempimento dopo il file system non è quello che scrive la build (troncato o modificato)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file has no metadata trailer (truncated or not a sysupgrade image)."
+msgstr "Il file del firmware non ha il blocco finale dei metadati (troncato o non è un'immagine sysupgrade)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file does not end with its metadata (truncated or modified)."
+msgstr "Il file del firmware non termina con i suoi metadati (troncato o modificato)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata trailer does not end the file where the build puts it (truncated or modified)."
+msgstr "Il blocco finale dei metadati non chiude il file dove lo mette la build (troncato o modificato)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata block is not fwtool's (version 0, JSON)."
+msgstr "Il blocco dei metadati non è di fwtool (versione 0, JSON)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is damaged (metadata checksum)."
+msgstr "Il file del firmware è danneggiato (checksum dei metadati)."
+
+#. fw_payload.c
+#: fw_payload.c
+msgid "The release's language data is damaged (%s)."
+msgstr "I dati delle lingue della versione sono danneggiati (%s)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (Windows error %d)."
+msgstr "Non è stato possibile avviare un processo ausiliario (errore di Windows %d)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (%s)."
+msgstr "Non è stato possibile avviare un processo ausiliario (%s)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process was ended (signal %d)."
+msgstr "Un processo ausiliario è stato terminato (segnale %d)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "This program's own file could not be found."
+msgstr "Non è stato possibile trovare il file del programma stesso."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a file type this program does not handle (mode %s)."
+msgstr "/%s: un tipo di file che questo programma non gestisce (modo %s)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a name or link target too long for the tar stream."
+msgstr "/%s: un nome o una destinazione di collegamento troppo lunghi per il flusso tar."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar header at offset %d."
+msgstr "Un'intestazione tar danneggiata alla posizione %d."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar number field at offset %d."
+msgstr "Un campo numerico tar danneggiato alla posizione %d."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A truncated tar stream (/%s)."
+msgstr "Un flusso tar troncato (/%s)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: tar entry type '%s' is not handled."
+msgstr "/%s: il tipo di voce tar '%s' non è gestito."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "The tar stream has no end marker (truncated)."
+msgstr "Il flusso tar non ha il segno di fine (troncato)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s appears twice in the tar stream."
+msgstr "/%s compare due volte nel flusso tar."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s, which is not a file of the firmware."
+msgstr "L'ordine dei file della versione indica %s, che non è un file del firmware."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s twice."
+msgstr "L'ordine dei file della versione indica %s due volte."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order is damaged (%d @rest lines)."
+msgstr "L'ordine dei file della versione è danneggiato (%d righe @rest)."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Choose the release again."
+msgstr "Scegliere di nuovo la versione."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Another task is still running."
+msgstr "Un'altra attività è ancora in corso."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Wait for it to finish."
+msgstr "Attendere che finisca."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This plan can no longer be confirmed: another task came in between."
+msgstr "Questo piano non può più essere confermato: nel frattempo c'è stata un'altra attività."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Make the plan again."
+msgstr "Preparare di nuovo il piano."
+
+#. a message at the button pressed
+#: gui.c
+msgid "A dialog is open already."
+msgstr "Una finestra di dialogo è già aperta."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Look for it behind the browser's window."
+msgstr "Cercarla dietro la finestra del browser."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This computer has no file dialog for this program."
+msgstr "Questo computer non ha una finestra di scelta dei file per questo programma."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This file is larger than a release can be."
+msgstr "Questo file è più grande di quanto possa essere una versione."
+
+#. a message at the button pressed · a language built into the firmware file: a step or a message
+#: gui.c langfw.c
+msgid "No private folder could be made in the system's temporary folder."
+msgstr "Non è stato possibile creare una cartella privata nella cartella temporanea del sistema."
+
+#. a message at the button pressed
+#: gui.c
+msgid "The release could not be kept in the system's temporary folder."
+msgstr "Non è stato possibile conservare la versione nella cartella temporanea del sistema."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Is there room on the disk?"
+msgstr "C'è spazio sul disco?"
+
+#. a message at the button pressed
+#: gui.c
+msgid "The browser sent only %d of the release's %d bytes."
+msgstr "Il browser ha inviato solo %d dei %d byte della versione."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This task cannot be stopped now."
+msgstr "Questa attività non può essere fermata ora."
+
+#. the installation: a step or a message
+#: install.c
+msgid "run this installation again: its plan says what is left"
+msgstr "eseguire di nuovo questa installazione: il suo piano indica che cosa manca"
+
+#. the installation: a step or a message
+#: install.c
+msgid "A module on the vendor's firmware restarts by itself every few minutes while no fibre is connected: wait until it answers again and run the installation again."
+msgstr "Un modulo con il firmware del produttore si riavvia da solo ogni pochi minuti finché non è collegata una fibra: attendere che risponda di nuovo ed eseguire di nuovo l'installazione."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Peter-Pon %s is older than %s, the oldest release this program installs."
+msgstr "Peter-Pon %s è più vecchio della %s, la versione più vecchia che questo programma installa."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s did not finish in time."
+msgstr "Non terminato in tempo: %s."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s ended with code %d before it was complete."
+msgstr "%s: terminato con il codice %d prima della fine."
+
+#. the installation: a step or a message
+#: install.c
+msgid "reading the installation's status"
+msgstr "lettura dello stato dell'installazione"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost while the installation's status was read."
+msgstr "Il collegamento è andato perso durante la lettura dello stato dell'installazione."
+
+#. the installation: a step or a message
+#: install.c
+msgid "This image's settings are carried through a backup folder: give --backup PLACE, where backups are kept (the saved settings hold this module's identity: keep them, and do not share them), or --no-carry."
+msgstr "Le impostazioni di questa immagine vengono trasferite tramite una cartella di backup: indicare --backup PLACE, il luogo in cui si conservano i backup (le impostazioni salvate contengono l'identità di questo modulo: conservarle e non condividerle), oppure --no-carry."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking that the backup is complete"
+msgstr "Controllo che il backup sia completo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Sending Peter-Pon to the module's memory"
+msgstr "Invio di Peter-Pon alla memoria del modulo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Making the plan"
+msgstr "Preparazione del piano"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Saving the settings of %s"
+msgstr "Salvataggio delle impostazioni: %s"
+
+#. the installation: a step or a message · the progress box
+#: install.c jobs.c
+msgid "Reading the module"
+msgstr "Lettura del modulo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "This program installs nothing on this module."
+msgstr "Questo programma non installa nulla su questo modulo."
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first on this module: give --backup PLACE, where backups are kept on this computer."
+msgstr "Su questo modulo si esegue prima un backup: indicare --backup PLACE, il luogo di questo computer in cui si conservano i backup."
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's laser calibration and identity, and the way back to its firmware."
+msgstr "È l'unica copia della calibrazione del laser e dell'identità di questo modulo, e il modo per tornare al suo firmware."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation could not be sent to the module."
+msgstr "Non è stato possibile inviare l'installazione al modulo."
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first, and the conversion verifies it on the module before it converts: give --backup PLACE, where backups are kept on this computer."
+msgstr "Si esegue prima un backup, e la conversione lo verifica sul modulo prima di convertire: indicare --backup PLACE, il luogo di questo computer in cui si conservano i backup."
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's calibration and identity, and the way back to its firmware."
+msgstr "È l'unica copia della calibrazione e dell'identità di questo modulo, e il modo per tornare al suo firmware."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The backup is in %s, but the conversion does not count it complete: it has verified %d of %d copies on the module."
+msgstr "Il backup è in %s, ma la conversione non lo considera completo: sul modulo ha verificato %d copie su %d."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware image could not be sent."
+msgstr "Non è stato possibile inviare l'immagine del firmware."
+
+#. the installation: a step or a message
+#: install.c
+msgid "the installation's dry run"
+msgstr "la prova a vuoto dell'installazione"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost during the dry run."
+msgstr "Il collegamento è andato perso durante la prova a vuoto."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation gave no plan."
+msgstr "L'installazione non ha fornito alcun piano."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Switching off the restart without fibre"
+msgstr "Disattivazione del riavvio senza fibra"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the boot settings"
+msgstr "Scrittura delle impostazioni di avvio"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the boot settings"
+msgstr "Controllo delle impostazioni di avvio"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the upgrade"
+msgstr "Avvio dell'aggiornamento"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware copies itself, with its settings"
+msgstr "Il firmware copia se stesso, con le sue impostazioni"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Recording the checked backup"
+msgstr "Registrazione del backup controllato"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Stopping the vendor firmware's logger"
+msgstr "Arresto del logger del firmware del produttore"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the first part of Peter-Pon"
+msgstr "Scrittura della prima parte di Peter-Pon"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the rest from the module's memory"
+msgstr "Avvio del resto dalla memoria del modulo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing partition %s"
+msgstr "Scrittura della partizione %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing %s"
+msgstr "Scrittura: %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the installation"
+msgstr "Avvio dell'installazione"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the module once more"
+msgstr "Un ultimo controllo del modulo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the image"
+msgstr "l'immagine"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module writes and restarts by itself."
+msgstr "Il modulo scrive e si riavvia da solo."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Waiting for it at %s"
+msgstr "In attesa che risponda all'indirizzo %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module restarts."
+msgstr "Il modulo si riavvia."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Reading what the module runs now"
+msgstr "Lettura di ciò che è ora in esecuzione sul modulo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the module took it over"
+msgstr "il modulo ha preso in carico l'operazione"
+
+#. the installation: a step or a message
+#: install.c
+msgid "it may still be writing."
+msgstr "potrebbe essere ancora in fase di scrittura."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Do not power it off"
+msgstr "Non togliere l'alimentazione"
+
+#. the installation: a step or a message
+#: install.c
+msgid "wait a few more minutes, then check it"
+msgstr "attendere ancora qualche minuto, poi controllarlo"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware's copy into %s did not finish (its exit code %d)."
+msgstr "La copia del firmware in %s non è terminata (codice di uscita %d)."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s is not marked bootable."
+msgstr "%s non è contrassegnata come avviabile."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s runs and starts next, as before."
+msgstr "%s è in esecuzione e si avvia anche in seguito, come prima."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation ended."
+msgstr "L'installazione è terminata."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module still answers at %s and has not restarted within %d s."
+msgstr "Il modulo risponde ancora all'indirizzo %s e non si è riavviato entro %d s."
+
+#. the installation: a step or a message · the plan: a line, or a message
+#: install.c seq.c
+msgid "To check it: ponfigurator detect %s."
+msgstr "Per controllarlo: ponfigurator detect %s."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer at %s within %d s."
+msgstr "Il modulo non ha risposto all'indirizzo %s entro %d s."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer afterwards."
+msgstr "In seguito il modulo non ha risposto."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The steps after it were not made."
+msgstr "I passi successivi non sono stati eseguiti."
+
+#. the installation: a step or a message
+#: install.c
+msgid "it runs the firmware it ran before"
+msgstr "esegue lo stesso firmware di prima"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module answers from %s and does not run Peter-Pon %s, but %s %s."
+msgstr "Il modulo risponde da %s e non esegue Peter-Pon %s, ma %s %s."
+
+#. the progress box
+#: jobs.c
+msgid "Opening the release"
+msgstr "Apertura della versione"
+
+#. the progress box
+#: jobs.c
+msgid "The job could not be started."
+msgstr "Non è stato possibile avviare l'attività."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The package could not be sent."
+msgstr "Non è stato possibile inviare il pacchetto."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's package manager did not install it."
+msgstr "Il gestore dei pacchetti del modulo non lo ha installato."
+
+#. the pages' language: a message
+#: lang.c
+msgid "the firmware it runs does not have it"
+msgstr "il firmware in esecuzione non lo ha"
+
+#. the pages' language: a message
+#: lang.c
+msgid "the module did not store the setting"
+msgstr "il modulo non ha memorizzato l'impostazione"
+
+#. the pages' language: a message
+#: lang.c
+msgid "It could not be read back on the module."
+msgstr "Non si riesce a rileggerlo sul modulo."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The language of the module's pages was not changed to %s."
+msgstr "La lingua delle pagine del modulo non è stata cambiata in %s."
+
+#. the pages' language: a message
+#: lang.c
+msgid "By hand: System > System > Language and Style on the module's pages."
+msgstr "A mano: Sistema > Sistema > Lingua e stile nelle pagine del modulo."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's pages are in %s"
+msgstr "Le pagine del modulo sono in %s"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module did not say how much room its settings partition has."
+msgstr "Il modulo non ha indicato quanto spazio ha la sua partizione delle impostazioni."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's settings partition has %d KB free, and this needs %d KB."
+msgstr "La partizione delle impostazioni del modulo ha %d KB liberi, e ne servono %d KB."
+
+#. the pages' language: a message · a language built into the firmware file: a step or a message
+#: lang.c langfw.c
+msgid "Peter-Pon %s has no language '%s'."
+msgstr "Peter-Pon %s non ha la lingua '%s'."
+
+#. the pages' language: a message
+#: lang.c
+msgid "This module does not run Peter-Pon: a language is added to Peter-Pon's pages."
+msgstr "Su questo modulo non è in esecuzione Peter-Pon: una lingua si aggiunge alle pagine di Peter-Pon."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module runs Peter-Pon %s and this release is %s: a language belongs to the pages of its own release."
+msgstr "Sul modulo è in esecuzione Peter-Pon %s e questa versione è la %s: una lingua appartiene alle pagine della propria versione."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A temporary file could not be written or read (is there room in the system's temporary folder?)."
+msgstr "Non è stato possibile scrivere o leggere un file temporaneo (c'è spazio nella cartella temporanea del sistema?)."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The language %s is named twice."
+msgstr "La lingua %s è indicata due volte."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No language was named."
+msgstr "Non è stata indicata alcuna lingua."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Peter-Pon %s has no language data for its firmware file."
+msgstr "Peter-Pon %s non ha dati delle lingue per il suo file del firmware."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The release's language data belongs to another firmware file."
+msgstr "I dati delle lingue della versione appartengono a un altro file del firmware."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Building %s into the firmware file"
+msgstr "Inserimento di %s nel file del firmware"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking that this computer rebuilds the release's firmware"
+msgstr "Controllo che questo computer ricostruisca il firmware della versione"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "It does not rebuild the release's firmware byte for byte."
+msgstr "Non ricostruisce il firmware della versione byte per byte."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "With %s the firmware is %d KB too large for this module."
+msgstr "Con %s il firmware supera di %d KB lo spazio di questo modulo."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Choose fewer languages."
+msgstr "Scegliere meno lingue."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking the new firmware file"
+msgstr "Controllo del nuovo file del firmware"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new file system does not read back as intended."
+msgstr "Il nuovo file system, riletto, non è come previsto."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new firmware file is not laid out as intended."
+msgstr "Il nuovo file del firmware non è disposto come previsto."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A language cannot be built into the firmware file on this computer."
+msgstr "Su questo computer non è possibile inserire una lingua nel file del firmware."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s is there already."
+msgstr "%s esiste già."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Give another name."
+msgstr "Indicare un altro nome."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file's name is too long."
+msgstr "Il nome del file è troppo lungo."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be written."
+msgstr "Non è stato possibile scrivere %s."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be given its name."
+msgstr "Non è stato possibile dare il nome a %s."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from the signed release."
+msgstr "Creato su questo computer dalla versione firmata."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file itself is not signed."
+msgstr "Il file stesso non è firmato."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from a release that is not signed."
+msgstr "Creato su questo computer da una versione non firmata."
+
+#. a language built into the firmware file: a step or a message · Firmware file: what to do next
+#: langfw.c langfw.h
+msgid "Write it from System > Backup / Flash Firmware on the module's pages."
+msgstr "Scriverlo da Sistema > Backup / Flash firmware nelle pagine del modulo."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No file was written."
+msgstr "Non è stato scritto alcun file."
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s refused the connection."
+msgstr "%s porta %s: collegamento rifiutato."
+
+#. connecting: a message
+#: net.c
+msgid "No route to %s: is the module powered and on this computer's network?"
+msgstr "Nessun percorso verso %s: il modulo è alimentato e si trova sulla rete di questo computer?"
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s cannot be reached."
+msgstr "%s porta %s: non raggiungibile."
+
+#. connecting: a message
+#: net.c
+msgid "The address %s cannot be resolved."
+msgstr "Non è possibile risolvere l'indirizzo %s."
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s."
+msgstr "Nessuna risposta da %s porta %s."
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s within %d s."
+msgstr "Nessuna risposta da %s porta %s entro %d s."
+
+#. connecting: a message
+#: net.c
+msgid "Cannot open a socket."
+msgstr "Non è possibile aprire un socket."
+
+#. connecting: a message
+#: net.c
+msgid "Cannot listen on 127.0.0.1 port %d."
+msgstr "Non è possibile mettersi in ascolto su 127.0.0.1 porta %d."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d is packed by coders this program does not decode (BCJ2 or encryption)."
+msgstr "%s: il blocco %d è compresso con codificatori che questo programma non decodifica (BCJ2 o cifratura)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d lies outside the archive (a cut download?)."
+msgstr "%s: il blocco %d si trova fuori dall'archivio (download incompleto?)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's sizes disagree."
+msgstr "%s: le dimensioni del blocco %d non concordano."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's coder properties are not valid."
+msgstr "%s: le proprietà del codificatore del blocco %d non sono valide."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d: the decoder did not start (%d)."
+msgstr "%s: blocco %d: il decodificatore non si è avviato (%d)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d does not decode to its size (a damaged archive)."
+msgstr "%s: il blocco %d, decodificato, non ha la sua dimensione (archivio danneggiato)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d fails its CRC (a damaged archive)."
+msgstr "%s: il CRC del blocco %d è errato (archivio danneggiato)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its list of files is damaged."
+msgstr "%s: l'elenco dei file è danneggiato."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: it lists more files than its blocks hold."
+msgstr "%s: elenca più file di quanti ne contengano i suoi blocchi."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s is not a 7z archive."
+msgstr "%s non è un archivio 7z."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its start header fails its CRC (a damaged archive)."
+msgstr "%s: il CRC dell'intestazione iniziale è errato (archivio danneggiato)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header lies outside the archive (a cut download?)."
+msgstr "%s: l'intestazione si trova fuori dall'archivio (download incompleto?)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header fails its CRC (a damaged archive)."
+msgstr "%s: il CRC dell'intestazione è errato (archivio danneggiato)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its encoded header is damaged."
+msgstr "%s: l'intestazione codificata è danneggiata."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is not one this program reads."
+msgstr "%s: l'intestazione non è una di quelle che questo programma legge."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is damaged."
+msgstr "%s: l'intestazione è danneggiata."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s lies outside its block."
+msgstr "%s: %s si trova fuori dal suo blocco."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s fails its CRC in the archive (a damaged archive)."
+msgstr "%s: il CRC di %s nell'archivio è errato (archivio danneggiato)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (too short)."
+msgstr "%s non è un archivio zip (troppo corto)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (no end record)."
+msgstr "%s non è un archivio zip (manca il record finale)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: a ZIP64 or damaged archive (its central directory is not where it says)."
+msgstr "%s: un archivio ZIP64 o danneggiato (la directory centrale non è dove è indicato)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d of its central directory is damaged."
+msgstr "%s: la voce %d della directory centrale è danneggiata."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d's name runs past the central directory."
+msgstr "%s: il nome della voce %d esce dalla directory centrale."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s is encrypted or packed by a method this program does not read."
+msgstr "%s: %s è cifrato o compresso con un metodo che questo programma non legge."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's local header is damaged."
+msgstr "%s: l'intestazione locale di %s è danneggiata."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s runs past the end of the archive (a cut download?)."
+msgstr "%s: %s va oltre la fine dell'archivio (download incompleto?)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's sizes disagree."
+msgstr "%s: le dimensioni di %s non concordano."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "The deflate decoder did not start."
+msgstr "Il decodificatore deflate non si è avviato."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s does not inflate to its size (a damaged archive)."
+msgstr "%s: %s, decompresso, non ha la sua dimensione (archivio danneggiato)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s fails its CRC-32 in the archive (a damaged archive)."
+msgstr "%s: il CRC-32 di %s nell'archivio è errato (archivio danneggiato)."
+
+#. the release: a message
+#: release.c
+msgid "The release has no %s."
+msgstr "Nella versione manca %s."
+
+#. the release: a message
+#: release.c
+msgid "%s/%s could not be read."
+msgstr "Non è stato possibile leggere %s/%s."
+
+#. the release: a message
+#: release.c
+msgid "The release's SHA256SUMS does not list %s."
+msgstr "Il file SHA256SUMS della versione non elenca %s."
+
+#. the release: a message
+#: release.c
+msgid "It is not used."
+msgstr "Non viene usato."
+
+#. the release: a message
+#: release.c
+msgid "%s is not the file the release's SHA256SUMS names (sha256 %s…, the list says %s…)."
+msgstr "%s non è il file indicato in SHA256SUMS della versione (sha256 %s…, l'elenco dice %s…)."
+
+#. the release: a message
+#: release.c
+msgid "%s is not a complete Peter-Pon release."
+msgstr "%s non è una versione completa di Peter-Pon."
+
+#. the release: a message
+#: release.c
+msgid "Download the release again."
+msgstr "Scaricare di nuovo la versione."
+
+#. the release: a message
+#: release.c
+msgid "%s holds more than one release."
+msgstr "%s contiene più di una versione."
+
+#. the release: a message
+#: release.c
+msgid "The firmware image in %s is damaged or incomplete."
+msgstr "L'immagine del firmware in %s è danneggiata o incompleta."
+
+#. the release: a message
+#: release.c
+msgid "The release's image is not Peter-Pon's (its kernel is named '%s')."
+msgstr "L'immagine della versione non è di Peter-Pon (il suo kernel si chiama '%s')."
+
+#. the release: a message
+#: release.c
+msgid "The release's image is %s, its manifest says %s."
+msgstr "L'immagine della versione è %s, il suo manifesto dice %s."
+
+#. the release: a message
+#: release.c
+msgid "%s does not exist."
+msgstr "%s non esiste."
+
+#. the release: a message
+#: release.c
+msgid "%s could not be read, or is larger than a release."
+msgstr "Non è stato possibile leggere %s, oppure è più grande di una versione."
+
+#. the release: a message
+#: release.c
+msgid "%s is not a Peter-Pon release (a .7z or .zip as you received it)."
+msgstr "%s non è una versione di Peter-Pon (un .7z o .zip così come è stato ricevuto)."
+
+#. the release: a message
+#: release.c
+msgid "IMAGES.manifest is not the file the release's SHA256SUMS names."
+msgstr "IMAGES.manifest non è il file indicato in SHA256SUMS della versione."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware image"
+msgstr "l'immagine del firmware"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s"
+msgstr "Peter-Pon %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "(its release not named)"
+msgstr "(versione non indicata)"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the vendor's firmware or a community build"
+msgstr "il firmware del produttore o una build della comunità"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "something this program could not read"
+msgstr "qualcosa che questo programma non ha potuto leggere"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its size not said"
+msgstr "dimensione non indicata"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s (holds no firmware image)"
+msgstr "%s (non contiene un'immagine del firmware)"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s)"
+msgstr "%s (ora %s)"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s, with its settings)"
+msgstr "%s (ora %s, con le sue impostazioni)"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To install without them, choose English alone."
+msgstr "Per installare senza, scegliere solo l'inglese."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module has %s now."
+msgstr "Il modulo ha ora %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced; afterwards it exists only in the backup folder."
+msgstr "Ciò che %s contiene ora (%s) viene sostituito; dopo esiste solo nella cartella del backup."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced, and no backup of it was made."
+msgstr "Ciò che %s contiene ora (%s) viene sostituito, e non ne è stato eseguito alcun backup."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer from the signed release and read back (sha256 %s)."
+msgstr "Il file del firmware di Peter-Pon %s con %s all'interno, %s, creato su questo computer dalla versione firmata e riletto (sha256 %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer and read back (sha256 %s)."
+msgstr "Il file del firmware di Peter-Pon %s con %s all'interno, %s, creato su questo computer e riletto (sha256 %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder (%d files)."
+msgstr "Salvare le impostazioni nella cartella del backup: %s (%d file)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder."
+msgstr "Salvare le impostazioni nella cartella del backup: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Partition %s"
+msgstr "Partizione %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the new firmware"
+msgstr "il nuovo firmware"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its copy from the backup"
+msgstr "la sua copia dal backup"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware's own copy of %s (%s) and its settings"
+msgstr "la copia fatta dal firmware stesso di %s (%s) e delle sue impostazioni"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable"
+msgstr "riletta prima di essere contrassegnata come avviabile"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "with this image's settings, read back before it is marked bootable; the module works on meanwhile"
+msgstr "con le impostazioni di questa immagine, riletta prima di essere contrassegnata come avviabile; nel frattempo il modulo continua a funzionare"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable; the module works on meanwhile"
+msgstr "riletta prima di essere contrassegnata come avviabile; nel frattempo il modulo continua a funzionare"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back after writing"
+msgstr "riletto dopo la scrittura"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "keeps the existing settings"
+msgstr "mantiene le impostazioni esistenti"
+
+#. the plan: a line, or a message
+#. How a region is written: the name of a program.
+#: seq.c
+msgid "by %s"
+msgstr "da %s"
+
+#. the plan: a line, or a message
+#. A line of the plan: what is written to · what · its size · how. Only the punctuation is yours.
+#: seq.c
+msgid "%s — %s, %s, %s."
+msgstr "%s — %s, %s, %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "It holds this already and is not written again."
+msgstr "Contiene già questo e non viene riscritto."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s, with the settings of that moment."
+msgstr "Il modulo si riavvia in Peter-Pon %s da %s, con le impostazioni di quel momento."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s."
+msgstr "Il modulo si riavvia in Peter-Pon %s da %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s."
+msgstr "Il modulo si riavvia in Peter-Pon %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restore the saved settings into %s, then restart."
+msgstr "Ripristinare le impostazioni salvate in %s, poi riavviare."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Set the module's pages to %s."
+msgstr "Impostare la lingua delle pagine del modulo: %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s — the firmware's own copy of %s and its settings; read back before it is marked bootable."
+msgstr "%s — la copia fatta dal firmware stesso di %s e delle sue impostazioni; riletta prima di essere contrassegnata come avviabile."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Both images end up holding Peter-Pon."
+msgstr "Alla fine entrambe le immagini contengono Peter-Pon."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Once step %d has started, going back to the firmware that runs now means restoring it from the backup folder."
+msgstr "Una volta iniziato il passo %d, tornare al firmware ora in esecuzione significa ripristinarlo dalla cartella del backup."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "If the run stops before step %d, this still starts the firmware that ran before:"
+msgstr "Se l'esecuzione si ferma prima del passo %d, questo avvia ancora il firmware che era in esecuzione prima:"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The way back above holds until the copy."
+msgstr "Il modo per tornare indietro indicato sopra vale fino alla copia."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts on the next restart; %s runs until then."
+msgstr "Cambio dell'immagine attiva — al prossimo riavvio si avvia %s; fino ad allora è in esecuzione %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon starts with its own defaults and this module's factory identity."
+msgstr "Peter-Pon si avvia con le proprie impostazioni predefinite e l'identità di fabbrica di questo modulo."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy carries them into the other image."
+msgstr "La copia del firmware le porta nell'altra immagine."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go with the copy: the firmware's own copy writes them into %s with the firmware."
+msgstr "Le impostazioni di questa immagine vanno con la copia: la copia del firmware stesso le scrive in %s insieme al firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go along into %s."
+msgstr "Le impostazioni di questa immagine passano anche in %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module's Flash page can start it later with the settings of that moment."
+msgstr "La pagina Flash del modulo può avviarla in seguito con le impostazioni di quel momento."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings are carried into the new one (OpenWrt's settings archive, kept in the backup folder)."
+msgstr "Le impostazioni di questa immagine vengono trasferite in quella nuova (l'archivio delle impostazioni di OpenWrt, conservato nella cartella del backup)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new image starts with Peter-Pon's own defaults and this module's factory identity; %s keeps its own."
+msgstr "La nuova immagine si avvia con le impostazioni predefinite di Peter-Pon e l'identità di fabbrica di questo modulo; %s mantiene le proprie."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept, and copied into the other image."
+msgstr "Le impostazioni esistenti vengono mantenute e copiate nell'altra immagine."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept."
+msgstr "Le impostazioni esistenti vengono mantenute."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Choose %s on its pages once it runs: System > System > Language and Style."
+msgstr "Scegliere %s nelle sue pagine quando sarà in esecuzione: Sistema > Sistema > Lingua e stile."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which the module has now."
+msgstr "Il nuovo firmware è senza %s, che il modulo ha ora."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which this release does not have."
+msgstr "Il nuovo firmware è senza %s, che questa versione non ha."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This release cannot take %s into its firmware."
+msgstr "Questa versione non può includere %s nel suo firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To add it once it runs: System > Software > Upload Package on the module's pages, with its file in images/lang from the release."
+msgstr "Per aggiungerla quando sarà in esecuzione: Sistema > Software > Carica pacchetto nelle pagine del modulo, con il suo file in images/lang della versione."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings could not be saved."
+msgstr "Non è stato possibile salvare le impostazioni di questa immagine."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Without them: --no-carry."
+msgstr "Senza di esse: --no-carry."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings could not be written to %s, or a file of that name is there."
+msgstr "Non è stato possibile scrivere le impostazioni salvate in %s, oppure esiste già un file con quel nome."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "another flash task holds the images."
+msgstr "un'altra attività della flash sta usando le immagini."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Wait for it to finish on the module, then run the installation again"
+msgstr "Attendere che finisca sul modulo, poi eseguire di nuovo l'installazione"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs from %s."
+msgstr "Peter-Pon %s è installato e in esecuzione da %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not done."
+msgstr "I passi successivi a questo non sono stati eseguiti."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be read on this computer"
+msgstr "non è stato possibile leggere le impostazioni salvate su questo computer"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be sent to the module"
+msgstr "non è stato possibile inviare le impostazioni salvate al modulo"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the module could not restore the saved settings"
+msgstr "il modulo non ha potuto ripristinare le impostazioni salvate"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s Peter-Pon runs there with its own defaults."
+msgstr "%s Peter-Pon è in esecuzione lì con le proprie impostazioni predefinite."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings were not restored: they are in %s."
+msgstr "Le impostazioni salvate non sono state ripristinate: si trovano in %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The settings were restored in %s and the module restarted, but it did not answer at %s within %d s."
+msgstr "Le impostazioni sono state ripristinate in %s e il modulo si è riavviato, ma non ha risposto all'indirizzo %s entro %d s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module did not come back after the restart that applies the settings."
+msgstr "Il modulo non è tornato dopo il riavvio che applica le impostazioni."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%d of %d files of settings arrived in %s."
+msgstr "%d file di impostazioni su %d sono arrivati in %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are set as in the image they came from"
+msgstr "I valori di identità sono impostati come nell'immagine da cui provengono"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are NOT set as in the image they came from"
+msgstr "I valori di identità NON sono impostati come nell'immagine da cui provengono"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s, but this image's settings did not all arrive."
+msgstr "Peter-Pon %s è in esecuzione da %s, ma non tutte le impostazioni di questa immagine sono arrivate."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings are in %s."
+msgstr "Le impostazioni salvate si trovano in %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The set-up can put the values in again."
+msgstr "Nella configurazione si possono reinserire i valori."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s."
+msgstr "Peter-Pon %s è in esecuzione da %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is unchanged: it holds %s."
+msgstr "%s è invariata: contiene %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no plan for its copy."
+msgstr "Il firmware non ha fornito alcun piano per la sua copia."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware refuses its copy."
+msgstr "Il firmware rifiuta la sua copia."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware did not start its copy."
+msgstr "Il firmware non ha avviato la sua copia."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy could not be followed."
+msgstr "Non è stato possibile seguire la copia del firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish."
+msgstr "La copia del firmware non è terminata."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish (its state: %s)."
+msgstr "La copia del firmware non è terminata (il suo stato: %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is marked not bootable."
+msgstr "%s è contrassegnata come non avviabile."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish within %d s."
+msgstr "La copia del firmware non è terminata entro %d s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s now holds a copy of %s, with its settings, read back by the firmware"
+msgstr "%s contiene ora una copia di %s, con le sue impostazioni, riletta dal firmware"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not made."
+msgstr "I passi successivi a questo non sono stati eseguiti."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "it gave no answer"
+msgstr "non ha dato alcuna risposta"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image switch had no effect."
+msgstr "Il cambio di immagine non ha avuto effetto."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs; it also starts next."
+msgstr "Peter-Pon %s è installato e in esecuzione; si avvia anche in seguito."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restoring the saved settings into %s"
+msgstr "Ripristino delle impostazioni salvate in %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts so that the settings apply"
+msgstr "Il modulo si riavvia per applicare le impostazioni"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Checking the restored settings"
+msgstr "Controllo delle impostazioni ripristinate"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Setting the language of the module's pages"
+msgstr "Impostazione della lingua delle pagine del modulo"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Copying %s into %s"
+msgstr "Copia di %s in %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Making %s start next"
+msgstr "Impostazione del prossimo avvio: %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image that starts is chosen here only on a module that runs Peter-Pon, and this one does not."
+msgstr "L'immagine che si avvia si sceglie qui solo su un modulo su cui è in esecuzione Peter-Pon, e su questo non lo è."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no image state."
+msgstr "Il firmware non ha indicato lo stato delle immagini."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This module has a single firmware image."
+msgstr "Questo modulo ha una sola immagine del firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s starts already at the next restart."
+msgstr "%s si avvia già al prossimo riavvio."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The switch makes the other image (%s) start next; %s runs now."
+msgstr "Il cambio fa avviare in seguito l'altra immagine (%s); ora è in esecuzione %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is not an image the firmware would start (%s)."
+msgstr "%s non è un'immagine che il firmware avvierebbe (%s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts next"
+msgstr "Cambio dell'immagine attiva — in seguito si avvia %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "each image keeps its own; the one that starts brings its own"
+msgstr "ogni immagine mantiene le proprie; quella che si avvia porta le sue"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "name servers"
+msgstr "server dei nomi"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "GPON serial number"
+msgstr "numero di serie GPON"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "PLOAM password format (text or hex)"
+msgstr "formato della password PLOAM (testo o esadecimale)"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "MAC address (toward the OLT)"
+msgstr "indirizzo MAC (verso l'OLT)"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s holds a quote, a backslash or a control character, which the module's settings cannot carry."
+msgstr "%s contiene una virgoletta, una barra rovesciata o un carattere di controllo, che le impostazioni del modulo non possono contenere."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Give such a PLOAM password in its hex form."
+msgstr "Inserire una password PLOAM di questo tipo in forma esadecimale."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s cannot be removed, only changed."
+msgstr "%s non può essere rimosso, solo modificato."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The name server '%s' is not an IPv4 address."
+msgstr "Il server dei nomi '%s' non è un indirizzo IPv4."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s could not be read."
+msgstr "Non è stato possibile leggere %s."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Nothing to change."
+msgstr "Nulla da modificare."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Checking the values"
+msgstr "Controllo dei valori"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings"
+msgstr "Memorizzazione delle impostazioni"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Setting the module password"
+msgstr "Impostazione della password del modulo"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Applying the settings"
+msgstr "Applicazione delle impostazioni"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading the settings back"
+msgstr "Rilettura delle impostazioni"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Waiting for the module at %s"
+msgstr "In attesa del modulo all'indirizzo %s"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading what the module holds now"
+msgstr "Lettura di ciò che il modulo contiene ora"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's check of the values did not run."
+msgstr "Il controllo dei valori da parte del modulo non è stato eseguito."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's own check of the values did not run: it ended with code %d and named no value."
+msgstr "Il controllo dei valori da parte del modulo stesso non è stato eseguito: è terminato con il codice %d e non ha indicato alcun valore."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings failed."
+msgstr "La memorizzazione delle impostazioni non è riuscita."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "What the module holds is unknown: run set-up again to read its state."
+msgstr "Non si sa che cosa contenga il modulo: eseguire di nuovo la configurazione per leggerne lo stato."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module password was not set."
+msgstr "La password del modulo non è stata impostata."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The other settings are stored but not yet applied: run set-up again."
+msgstr "Le altre impostazioni sono memorizzate ma non ancora applicate: eseguire di nuovo la configurazione."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The settings are stored and applied, and the module moved to %s (netmask %s), where it did not answer within %d s."
+msgstr "Le impostazioni sono memorizzate e applicate, e il modulo è passato a %s (maschera di rete %s), dove non ha risposto entro %d s."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reach it from a computer on that network: give this computer an address in the same subnet, or connect it where the router serves that subnet."
+msgstr "Raggiungerlo da un computer su quella rete: dare a questo computer un indirizzo nella stessa sottorete, oppure collegarlo dove il router serve quella sottorete."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Then run: ponfigurator detect %s."
+msgstr "Poi eseguire: ponfigurator detect %s."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "One or more settings did not read back as sent."
+msgstr "Una o più impostazioni, rilette, non sono come sono state inviate."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Check the marked items and apply them again."
+msgstr "Controllare le voci segnate e applicarle di nuovo."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Set-up is for a module that runs Peter-Pon, and this one runs %s."
+msgstr "La configurazione è per un modulo su cui è in esecuzione Peter-Pon, e su questo è in esecuzione %s."
+
+#. the connection: a message
+#: tr.c
+msgid "The address %s is not host, host:port or [v6]:port."
+msgstr "L'indirizzo %s non è nella forma host, host:port o [v6]:port."
+
+#. the connection: a message
+#: tr.c
+msgid "The connection to the module is gone."
+msgstr "Il collegamento al modulo non c'è più."
+
+#. the connection: a message
+#: tr.c
+msgid "Nothing moved for %d s."
+msgstr "Nulla è avanzato per %d s."
+
+#. the connection: a message
+#: tr.c
+msgid "It does not fit in the module's memory: it needs %d KB, and %d KB are free."
+msgstr "Non entra nella memoria del modulo: servono %d KB, e ne sono liberi %d KB."
+
+#. the connection: a message
+#: tr.c
+msgid "Restart the module and run this again."
+msgstr "Riavviare il modulo ed eseguire di nuovo questa operazione."
+
+#. the connection: a message
+#: tr.c
+msgid "Writing %s on the module failed."
+msgstr "La scrittura di %s sul modulo non è riuscita."
+
+#. the connection: a message
+#: tr.c
+msgid "%s on the module (md5 %s) is not what was sent (md5 %s)."
+msgstr "%s sul modulo (md5 %s) non è ciò che è stato inviato (md5 %s)."
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module failed."
+msgstr "La lettura di %s sul modulo non è riuscita."
+
+#. the connection: a message
+#: tr.c
+msgid "What arrived of %s (md5 %s) is not what the module read (md5 %s)."
+msgstr "Ciò che è arrivato di %s (md5 %s) non è ciò che il modulo ha letto (md5 %s)."
+
+#. the connection: a message
+#: tr.c
+msgid "it has no fifo in its /tmp"
+msgstr "non ha una fifo nella sua /tmp"
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module was stopped here."
+msgstr "La lettura di %s sul modulo è stata fermata da qui."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not open a channel."
+msgstr "Il modulo non ha aperto un canale."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not start the command."
+msgstr "Il modulo non ha avviato il comando."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Sending to the module failed."
+msgstr "L'invio al modulo non è riuscito."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module's channel closed early."
+msgstr "Il canale del modulo si è chiuso in anticipo."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Reading from the module failed."
+msgstr "La lettura dal modulo non è riuscita."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start."
+msgstr "Non è stato possibile avviare la libreria SSH."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start a session."
+msgstr "La libreria SSH non ha potuto avviare una sessione."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake did not finish in time."
+msgstr "La negoziazione SSH non è terminata in tempo."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake with the module failed."
+msgstr "La negoziazione SSH con il modulo non è riuscita."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not say how to log in."
+msgstr "Il modulo non ha indicato come accedere."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the key"
+msgstr "la chiave"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the password"
+msgstr "la password"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module offers no login this program can use (it offers: %s)."
+msgstr "Il modulo non offre alcun accesso che questo programma possa usare (offre: %s)."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module refused the login %s with %s."
+msgstr "Il modulo ha rifiutato l'accesso di %s con %s."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the login failed (libssh2 error %d)"
+msgstr "l'accesso non è riuscito (errore di libssh2 %d)"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Peter-Pon %s runs on this module."
+msgstr "Su questo modulo è in esecuzione Peter-Pon %s."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The board is %s (%s)."
+msgstr "La scheda è %s (%s)."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The module's partition table could not be read."
+msgstr "Non è stato possibile leggere la tabella delle partizioni del modulo."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module's boot loader and flash layout are not recognised."
+msgstr "Il boot loader e la disposizione della flash di questo modulo non sono riconosciuti."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot loader and its flash map name two different boards."
+msgstr "Il suo boot loader e la sua mappa della flash indicano due schede diverse."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "%s is not supported by this program."
+msgstr "%s non è supportato da questo programma."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot settings could not be read."
+msgstr "Non è stato possibile leggere le sue impostazioni di avvio."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module is not supported by this program."
+msgstr "Questo modulo non è supportato da questo programma."
+
+#. About
+#: README.md
+msgid "It puts Peter-Pon on a GPON SFP module and sets it up afterwards."
+msgstr "Installa Peter-Pon su un modulo SFP GPON e poi lo configura."
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the SSH client"
+msgstr "il client SSH"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "used here under GPL-2.0-or-later: libssh2's cryptography, MD5"
+msgstr "usato qui con licenza GPL-2.0-or-later: la crittografia di libssh2, MD5"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "libssh2's compression, the firmware's package records"
+msgstr "la compressione di libssh2, i record dei pacchetti del firmware"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its liblzma: the release .7z's decoding, the compression of the firmware's file system"
+msgstr "la sua liblzma: la decodifica del .7z della versione, la compressione del file system del firmware"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its curve25519.c only, TweetNaCl as dropbear keeps it: Ed25519 and X25519 for libssh2"
+msgstr "solo il suo curve25519.c, TweetNaCl come lo conserva dropbear: Ed25519 e X25519 per libssh2"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the compiler; its musl (MIT) and mingw-w64 C libraries and its runtime are linked into the programs"
+msgstr "il compilatore; le sue librerie C musl (MIT) e mingw-w64 e il suo runtime sono collegati nei programmi"
+
+#. About: beside the link
+#: about.js
+msgid "the project's chat: questions, help and news"
+msgstr "la chat del progetto: domande, aiuto e novità"
+
+#. About: credits
+#: about.js
+msgid "for the firmwares he released for the MA5671A and its sister modules — among them 基于新版固件修改 (beta 2026.08.14), whose userland Peter-Pon started from — and his omci-utils, the base our omci-utils-ng grew from; and for testing Peter-Pon on his own fibre."
+msgstr "per i firmware che ha pubblicato per l'MA5671A e i moduli gemelli — tra cui 基于新版固件修改 (beta 2026.08.14), dal cui userland è partito Peter-Pon — e per i suoi omci-utils, la base da cui sono nati i nostri omci-utils-ng; e per aver provato Peter-Pon sulla propria fibra."
+
+#. About: credits
+#: about.js
+msgid "for working out the complete instruction set of the chip's packet engine, writing a compiler for it and a fully working layer-3 acceleration firmware for that engine, with its tooling — to be included in Peter-Pon at a later time; and for testing Peter-Pon on his own fibre: his reports found real bugs."
+msgstr "per aver ricostruito l'intero set di istruzioni del motore del  packet engine del chip, scritto un compilatore per esso e un firmware di accelerazione layer 3 pienamente funzionante per quel motore, con i relativi strumenti — da includere in Peter-Pon in un secondo momento; e per aver provato Peter-Pon sulla propria fibra: le sue segnalazioni hanno trovato bug reali."
+
+#. About: credits
+#: about.js
+msgid "for his careful review of the first public release — two reports that made the firmware safer, and the project's first pull requests, six fixes, all merged; and for testing Peter-Pon on his own fibre."
+msgstr "per l'attenta revisione della prima versione pubblica — due segnalazioni che hanno reso il firmware più sicuro, e le prime pull request del progetto, sei correzioni, tutte integrate; e per aver provato Peter-Pon sulla propria fibra."
+
+#. About: credits
+#: about.js
+msgid "for creating Claude, the AI that built this firmware together with us — this project would not have been possible without it."
+msgstr "per aver creato Claude, l'IA che ha costruito questo firmware insieme a noi — senza di essa questo progetto non sarebbe stato possibile."
+
+#. About: credits
+#: about.js
+msgid "for creating Grok, and for the compute Claude runs on."
+msgstr "per aver creato Grok e per la potenza di calcolo su cui funziona Claude."
+
+#. About: credits
+#: about.js
+msgid "for creating Gemini: Gemini Carbon, along with Neon agents, reviewed the code and the release with us."
+msgstr "per aver creato Gemini: Gemini Carbon, insieme ad agenti Neon, ha revisionato con noi il codice e la versione."
+
+#. About: credits
+#: about.js
+msgid "for creating Astra, which joined the party late but quickly made decisive contributions."
+msgstr "per aver creato Astra, il cui contributo, pur arrivato tardi, è stato presto decisivo."
+
+#. About: credits
+#: about.js
+msgid "The OpenWrt project"
+msgstr "Il progetto OpenWrt"
+
+#. About: credits
+#: about.js
+msgid "the operating system and the web interface (LuCI) this firmware is built on."
+msgstr "il sistema operativo e l'interfaccia web (LuCI) su cui si basa questo firmware."
+
+#. About: credits
+#: about.js
+msgid "for his fixes and improvements to the Lantiq and Realtek GPON module firmwares, when agentic AI was not yet a thing."
+msgstr "per le sue correzioni e i suoi miglioramenti ai firmware dei moduli GPON Lantiq e Realtek, quando l'IA agentica non esisteva ancora."
+
+#. About: credits
+#: about.js
+msgid "The people who published the sources"
+msgstr "Le persone che hanno pubblicato i sorgenti"
+
+#. About: credits
+#: about.js
+msgid "the Lantiq GPON 4.5.0 source our drivers were ported from, and the many firmwares we found along the way: 鲜牛奶 (Fresh Milk), 色铁 and 封印帝国, whose work Wacke Cao's firmware builds on, T-0's calibration recovery, Carlitoxx's V1 firmware, and more."
+msgstr "il sorgente Lantiq GPON 4.5.0 da cui sono stati portati i nostri driver, e i molti firmware trovati lungo la strada: 鲜牛奶 (Fresh Milk), 色铁 e 封印帝国, sul cui lavoro si basa il firmware di Wacke Cao, il ripristino della calibrazione di T-0, il firmware V1 di Carlitoxx e altri."
+
+#. About: credits
+#: about.js
+msgid "the FALC ON chip and the GPON stack 7.5.1 whose drivers were ported here."
+msgstr "il chip FALC ON e lo stack GPON 7.5.1 i cui driver sono stati portati qui."
+
+#. About: credits
+#: about.js
+msgid "hack-gpon.org"
+msgstr "hack-gpon.org"
+
+#. About: credits
+#: about.js
+msgid "and the OpenWrt forum — where most of what is known about these modules was first written down."
+msgstr "e il forum di OpenWrt — dove è stata scritta per la prima volta la maggior parte di ciò che si sa su questi moduli."
+
+#. About: thanks
+#: about.js
+msgid "Contributors"
+msgstr "Collaboratori"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for firmware dumps, OMCI recordings of their operators' own ONTs, beta testing and reports:"
+msgstr "per i dump dei firmware, le registrazioni OMCI degli ONT dei propri operatori, il beta testing e le segnalazioni:"
+
+#. About: thanks
+#: about.js
+msgid "Beta testers"
+msgstr "Beta tester"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for running the firmware on their own lines and sending reports:"
+msgstr "per aver usato il firmware sulle proprie linee e inviato segnalazioni:"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot setting max_kernel_size raised to %s, read back."
+msgstr "L'impostazione di avvio max_kernel_size aumentata a %s, riletta."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The upgrade (sysupgrade) writes %s, keeps the settings and restarts the module."
+msgstr "L'aggiornamento (sysupgrade) scrive %s, mantiene le impostazioni e riavvia il modulo."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "U-Boot, the boot settings and %s saved to %s."
+msgstr "U-Boot, le impostazioni di avvio e %s salvati in %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s with the settings, read back; the module works on meanwhile."
+msgstr "Peter-Pon scritto in %s con le impostazioni, riletto; nel frattempo il modulo continua a funzionare."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back; the module works on meanwhile."
+msgstr "Peter-Pon scritto in %s, riletto; nel frattempo il modulo continua a funzionare."
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "the settings of now"
+msgstr "le impostazioni attuali"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "its own defaults"
+msgstr "le proprie impostazioni predefinite"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "%s (they use the ONT model %s, which it does not have)"
+msgstr "%s (usano il modello di ONT %s, che lì non è presente)"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart into image %s with %s."
+msgstr "Il riavvio nell'immagine %s con %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The flash engine copies the running firmware to %s, with the settings."
+msgstr "Il motore della flash copia il firmware in esecuzione in %s, con le impostazioni."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The GPON driver's no-fibre restart off until the next restart."
+msgstr "Il riavvio senza fibra del driver GPON disattivato fino al prossimo riavvio."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back."
+msgstr "Peter-Pon scritto in %s, riletto."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot settings written, each read back."
+msgstr "Le impostazioni di avvio scritte, ciascuna riletta."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The stored boot settings checked: they start image %s."
+msgstr "Le impostazioni di avvio memorizzate controllate: avviano l'immagine %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart."
+msgstr "Il riavvio."
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup needs a directory."
+msgstr "--backup richiede una directory."
+
+#. install.sh refuses
+#: install.sh
+msgid "Must run as root."
+msgstr "Va eseguito come root."
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A is converted, but its boot loader would switch images by itself after eight starts (select_image lost its boot counter reset)."
+msgstr "Questo Nokia G-010S-A è convertito, ma il suo boot loader cambierebbe immagine da solo dopo otto avvii (select_image ha perso l'azzeramento del contatore degli avvii)."
+
+#. install.sh refuses
+#: install.sh
+msgid "Run: sh g010sa.sh convert (it puts the reset back)."
+msgstr "Eseguire: sh g010sa.sh convert (rimette l'azzeramento)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A's conversion is written but not started yet: reboot, then run install.sh again."
+msgstr "La conversione di questo Nokia G-010S-A è scritta ma non ancora avviata: riavviare, poi eseguire di nuovo install.sh."
+
+#. install.sh refuses
+#: install.sh
+msgid "--no-start, --no-settings and --replace-other go with --free-slot on a module that runs Peter-Pon r708 or newer."
+msgstr "--no-start, --no-settings e --replace-other si usano con --free-slot su un modulo su cui è in esecuzione Peter-Pon r708 o più recente."
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into, so --free-slot cannot be done here."
+msgstr "Questo modulo ha una sola immagine del firmware: non c'è un'altra immagine in cui installare, quindi --free-slot qui non è possibile."
+
+#. install.sh refuses
+#: install.sh
+msgid "Without --free-slot, install.sh upgrades the running firmware in place (it keeps the settings)."
+msgstr "Senza --free-slot, install.sh aggiorna sul posto il firmware in esecuzione (mantiene le impostazioni)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into."
+msgstr "Questo modulo ha una sola immagine del firmware: non c'è un'altra immagine in cui installare."
+
+#. install.sh refuses
+#: install.sh
+msgid "To upgrade the firmware it runs: sysupgrade /tmp/<the .bin file> (it keeps the settings)."
+msgstr "Per aggiornare il firmware in esecuzione: sysupgrade /tmp/<the .bin file> (mantiene le impostazioni)."
+
+#. install.sh refuses
+#: install.sh
+msgid "The kernel command line names no booted image (mtdparts= without linux/image0/image1) — not a flash boot of the expected layout; refusing."
+msgstr "La riga di comando del kernel non indica alcuna immagine avviata (mtdparts= senza linux/image0/image1) — non è un avvio dalla flash con la disposizione prevista; rifiutato."
+
+#. install.sh refuses
+#: install.sh
+msgid "/proc/mtd has no \"linux\" (the running image) — refusing."
+msgstr "/proc/mtd non ha \"linux\" (l'immagine in esecuzione) — rifiutato."
+
+#. install.sh refuses
+#: install.sh
+msgid "mtd not found."
+msgstr "Programma mtd non trovato."
+
+#. install.sh refuses
+#: install.sh
+msgid "No firmware found: copy Peter-Pon's ...-erofs-sysupgrade.bin to the module as /tmp/fw.bin first (from your PC: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+msgstr "Nessun firmware trovato: copiare prima ...-erofs-sysupgrade.bin di Peter-Pon sul modulo come /tmp/fw.bin (dal proprio PC: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This firmware has no /etc/fw_env.config: the U-Boot settings layout cannot be checked — refusing."
+msgstr "Questo firmware non ha /etc/fw_env.config: non è possibile controllare la disposizione delle impostazioni di U-Boot — rifiutato."
+
+#. install.sh refuses
+#: install.sh
+msgid "Send the maintainer: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+msgstr "Inviare al responsabile del progetto: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+
+#. install.sh refuses
+#: install.sh
+msgid "This looks like the RAM/initramfs image — flash the ...-erofs-sysupgrade.bin."
+msgstr "Questa sembra l'immagine RAM/initramfs — scrivere ...-erofs-sysupgrade.bin."
+
+#. install.sh refuses
+#: install.sh
+msgid "The image has no rootfs after the kernel — not a sysupgrade image."
+msgstr "L'immagine non ha un rootfs dopo il kernel — non è un'immagine sysupgrade."
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup belongs to the free-slot install — add --free-slot (an in-place upgrade keeps the other image as it is)."
+msgstr "--backup riguarda l'installazione nello slot libero — aggiungere --free-slot (un aggiornamento sul posto lascia l'altra immagine com'è)."
+
+#. install.sh refuses
+#: install.sh
+msgid "The running firmware did not answer (omng flash_map upgrade plan)."
+msgstr "Il firmware in esecuzione non ha risposto (omng flash_map upgrade plan)."
+
+#. install.sh refuses
+#: install.sh
+msgid "A flash job of the running firmware (a copy, a change of the image sizes or a flash test) is running."
+msgstr "È in corso un'attività della flash del firmware in esecuzione (una copia, una modifica delle dimensioni delle immagini o un test della flash)."
+
+#. install.sh refuses
+#: install.sh
+msgid "Run this again when it has finished."
+msgstr "Eseguire di nuovo questa operazione quando è finita."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot setting select_image: the two-image choice with the boot counter reset."
+msgstr "L'impostazione di avvio select_image: la scelta tra due immagini con l'azzeramento del contatore degli avvii."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The record of the nine verified copies and boot_fail 0, in the boot settings."
+msgstr "La registrazione delle nove copie verificate e boot_fail 0, nelle impostazioni di avvio."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The stock firmware's logger stopped and its mounts released."
+msgstr "Il logger del firmware originale fermato e i suoi mount rilasciati."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: its part of Peter-Pon, read back."
+msgstr "%s: la sua parte di Peter-Pon, riletta."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: the two-image layout, Peter-Pon in image 1 starts."
+msgstr "Le impostazioni di avvio, una sola scrittura: la disposizione a due immagini, si avvia Peter-Pon nell'immagine 1."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Image 0: written back from its PC copy, read back."
+msgstr "Immagine 0: riscritta dalla sua copia sul PC, riletta."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: committed_image 0, image0_is_valid 1, Nokia's map."
+msgstr "Le impostazioni di avvio, una sola scrittura: committed_image 0, image0_is_valid 1, la mappa di Nokia."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: written back from its PC copy, read back."
+msgstr "%s: riscritta dalla sua copia sul PC, riletta."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Partition uboot_env: the backup's copy written back (512 KiB), read back."
+msgstr "Partizione uboot_env: la copia del backup riscritta (512 KiB), riletta."
+
+#. the plan: what g010sa.sh writes
+#: g010sa.sh
+msgid "Peter-Pon's part of the new image 1"
+msgstr "la parte di Peter-Pon della nuova immagine 1"
+
+#. g010sa.sh refuses · pmg3000.sh refuses
+#: g010sa.sh pmg3000.sh
+msgid "Run it as root — nothing was written."
+msgstr "Eseguirlo come root — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/proc/mtd has no uboot_env — nothing was written."
+msgstr "/proc/mtd non ha uboot_env — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "uboot_env is not 512 KiB — nothing was written."
+msgstr "uboot_env non è di 512 KiB — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware has no /etc/fw_env.config — nothing was written."
+msgstr "Questo firmware non ha /etc/fw_env.config — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/etc/fw_env.config does not hold the two copies at 0x0 and 0x40000 — nothing was written."
+msgstr "/etc/fw_env.config non contiene le due copie a 0x0 e 0x40000 — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-sysupgrade.bin) copied to /tmp."
+msgstr "convert richiede un argomento: l'immagine del firmware di Peter-Pon (…-sysupgrade.bin) copiata in /tmp."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s): the conversion needs one env write for all its settings — nothing was written."
+msgstr "Il fw_setenv di questo firmware non ha la modalità script (-s): la conversione richiede una sola scrittura per tutte le sue impostazioni di avvio — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This module has no laser calibration (goi_config) in its U-Boot settings: refusing — nothing was written."
+msgstr "Questo modulo non ha la calibrazione del laser (goi_config) nelle sue impostazioni di U-Boot: rifiutato — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s) — nothing was written."
+msgstr "Il fw_setenv di questo firmware non ha la modalità script (-s) — non è stato scritto nulla."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This start runs image 0 on the converted layout; stage 1 runs from image 1."
+msgstr "Questo avvio esegue l'immagine 0 sulla disposizione convertita; la fase 1 si esegue dall'immagine 1."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Start image 1 first: fw_setenv committed_image 1 ; reboot — nothing was written."
+msgstr "Avviare prima l'immagine 1: fw_setenv committed_image 1 ; reboot — non è stato scritto nulla."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The rest of Peter-Pon, read back whole."
+msgstr "Il resto di Peter-Pon, riletto per intero."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot chain in the boot loader settings, read back."
+msgstr "La catena di avvio nelle impostazioni del boot loader, riletta."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Config: the backup's copy, read back."
+msgstr "Config: la copia del backup, riletta."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot loader settings: the backup's copy, read back."
+msgstr "Le impostazioni del boot loader: la copia del backup, riletta."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageB: the backup's copy, read back."
+msgstr "ImageB: la copia del backup, riletta."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageA: the backup's copy, read back."
+msgstr "ImageA: la copia del backup, riletta."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The record of the six verified backup copies, in the boot loader settings."
+msgstr "La registrazione delle sei copie di backup verificate, nelle impostazioni del boot loader."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Peter-Pon's first part in Image%s, read back."
+msgstr "La prima parte di Peter-Pon in Image%s, riletta."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: the rest of Peter-Pon over Image%s, then the boot chain, then the restart."
+msgstr "Dalla memoria: il resto di Peter-Pon sopra Image%s, poi la catena di avvio, poi il riavvio."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The way back, from memory: Config, the boot loader settings, ImageB, ImageA, then the restart."
+msgstr "Il ritorno, dalla memoria: Config, le impostazioni del boot loader, ImageB, ImageA, poi il riavvio."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: %s written from the backup, then the restart."
+msgstr "Dalla memoria: %s scritta dal backup, poi il riavvio."
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's first part"
+msgstr "la prima parte di Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's second part"
+msgstr "la seconda parte di Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the record of the six verified backup copies"
+msgstr "le impostazioni del boot loader con la registrazione delle sei copie di backup verificate"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the rest of Peter-Pon"
+msgstr "il resto di Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the end of Peter-Pon"
+msgstr "la fine di Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the boot chain"
+msgstr "le impostazioni del boot loader con la catena di avvio"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A file name with a quote in it — nothing was written in this step."
+msgstr "Un nome di file con una virgoletta — in questo passo non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "This step runs from memory: copy this tool to /tmp and run it from there (sh /tmp/pmg3000.sh …) — nothing was written in this step."
+msgstr "Questo passo si esegue dalla memoria: copiare questo strumento in /tmp ed eseguirlo da lì (sh /tmp/pmg3000.sh …) — in questo passo non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "On Peter-Pon recovery takes no argument (it reads the kernel on the flash)."
+msgstr "Su Peter-Pon recovery non accetta argomenti (legge il kernel dalla flash)."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The partition linux does not start with a kernel: nothing to print."
+msgstr "La partizione linux non inizia con un kernel: nulla da mostrare."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A firmware and layout this tool does not know."
+msgstr "Un firmware e una disposizione che questo strumento non conosce."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-erofs-sysupgrade.bin) copied to /tmp."
+msgstr "convert richiede un argomento: l'immagine del firmware di Peter-Pon (…-erofs-sysupgrade.bin) copiata in /tmp."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The kernel's command line does not say which image runs (no ACTIVE=): not started by tw_boot — nothing was written."
+msgstr "La riga di comando del kernel non dice quale immagine è in esecuzione (manca ACTIVE=): non avviato da tw_boot — non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The boot loader partition changed since its copy was verified — nothing was written."
+msgstr "La partizione del boot loader è cambiata da quando la sua copia è stata verificata — non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this output."
+msgstr "Inviare questo output al responsabile del progetto."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The module's calibration record (SECTION_EGIS) changed since its copy was verified — nothing was written."
+msgstr "Il record di calibrazione del modulo (SECTION_EGIS) è cambiato da quando la sua copia è stata verificata — non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Neither imagea.bin nor imageb.bin is an image the boot loader would start: the way back would leave the module without firmware — nothing was written."
+msgstr "Né imagea.bin né imageb.bin è un'immagine che il boot loader avvierebbe: tornare indietro lascerebbe il modulo senza firmware — non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "imageb.bin is not an image the boot loader would start (the way back makes ImageB startable first) — nothing was written."
+msgstr "imageb.bin non è un'immagine che il boot loader avvierebbe (per tornare indietro si rende prima avviabile ImageB) — non è stato scritto nulla."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this line."
+msgstr "Inviare questa riga al responsabile del progetto."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "EXPERIMENTAL."
+msgstr "SPERIMENTALE."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Peter-Pon runs on real modules in this single-image layout; the conversion steps are tested on a simulated module only."
+msgstr "Peter-Pon funziona su moduli reali con questa disposizione a immagine unica; i passi della conversione sono stati provati solo su un modulo simulato."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Before you start, connect a serial adapter (3.3 V TTL, 115200 8N1) to the module's UART pins and have a terminal program that can send a file with YMODEM: it is the only way back from a power cut at the wrong moment."
+msgstr "Prima di iniziare, collegare un adattatore seriale (TTL a 3,3 V, 115200 8N1) ai pin UART del modulo e avere un programma di terminale in grado di inviare un file con YMODEM: è l'unico modo per tornare indietro se l'alimentazione viene a mancare nel momento sbagliato."

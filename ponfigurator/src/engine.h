@@ -39,14 +39,21 @@ int engine_open(struct transport *t, struct facts *f, const char *address, const
 int engine_detect(const char *address, const char *login, const char *password, struct buf *json, struct buf *text,
 		  char *err, size_t errlen);
 
-/* backup (backup.c): every flash partition into folder (it must be new or empty), each read ONCE and proven by the md5 the
- * module computed over the bytes it sent; the folder as the board scripts' PC helpers write it (NAME.bin, MD5SUMS,
- * SHA256SUMS, manifest.txt), so their restore and compare take it; ponfigurator.log beside the files. RC_OK / RC_REFUSED (the
- * folder is not empty, or the flash map cannot be read: nothing was read) / RC_FAIL (err: the module was only read) */
-int engine_backup(const char *address, const char *login, const char *password, const char *folder,
+/* THE PLACE AND THE FOLDER (backup.c). A person names the PLACE where backups are kept: it may be full of other things, or not be
+ * there yet. Every backup gets a folder of its own below it, PLACE/BOARD-SSSS/YYYY-MM-DD_HHMM (SSSS: the last four characters of
+ * the module's GPON serial, left out when it has none; a second one in the same minute gets -2), which this program makes, never
+ * one that is there. The settings carried from one image to the other go into the same folder. */
+int backup_place(const char *place, char *err, size_t errlen);     /* the place can be written to: RC_OK or RC_REFUSED */
+int backup_folder(struct transport *t, const struct facts *f, const struct probe_view *v, const char *place, char *out, size_t cap,
+		  char *err, size_t errlen);
+/* backup: every flash partition into a new folder below place, each read ONCE and proven by the md5 the module computed over the
+ * bytes it sent; the folder as the board scripts' PC helpers write it (NAME.bin, MD5SUMS, SHA256SUMS, manifest.txt), so their
+ * restore and compare take it; ponfigurator.log beside the files. RC_OK / RC_REFUSED (the place cannot be used, or the flash map
+ * cannot be read: nothing was read) / RC_FAIL (err: the module was only read) */
+int engine_backup(const char *address, const char *login, const char *password, const char *place,
 		  const struct progress *p, struct buf *result, char *err, size_t errlen);
 
-/* the same on an open connection (the facts and view of its probe) */
+/* the same on an open connection (the facts and view of its probe), into folder (backup_folder's) */
 int backup_on(struct transport *t, const struct facts *f, const struct probe_view *v, const char *address, const char *folder,
 	      const struct progress *p, struct buf *result, char *err, size_t errlen);
 /* the board's PC helper's own protocol (g010sa_pc.sh / pmg3000_pc.sh backup), driven by the script's machine records: the script

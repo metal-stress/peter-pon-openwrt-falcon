@@ -142,6 +142,9 @@ struct si_fsops {
 	/* stream the content (a symlink's target for a symlink) of [off, off+len) to sink; 0, 1 (sink stopped) or < 0 */
 	int (*read)(void *fs, u64 ino, u64 off, u64 len, si_sink sink, void *sctx);
 	int (*readdir)(void *fs, u64 dir, si_dirent_cb cb, void *ctx);
+	/* where the file's content lies among the packed files, only to order by: read in that order, each packed block is unpacked
+	 * once. 0 = not packed with others, or not known */
+	u64 (*where)(void *fs, u64 ino);
 };
 /* resolve an absolute path (symlinks followed, at most 8) and stream the file to sink: 0 / 1 as read, -ENOENT
  * absent (or not a regular file: -EISDIR), other < 0 = error */

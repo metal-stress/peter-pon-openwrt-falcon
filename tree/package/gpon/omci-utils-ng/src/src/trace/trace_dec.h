@@ -23,6 +23,7 @@ struct trc_rec {
 	u8 secret;            /* 1 = the message carries a credential */
 	u8 masked;            /* 1 = trc_mask blanked smap's bytes (what leaves the unit) */
 	u8 smap[OLOG_MSG_MAX];    /* 1 per byte of msg to mask (all zero when the message carries none) */
+	char said[3][56];     /* trc_mask_own: what the masked serial / LOID / LOID password reads ("" = "[masked]") */
 };
 
 struct trc_info {
@@ -60,6 +61,11 @@ void trc_get(const struct trc_src *s, u32 i, struct trc_rec *r);
 void trc_prepare(struct trc_rec *r);
 /* blank every smap byte, masked = 1 (the renderers then print no credential: "[masked]" / null) */
 void trc_mask(struct trc_rec *r);
+/* trc_mask, and the text form says of an ONU-G serial (its maker code kept), LOID and LOID password whether it is the configured
+ * one: "[blanked: serial HWTC********#own]", "[blanked: LOID, not the configured one]" … own = the configured ones, a line each:
+ * "serial <8 hex digits> <the name of it>", "loid <its bytes in hex>", "loid_password <its bytes in hex>". Two values the reader
+ * of the text does not have are equal or not: never a part, a length or "empty" */
+void trc_mask_own(struct trc_rec *r, const char *own);
 /* a message to give away: besides the credentials, every value but the attributes list names is masked. list = "CLASS:MASK,…"
  * (decimal class, hex mask of the attributes that may stay, bit 15 = attribute 1; a class not in it keeps none). Each masked
  * byte reads 'x' (the message keeps its layout) and the message's own checksum is made anew over what is left */

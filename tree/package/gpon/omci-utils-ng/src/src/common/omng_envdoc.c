@@ -8,7 +8,9 @@
 #include "mono/mono.h"
 #include "slog/slog.h"
 #include <errno.h>
+#include <stdio.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <syslog.h>
 #include <unistd.h>
 
@@ -55,6 +57,32 @@ static bool last_of(struct jv d, struct jv *last, bool *ok, bool *resync)
 	return true;
 }
 
+struct env_faults { u32 failed, repeated, copy; };
+static bool faults_read(struct env_faults *f)
+{
+	char t[64];
+	*f = (struct env_faults){ 0, 0, 0 };
+	if (io_read_file(OMNG_ENV_FAULTS_PATH, t, sizeof t) <= 0) return false;
+	if (sscanf(t, "failed %u repeated %u copy %u", &f->failed, &f->repeated, &f->copy) == 3) return true;
+	*f = (struct env_faults){ 0, 0, 0 };                      /* not ours to read: counted from here on */
+	return false;
+}
+
+/* the write e just made, counted when the flash did not take it at the first try */
+static void faults_count(const struct uenv *e, bool written)
+{
+	struct env_faults f;
+	char t[64];
+	if (written && e->tries < 2) return;
+	(void)faults_read(&f);
+	if (written) f.repeated++;
+	else f.failed++;
+	f.copy = !e->redundant ? 0u : (u32)(written ? e->current : !e->current);
+	int n = snprintf(t, sizeof t, "failed %u repeated %u copy %u\n", f.failed, f.repeated, f.copy);
+	(void)mkdir("/etc/omci-ng", 0755);
+	(void)io_replace_file(OMNG_ENV_FAULTS_PATH, t, (size_t)n, 0644);
+}
+
 const char *omng_envdoc_state(const struct omng_uenv *x, const char *path)
 {
 	char t[DOC_CAP];
@@ -87,6 +115,7 @@ void omng_envdoc_note(const struct omng_uenv *x, int r, bool written)
 		last_resync = e->resync;
 		if (written) writes++;
 		else failed++;
+		faults_count(e, written);
 	} else (void)last_of(d, &last, &last_ok, &last_resync);
 	bool bad = red && !(e->info.crc_ok[0] && e->info.crc_ok[1]);
 	const char *state = state_of(e, last_ok, last_resync);
@@ -108,6 +137,9 @@ void omng_envdoc_note(const struct omng_uenv *x, int r, bool written)
 	if (wrote) last_put(&sb, e, r, written, now);
 	else if (last.n) jv_put(&sb, last);
 	else sb_puts(&sb, "null");
+	struct env_faults f;
+	if (faults_read(&f)) sb_printf(&sb, ",\"earlier\":{\"failed\":%u,\"repeated\":%u,\"copy\":%u}", f.failed, f.repeated, f.copy);
+	else sb_puts(&sb, ",\"earlier\":null");
 	sb_puts(&sb, "}");
 	omng_env_close(&sb, 0, now);
 	if (sb_ok(&sb)) (void)omng_status_write(OMNG_ENVDOC_PATH, buf, sb.len);

@@ -1104,6 +1104,18 @@ static void id_anchor(void)
 	}
 }
 
+/* may the anchor follow v? A text THE validator refuses (a hand `uci set`; omcid runs without it) is named, never quoted, and
+ * the anchor keeps its last value */
+static bool ver_anchors(const char *key, const char *what, const char *v)
+{
+	char why[160];
+	if (!v[0]) return clear_allowed(what);
+	if (gk_check(key, v, NULL, NULL, NULL, 0) == GK_OK) return true;
+	gk_refused_words(key, why, sizeof why);
+	co_log("%s keeps its last value: %s is refused (%s).", what, key, why);
+	return false;
+}
+
 static void id_sync_ver_env(bool ont_ch, bool omcid_ch)
 {
 	char ov[CO_V], mv[CO_V];
@@ -1111,7 +1123,7 @@ static void id_sync_ver_env(bool ont_ch, bool omcid_ch)
 	u32 k = 0;
 	if (ont_ch) {
 		co_uci_get("gpon.onu.ont_version", ov, sizeof ov);
-		if (!ov[0] && !clear_allowed("ONT version anchor")) ont_ch = false;
+		ont_ch = ver_anchors("gpon.onu.ont_version", "ONT version anchor", ov);
 	}
 	if (ont_ch) {
 		co_log("Anchoring ONT version in the U-Boot environment: %s.", ov[0] ? ov : "(cleared)");
@@ -1119,7 +1131,7 @@ static void id_sync_ver_env(bool ont_ch, bool omcid_ch)
 	}
 	if (omcid_ch) {
 		co_uci_get("gpon.onu.omcid_version", mv, sizeof mv);
-		if (!mv[0] && !clear_allowed("OMCI version anchor")) omcid_ch = false;
+		omcid_ch = ver_anchors("gpon.onu.omcid_version", "OMCI version anchor", mv);
 	}
 	if (omcid_ch) {
 		co_log("Anchoring OMCI version in the U-Boot environment: %s.", mv[0] ? mv : "(cleared)");

@@ -11,6 +11,9 @@
 #include "json/json.h"
 #include "omng_status.h"
 #include "about.h"
+#include "langfw.h"
+#include "fw.h"
+#include "priv.h"
 #include <stdlib.h>
 #include <string.h>
 #include <mbedtls/version.h>
@@ -29,22 +32,27 @@ static void usage(FILE *o)
 		"\n"
 		"  detect ADDRESS               what the module at ADDRESS (host, host:port or [v6]:port) is: board, flash, firmware,\n"
 		"                               images, whether its identity values are set, and what this program can do. Only reads.\n"
-		"  backup ADDRESS BACKUP_FOLDER every flash partition into BACKUP_FOLDER (new or empty), each verified by the md5 the\n"
-		"                               module computes. Only reads the module. The backup folder holds the module's identity\n"
-		"                               and laser calibration: keep it, and never share it.\n"
+		"  backup ADDRESS PLACE         every flash partition, each verified by the md5 the module computes, into a new folder\n"
+		"                               below PLACE: MODEL-SSSS/DATE_TIME, SSSS the end of the module's GPON serial. PLACE is\n"
+		"                               where backups are kept: any folder, one for every module. Only reads the module. A\n"
+		"                               backup holds the module's identity and laser calibration: keep it, and never share it.\n"
 		"      --release RELEASE        a Nokia G-010S-A or a Zyxel PMG3000-D20B on its own layout: the backup the release's\n"
 		"                               conversion makes and checks (required there)\n"
 		"  install ADDRESS RELEASE      put the release (.7z, .zip or its unpacked folder) on the module: the upgrade of\n"
 		"                               Peter-Pon, the unused-image install, or a board's conversion. The plan is shown, every\n"
 		"                               write in order, and nothing is written before you confirm it once.\n"
-		"      --backup BACKUP_FOLDER   the backup made first (required where the module's firmware is replaced)\n"
+		"      --backup PLACE           the backup made first, in a new folder below PLACE (required where the module's\n"
+		"                               firmware is replaced)\n"
 		"      --where other            on two images: the image that is not running (the default on another firmware)\n"
 		"      --where inplace          Peter-Pon: the image that runs, settings kept (the default there)\n"
 		"      --where both             both images: the installation, then the firmware's own copy into the other image\n"
 		"      --start new|keep         with --where other: start the new image next (the default), or keep the one that ran\n"
 		"      --no-carry               Peter-Pon, --where other: start the new image with its own defaults\n"
-		"      --language CODE|none     the language of the module's pages (ru, zh-cn, pt, ms, tr, ar, it; none: English).\n"
-		"                               Without it, the language the module is set to is put back\n"
+		"      --language CODE[,CODE...]|none\n"
+		"                               the languages of the module's pages (ru, zh-cn, pt, ms, tr, ar, it), built into the\n"
+		"                               firmware before it is written: the pages open in the first one. English is always\n"
+		"                               there (none: English alone; none,CODE: they open in English). Without it: the\n"
+		"                               languages the module has\n"
 		"      --dry-run                the plan only\n"
 		"      --yes                    confirm the plan without asking\n"
 		"  images ADDRESS               the module's firmware images: what each holds, which runs, which starts next. Only reads.\n"
@@ -52,10 +60,18 @@ static void usage(FILE *o)
 		"                               next, by the image switch; its plan is shown and confirmed once. The module is not\n"
 		"                               restarted.\n"
 		"      --yes                    confirm the plan without asking\n"
-		"  language ADDRESS RELEASE CODE|none\n"
-		"                               a module that runs this release of Peter-Pon: add a language to its pages and use it\n"
-		"                               (none: English; nothing is removed)\n"
+		"  language ADDRESS RELEASE CODE[,CODE...]|none\n"
+		"                               a module that runs this release of Peter-Pon: add languages to its pages, which then\n"
+		"                               open in the first one (none: English; nothing is removed)\n"
 		"      --yes                    do it without asking\n"
+		"  firmware RELEASE CODE... [--out FILE]\n"
+		"                               no module needed: the release's firmware file with these languages built in, to be\n"
+		"                               written from the module's pages (System > Backup / Flash Firmware). The pages open in\n"
+		"                               the first one (none: English). Without --out: into the current folder\n"
+		"  backup --release, install, language and firmware say whose the release is: signed by the Peter-Pon project, or not\n"
+		"  signed (a release up to r708, a private build). One that was changed after it was signed, or is signed with\n"
+		"  a key this program does not know, is asked about first:\n"
+		"      --anyway                 use it without asking\n"
 		"  setup ADDRESS                Peter-Pon: its address, module password and GPON identity, checked by the module's own\n"
 		"                               check before anything is stored, then applied and read back. Each value is asked for\n"
 		"                               (Enter keeps it, '-' removes it).\n"
@@ -91,8 +107,25 @@ struct args {
 	const char *pos[3];
 	int npos;
 	const char *login, *from, *release, *backup, *where, *start, *lang;
-	bool json, show, dry, yes, no_carry, empty_pw;
+	bool json, show, dry, yes, no_carry, empty_pw, anyway;
 };
+
+/* a release whose signature does not prove it: said, and asked about once, before anything of it is used */
+static int release_asked(const char *path, bool anyway)
+{
+	int s = release_whose(path);
+	if (s < 0 || !release_doubtful(s))
+		return RC_OK;                           /* (one that does not open: the engine says why) */
+	say("%s %s", release_signature_words(s), s == REL_CHANGED ? "Download it again if you did not change it." : "");
+	if (anyway)
+		return RC_OK;
+	char *yes = ask_line("Use it anyway? [y/N] ", false);
+	bool go = yes && (yes[0] == 'y' || yes[0] == 'Y');
+	if (!go)
+		say(yes ? "The release is not used. Nothing was written." : "no terminal to ask on: --anyway uses it. Nothing was written.");
+	free(yes);
+	return go ? RC_OK : RC_REFUSED;
+}
 
 /* the common options; want = how many positional arguments the verb takes */
 static int parse(const char *verb, int argc, char **argv, int want, bool from_ok, struct args *a)
@@ -106,6 +139,8 @@ static int parse(const char *verb, int argc, char **argv, int want, bool from_ok
 			a->json = true;
 		else if (!strcmp(argv[i], "--empty-password"))
 			a->empty_pw = true;
+		else if ((!strcmp(verb, "install") || !strcmp(verb, "language") || !strcmp(verb, "backup")) && !strcmp(argv[i], "--anyway"))
+			a->anyway = true;
 		else if (from_ok && !strcmp(argv[i], "--from") && i + 1 < argc)
 			a->from = argv[++i];
 		else if (from_ok && !strcmp(argv[i], "--show"))
@@ -140,11 +175,25 @@ static int parse(const char *verb, int argc, char **argv, int want, bool from_ok
 		say("%s needs %s", verb, want == 1 ? "the module's address" : !strcmp(verb, "install") ? "the module's address and the "
 		    "release" : !strcmp(verb, "language") ? "the module's address, the release and the language's code (or none)" :
 		    !strcmp(verb, "start") ? "the module's address and the image (image0 or image1)" :
-		    "the module's address and a backup folder");
+		    "the module's address and the place where backups are kept");
 		usage(stderr);
 		return RC_USAGE;
 	}
 	return RC_OK;
+}
+
+/* the languages a user gave: each a code of ours, the first may be none */
+static bool langs_ok(const char *verb, const char *given)
+{
+	char code[16];
+	bool first = true;
+	for (const char *c = given; lang_next(&c, code, sizeof code); first = false)
+		if (strcmp(code, PAGES_ENGLISH_ARG) ? !strcmp(code, PAGES_ENGLISH) || !lang_name(code) : !first) {
+			say(strcmp(code, PAGES_ENGLISH_ARG) ? "%s: '%s' is not one of ru, zh-cn, pt, ms, tr, ar, it or none"
+			    : "%s: '%s' can only come first: the pages open in English then", verb, code);
+			return false;
+		}
+	return !first;
 }
 
 static char *password_for(const char *address, const char *login, bool empty, int *rc)
@@ -211,6 +260,8 @@ static int cmd_backup(int argc, char **argv)
 	if (rc)
 		return rc;
 	tested_host_note();
+	if (a.release && (rc = release_asked(a.release, a.anyway)))
+		return rc;
 	char *pw = password_for(a.pos[0], a.login, a.empty_pw, &rc);
 	if (rc)
 		return rc;
@@ -432,11 +483,13 @@ static int cmd_install(int argc, char **argv)
 		return RC_USAGE;
 	}
 	tested_host_note();
+	if (!sw && (rc = release_asked(a.pos[1], a.anyway)))
+		return rc;
 	char *pw = password_for(a.pos[0], a.login, a.empty_pw, &rc);
 	if (rc)
 		return rc;
 	static struct inst in;
-	struct install_opts o = { sw ? NULL : a.pos[1], a.backup, a.dry, a.where, a.start, a.no_carry, a.lang, sw ? a.pos[1] : NULL };
+	struct install_opts o = { sw ? NULL : a.pos[1], a.backup, a.dry, a.where, a.start, a.no_carry, a.lang, NULL, sw ? a.pos[1] : NULL };
 	struct progress p = { console_line, NULL, NULL };
 	struct buf doc = { 0 };
 	char err[2400];
@@ -473,27 +526,28 @@ static int cmd_install(int argc, char **argv)
 		}
 	}
 	wipe_free(pw);
+	bool langs = in.lang_refused;
 	install_free(&in);
 	if (rc)
-		say("%s", err);
+		say(langs ? "%s\n(--language CODE,CODE, or none for English alone)" : "%s", err);
 	if (a.json && doc.n)
 		fwrite(doc.p, 1, doc.n, stdout);
 	buf_free(&doc);
 	return rc;
 }
 
-/* language ADDRESS RELEASE CODE|none: on the module that runs this release */
+/* language ADDRESS RELEASE CODE[,CODE...]|none: on the module that runs this release */
 static int cmd_language(int argc, char **argv)
 {
 	struct args a;
 	int rc = parse("language", argc, argv, 3, false, &a);
 	if (rc)
 		return rc;
-	if (strcmp(a.pos[2], "none") && (!strcmp(a.pos[2], PAGES_ENGLISH) || !lang_name(a.pos[2]))) {
-		say("language: '%s' is not one of ru, zh-cn, pt, ms, tr, ar, it or none", a.pos[2]);
+	if (!langs_ok("language", a.pos[2]))
 		return RC_USAGE;
-	}
 	tested_host_note();
+	if ((rc = release_asked(a.pos[1], a.anyway)))
+		return rc;
 	char *pw = password_for(a.pos[0], a.login, a.empty_pw, &rc);
 	if (rc)
 		return rc;
@@ -502,9 +556,16 @@ static int cmd_language(int argc, char **argv)
 	rc = lang_verb_open(&v, a.pos[0], a.login, pw, a.pos[1], a.pos[2], err, sizeof err);
 	wipe_free(pw);
 	if (!rc && !a.yes) {
-		char q[200];
-		snprintf(q, sizeof q, strcmp(v.code, PAGES_ENGLISH) ? "Add %s to the module's pages and use it now? [y/N] "
-			 : "Set the module's pages to %s now? [y/N] ", lang_name(v.code));
+		char q[500], names[300], first[16];
+		const char *rest = v.list;
+		lang_next(&rest, first, sizeof first);
+		bool english = !strcmp(first, PAGES_ENGLISH);
+		lang_names(english && *rest ? rest : v.list, names, sizeof names);
+		if (*rest)
+			snprintf(q, sizeof q, "Add %s to the module's pages, and open them in %s, now? [y/N] ", names, lang_name(first));
+		else
+			snprintf(q, sizeof q, english ? "Set the module's pages to %s now? [y/N] "
+				 : "Add %s to the module's pages and use it now? [y/N] ", names);
 		char *yes = ask_line(q, false);
 		if (!yes || (yes[0] != 'y' && yes[0] != 'Y')) {
 			snprintf(err, sizeof err, yes ? "nothing was changed" : "no terminal to confirm on: --yes (nothing was written)");
@@ -513,17 +574,76 @@ static int cmd_language(int argc, char **argv)
 		free(yes);
 	}
 	if (!rc)
-		rc = lang_add(&v.t, &v.rel, v.code, true, err, sizeof err) ? RC_FAIL : RC_OK;
+		rc = lang_add(&v.t, &v.rel, v.list, err, sizeof err) ? RC_FAIL : RC_OK;
 	if (a.json) {
 		char e[5000];
 		strbuf sb;
 		sb_init(&sb, e, sizeof e);
 		omng_json_str(&sb, err);
-		printf("{\"schema\":\"" PONF_SCHEMA "\",\"document\":\"language\",\"language\":\"%s\",\"rc\":%d,\"text\":%.*s}\n", v.code, rc,
+		printf("{\"schema\":\"" PONF_SCHEMA "\",\"document\":\"language\",\"language\":\"%s\",\"rc\":%d,\"text\":%.*s}\n", v.list, rc,
 		       (int)sb.len, e);
 	}
 	lang_verb_close(&v);
 	say("%s", err);
+	return rc;
+}
+
+/* firmware RELEASE CODE... [--out FILE]: the firmware file with languages built in, without a module */
+static int cmd_firmware(int argc, char **argv)
+{
+	const char *rel = NULL, *out = NULL;
+	struct buf codes = { 0 }, j = { 0 };
+	bool json = false, anyway = false;
+	for (int i = 0; i < argc; i++) {
+		if (!strcmp(argv[i], "--anyway"))
+			anyway = true;
+		else if (!strcmp(argv[i], "--out") && i + 1 < argc)
+			out = argv[++i];
+		else if (!strcmp(argv[i], "--json"))
+			json = true;
+		else if (argv[i][0] == '-' && argv[i][1]) {
+			say("firmware: unknown option %s (or it needs a value)", argv[i]);
+			return RC_USAGE;
+		} else if (!rel)
+			rel = argv[i];
+		else
+			buf_printf(&codes, "%s%s", codes.n ? "," : "", argv[i]);
+	}
+	if (codes.n && !langs_ok("firmware", buf_str(&codes)))
+		return RC_USAGE;
+	if (!codes.n || !strcmp(buf_str(&codes), PAGES_ENGLISH_ARG)) {
+		say("firmware needs the release and at least one language's code");
+		usage(stderr);
+		return RC_USAGE;
+	}
+	tested_host_note();
+	int rc = release_asked(rel, anyway);
+	if (rc) {
+		buf_free(&codes);
+		return rc;
+	}
+	struct progress p = { console_line, NULL, NULL };
+	char err[2400] = "";
+	bar_console(json);
+	bar_start(BAR_ALONE, "Opening the release");
+	rc = engine_firmware(rel, buf_str(&codes), out, &p, &j, err, sizeof err);
+	bar_end(rc == RC_OK);
+	if (rc)
+		say("%s", err);
+	else if (json)
+		fwrite(j.p, 1, j.n, stdout);
+	else {
+		struct jv d = jv_at(buf_str(&j), buf_str(&j) + j.n);
+		char file[1300] = "", sha[70] = "", langs[300] = "", made[200] = "";
+		jv_get_str(d, "made", made, sizeof made);
+		jv_get_str(d, "file", file, sizeof file);
+		jv_get_str(d, "sha256", sha, sizeof sha);
+		jv_get_str(d, "languages", langs, sizeof langs);
+		printf("%s\n  languages: %s\n  size:      %lld bytes\n  sha256:    %s\n%s\n" LANGFW_NEXT "\n", file, langs,
+		       (long long)jv_get_s64(d, "size", 0), sha, made);
+	}
+	buf_free(&codes);
+	buf_free(&j);
 	return rc;
 }
 
@@ -550,6 +670,9 @@ static int cmd_gui(int argc, char **argv, bool open)
 
 int main(int argc, char **argv)
 {
+	if (argc > 1 && !strncmp(argv[1], FW_CHILD, strlen(FW_CHILD)))
+		return fw_child_main(argc, argv);       /* (this program's own child: langfw.h) */
+	priv_init();
 	bar_init();
 #ifdef _WIN32
 	SetConsoleOutputCP(CP_UTF8);
@@ -583,6 +706,8 @@ int main(int argc, char **argv)
 	}
 	if (!strcmp(v, "language"))
 		return cmd_language(argc - 2, argv + 2);
+	if (!strcmp(v, "firmware"))
+		return cmd_firmware(argc - 2, argv + 2);
 	if (!strcmp(v, "setup"))
 		return cmd_setup(argc - 2, argv + 2);
 	if (!strcmp(v, "gui"))

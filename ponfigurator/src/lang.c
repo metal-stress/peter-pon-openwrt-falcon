@@ -31,13 +31,47 @@ const char *lang_name(const char *code)
 	return NULL;
 }
 
+bool lang_next(const char **list, char *code, size_t cap)
+{
+	const char *c = *list + strspn(*list, ", ");
+	size_t n = strcspn(c, ", ");
+	snprintf(code, cap, "%.*s", (int)n, c);
+	*list = c + n;
+	return n > 0;
+}
+
+bool lang_in(const char *list, const char *code)
+{
+	char c[16];
+	while (lang_next(&list, c, sizeof c))
+		if (!strcmp(c, code))
+			return true;
+	return false;
+}
+
+void lang_put(char *list, size_t cap, const char *code)
+{
+	size_t n = strlen(list);
+	if (code[0] && !lang_in(list, code) && n + strlen(code) + 2 <= cap)
+		snprintf(list + n, cap - n, "%s%s", n ? "," : "", code);
+}
+
+void lang_names(const char *list, char *out, size_t cap)
+{
+	char c[16];
+	size_t n = 0;
+	out[0] = 0;
+	while (n < cap && lang_next(&list, c, sizeof c))
+		n += (size_t)snprintf(out + n, cap - n, "%s%s", n ? ", " : "", lang_name(c) ? lang_name(c) : c);
+}
+
 void lang_of_setting(const char *s, size_t n, char *code, size_t cap)
 {
 	snprintf(code, cap, "%.*s", (int)n, s);
 	for (char *c = code; *c; c++)
 		if (*c == '_')
 			*c = '-';
-	if (n >= cap || !strcmp(code, PAGES_ENGLISH) || !lang_name(code))
+	if (n >= cap || !lang_name(code))
 		code[0] = 0;
 }
 
@@ -46,14 +80,14 @@ static void member(const char *code, char *out, size_t cap)
 	snprintf(out, cap, "lang/luci-i18n-peterpon-%s.apk", code);
 }
 
-bool lang_offered(struct release *r, const char *code)
+bool lang_offered(const struct release *r, const char *code)
 {
 	char m[64];
 	member(code, m, sizeof m);
 	return strcmp(code, PAGES_ENGLISH) && lang_name(code) && release_lists(r, m);
 }
 
-void lang_list_json(struct release *r, struct buf *out)
+void lang_list_json(const struct release *r, struct buf *out)
 {
 	bool any = false;
 	buf_adds(out, "[");
@@ -80,7 +114,7 @@ static unsigned flash_kb(const struct buf *apk)
 }
 
 struct lang_state {
-	char now[12];                       /* the pages' language as the settings name it, "" none of ours */
+	char now[12];                       /* the pages' language as the settings name it, "" none */
 	long free_kb;                       /* in the settings partition, -1 not read */
 	bool there;                         /* the package is installed and its catalogues are in place */
 };
@@ -111,17 +145,9 @@ static int state_read(struct transport *t, const char *code, struct lang_state *
 	return ok ? 0 : -1;
 }
 
-/* the package onto the module and into its pages: 0, or the reason in why and -1, -2 for want of room (nothing was sent) */
-static int package_add(struct transport *t, const struct buf *apk, const char *code, long free_kb, char *why, size_t cap)
+/* the package onto the module and into its pages: 0, or -1 with the reason in why */
+static int package_add(struct transport *t, const struct buf *apk, const char *code, char *why, size_t cap)
 {
-	unsigned need = flash_kb(apk) + DB_KB + MARGIN_KB;
-	if (free_kb < (long)need) {
-		if (free_kb < 0)
-			snprintf(why, cap, "the module did not say how much room its settings partition has");
-		else
-			snprintf(why, cap, "the module's settings partition has %ld KB free, and this needs %u KB", free_kb, need);
-		return -2;
-	}
 	char path[64], cmd[300];
 	snprintf(path, sizeof path, "/tmp/luci-i18n-peterpon-%s.apk", code);
 	int rc = -1;
@@ -162,56 +188,117 @@ static int setting_write(struct transport *t, const char *code)
 	return ok ? 0 : -1;
 }
 
-int lang_add(struct transport *t, struct release *r, const char *code, bool set, char *text, size_t cap)
+int lang_use(struct transport *t, const char *code, char *text, size_t cap)
 {
-	const char *name = lang_name(code);
 	bool english = !strcmp(code, PAGES_ENGLISH);
+	const char *why = NULL;
 	struct lang_state s;
-	char why[700] = "", m[64];
-	struct buf apk = { 0 };
-	bool proven = true, room = true;
-	member(code, m, sizeof m);
 	if (state_read(t, code, &s))
-		snprintf(why, sizeof why, "the module did not answer: %s", t->err);
-	else if (!english && !s.there) {
-		proven = release_get(r, m, &apk, why, sizeof why) == REL_OK;
-		if (proven)
-			room = package_add(t, &apk, code, s.free_kb, why, sizeof why) != -2;
-		buf_free(&apk);
-	}
-	/* (English: a setting that names none of ours shows English already) */
-	bool write = set && strcmp(s.now, english ? "" : code);
-	if (!why[0] && write && setting_write(t, code))
-		snprintf(why, sizeof why, "the module did not store the setting");
-	/* read back */
-	if (!why[0] && (state_read(t, code, &s) || (!english && !s.there) || (write && strcmp(s.now, english ? "" : code))))
-		snprintf(why, sizeof why, "it does not read back on the module");
-	if (!why[0]) {
-		snprintf(text, cap, english ? "The module's pages are in %s" : "The module's pages have %s now", name);
-		return 0;
-	}
-	if (english)
-		snprintf(text, cap, "The language of the module's pages was not changed: %s. By hand: System > System > Language and Style on "
-			 "the module's pages.", why);
-	else if (!proven)
-		snprintf(text, cap, "%s was not added to the module's pages: %s. Download the release again.", name, why);
+		why = N_("the module did not answer");
+	else if (!english && !s.there)
+		why = N_("the firmware it runs does not have it");
+	else if (strcmp(s.now, code) && setting_write(t, code))
+		why = N_("the module did not store the setting");
+	else if (state_read(t, code, &s) || strcmp(s.now, code))
+		why = N_("it could not be read back on the module");
+	if (why)
+		snprintf(text, cap, N_("The language of the module's pages was not changed to %s: %s. By hand: System > System > Language and "
+			 "Style on the module's pages."), lang_name(code), why);
 	else
-		snprintf(text, cap, "%s was not added to the module's pages: %s. By hand%s: System > Software > Upload Package on the module's "
-			 "pages, with images/%s from the release.", name, why, room ? "" : ", once there is room", m);
+		snprintf(text, cap, N_("The module's pages are in %s"), lang_name(code));
+	return why ? -1 : 0;
+}
+
+int lang_add(struct transport *t, struct release *r, const char *list, char *text, size_t cap)
+{
+	struct { char code[16]; struct buf apk; } add[LANGS_MAX];
+	struct lang_state s;
+	const char *c = list;
+	char code[16], first[16] = "", why[700] = "", m[64], names[300], files[700] = "", no[1800];
+	char there[LANGS_LEN] = "", bad[LANGS_LEN] = "";     /* what the pages have now, and what was not added */
+	unsigned n = 0, need = DB_KB + MARGIN_KB;
+	long free_kb = -1;
+	bool proven = true, room = true;
+	int rc = 0;
+	memset(add, 0, sizeof add);
+	/* what is not there yet, each package proven, and the room for all of them: nothing is sent before */
+	while (!why[0] && lang_next(&c, code, sizeof code)) {
+		if (!first[0])
+			snprintf(first, sizeof first, "%s", code);
+		if (!strcmp(code, PAGES_ENGLISH))
+			continue;
+		if (state_read(t, code, &s))
+			snprintf(why, sizeof why, "the module did not answer: %s", t->err);
+		else if (s.there)
+			lang_put(there, sizeof there, code);
+		else if (n < LANGS_MAX) {
+			free_kb = s.free_kb;
+			member(code, m, sizeof m);
+			snprintf(add[n].code, sizeof add[n].code, "%s", code);
+			proven = release_get(r, m, &add[n].apk, why, sizeof why) == REL_OK;
+			need += flash_kb(&add[n++].apk);
+		}
+	}
+	if (!why[0] && n && free_kb < (long)need) {
+		room = false;
+		if (free_kb < 0)
+			snprintf(why, sizeof why, "the module did not say how much room its settings partition has");
+		else
+			snprintf(why, sizeof why, "the module's settings partition has %ld KB free, and this needs %u KB", free_kb, need);
+	}
+	for (unsigned i = 0; i < n; i++) {
+		if (!why[0] && !package_add(t, &add[i].apk, add[i].code, why, sizeof why) && (state_read(t, add[i].code, &s) || !s.there))
+			snprintf(why, sizeof why, "it could not be read back on the module");
+		if (!why[0])
+			lang_put(there, sizeof there, add[i].code);
+		buf_free(&add[i].apk);
+	}
+
+	/* the pages' language, where it is there; then what was not done */
+	text[0] = 0;
+	if (!strcmp(first, PAGES_ENGLISH) ? !why[0] : lang_in(there, first)) {
+		rc = lang_use(t, first, text, cap);
+		lang_names(there, names, sizeof names);
+		if (!rc && !strcmp(there, first))
+			snprintf(text, cap, C_("The module's pages have %s now"), names);
+		else if (!rc && there[0])
+			snprintf(text, cap, C_("The module's pages have %s now, and open in %s"), names, lang_name(first));
+	}
+	if (!why[0])
+		return rc;
+	for (c = list; lang_next(&c, code, sizeof code);) {
+		if (!strcmp(code, PAGES_ENGLISH) || lang_in(there, code))
+			continue;
+		lang_put(bad, sizeof bad, code);
+		member(code, m, sizeof m);
+		snprintf(files + strlen(files), sizeof files - strlen(files), "%simages/%s", files[0] ? ", " : "", m);
+	}
+	lang_names(bad, names, sizeof names);
+	snprintf(no, sizeof no, "%s %s not added to the module's pages: %s. ", names, strchr(bad, ',') ? "were" : "was", why);
+	if (!proven)
+		snprintf(no + strlen(no), sizeof no - strlen(no), "Download the release again.");
+	else
+		snprintf(no + strlen(no), sizeof no - strlen(no), "By hand%s: System > Software > Upload Package on the module's pages, with "
+			 "%s from the release.", room ? "" : ", once there is room", files);
+	say_more(text, cap, no);
 	return -1;
 }
 
 int lang_verb_open(struct lang_verb *v, const char *address, const char *login, const char *password, const char *release,
-		   const char *code, char *err, size_t errlen)
+		   const char *given, char *err, size_t errlen)
 {
+	char code[16];
 	memset(v, 0, sizeof *v);
-	snprintf(v->code, sizeof v->code, "%s", !strcmp(code, "none") ? PAGES_ENGLISH : code);
 	int rc = release_open(release, &v->rel, err, errlen);
 	if (rc)
 		return rc;
-	if (strcmp(v->code, PAGES_ENGLISH) && !lang_offered(&v->rel, v->code)) {
-		snprintf(err, errlen, "Peter-Pon %s has no language '%s'. Nothing was written", v->rel.label, code);
-		return RC_REFUSED;
+	for (const char *c = given; lang_next(&c, code, sizeof code);) {
+		bool english = !v->list[0] && !strcmp(code, PAGES_ENGLISH_ARG);
+		if (!english && !lang_offered(&v->rel, code)) {
+			snprintf(err, errlen, "Peter-Pon %s has no language '%s'. Nothing was written", v->rel.label, code);
+			return RC_REFUSED;
+		}
+		lang_put(v->list, sizeof v->list, english ? PAGES_ENGLISH : code);
 	}
 	static struct facts f;
 	struct buf json = { 0 }, words = { 0 };

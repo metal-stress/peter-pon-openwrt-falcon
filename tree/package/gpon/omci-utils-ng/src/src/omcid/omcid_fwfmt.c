@@ -109,6 +109,37 @@ static bool hdr_field(const u8 *h, u32 hn, const struct hdrfmt *f, u32 o, struct
 	return true;
 }
 
+/* a T&W container (the .upf's "Copyright" header, or the slot image behind it) of a Zyxel build: its version field, up to 23
+ * characters of the maker's form V<n>.<nn>(<4 capitals>.<n>)<build>, and ME 7's text of it: the letters and digits, 14 at most */
+static bool tw_zyxel(const u8 *h, u32 hn, struct omcid_fwver *r)
+{
+	const bool upf = hn >= 156u && !memcmp(h, "Copyright", 9);
+	const bool img = hn >= 152u && le32(h) && !(le32(h) & 0xff00ffffu) && le32(h + 4) == 1u &&   /* (whole 64 KiB blocks) */
+			 !memcmp(h + 40, "squashfs", 9);
+	const char *v = (const char *)h + (upf ? 124u : 120u), *p;
+	u8 out[OMCID_FWVER_LEN];
+	u32 n = 0, k = 0;
+	if (!upf && !img)
+		return false;
+	while (n < sizeof r->release && prn((u8)v[n]))
+		n++;
+	p = n < sizeof r->release && !v[n] && v[0] == 'V' ? memchr(v, '(', n) : NULL;
+	if (!p || p + 7 >= v + n || p[5] != '.' || !dig(p + 6, 1) || !memchr(p, ')', (size_t)(v + n - p)))
+		return false;
+	for (u32 i = 1; i < 5u; i++)
+		if (cls((u8)p[i]) != 'A')
+			return false;
+	for (u32 i = 0; i < n; i++) {
+		r->release[i] = v[i];
+		if (alnum((u8)v[i]) && k < sizeof out)
+			out[k++] = (u8)v[i];
+	}
+	r->release[n] = 0;
+	put_ver(r, out, k, upf ? OMCID_FWVER_FMT_COPYRIGHT : OMCID_FWVER_FMT_TW, OMCID_FWVER_SRC_HEADER_FIELD);
+	r->derived = true;
+	return true;
+}
+
 /* the held tail: image bytes [t0, pos) with t0 = size - TAIL (or 0) */
 static const u8 *tail_of(const struct omcid_fwfmt_scan *s, u32 *n)
 {
@@ -162,6 +193,8 @@ bool omcid_fwfmt_table(const u8 *head, u32 hn, const struct omcid_fwfmt_scan *s,
 		return true;
 	if (r->format == OMCID_FWVER_FMT_HWNP)
 		return false;
+	if (tw_zyxel(head, hn, r))
+		return true;
 	for (u32 i = 0; i < ARRAY_LEN(g_hdr); i++) {
 		const struct hdrfmt *f = &g_hdr[i];
 		if (hn < f->mlen || memcmp(head, f->magic, f->mlen))

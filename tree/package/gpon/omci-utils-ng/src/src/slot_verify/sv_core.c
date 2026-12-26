@@ -5,6 +5,7 @@
 #include <string.h>
 #include <errno.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 /* ---------------------------------------------------------------------------------------------- the walk */
 static struct { u64 ino; u32 path; } dirq[SV_MAX_DIRS];
@@ -14,6 +15,16 @@ static struct { u64 ino; u32 name; u16 nlen; } ents[SV_MAX_ENTRIES];
 static char names[SV_NAME_POOL];
 static u32 nm_used, nents;
 static bool ent_trunc;
+/* the files, read after the walk in the order they are packed in: the image packs them in the order a start opens them, so read
+ * folder by folder a block of up to 4 MiB was unpacked again for nearly every file (more than two minutes on the module) */
+static struct svfile { u64 ino, size, where; u32 dir; bool link; } files[SV_MAX_FILES];
+static u32 nfiles;
+
+static int by_where(const void *a, const void *b)
+{
+	const struct svfile *x = a, *y = b;
+	return x->where != y->where ? (x->where < y->where ? -1 : 1) : x->ino < y->ino ? -1 : x->ino > y->ino;
+}
 
 static int collect_cb(void *ctx, const char *name, u32 nlen, u64 ino)
 {
@@ -52,11 +63,22 @@ static void fail(struct sv_walk *w, const char *dir, const char *name)
 	w->nfail++;
 }
 
+/* a file that could not be read: its name is read again from its folder */
+static void fail_file(const struct si_fsops *ops, void *fs, struct sv_walk *w, const struct svfile *f)
+{
+	const char *nm = NULL;
+	nents = nm_used = 0;
+	(void)ops->readdir(fs, dirq[f->dir].ino, collect_cb, NULL);
+	for (u32 i = 0; i < nents && !nm; i++)
+		if (ents[i].ino == f->ino) nm = names + ents[i].name;
+	fail(w, dirpath + dirq[f->dir].path, nm ? nm : "?");
+}
+
 void sv_walk_tree(struct si *s, const struct si_fsops *ops, void *fs, struct sv_walk *w)
 {
 	u64 root;
 	memset(w, 0, sizeof *w);
-	dp_used = ndir = 0;
+	dp_used = ndir = nfiles = 0;
 	if (!ops->readdir || ops->root(fs, &root) < 0) {
 		fail(w, "/", NULL);
 		return;
@@ -103,28 +125,40 @@ void sv_walk_tree(struct si *s, const struct si_fsops *ops, void *fs, struct sv_
 				break;
 			}
 			case SI_S_IFREG:
-			case SI_S_IFLNK: {
-				struct counter c = { 0 };
-				int r = ops->read(fs, ents[i].ino, 0, size, count_sink, &c);
-				if (r < 0 || c.n != size) {
-					fail(w, dp, nm);
+			case SI_S_IFLNK:
+				if (nfiles >= SV_MAX_FILES) {
+					w->truncated = true;
 					break;
 				}
-				if ((mode & SI_S_IFMT) == SI_S_IFREG) {
-					w->files++;
-					w->bytes += c.n;
-				} else {
-					w->links++;
-				}
+				files[nfiles].ino = ents[i].ino;
+				files[nfiles].size = size;
+				files[nfiles].where = ops->where ? ops->where(fs, ents[i].ino) : 0;
+				files[nfiles].dir = head - 1u;
+				files[nfiles].link = (mode & SI_S_IFMT) == SI_S_IFLNK;
+				nfiles++;
 				break;
-			}
 			default:
 				w->others++;
 				break;
 			}
 		}
 	}
-	w->done = !s->timed_out && !w->truncated && head == ndir;
+	qsort(files, nfiles, sizeof files[0], by_where);
+	u32 k = 0;
+	for (; k < nfiles && !s->timed_out; k++) {
+		struct counter c = { 0 };
+		if (ops->read(fs, files[k].ino, 0, files[k].size, count_sink, &c) < 0 || c.n != files[k].size) {
+			fail_file(ops, fs, w, &files[k]);
+			continue;
+		}
+		if (files[k].link) {
+			w->links++;
+		} else {
+			w->files++;
+			w->bytes += c.n;
+		}
+	}
+	w->done = !s->timed_out && !w->truncated && head == ndir && k == nfiles;
 }
 
 /* ---------------------------------------------------------------------------------------------- the superblock CRC */

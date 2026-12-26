@@ -70,9 +70,7 @@
 /etc/passwd
 /etc/group
 /sbin/ubusd
-/usr/share/acl.d/dnsmasq_acl.json
-/usr/share/acl.d/logd.json
-/usr/share/acl.d/ntpd.json
+/usr/share/acl.d/
 /etc/inittab
 /sbin/askfirst
 /etc/config/
@@ -159,7 +157,6 @@
 /etc/init.d/network
 /lib/network/config.sh
 @lan
-/usr/share/omci-ng/persona/
 /usr/share/omci-ng/mib_rows/
 /usr/share/omci-ng/oem_tables/
 /etc/mibs/

@@ -9,7 +9,7 @@ is still taken when only it answers.
 
 --- a/htdocs/luci-static/resources/ui.js
 +++ b/htdocs/luci-static/resources/ui.js
-@@ -5417,7 +5417,12 @@
+@@ -5424,7 +5424,12 @@
  				for (let i = 0; i < 2; i++)
  					for (let j = 0; j < ipaddrs.length; j++)
  						tasks.push(this.pingDevice(i ? 'https' : 'http', ipaddrs[j])

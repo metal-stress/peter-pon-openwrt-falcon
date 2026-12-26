@@ -21,11 +21,15 @@
 #     OpenWrt packages feed pins (feeds/packages/libs/libssh2 PKG_HASH)
 #   mbedTLS 3.6.8 (libssh2's crypto; Apache-2.0 OR GPL-2.0-or-later) and zlib 1.3.2 (libssh2's compression, the release
 #     archive's deflate; Zlib) — the tarballs OpenWrt's own build verified and keeps in its dl/ directory
+#   xz 5.8.4 (liblzma: the release .7z's decoder, and the encoder of the firmware's file system; 0BSD) and erofs-utils 1.9.4 (the
+#     firmware's file system, read and built: liberofs and mkfs.erofs's main, the very source of the firmware build's own mkfs;
+#     GPL-2.0-or-later OR MIT), from the same dl/ directory
 # The identification core is omci-utils-ng's own source (OMNG: the SAME files the module's omng is built from).
 #
 # Variables: ZIG=<zig> (default: toolchain/zig-x86_64-linux-0.17.1/zig here) · DL=<a directory with the tarballs> (default: dl/
 # here) · LIBSSH2_DL=<dir> (default: DL) · OMNG=<omci-utils-ng's source> and OWRT_PKG=<the OpenWrt packages> (defaults: the
-# published tree's ../tree/package/…) · JOBS are make's -j.
+# published tree's ../tree/package/…) · EROFS_BUILD_PATCHES=<the patches the firmware build's mkfs.erofs is built with> (default: the
+# published tree's ../tree/tools/erofs-utils/patches) · JOBS are make's -j.
 
 ZIG_VERSION := 0.17.1
 # this repository's own paths, where present (tests/*_paths.mk); else the defaults below
@@ -35,6 +39,11 @@ DL ?= $(CURDIR)/dl
 LIBSSH2_DL ?= $(DL)
 OMNG ?= ../tree/package/gpon/omci-utils-ng/src
 OWRT_PKG ?= ../tree/package
+# The firmware build's own erofs-utils patches, applied from where that build keeps them (ONE copy of each). Today that is one,
+# order-hints: the image build packs the root in the boot's order (`mkfs.erofs --order-hints`) and the program packs with the
+# same order (src/langfw.c), so without the patch it cannot rebuild the release's file system
+EROFS_BUILD_PATCHES ?= ../tree/tools/erofs-utils/patches
+EROFS_BUILD_PATCH_FILES = $(sort $(wildcard $(EROFS_BUILD_PATCHES)/*.patch))
 
 B := build
 SRC := $(B)/src
@@ -42,10 +51,12 @@ LIBSSH2_V := libssh2-1.11.1
 MBEDTLS_V := mbedtls-3.6.8
 ZLIB_V := zlib-1.3.2
 XZ_V := xz-5.8.4
+EROFS_V := erofs-utils-1.9.4
 LIBSSH2_TB := $(LIBSSH2_V).tar.gz
 MBEDTLS_TB := $(MBEDTLS_V).tar.bz2
 ZLIB_TB := $(ZLIB_V).tar.xz
 XZ_TB := $(XZ_V).tar.bz2
+EROFS_TB := $(EROFS_V).tar.zst
 LIBSSH2_URL := https://libssh2.org/download/$(LIBSSH2_TB)
 # libssh2: the OpenWrt packages feed's PKG_HASH for this release (feeds/packages/libs/libssh2/Makefile) · mbedTLS:
 # package/libs/mbedtls PKG_HASH · zlib: tools/zlib PKG_HASH
@@ -54,6 +65,8 @@ MBEDTLS_SHA := bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
 ZLIB_SHA := d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
 # xz: tools/xz PKG_HASH
 XZ_SHA := 3340ae48f88665abc78d71dc43446fb3f7e70b48fd59844ac0e14958cef6e00b
+# erofs-utils: tools/erofs-utils PKG_MIRROR_HASH
+EROFS_SHA := 322cc1862aed67a511519c5c82140b44b2f67de74e5e0ff5204312ec54e858b4
 # dropbear: package/network/services/dropbear PKG_HASH — only its curve25519.c (TweetNaCl as dropbear keeps it: Ed25519 and X25519
 # for libssh2's mbedTLS backend, port/libssh2_ed25519.c), its header and LICENSE are taken from it
 DROPBEAR_V := dropbear-2026.95
@@ -78,8 +91,8 @@ MBEDTLS_CRYPTO := aes aesni aesce aria asn1parse asn1write base64 bignum bignum_
 	psa_its_file psa_util ripemd160 rsa rsa_alt_helpers sha1 sha256 sha512 sha3 threading timing version version_features
 MBEDTLS_SRCS := $(addprefix $(MB)/library/,$(addsuffix .c,$(MBEDTLS_CRYPTO)))
 ZLIB_SRCS := $(addprefix $(ZL)/,adler32.c compress.c crc32.c deflate.c inflate.c inftrees.c inffast.c trees.c uncompr.c zutil.c)
-# liblzma: the release's .7z holds LZMA / LZMA2 streams (and x86 BCJ); its raw decoder reads them. The file list and the
-# configuration is port/xz_config.h; the linker drops the encoders
+# liblzma: the release's .7z holds LZMA / LZMA2 streams (and x86 BCJ), which its raw decoder reads; the firmware's file system is
+# MicroLZMA, which its encoder makes. The configuration is port/xz_config.h; the linker drops what neither uses
 X := $(SRC)/$(XZ_V)/src
 XZ_COMMON := alone_decoder alone_encoder auto_decoder block_buffer_decoder block_buffer_encoder block_decoder \
 	block_encoder block_header_decoder block_header_encoder block_util common easy_buffer_encoder easy_decoder_memusage \
@@ -101,6 +114,19 @@ XZ_SRCS := $(addprefix $(X)/liblzma/common/,$(addsuffix .c,$(XZ_COMMON))) \
 XZ_CFLAGS := -w -include port/xz_config.h -DTUKLIB_SYMBOL_PREFIX=lzma_ -DLZMA_API_STATIC \
 	$(addprefix -I$(X)/liblzma/,api common check lz rangecoder lzma delta simple) -I$(X)/common
 
+# erofs-utils: liberofs and mkfs.erofs's main (its name erofs_mkfs_main here), with the configuration in port/erofs/config.h and, for
+# Windows, the POSIX calls they use in port/erofs/win (for macOS two headers in port/erofs/mac); src/fw_erofs.c is the program's one file on top of them
+E := $(SRC)/$(EROFS_V)
+EROFS_LIB := config io cache super inode xattr exclude namei data compress compressor zmap decompress compress_hints \
+	hashmap sha256 blobchunk dir fragments dedupe uuid_unparse uuid tar block_list rebuild diskbuf bitops dedupe_ext \
+	vmdk metabox global importer base64 compressor_liblzma kite_deflate compressor_deflate xxhash gzran
+EROFS_SRCS := $(addprefix $(E)/lib/,$(addsuffix .c,$(EROFS_LIB))) $(E)/mkfs/main.c
+EROFS_INC := -Iport/erofs -DHAVE_CONFIG_H -D_GNU_SOURCE -DLZMA_API_STATIC
+EROFS_CFLAGS := -w $(EROFS_INC) -I$(E)/include -I$(E)/lib -I$(X)/liblzma/api -Dmain=erofs_mkfs_main
+EROFS_PORT_windows := -include port/erofs/win/compat.h -Iport/erofs/win
+EROFS_PORT_macos-x86_64 := -Iport/erofs/mac
+EROFS_PORT_macos-arm64 := -Iport/erofs/mac
+
 # omci-utils-ng's identification core: stick_id's board / maker verdicts (sid_core.c, its tables sticks_gen.h), the U-Boot
 # partition's reader (uboot_inspect), the EEPROM record decoders it calls (sfp_i2c: built without the vendor's default images,
 # SFP_IMG_NO_DEFAULTS), the Flash page's reading of the env layout (flash_map's fm_core.c with the U-Boot templates it parses,
@@ -114,8 +140,11 @@ OMNG_SRCS := $(OMNG)/src/stick_id/sid_core.c $(OMNG)/src/uboot_inspect/ui_core.c
 OMNG_INC := -I$(OMNG)/lib -I$(OMNG)/src/stick_id -I$(OMNG)/src/uboot_inspect -I$(OMNG)/src/sfp_i2c -I$(OMNG)/src/common \
 	-I$(OMNG)/src/flash_map -I$(OMNG)/src/config_onu -I$(OMNG)/src/slot_inspect -I$(OMNG)/src/slot_inspect/xz-embedded
 
+# the installers of the release, whose plan and refusal texts the pages translate
+INSTALLERS ?= $(foreach s,install.sh g010sa.sh pmg3000.sh,$(s)=../install/$(s))
+
 OUR_SRCS := $(wildcard src/*.c)
-OUR_HDRS := $(wildcard src/*.h) $(B)/gen/page.h $(B)/gen/about_data.h
+OUR_HDRS := $(wildcard src/*.h) $(B)/gen/page.h $(B)/gen/about_data.h $(B)/gen/keys.h
 
 # Determinism: no __DATE__/__TIME__, paths mapped away, the same compiler and flags for every target.
 # For size (the release file has a 10 MiB limit where it is published), and without unwind tables: plain C, nothing unwinds.
@@ -136,7 +165,7 @@ T_windows := x86_64-windows-gnu
 T_macos-x86_64 := x86_64-macos
 T_macos-arm64 := aarch64-macos
 LDFLAGS_linux := -static -s -Wl,--gc-sections
-LDFLAGS_windows := -s -Wl,--gc-sections port/win/ponfigurator.rc -lws2_32 -lbcrypt -lshell32
+LDFLAGS_windows := -s -Wl,--gc-sections port/win/ponfigurator.rc -lws2_32 -lbcrypt -lshell32 -lole32 -luuid
 LDFLAGS_macos-x86_64 := -s -Wl,-dead_strip
 LDFLAGS_macos-arm64 := -s -Wl,-dead_strip
 EXE_linux := ponfigurator
@@ -145,7 +174,9 @@ EXE_macos-x86_64 := ponfigurator-macos-x86_64
 EXE_macos-arm64 := ponfigurator-macos-arm64
 TARGETS := linux windows macos-x86_64 macos-arm64
 
-.PHONY: all $(TARGETS) clean sources licences test readme dist
+# (a step that fails leaves no file behind that the next run would take for a finished one)
+.DELETE_ON_ERROR:
+.PHONY: all $(TARGETS) clean sources licences test readme dist texts translation
 all: $(TARGETS) licences readme
 # the README's "Tested" section, from src/tested.h (the one home of what has been run on a real board and a real computer)
 readme:
@@ -160,7 +191,8 @@ dist: all
 	install -m 644 README.md SOURCES.txt $(DIST)/
 	install -m 644 $(B)/out/licences/* $(DIST)/licences/
 	cd $(DIST) && find . -type f ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
-sources: $(SRC)/.ok-$(LIBSSH2_V) $(SRC)/.ok-$(MBEDTLS_V) $(SRC)/.ok-$(ZLIB_V) $(SRC)/.ok-$(XZ_V) $(SRC)/.ok-$(DROPBEAR_V)
+sources: $(SRC)/.ok-$(LIBSSH2_V) $(SRC)/.ok-$(MBEDTLS_V) $(SRC)/.ok-$(ZLIB_V) $(SRC)/.ok-$(XZ_V) $(SRC)/.ok-$(DROPBEAR_V) \
+	$(SRC)/.ok-$(EROFS_V)
 
 # libssh2's tarball is fetched once into LIBSSH2_DL (the only download of the build); the sha256 below decides
 $(LIBSSH2_DL)/$(LIBSSH2_TB):
@@ -168,25 +200,30 @@ $(LIBSSH2_DL)/$(LIBSSH2_TB):
 	curl -fL --max-time 300 -o $@.part $(LIBSSH2_URL)
 	mv $@.part $@
 
-# patches/<source>-*.patch apply on top, in name order, with no fuzz (each one says why at its top)
+# $(6) = the firmware build's own patches (erofs-utils: $(EROFS_BUILD_PATCH_FILES)) apply first, in name order; then
+# patches/<source>-*.patch on top, in name order, with no fuzz (each one says why at its top). $(7) = a file the build's patches must
+# include (a missing one stops here: the program would otherwise refuse to build a language in, on every computer)
 define unpack
-$(SRC)/.ok-$(1): $(2)/$(3) $(wildcard patches/$(1)-*.patch)
+$(SRC)/.ok-$(1): $(2)/$(3) $(wildcard patches/$(1)-*.patch) $(6)
 	@mkdir -p $(SRC)
 	@echo "$(4)  $(2)/$(3)" | sha256sum -c --quiet - || { echo "$(3) does not match its pinned sha256" >&2; exit 1; }
+	@$(if $(7),$(if $(filter %/$(7),$(6)),true,{ echo "the build's patch $(7) is not in EROFS_BUILD_PATCHES=$(EROFS_BUILD_PATCHES)" >&2; exit 1; }),true)
 	rm -rf $(SRC)/$(1)
 	tar -C $(SRC) $(5) -xf $(2)/$(3)
-	@for p in $(sort $(wildcard patches/$(1)-*.patch)); do echo "patch $$$$p"; patch -s -F0 -d $(SRC)/$(1) -p1 < $$$$p || exit 1; done
+	@for p in $(6) $(sort $(wildcard patches/$(1)-*.patch)); do echo "patch $$$$p"; patch -s -F0 -d $(SRC)/$(1) -p1 < $$$$p || exit 1; done
 	@touch $$@
 endef
 $(eval $(call unpack,$(LIBSSH2_V),$(LIBSSH2_DL),$(LIBSSH2_TB),$(LIBSSH2_SHA),-z))
 $(eval $(call unpack,$(MBEDTLS_V),$(DL),$(MBEDTLS_TB),$(MBEDTLS_SHA),-j))
 $(eval $(call unpack,$(ZLIB_V),$(DL),$(ZLIB_TB),$(ZLIB_SHA),-J))
 $(eval $(call unpack,$(XZ_V),$(DL),$(XZ_TB),$(XZ_SHA),-j))
+$(eval $(call unpack,$(EROFS_V),$(DL),$(EROFS_TB),$(EROFS_SHA),-I zstd,$(EROFS_BUILD_PATCH_FILES),001-mkfs-add-order-hints.patch))
 
 $(LIBSSH2_SRCS): $(SRC)/.ok-$(LIBSSH2_V) ;
 $(MBEDTLS_SRCS): $(SRC)/.ok-$(MBEDTLS_V) ;
 $(ZLIB_SRCS): $(SRC)/.ok-$(ZLIB_V) ;
 $(XZ_SRCS): $(SRC)/.ok-$(XZ_V) ;
+$(EROFS_SRCS) $(E)/COPYING $(E)/LICENSES/MIT: $(SRC)/.ok-$(EROFS_V) ;
 # dropbear: the three files only (its other headers would shadow port/dropbear/'s for curve25519.c), checked like the others
 $(SRC)/.ok-$(DROPBEAR_V): $(DL)/$(DROPBEAR_TB)
 	@mkdir -p $(SRC)
@@ -199,6 +236,14 @@ $(DB)/src/curve25519.c $(DB)/src/curve25519.h $(DB)/LICENSE: $(SRC)/.ok-$(DROPBE
 # the toolchain: fetched by FETCH_ZIG where this repository has one, else named by ZIG= (SOURCES.txt: its address and sha256)
 $(ZIG):
 	$(if $(FETCH_ZIG),$(FETCH_ZIG),@echo "no Zig $(ZIG_VERSION) at $(ZIG): get it (SOURCES.txt names its address and sha256) and give ZIG=<its zig>" >&2; exit 1)
+
+# the public keys a release is signed with: the ones the firmware ships, one file per key (src/sign.c)
+FIRMWARE_KEYS ?= $(OWRT_PKG)/base-files/files/usr/share/firmware-keys
+KEYS_H = { echo 'static const char *const KEYS[] = {'; for k in $(1); do printf '\t"%s",\n' "$$(sed -n 2p $$k)"; done; echo '};'; }
+$(B)/gen/keys.h: $(wildcard $(FIRMWARE_KEYS)/*)
+	@mkdir -p $(@D)
+	@$(if $^,true,{ echo "no public key in FIRMWARE_KEYS=$(FIRMWARE_KEYS)" >&2; exit 1; })
+	$(call KEYS_H,$^) > $@.tmp && mv $@.tmp $@
 
 # the page the program serves — its HTML, its style sheet and its script — embedded as C strings (tools/embed.py)
 $(B)/gen/page.h: src/page.html src/app.css src/app.js tools/embed.py
@@ -215,13 +260,32 @@ REPO_MK := $(OWRT_PKG)/gpon/omci-utils-ng/Makefile
 ZIGDIR = $(dir $(ZIG))
 LICENCE_FILES = GPL-2.0.txt=$(OMNG)/LICENSE libssh2-COPYING.txt=$(L)/COPYING mbedtls-LICENSE.txt=$(MB)/LICENSE \
 	zlib-LICENSE.txt=$(ZL)/LICENSE xz-COPYING.txt=$(SRC)/$(XZ_V)/COPYING xz-COPYING.0BSD.txt=$(SRC)/$(XZ_V)/COPYING.0BSD dropbear-LICENSE.txt=$(DB)/LICENSE \
+	erofs-utils-COPYING.txt=$(E)/COPYING erofs-utils-MIT.txt=$(E)/LICENSES/MIT \
 	xz-embedded-README.md=$(OMNG)/src/slot_inspect/xz-embedded/README.md musl-COPYRIGHT.txt=$(ZIGDIR)lib/libc/musl/COPYRIGHT \
 	mingw-w64-COPYING.txt=$(ZIGDIR)lib/libc/mingw/COPYING zig-LICENSE.txt=$(ZIGDIR)LICENSE
 $(B)/gen/about_data.h: tools/about_gen.py $(ABOUT_JS) $(REPO_MK) SOURCES.txt README.md src/main.c $(OMNG)/LICENSE \
-		$(SRC)/.ok-$(LIBSSH2_V) $(SRC)/.ok-$(MBEDTLS_V) $(SRC)/.ok-$(ZLIB_V) $(SRC)/.ok-$(XZ_V) $(SRC)/.ok-$(DROPBEAR_V) | $(ZIG)
+		$(SRC)/.ok-$(LIBSSH2_V) $(SRC)/.ok-$(MBEDTLS_V) $(SRC)/.ok-$(ZLIB_V) $(SRC)/.ok-$(XZ_V) $(SRC)/.ok-$(DROPBEAR_V) \
+		$(SRC)/.ok-$(EROFS_V) | $(ZIG)
 	@mkdir -p $(@D)
 	python3 tools/about_gen.py --about-js $(ABOUT_JS) --repo-make $(REPO_MK) --sources SOURCES.txt --readme README.md \
 		--spdx src/main.c $(addprefix --licence ,$(LICENCE_FILES)) > $@.tmp && mv $@.tmp $@
+
+# the pages' texts in other languages (tools/i18n.py, i18n/). The build stops when a text of the program or of an installer is no
+# longer the one that was given to the translators, and names it: a text that matches nothing would silently be English.
+#   make texts                              take the texts as they are now into i18n/ponfigurator.pot (what a translator fills), and
+#                                           carry each language's file over to them
+#   make translation CODE=ru FILE=ru.po     check a filled file and put it back as i18n/ru.po
+I18N_PY = python3 tools/i18n.py --about-js $(ABOUT_JS) $(addprefix --script ,$(INSTALLERS))
+$(B)/gen/i18n_data.h: tools/i18n.py tools/about_gen.py $(wildcard i18n/*) $(wildcard src/*) README.md SOURCES.txt $(ABOUT_JS) \
+		$(foreach s,$(INSTALLERS),$(lastword $(subst =, ,$(s))))
+	@mkdir -p $(@D)
+	$(I18N_PY) build $@.tmp && mv $@.tmp $@
+$(foreach t,$(TARGETS),$(B)/obj/$(t)/ours/i18n.o): $(B)/gen/i18n_data.h
+texts:
+	$(I18N_PY) extract
+	$(I18N_PY) update
+translation:
+	$(I18N_PY) put $(CODE) $(FILE)
 
 # $(1) = linux | windows | macos-x86_64 | macos-arm64
 define target
@@ -230,11 +294,12 @@ LIBSSH2_OBJS_$(1) := $$(patsubst $(SRC)/%.c,$$(O_$(1))/%.o,$(LIBSSH2_SRCS))
 MBEDTLS_OBJS_$(1) := $$(patsubst $(SRC)/%.c,$$(O_$(1))/%.o,$(MBEDTLS_SRCS))
 ZLIB_OBJS_$(1) := $$(patsubst $(SRC)/%.c,$$(O_$(1))/%.o,$(ZLIB_SRCS))
 XZ_OBJS_$(1) := $$(patsubst $(SRC)/%.c,$$(O_$(1))/%.o,$(XZ_SRCS))
+EROFS_OBJS_$(1) := $$(patsubst $(SRC)/%.c,$$(O_$(1))/%.o,$(EROFS_SRCS)) $$(if $$(filter windows,$(1)),$$(O_$(1))/erofs_win.o)
 ED_OBJS_$(1) := $$(O_$(1))/ed25519/curve25519.o $$(O_$(1))/ed25519/libssh2_ed25519.o
 OMNG_OBJS_$(1) := $$(patsubst $(OMNG)/%.c,$$(O_$(1))/omng/%.o,$(OMNG_SRCS))
 OUR_OBJS_$(1) := $$(patsubst src/%.c,$$(O_$(1))/ours/%.o,$(OUR_SRCS))
 ALL_OBJS_$(1) := $$(OUR_OBJS_$(1)) $$(OMNG_OBJS_$(1)) $$(LIBSSH2_OBJS_$(1)) $$(MBEDTLS_OBJS_$(1)) $$(ZLIB_OBJS_$(1)) $$(XZ_OBJS_$(1)) \
-	$$(ED_OBJS_$(1))
+	$$(EROFS_OBJS_$(1)) $$(ED_OBJS_$(1))
 
 # (every libssh2 object depends on its stamp: crypto.c #includes the backend mbedtls.c, which a patch changes)
 $$(LIBSSH2_OBJS_$(1)): $$(O_$(1))/%.o: $(SRC)/%.c port/libssh2_config.h $(SRC)/.ok-$(LIBSSH2_V) | sources $(ZIG)
@@ -255,12 +320,18 @@ $$(XZ_OBJS_$(1)): $$(O_$(1))/%.o: $(SRC)/%.c port/xz_config.h | sources $(ZIG)
 $$(ZLIB_OBJS_$(1)): $$(O_$(1))/%.o: $(SRC)/%.c | sources $(ZIG)
 	@mkdir -p $$(@D)
 	$(ZIG) cc -target $(T_$(1)) $(CFLAGS_COMMON) $(ZLIB_CFLAGS) -c $$< -o $$@
+$$(filter-out %/erofs_win.o,$$(EROFS_OBJS_$(1))): $$(O_$(1))/%.o: $(SRC)/%.c port/erofs/config.h $$(wildcard port/erofs/win/*.h) | sources $(ZIG)
+	@mkdir -p $$(@D)
+	$(ZIG) cc -target $(T_$(1)) $(CFLAGS_COMMON) $(EROFS_PORT_$(1)) $(EROFS_CFLAGS) -c $$< -o $$@
+$$(O_$(1))/erofs_win.o: port/erofs/win/win.c port/erofs/win/compat.h | $(ZIG)
+	@mkdir -p $$(@D)
+	$(ZIG) cc -target $(T_$(1)) $(CFLAGS_COMMON) -Wall -Werror -Iport/erofs/win -c $$< -o $$@
 $$(OMNG_OBJS_$(1)): $$(O_$(1))/omng/%.o: $(OMNG)/%.c | $(ZIG)
 	@mkdir -p $$(@D)
 	$(ZIG) cc -target $(T_$(1)) $(CFLAGS_COMMON) $(OMNG_CFLAGS) -MMD -MP -c $$< -o $$@
 $$(OUR_OBJS_$(1)): $$(O_$(1))/ours/%.o: src/%.c $(OUR_HDRS) | sources $(ZIG)
 	@mkdir -p $$(@D)
-	$(ZIG) cc -target $(T_$(1)) $(CFLAGS_COMMON) $(OUR_CFLAGS) -c $$< -o $$@
+	$(ZIG) cc -target $(T_$(1)) $(CFLAGS_COMMON) $$(if $$(filter %/fw_erofs.o,$$@),$(EROFS_PORT_$(1)) $(EROFS_INC) -include config.h -isystem $(E)/include -isystem $(E)/lib) $(OUR_CFLAGS) -c $$< -o $$@
 -include $$(OMNG_OBJS_$(1):.o=.d)
 # the flags are in this file: a change to it rebuilds every object, never a mix of two builds
 $$(ALL_OBJS_$(1)): Makefile
@@ -276,7 +347,8 @@ $(foreach t,$(TARGETS),$(eval $(call target,$(t))))
 
 # what the programs are made of: our code and omci-utils-ng's GPL-2.0-only; libssh2 (BSD-3-Clause, its COPYING), mbedTLS
 # (Apache-2.0 OR GPL-2.0-or-later: used under GPL-2.0-or-later, its LICENSE), zlib (Zlib), xz's liblzma (0BSD), xz-embedded
-# (0BSD, slot_inspect's decoder: its README), musl (MIT: the Linux program),
+# (0BSD, slot_inspect's decoder: its README), erofs-utils (liberofs GPL-2.0-or-later OR MIT, mkfs/main.c MIT, a few files GPL-2.0 /
+# BSD-2-Clause OR GPL-2.0 / Unlicense: its COPYING), musl (MIT: the Linux program),
 # mingw-w64's runtime (the Windows program, its COPYING), Zig's compiler runtime (MIT)
 licences: sources $(ZIG)
 	rm -rf $(B)/out/licences && mkdir -p $(B)/out/licences

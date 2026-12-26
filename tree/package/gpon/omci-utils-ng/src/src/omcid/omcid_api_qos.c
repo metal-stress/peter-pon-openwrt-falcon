@@ -472,6 +472,20 @@ int omci_api_priority_scale_get(struct omci_ctx *ctx, u32 *scale)
 	return OMCI_API_SUCCESS;
 }
 
+static u32 pq_threshold(const struct omci_pq_params *p, u16 value, u32 scale)
+{
+	u32 t = (u32)(value * scale) >> 9;
+	return p->longer && t < OMCID_PQ_LONG ? MIN(2u * t, OMCID_PQ_LONG) : t;
+}
+
+static void pq_thresholds(struct gpe_equeue_cfg *c, const struct omci_pq_params *p, u32 scale)
+{
+	c->drop_threshold_yellow_min = pq_threshold(p, p->yellow_min, scale);
+	c->drop_threshold_green_min = pq_threshold(p, p->green_min, scale);
+	c->drop_threshold_yellow_max = pq_threshold(p, p->yellow_max, scale);
+	c->drop_threshold_green_max = pq_threshold(p, p->green_max, scale);
+}
+
 int omci_api_priority_queue_update(struct omci_ctx *ctx, u16 me_id, const struct omci_pq_params *p)
 {
 	struct gpe_equeue_cfg c;
@@ -487,10 +501,7 @@ int omci_api_priority_queue_update(struct omci_ctx *ctx, u16 me_id, const struct
 	c.weight = p->weight;
 	c.wred_enable = 1;
 	c.avg_weight = p->avg_coef < 15u ? p->avg_coef : 3u;
-	c.drop_threshold_yellow_min = (u32)(p->yellow_min * scale) >> 9;
-	c.drop_threshold_green_min = (u32)(p->green_min * scale) >> 9;
-	c.drop_threshold_yellow_max = (u32)(p->yellow_max * scale) >> 9;
-	c.drop_threshold_green_max = (u32)(p->green_max * scale) >> 9;
+	pq_thresholds(&c, p, scale);
 	c.drop_probability_green = (u32)p->prob_green * 16u + (u32)((15 * (int)p->prob_green + 255) >> 8);
 	c.drop_probability_yellow = (u32)p->prob_yellow * 16u + (u32)((15 * (int)p->prob_yellow + 255) >> 8);
 	c.coloring_mode = p->dpcm;
@@ -560,7 +571,7 @@ int omci_api_priority_queue_destroy(struct omci_ctx *ctx, u16 me_id)
 	return omci_api_issue(ctx, OMCID_IOC_GPE_EQUEUE_DELETE, &i, sizeof i);
 }
 
-int omci_api_priority_queue_alloc_size_get(struct omci_ctx *ctx, u16 me_id, u16 *size)
+int omci_api_priority_queue_alloc_size_get(struct omci_ctx *ctx, u16 me_id, const struct omci_pq_params *own, u16 *size)
 {
 	struct gpe_equeue_cfg c;
 	u32 scale = 1, m, v;
@@ -572,6 +583,8 @@ int omci_api_priority_queue_alloc_size_get(struct omci_ctx *ctx, u16 me_id, u16 
 	rc = omci_api_issue(ctx, OMCID_IOC_GPE_EQUEUE_CFG_GET, &c, sizeof c);
 	if (rc != 0)
 		return rc;
+	if (own)
+		pq_thresholds(&c, own, scale);
 	m = c.drop_threshold_green_max;
 	if (m < c.drop_threshold_green_min)
 		m = c.drop_threshold_green_min;

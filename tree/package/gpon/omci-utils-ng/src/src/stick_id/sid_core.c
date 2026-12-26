@@ -162,6 +162,8 @@ static void eval_eeprom(const struct sid_in *in, struct sid_out *o)
 		o->eeprom_basis = "census";
 		o->eeprom_verdict = c.v[0] == SFP_CENSUS_OCCUPIED ? "chip" : c.v[0] == SFP_CENSUS_FREE ? "emulated" : "undecided";
 		o->safety = "ok";
+	} else if (c.off) {
+		o->eeprom_basis = "off";                 /* the owner keeps the module off the router's bus: nothing was asked */
 	} else if (c.nodrive) {
 		o->eeprom_basis = "census";
 	}
@@ -696,6 +698,9 @@ void sid_render_text(const struct sid_in *in, const struct sid_out *o, strbuf *s
 	else if (str_eq(o->eeprom_basis, "census"))
 		sb_puts(sb, "not measured: the EEPROM driver could not drive the router's I2C bus for its check; the emulation listens "
 			    "and decides on the router's first read");
+	else if (str_eq(o->eeprom_basis, "off"))
+		sb_puts(sb, "not asked: the router's access to the EEPROM is off by the owner's setting (sfp_eeprom.default.router_eeprom); the "
+			    "module does not use the router's I2C bus");
 	else sb_puts(sb, "not measured: the EEPROM driver reports no census of the router's I2C bus");
 	if (o->census[1] && str_eq(o->census[1], "occupied")) sb_puts(sb, "; another device answers at 0x51 too: A2h is off");
 	sb_puts(sb, "\n");

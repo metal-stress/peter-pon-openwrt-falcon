@@ -242,42 +242,31 @@ bool dir_empty(const char *path)
 	return empty;
 }
 
-int make_dir(const char *path)
+int new_dir(const char *path)
 {
 #ifdef _WIN32
 	int r = mkdir(path);
 #else
 	int r = mkdir(path, 0700);                    /* a backup holds the unit's identity: this user only */
 #endif
-	return r && !path_is_dir(path) ? -1 : 0;
+	return !r ? 0 : errno == EEXIST ? 1 : -1;
 }
 
-int private_dir(char *out, size_t cap)
+int make_dirs(const char *path)
 {
-	const char *t = getenv("TMPDIR");
-#ifdef _WIN32
-	if (!t || !*t)
-		t = getenv("TEMP");
-#endif
-	if (!t || !*t)
-		t = "/tmp";
-	for (int tries = 0; tries < 8; tries++) {
-		uint8_t rb[8];
-		char hx[17];
-		if (random_bytes(rb, sizeof rb))
-			return -1;
-		hex_of(rb, sizeof rb, hx);
-		snprintf(out, cap, "%s/" PONF_NAME "-%s", t, hx);
-#ifdef _WIN32
-		if (!mkdir(out))
-#else
-		if (!mkdir(out, 0700))
-#endif
-			return 0;
-		if (errno != EEXIST)
-			return -1;
-	}
-	return -1;
+	char *p = xstrdup(path);
+	for (char *c = p + 1; p[0] && *c; c++)
+		if (*c == '/' || *c == PATH_SEP) {
+			char was = *c;
+			*c = 0;
+			if (!path_is_dir(p))
+				new_dir(p);               /* (what could not be made shows at the end) */
+			*c = was;
+		}
+	free(p);
+	if (!path_is_dir(path))
+		new_dir(path);
+	return path_is_dir(path) ? 0 : -1;
 }
 
 int remove_path(const char *path)
@@ -472,6 +461,14 @@ char *ask_password(const char *prompt)
 	if (e)
 		return xstrdup(e);
 	return ask_line(prompt, true);
+}
+
+void say_more(char *msg, size_t cap, const char *sentence)
+{
+	size_t n = strlen(msg);
+	if (strstr(msg, sentence))                  /* (an installer's refusal ends with "Nothing was written" itself, often) */
+		return;
+	snprintf(msg + n, cap - n, "%s%s", !n ? "" : strchr(".!?", msg[n - 1]) ? " " : ". ", sentence);
 }
 
 bool open_browser(const char *url)

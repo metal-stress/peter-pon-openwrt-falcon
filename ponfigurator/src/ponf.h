@@ -7,7 +7,8 @@
  * THE RULES IT IS BUILT UNDER: the flashing logic has ONE home — the module-side scripts (install.sh, g010sa.sh, pmg3000.sh); this
  * program connects, identifies, sends, runs them and shows their plan and result, and never writes flash or a boot setting by a
  * decision of its own. One program, two faces (a console verb, or pages on 127.0.0.1); both call the same engine. Identity
- * values (serial, PLOAM password, LOID, MAC) never leave the engine: the documents say present / absent.
+ * values (serial, PLOAM password, LOID, MAC) never leave the engine: the documents say present / absent. (One piece does: the last
+ * four characters of the serial are in the name of a backup's folder, so that a person finds a module's backups again.)
  */
 #ifndef PONF_H
 #define PONF_H
@@ -49,6 +50,14 @@ void *xmalloc(size_t n);
 void *xcalloc(size_t a, size_t b);
 void *xrealloc(void *p, size_t n);
 char *xstrdup(const char *s);
+/* a text the pages show in the reader's language, where tools/i18n.py cannot see that by itself (its header says what it sees); the
+ * console says it as it is, in English */
+#define N_(s) s
+/* the same place's text when only the console says it */
+#define C_(s) s
+/* one more sentence after what a message says already */
+void say_more(char *msg, size_t cap, const char *sentence);
+#define NOTHING_WRITTEN N_("Nothing was written")
 char *xstrndup(const char *s, size_t n);
 __attribute__((noreturn, format(printf, 2, 3))) void die(int rc, const char *fmt, ...);
 __attribute__((format(printf, 1, 2))) void say(const char *fmt, ...);   /* a line on stderr, prefixed "ponfigurator: " */
@@ -61,9 +70,13 @@ int write_file(const char *path, const void *p, size_t n);
 bool path_is_dir(const char *path);
 /* a directory with nothing in it (or none at all): true */
 bool dir_empty(const char *path);
-int make_dir(const char *path);                   /* 0 (made, or it was there) or -1 */
-/* a new directory of this program's own under the system's temporary folder (0700; its name random): 0 and its path, or -1 */
-int private_dir(char *out, size_t cap);
+#ifdef _WIN32
+#define PATH_SEP '\\'
+#else
+#define PATH_SEP '/'
+#endif
+int new_dir(const char *path);                    /* a directory this call made (0700): 0; 1 something is there already; -1 */
+int make_dirs(const char *path);                  /* it and what is missing above it: 0 (made, or it was there) or -1 */
 /* remove a file or an empty directory: 0 or -1 */
 int remove_path(const char *path);
 /* the user's home folder (HOME; on Windows USERPROFILE too), NULL when none is set */
@@ -113,6 +126,8 @@ sock_t net_accept(sock_t s);
 int net_set_nonblock(sock_t s, bool on);
 /* wait until s is readable (want_read) or writable within timeout_ms: 1 ready, 0 timeout, -1 error */
 int net_wait(sock_t s, bool want_read, bool want_write, unsigned timeout_ms);
+/* wait until one of n sockets is readable: its place in the list, or -1 */
+int net_wait_any(const sock_t *s, int n);
 long net_send(sock_t s, const void *p, size_t n);
 long net_recv(sock_t s, void *p, size_t n);
 void net_close(sock_t s);

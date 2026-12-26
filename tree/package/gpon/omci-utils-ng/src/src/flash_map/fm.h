@@ -8,6 +8,7 @@
 #include "omng_flash_refuse.h"
 #include "omng_jffs2.h"
 #include "omng_bootjob.h"
+#include "omng_paths.h"
 
 #define FM_VERSION            "1"
 #define FM_FLASH_SIZE         0x01000000u
@@ -27,7 +28,7 @@
 #define FM_MTD_MAX            32u
 #define FM_STATUS_PATH        "/var/run/omci-ng/flash_map.json"
 #define FM_LOCK_PATH          "/var/lock/omng_flash_map.lock"
-#define FM_FT_LOCK_PATH       "/var/lock/omng_flash_test.lock"           /* flash_test's (ft.h FT_LOCK_PATH) */
+#define FM_FT_LOCK_PATH       OMNG_FLASH_LOCK                            /* flash_test's too */
 #define FM_WORK_DIR           "/tmp/omci-ng/flash_map"                   /* the settings archive while a job runs */
 #define FM_LAYOUT_FILE        "/.pp_layout/settings.tgz"                 /* the shrink's archive in the overlay (until preinit) */
 #define FM_MARKER             OMNG_BOOTJOB_LAYOUT                                /* the shrink's env marker */

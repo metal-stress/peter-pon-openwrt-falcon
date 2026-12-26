@@ -741,6 +741,52 @@ function rpc_cache_text(name, paths, make) {
 }
 // RPC-CACHE-END
 
+// PUBLIC-DOC-BEGIN
+// A document that is the same for everybody is no rpc answer: the browser fetches it from the web server, as a script, and keeps
+// it. The package links the shipped ones under /www/luci-static/resources/gpon/ (its Makefile lists them, each with why it may be
+// read without a login); one that only a program can write lies in PUBLIC_DIR, linked there as public/. NOTHING OF THIS UNIT AND
+// NOTHING OF ITS OWNER goes in: no value, no name, not even which model is in use.
+// A name says the content — a hash of it, or the build's identifier — so a name a browser kept is never another content's.
+//   public_put(stem, id, text) -> the file's name <stem>-<id>.json, its older ones removed; null: not written
+//   public_has(name)           -> the file is there
+const PUBLIC_DIR = RPC_CACHE_DIR + '-public';
+
+function public_dir() {
+	let st = lstat(PUBLIC_DIR);
+	if (!st && mkdir(PUBLIC_DIR, 0o755)) {
+		chmod(PUBLIC_DIR, 0o755);
+		st = lstat(PUBLIC_DIR);
+	}
+	const me = stat('/proc/self');
+	return (st && me && st.type == 'directory' && st.uid == me.uid && (st.mode & 0o777) == 0o755) ? PUBLIC_DIR : null;
+}
+
+function public_has(name) {
+	return public_dir() != null && lstat(PUBLIC_DIR + '/' + name)?.type == 'file';
+}
+
+function public_put(stem, id, text) {
+	const d = public_dir();
+	if (!d || type(text) != 'string')
+		return null;
+	const name = sprintf('%s-%s.json', stem, id), tmp = d + '/' + name + '.new';
+	unlink(tmp);
+	const f = open(tmp, 'wx', 0o644);
+	if (!f)
+		return null;
+	const w = f.write(text), closed = f.close();
+	chmod(tmp, 0o644);
+	if (w != length(text) || !closed || !rename(tmp, d + '/' + name)) {
+		unlink(tmp);
+		return null;
+	}
+	for (let e in (lsdir(d) ?? []))
+		if (e != name && index(e, stem + '-') == 0)
+			unlink(d + '/' + e);
+	return name;
+}
+// PUBLIC-DOC-END
+
 // OMCID-PATHS BEGIN
 const OMCID_BIN = BIN_OMCID;
 const OMCID_JSON = '/var/run/omci-ng/omcid.json';
@@ -1302,18 +1348,27 @@ function key_forms_answer(r) {
 }
 
 // KEY-FORMS-GLUE
-// The answer is a pure function of the program (its table is compiled in): kept by the RPC-CACHE block under config_onu's
-// identity; a table that is not whole is never kept
+// The table is the program's own, the same on every module of a build: a public document, keys-<the build's identifier>.json. The
+// page asks here only when the web server does not have it (the first page after a start in a browser that has none) and is
+// answered its name; kept as made by this program (the RPC-CACHE block), so a replaced program makes it again. A table that is
+// not whole is never kept. -> { file } · { doc: the text } when it cannot be written · { forms: null } when it cannot be read
 const KEY_FORMS_CO = BIN_CONFIG_ONU;
 function key_forms() {
-	const t = rpc_cache_text('key_forms', [ KEY_FORMS_CO ], () => {
+	let doc = null;
+	const make = () => {
 		const rows = key_whole_rows(exec_argv(KEY_FORMS_CO, [ 'keys' ], { secs: 5 }));
 		if (rows == null)
 			return null;
 		const x = parse_key_texts(rows);
-		return sprintf('%J', { forms: parse_key_forms(rows), texts: x.texts, defs: x.defs, profile: parse_key_profile(rows) });
-	});
-	return jparse(t) ?? { forms: null, texts: null, defs: null, profile: null };
+		doc = sprintf('%J', { forms: parse_key_forms(rows), texts: x.texts, defs: x.defs, profile: parse_key_profile(rows) });
+		return public_put('keys', replace(kv_file(readfile(IOP_VERSION_SRC)).PETERPON_PAGES_ID ?? '', /[^A-Za-z0-9._~]/g, '') || '0', doc);
+	};
+	let name = rpc_cache_text('key_forms', [ KEY_FORMS_CO, IOP_VERSION_SRC ], make);
+	if (name != null && !public_has(name)) {
+		rpc_cache_drop('key_forms');
+		name = rpc_cache_text('key_forms', [ KEY_FORMS_CO, IOP_VERSION_SRC ], make);
+	}
+	return (name != null) ? { file: name } : (doc != null) ? { doc: doc } : { forms: null };
 }
 // KEY-FORMS-END
 
@@ -1333,7 +1388,8 @@ const ASSIST_UCI_SAVEDIR = null;
 const SVC_MAP = '/var/run/omci-ng/service_map.json';
 const TV_DOC = '/var/run/omci-ng/tv.json';   // omcid's TV document (the `tv` method's file)
 const OLT_ASKED_DOC = '/var/run/omci-ng/olt_asked.json';   // omcid's ledger of what the OLT asked
-const ASSIST_CACHE_S = 30;              // a cached assist.json up to 30 s old is reused (the page polls every 10 s)
+const ASSIST_CACHE_S = 30;              // a cached assist.json up to 30 s old is reused (the page polls every 10 s) ...
+const ASSIST_QUIET_S = 120;             // ... and up to 2 min old when it says that nothing is wrong (assist_quiet)
 const ASSIST_STALE_S = 300;             // a failed run returns the last good document up to 5 min old, marked stale
 const ASSIST_PCAP_MAX = 2097152;
 const ASSIST_TEXT_MAX = 1048576;        // 1 MiB of recording text / JSON
@@ -1418,6 +1474,12 @@ function assist_gem_map(hw, now) {
 	return length(out) ? out : null;
 }
 
+// a diagnosis with every stage ok and nothing found: what could change it without a file changing is slow (the light's level), so it
+// is kept longer
+function assist_quiet(d) {
+	return length(d.stages) > 0 && !length(filter(d.stages, (s) => s?.state != 'ok')) && type(d.findings) == 'array' && !length(d.findings);
+}
+
 
 function assist_modules() {
 	return lib_load(LIB.assist, [ ASSIST_LIB + '/diagnose.uc', ASSIST_LIB + '/fixes.uc' ], () => {
@@ -1446,7 +1508,7 @@ function assist_cursor() {
 // The diagnosis is kept as TEXT by the RPC-CACHE block under the identity of ALL its inputs that are files (diagnose.uc
 // fingerprint: every file the run reads — of events.json, which omci_ngd rewrites every few seconds on a line in service, the
 // members it reads (events_key) — and whether each status document's writer still runs), this plugin's assistant files and
-// the GEM map it hands over — and served for ASSIST_CACHE_S at most: that bound covers the inputs that move with time (the clock,
+// the GEM map it hands over — and served for ASSIST_CACHE_S at most (ASSIST_QUIET_S while nothing is wrong): that bound covers the inputs that move with time (the clock,
 // omci_ngd's live samples). The key is computed by the loaded library (loaded for it only after a restart, when a kept
 // one may still be served); serving a kept diagnosis is not a use of the library (HEAVY-IDLE may drop it). A run that fails gets
 // the last good one up to ASSIST_STALE_S old, marked stale. A fix, an undo or the guard drops it. The document carries no
@@ -1459,7 +1521,7 @@ function assist_get(refresh, hw) {
 		D.fingerprint({ root: ASSIST_ROOT }) + sprintf('%J', gm);
 	const c = rpc_cache_get('assist'), kept = c ? jparse(c.text) : null;
 	const age = (assist_doc_ok(kept) && (type(kept.cached_up) == 'int' || type(kept.cached_up) == 'double')) ? now - kept.cached_up : null;
-	const fresh = !refresh && age != null && age >= 0 && age <= ASSIST_CACHE_S;
+	const fresh = !refresh && age != null && age >= 0 && age <= (assist_quiet(kept) ? ASSIST_QUIET_S : ASSIST_CACHE_S);
 	const held = LIB.assist.mod;
 	if (fresh && held && c.key === key_of(held.D))
 		return kept;
@@ -1523,10 +1585,17 @@ function tv_get() {
 
 // omcid's ledger of what the OLT asked and how the module answered — its `olt_asked` method,
 // else the file it wrote, marked cached; never a decode here (the Service Map's rule)
-function olt_asked_get() {
+// key: the identity of omcid's file, which omcid writes within 5 s of a request; known_key (one way, profile_get's): while the
+// answer the page holds has it, { unchanged: true, key, now_s } is the answer and the ledger is not asked for. The key is taken
+// before the read, so a request in between is answered under the older key and the next ask reads again
+function olt_asked_get(known_key) {
+	const pid = omcid_pid(), fk = doc_cache_key(stat((ASSIST_ROOT ?? '') + OLT_ASKED_DOC));
+	const key = (pid != null && fk != null) ? fk + '/' + pid : null;
+	if (key != null && known_key === key)
+		return { unchanged: true, key: key, now_s: uptime() };
 	const r = omcid_call('olt_asked', {});
 	if (type(r.reply) == 'object' && type(r.reply.asked) == 'array')
-		return { tool: 'olt_asked', olt_asked: r.reply, now_s: uptime() };
+		return { tool: 'olt_asked', olt_asked: r.reply, now_s: uptime(), key: key };
 	const why = r.error ?? ((type(r.reply) == 'object') ? r.reply.error : null) ?? 'no answer';
 	const d = doc_read((ASSIST_ROOT ?? '') + OLT_ASKED_DOC);
 	if (type(d) == 'object' && d.tool == 'olt_asked')
@@ -1674,21 +1743,30 @@ function rescue_of(m, d) {
 	return (type(r) == 'object') ? r : { error: 'failed', what: ASSIST_LIB + '/fixes.uc', detail: err };
 }
 
+// the option registry as the assistant reads it (diagnose.uc read_keys: held by the library)
+function assist_registry(m) {
+	return m.D.read_keys(m.D.paths(ASSIST_ROOT ?? ''), rpc_cache_text);
+}
+
 // the list over a diagnosis assist_get serves whole (its kept one or one it just ran; never a stale or failed answer) is kept as
 // TEXT by the RPC-CACHE block, under that diagnosis' own key and time and the files the list reads beyond its inputs
 // (diagnose.uc rescue_fingerprint: the configurations of its rows) — so it is made once per diagnosis, and goes with it. ⛔ A
 // list that states a value the registry marks as identifying or authenticating this unit (diagnose.uc rescue_holds_private: a
 // credential, or an identity, serial, password, address or cell kind — today only gpon.onu.olt_fw_version, an identity text,
 // when it is set) is never kept: the directory holds no such value
-function rescue_kept(m, d) {
+// -> the kept list's key over diagnosis d, or null: a list over d is not kept
+function rescue_key(m, d) {
 	// (an assistant library older than this plugin names neither function: the list is made at every call, as before)
 	const a = (assist_doc_ok(d) && d.stale !== true && (type(d.cached_up) == 'int' || type(d.cached_up) == 'double') &&
 		type(m.D.rescue_fingerprint) == 'function' && type(m.D.rescue_holds_private) == 'function') ? rpc_cache_get('assist') : null;
-	if (!a)
+	return a ? sprintf('%J ', d.cached_up) + m.D.rescue_fingerprint(m.D.paths(ASSIST_ROOT ?? ''), assist_registry(m)) + ' ' + a.key : null;
+}
+
+function rescue_kept(m, d) {
+	const key = rescue_key(m, d);
+	if (key == null)
 		return rescue_of(m, d);
-	const P = m.D.paths(ASSIST_ROOT ?? '');
-	const K = m.D.read_keys(P, rpc_cache_text);
-	const key = sprintf('%J ', d.cached_up) + m.D.rescue_fingerprint(P, K) + ' ' + a.key;
+	const K = assist_registry(m);
 	const c = rpc_cache_get('rescue');
 	const kept = (c && c.key === key) ? jparse(c.text) : null;
 	if (type(kept) == 'object')
@@ -1707,11 +1785,21 @@ function rescue_get(refresh, hw) {
 }
 
 // the Connection page's poll: the diagnosis (assist_get's answer) and the list over THAT diagnosis (rescue_get's) from one
-// evaluation — { assist, rescue }, each as its own method answers it
-function assist_rescue_get(refresh, hw) {
+// evaluation — { assist, rescue, key }, each as its own method answers it; key = the identity of both (null: one of them is not
+// kept). known_key (one way, profile_get's): the key of the answer the page holds — while it is still this one, the answer is
+// { unchanged: true, key } and the 20 KB of both are neither parsed nor sent
+function assist_rescue_get(refresh, hw, known_key) {
 	const d = assist_get(refresh, hw);
 	const m = assist_modules();
-	return { assist: d, rescue: m ? rescue_kept(m, d) : rescue_none() };
+	if (!m)
+		return { assist: d, rescue: rescue_none(), key: null };
+	const id = (k) => (k != null && rpc_cache_get('rescue')?.key === k) ? require('digest').md5(k) : null;
+	let key = refresh ? null : id(rescue_key(m, d));
+	if (key != null && known_key === key)
+		return { unchanged: true, key: key };
+	const r = rescue_kept(m, d);
+	key = id(rescue_key(m, d));
+	return { assist: d, rescue: r, key: key };
 }
 
 // a try's value: a string (a flag '1' / '0', a number as its digits, '' = the default) of printable ASCII, at most 256 bytes (16
@@ -1835,19 +1923,50 @@ function profile_get(known_key) {
 	return { running: true, persona: pe, key: (pe != null) ? key : null };
 }
 
-// -> { doc: that document as TEXT (the page parses it) } or { error }. A pure function of library.json and the knowledge base (the
-// library holds models — the shipped ones and the installed profile documents —, no value of this unit): kept by the RPC-CACHE
-// block, so the 84 KB document is neither parsed nor serialised again here while it is unchanged
+// -> { file, devices } or { error }: the shipped models are the same on every module of a build — a public document,
+// models-<hash of it>.json (the whole document but the installed entries, + makers, + each model's `oem_table`: the hash that names
+// its shipped table file) —, `devices` = the installed ones alone (their
+// labels are the owner's), which only a login reads. Before omcid wrote it: { error }. { doc: the text, devices } when the file cannot be written. Made from
+// library.json and the knowledge base, kept by the RPC-CACHE block while they are unchanged
 const PROFILE_VENDOR_RE = /^[A-Za-z0-9]{4}$/;
+const PROFILE_SHIPPED = '/usr/share/omci-ng/personas.json';
+const PROFILE_LOCAL_RE = /^x_[a-z0-9_]{1,38}$/;
+
+// the OEM table of every device of the shipped library -> { name: sha256 | null } (a device's model's `oem_tables`; of two devices
+// of one name the later, of two models of one id the earlier)
+function profile_tables_index() {
+	const lib = jparse(readfile(PROFILE_SHIPPED)) ?? {}, sha = {}, idx = {};
+	for (let m in (lib.models ?? []))
+		if (type(m) == 'object' && type(m.oem_tables) == 'object' && !exists(sha, '' + m.id))
+			sha['' + m.id] = m.oem_tables.sha256 ?? null;
+	for (let d in (lib.devices ?? []))
+		if (type(d) == 'object' && type(d.name) == 'string')
+			idx[d.name] = (d.model != null) ? sha['' + d.model] ?? null : null;
+	return idx;
+}
+
+// the OEM table an installed profile's own file names -> sha256 | null
+function profile_local_table(name) {
+	const f = (type(name) == 'string' && match(name, PROFILE_LOCAL_RE)) ? jparse(readfile('/etc/omci-ng/models/' + name + '.json')) : null;
+	return (type(f) == 'object' && type(f.model) == 'object' && type(f.model.oem_tables) == 'object') ? f.model.oem_tables.sha256 ?? null : null;
+}
+
 function profile_library() {
-	const t = rpc_cache_text('profile_library', [ PROFILE_LIB_DOC, KB_LIB + '/kb.json', KB_LIB + '/kb.uc' ], () => {
+	let doc = null;
+	const make = () => {
 		const d = jparse(readfile(PROFILE_LIB_DOC));
 		if (!(type(d) == 'object' && type(d.devices) == 'array'))
 			return null;
-		const makers = {};
+		const makers = {}, shipped = [], own = [], tables = profile_tables_index();
 		for (let x in d.devices) {
+			// (public only what states that it is shipped)
+			if (type(x) != 'object' || x.installed !== false) {
+				push(own, (type(x) == 'object') ? { ...x, oem_table: profile_local_table(x.name) } : x);
+				continue;
+			}
+			push(shipped, { ...x, oem_table: tables[x.name] ?? null });
 			let v = null;
-			for (let c in ((type(x) == 'object' && type(x.cells) == 'array') ? x.cells : []))
+			for (let c in (type(x.cells) == 'array' ? x.cells : []))
 				if (type(c) == 'object' && c.id == 'vendor_id' && c.state == 'value')
 					v = c.value;
 			if (type(v) == 'string' && match(v, PROFILE_VENDOR_RE) && !exists(makers, v)) {
@@ -1855,100 +1974,18 @@ function profile_library() {
 				makers[v] = m.name ? { name: m.name, aka: m.aka } : null;
 			}
 		}
-		return sprintf('%J', { ...d, makers: makers });
-	});
-	return (t != null) ? { doc: t } : { error: stat(PROFILE_LIB_DOC) ? 'unreadable' : 'not_available' };
-}
-
-// schema_doc and layouts_doc are TEXT (the page parses them): the schema is the shipped file as it is, never parsed and serialised
-// again here; the layouts and the table of each shipped model are pure functions of shipped files, kept by the RPC-CACHE block.
-// unit_cells (this unit's values) and the model in force (persona.json; an installed profile's own file) are read at every call
-const PROFILE_SCHEMA_DOC = '/usr/share/omci-ng/profile_schema.json';
-const PROFILE_SHIPPED = '/usr/share/omci-ng/personas.json';
-const PROFILE_TABLES_DIR = '/usr/share/omci-ng/oem_tables/';
-const PROFILE_ME751 = '/usr/share/omci-ng/assist/me751.json';
-const PROFILE_LOCAL_RE = /^x_[a-z0-9_]{1,38}$/, PROFILE_SHA_RE = /^[0-9a-f]{64}$/;
-
-// the OEM table of every device of the shipped library -> { name: sha256 | null } (a device's model's `oem_tables`; of two devices
-// of one name the later, of two models of one id the earlier)
-function profile_tables_index() {
-	return jparse(rpc_cache_text('profile_tables', [ PROFILE_SHIPPED ], () => {
-		const lib = jparse(readfile(PROFILE_SHIPPED));
-		if (type(lib) != 'object')
-			return null;
-		const sha = {}, idx = {};
-		for (let m in (lib.models ?? []))
-			if (type(m) == 'object' && type(m.oem_tables) == 'object' && !exists(sha, '' + m.id))
-				sha['' + m.id] = m.oem_tables.sha256 ?? null;
-		for (let d in (lib.devices ?? []))
-			if (type(d) == 'object' && type(d.name) == 'string')
-				idx[d.name] = (d.model != null) ? sha['' + d.model] ?? null : null;
-		return sprintf('%J', idx);
-	})) ?? {};
-}
-
-function profile_model_tables(name) {
-	if (type(name) != 'string')
-		return null;
-	if (match(name, PROFILE_LOCAL_RE)) {
-		const f = jparse(readfile('/etc/omci-ng/models/' + name + '.json'));
-		const m = (type(f) == 'object' && type(f.model) == 'object') ? f.model : null;
-		return (m && type(m.oem_tables) == 'object') ? m.oem_tables.sha256 ?? null : null;
+		const t = sprintf('%J', { ...d, devices: shipped, makers: makers });
+		const file = public_put('models', substr(require('digest').sha256(t), 0, 16), t);
+		doc = { doc: t, devices: own };
+		return (file != null) ? sprintf('%J', { file: file, devices: own }) : null;
+	};
+	const paths = [ PROFILE_LIB_DOC, PROFILE_SHIPPED, KB_LIB + '/kb.json', KB_LIB + '/kb.uc' ];
+	let r = jparse(rpc_cache_text('profile_library', paths, make));
+	if (r && !public_has(r.file)) {
+		rpc_cache_drop('profile_library');
+		r = jparse(rpc_cache_text('profile_library', paths, make));
 	}
-	return profile_tables_index()[name] ?? null;
-}
-
-// the class layouts of OEM table <sha> (null: none) over the module's own table, as TEXT
-function profile_layouts_doc(sha) {
-	const tf = (type(sha) == 'string' && match(sha, PROFILE_SHA_RE)) ? PROFILE_TABLES_DIR + sha + '.json' : null;
-	return rpc_cache_text('profile_layouts', tf ? [ PROFILE_ME751, tf ] : [ PROFILE_ME751 ], () => {
-		const layouts = {};
-		const tab = tf ? jparse(readfile(tf)) : null;
-		const me = jparse(readfile(PROFILE_ME751));
-		const mec = (type(me) == 'object' && type(me.classes) == 'object') ? me.classes : {};
-		const own = function(c) {
-			const k = mec['' + c], at = [], by = {};
-			let n = 0;
-			for (let a in ((type(k) == 'object') ? (k.attrs ?? []) : []))
-				if (type(a) == 'array') {
-					const x = { n: ++n, name: a[0], size: a[1], type: a[3], access: a[2] };
-					push(at, x);
-					by['' + x.n] = x;
-				}
-			return { name: (type(k) == 'object') ? k.name ?? null : null, attrs: at, by: by };
-		};
-		for (let t in ((type(tab) == 'object' && type(tab.classes) == 'array') ? tab.classes : [])) {
-			if (type(t) != 'object' || type(t.class) != 'int' || exists(layouts, '' + t.class))
-				continue;
-			const m = own(t.class), at = [];
-			for (let a in (t.attrs ?? []))
-				if (type(a) == 'object') {
-					const mm = m.by['' + a.n];
-					push(at, { n: a.n, name: mm ? mm.name : null, size: a.size, type: mm ? mm.type : null, access: a.access });
-				}
-			layouts['' + t.class] = { name: m.name ?? t.name ?? null, from: 'table', attrs: at };
-		}
-		for (let c, k in mec) {
-			if (exists(layouts, c) || type(k) != 'object')
-				continue;
-			const m = own(c);
-			layouts[c] = { name: m.name, from: 'module', attrs: m.attrs };
-		}
-		return sprintf('%J', layouts);
-	});
-}
-
-function profile_schema() {
-	const sc = readfile(PROFILE_SCHEMA_DOC);
-	if (type(sc) != 'string' || substr(ltrim(sc), 0, 1) != '{')
-		return { ok: false, schema_doc: null, model: null, layouts_doc: null,
-			error: stat(PROFILE_SCHEMA_DOC) ? 'the schema cannot be read' : 'the schema is not installed' };
-	const pe = persona_doc(null);
-	const name = (type(pe) == 'object' && type(pe.name) == 'string') ? pe.name : null;
-	const sha = profile_model_tables(name);
-	const uc = omcid_pid() != null ? omcid_call('unit_cells', {}) : null;
-	return { ok: true, schema_doc: sc, model: { name: name, oem_tables: sha }, layouts_doc: profile_layouts_doc(sha),
-		unit_cells: (type(uc) == 'object' && type(uc.reply) == 'object') ? uc.reply : null, error: null };
+	return r ?? doc ?? { error: stat(PROFILE_LIB_DOC) ? 'unreadable' : 'not_available' };
 }
 
 // the draft resolved by omcid's own resolver — its method profile_resolve
@@ -2720,7 +2757,7 @@ const TOOLS_LIB = '/usr/share/ucode/luci/gpon_tools.uc';
 // TOOLS-PATHS END
 
 function tools_helpers() {
-	return { BIN_OMNG: BIN_OMNG, ONU: ONU, ONU_PROC: ONU_PROC, OPTIC: OPTIC, be32: be32, crc32: crc32, envmap: envmap, every: every, exec_argv: exec_argv, file_age: file_age, jparse: jparse, log_note: log_note, mono: mono, mt_num: mt_num, mt_table: mt_table, omng_doc: omng_doc, onu_reg: onu_reg, read_at: read_at, run: run, shellquote: shellquote, slot_names: slot_names, spawn_bg: spawn_bg, stamp: stamp, stamp_age: stamp_age, status: status, tmp_free: tmp_free, tmp_new: tmp_new, uptime: uptime };
+	return { BIN_OMNG: BIN_OMNG, ONU: ONU, ONU_PROC: ONU_PROC, OPTIC: OPTIC, be32: be32, crc32: crc32, every: every, exec_argv: exec_argv, file_age: file_age, jparse: jparse, log_note: log_note, mono: mono, mt_num: mt_num, mt_table: mt_table, omng_doc: omng_doc, onu_reg: onu_reg, read_at: read_at, run: run, shellquote: shellquote, slot_names: slot_names, spawn_bg: spawn_bg, stamp: stamp, stamp_age: stamp_age, status: status, tmp_free: tmp_free, tmp_new: tmp_new, uptime: uptime };
 }
 
 function tools_call(name, a) {
@@ -2810,9 +2847,6 @@ function profile_try(...a) {
 }
 function slot_inspect(...a) {
 	return tools_call('slot_inspect', a);
-}
-function slot_state(...a) {
-	return tools_call('slot_state', a);
 }
 function slot_verify_result(...a) {
 	return tools_call('slot_verify_result', a);
@@ -3030,7 +3064,8 @@ const methods = {
 		}
 	},
 
-	slot: { call: function() { return slot_state(); } },
+	// the slot this firmware runs from ('ram': booted from memory) — what the reboot question asks before it is answered
+	slot: { call: function() { const s = slot_names(); return { current: s.flash ? s.current : 'ram' }; } },
 
 	slot_switch: {
 		args: { confirm: 'confirm' },
@@ -3142,7 +3177,6 @@ const methods = {
 		args: { name: 'name' },
 		call: function(req) { const a = req.args ?? {}; return profile_remove(a.name); }
 	},
-	profile_schema: { call: function() { return profile_schema(); } },
 	profile_doc_get: {
 		args: { name: 'name' },
 		call: function(req) { const a = req.args ?? {}; return profile_doc_get(a.name); }
@@ -3181,7 +3215,7 @@ const methods = {
 
 	services: { call: function() { return services_get(); } },       // omcid's Service Map
 	tv: { call: function() { return tv_get(); } },                    // omcid's TV / multicast overview
-	olt_asked: { call: function() { return olt_asked_get(); } },      // what the OLT asked and how the module answered
+	olt_asked: { args: { known_key: 'known_key' }, call: function(req) { return olt_asked_get((req.args ?? {}).known_key); } },      // what the OLT asked and how the module answered
 
 	trace_get: {
 		args: { format: 'format', last: 0, mask: false },
@@ -3224,9 +3258,9 @@ const methods = {
 
 	// both of the above over one diagnosis (the Connection page's poll): read ACL assist_rescue_get; refresh forces the diagnosis
 	assist_rescue_get: {
-		args: { refresh: false },
+		args: { refresh: false, known_key: 'known_key' },
 		call: function(req) { const a = req.args ?? {};
-			return assist_rescue_get(a.refresh === true || a.refresh === 1, qos_hw_assist()); }
+			return assist_rescue_get(a.refresh === true || a.refresh === 1, qos_hw_assist(), a.known_key); }
 	},
 
 	rescue_try: {

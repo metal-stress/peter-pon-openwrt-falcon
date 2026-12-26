@@ -7,8 +7,8 @@
 #include "json/json.h"
 
 #define PF_LOCAL_MAX 4u                /* local profiles installed at most */
-#define PF_DEVICE_MAX (448u * 1024u)
-#define PF_FILE_MAX (480u * 1024u)     /* an export document, at most: PF_DEVICE_MAX + 32 KiB (the device + the rest: based_on,
+#define PF_DEVICE_MAX (256u * 1024u)
+#define PF_FILE_MAX (288u * 1024u)     /* an export document, at most: PF_DEVICE_MAX + 32 KiB (the device + the rest: based_on,
                                           changes, line, verdict, the provenance texts the import leaves out; pf_doc.c asserts) */
 #define PF_NAME_MAX 40u                /* x_ + 1..38 of [a-z0-9_] */
 #define PF_TEXT_MAX 40u                /* the owner's operator text */
@@ -40,7 +40,7 @@ void pf_needles_init(struct pf_needles *s);
 void pf_needle_add(struct pf_needles *s, const char *name, enum pf_vkind kind, const char *value);
 void pf_needle_add_bytes(struct pf_needles *s, const char *name, const u8 *b, u32 n);
 
-/* a hit: where (a document path, e.g. "model.cells.257.1.text"; a template: "device.mib_text line 23"; a document inside a
+/* a hit: where (a document path, e.g. "model.cells.257.1.text"; a template: "a line of a MIB file"; a document inside a
  * string: "model.mib_rows_text.texts.provisional line 4"), why (plain words naming WHAT was found, never the value) and what the
  * owner can do (plain words) */
 struct pf_hit { char field[192]; const char *what, *advice; };
@@ -82,12 +82,22 @@ struct pf_imp {
 	char name[PF_NAME_MAX + 1];     /* x_<slug> */
 	struct jv device, model, based_on;   /* spans of the export's text (library format 4: the device's entry and its model):
 					      * the plan's base is based_on's name */
-	bool own_template;              /* the model carries its own template (mib_text) */
+	char old_base[PF_NAME_MAX + 1]; /* "" , or: the file is of a model that carried its MIB as a text (an earlier firmware's
+					 * form, which nothing reads any more) — the name of the shipped model it was made on:
+					 * dev is empty, pf_import_renew makes the profile */
 	u32 dropped_texts;              /* provenance texts left out of the installed file */
 };
 /* an export document -> the local profile's ONE file dev (the installed device file {"format":4,"device":{…},"model":{…}},
  * its template and rows inline as the export carried them). 0, or -1 and why */
 int pf_import_read(const char *text, u32 n, struct pf_imp *imp, strbuf *dev, char *why, u32 cap);
+/* THE OLD MODELS (imp->old_base set): the text and what stood on it — the rows beside it, the class layouts and modes it was
+ * written in, its ports and stored-only classes — is left out; everything else the file states is laid over the shipped model of
+ * that name (cells, answer rules and behaviours one by one, any other member whole). library = the shipped library's document (the
+ * index), rows = that model's compiled rows document (pf_library_model names it; NULL = it has none). 0, or -1 and why */
+bool pf_library_model(struct jv library, const char *name, struct jv *entry, struct jv *model);
+int pf_import_renew(const struct pf_imp *imp, struct jv library, const char *rows, strbuf *dev, char *why, u32 cap);
+#define PF_RENEWED "The model this profile was made for has been replaced by a newer one: the profile's own values are used on the " \
+		   "new model, its old entity list is left out."
 
 int pf_plan(const struct pf_imp *imp, struct jv ans, strbuf *out, char *why, u32 cap);
 

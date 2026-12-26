@@ -2,6 +2,7 @@
 #include "omcid.h"
 #include "omcid_overlay.h"   /* the OLT never sees the overlay */
 #include "omcid_svc.h"
+#include "omcid_uni.h"     /* omcid_uni_lane_follow */
 #include "omcid_place.h"   /* an OLT ME 171 takes back the slot a LOCAL one holds */
 #include "omcid_alarm.h"   /* omcid_notify_rx */
 #include "omcid_persona.h" /* the persona's answer rule */
@@ -60,6 +61,7 @@ static u8 rsp_result(const struct omci_rsp *r, enum omci_result hr)
 
 static const struct omci_msg *g_olt_msg;
 static struct mib *g_olt_mib;
+static struct omci_ctx *g_olt_ctx;
 static const struct omci_msg *g_olt_frame;
 static bool g_out;
 static const struct omci_msg *g_take_msg;
@@ -105,11 +107,15 @@ static int finish(struct omci_rsp *rsp, u8 *out, u32 cap, u32 *out_len)
 	if (g_olt_msg)
 		omcid_present_marker_out(g_olt_mib, g_olt_frame ? g_olt_frame : g_olt_msg, rsp);
 	if (g_olt_msg)
+		omcid_persona_get_asked(g_olt_frame ? g_olt_frame : g_olt_msg, rsp);
+	if (g_olt_msg)
 		omcid_persona_ext_shape(g_olt_msg, rsp);
 	if (g_take_msg) {
 		struct omcid_present_ent *pe = omcid_present_find(g_take_cls, g_take_inst);
 		if (pe && pe->kind == OMCID_PRESENT_SHOWN && rsp->clen && rsp->content[0] == OMCI_MR_OK)
 			omcid_present_take(g_olt_mib, pe, g_take_msg);
+		if (pe && (g_take_cls == 11 || g_take_cls == 329))
+			omcid_uni_lane_follow(g_olt_ctx, g_olt_mib);
 		g_take_msg = NULL;
 	}
 	g_olt_msg = NULL;
@@ -199,6 +205,7 @@ static int handle(struct omci_ctx *ctx, struct mib *mib, const u8 *req, u32 req_
 	omcid_resource_begin();        /* what this frame's handling could not fit (omcid_persona.h) */
 	(void)omcid_persona_value_take();   /* no OEM value refusal of an earlier frame carries over */
 	g_olt_mib = mib;
+	g_olt_ctx = ctx;
 
 	if (olt) {
 		u8 ar = 0;
@@ -211,13 +218,16 @@ static int handle(struct omci_ctx *ctx, struct mib *mib, const u8 *req, u32 req_
 			g_failed = ar != OMCI_MR_OK;
 			if (ar == OMCI_MR_OK && (m.action == OMCI_ACT_CREATE || m.action == OMCI_ACT_DELETE ||
 						 m.action == OMCI_ACT_SET || m.action == OMCI_ACT_SET_TABLE))
-				mib_data_sync_bump(mib);
+				mib_data_sync_at_once(mib);
 			g_ob.fixed = true;
 			g_ob.owner = row;
 			g_ob.own = g_ob.result = omcid_asked_result(m.action, &r);
 			return finish(&r, rsp, rsp_cap, &out_len);
 		}
 	}
+
+	if (olt)
+		mib_data_sync_write(ctx, mib, m.action);
 
 	if (olt && omcid_persona_unknown(m.class_id, m.action, &uword)) {
 		if (uword != OMCID_UC_0)

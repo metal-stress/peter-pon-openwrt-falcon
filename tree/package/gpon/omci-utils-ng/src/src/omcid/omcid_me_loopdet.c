@@ -6,6 +6,7 @@
 #include "omcid_lct.h"
 #include "omcid_qos.h"
 #include "omcid_uni.h"     /* FIO_LAN_PORT_ENABLE / _DISABLE */
+#include "omcid_persona.h" /* a model whose class has no port table */
 #include "base/base.h"
 #include <string.h>
 #include <sys/socket.h>
@@ -184,6 +185,14 @@ static enum omci_result ld_copy(struct omci_ctx *ctx, struct mib *mib, struct me
 
 static const struct omci_tbl_class ld_tbl = { .tbl_mask = 0x0400, .copy = ld_copy, .update = NULL, .ops = NULL };
 
+/* the stock ONT in force has the class without its port table (attribute 6): no port can be watched, so the frames' ethertype is
+ * not taken out of the traffic either */
+static bool ld_portless(void)
+{
+	const struct omcid_lib_class *lc = omcid_persona_class_fact(LD_CLASS);
+	return lc && (lc->absent & 0x0400u);
+}
+
 static enum omci_result ld_init(struct omci_ctx *ctx, struct mib *mib, struct me *me, const u8 *init_data, u16 *exec)
 {
 	u8 img[OMCID_ME_DATA_MAX];
@@ -205,7 +214,7 @@ static enum omci_result ld_init(struct omci_ctx *ctx, struct mib *mib, struct me
 	if (r != OMCI_MR_OK)
 		return r;
 	memcpy(me->data, img, 19);
-	if (ld_api_create(ctx, me->instance) != 0)
+	if (!ld_portless() && ld_api_create(ctx, me->instance) != 0)
 		return OMCI_MR_PROC_ERR;
 	return OMCI_MR_OK;
 }
@@ -240,6 +249,10 @@ static enum omci_result ld_create(struct omci_ctx *ctx, struct mib *mib, struct 
 		}
 	}
 	r = ld_init(ctx, mib, me, d, &exec);
+	if (r == OMCI_MR_PARAM_ERR && !(exec & dp_sbc_layout(me->cls))) {   /* (refused for what its content did not carry) */
+		r = OMCI_MR_PROC_ERR;
+		exec = 0;
+	}
 	if (r == OMCI_MR_PROC_ERR && me->instance != 0)
 		r = OMCI_MR_PARAM_ERR;   /* the init's -12 (instance != 0) -> 3 */
 	if (r != OMCI_MR_OK) {

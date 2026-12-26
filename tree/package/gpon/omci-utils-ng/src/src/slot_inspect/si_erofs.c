@@ -808,7 +808,16 @@ static int op_readdir(void *fs, u64 dir, si_dirent_cb cb, void *ctx)
 	return dir_walk(fs, dir, nodots_cb, &d);
 }
 
-static const struct si_fsops erofs_ops = { op_root, op_lookup, op_stat, op_read, op_readdir };
+static u64 op_where(void *fs, u64 nid)
+{
+	struct ino i;
+	if (iget(fs, nid, &i) < 0 || (i.layout != L_COMP_FULL && i.layout != L_COMP_COMPACT) || !i.size || zinit(fs, &i) < 0 ||
+	    !(i.zadvise & ZA_FRAGMENT))
+		return 0;
+	return ((u64)1 << 40) | i.fragoff;
+}
+
+static const struct si_fsops erofs_ops = { op_root, op_lookup, op_stat, op_read, op_readdir, op_where };
 
 static const char *algs_name(u16 algs, bool cfgs)
 {

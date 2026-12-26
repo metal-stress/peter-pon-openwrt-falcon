@@ -7,7 +7,7 @@
  * its /dev/mtdN. Each partition is hashed first (md5sum on the module: the manifest's md5), then read ONCE (tr_stream: tee into
  * md5sum, so the module names the md5 of exactly the bytes it sent); the copy must equal that md5 — and, for a partition the
  * firmware does not write while it runs, the one taken a moment before (else it is read again, three times at most).
- * THE FOLDER, in the form the board scripts' PC helpers write (g010sa_pc.sh, pmg3000_pc.sh):
+ * THE FOLDER (engine.h: a new one of this backup's own, below the place a person named), in the form the board scripts' PC helpers write (g010sa_pc.sh, pmg3000_pc.sh):
  *   NAME.bin       one per partition, NAME U-Boot's partition name (the running slot under its slot name, image0 / image1)
  *   manifest.txt   in the helpers' form ("[ponfigurator]   NAME  /dev/mtdN  0xOFFSET  SIZE B  md5 …", the "backed up as read,
  *                  never compared again:" line), and which hash the module proved
@@ -30,12 +30,14 @@
 #include "mtd/mtd.h"
 #include "sha256/sha256.h"
 #include "omng_status.h"
+#include "about.h"
 #include "json/json.h"
 #include <mbedtls/md5.h>
 #include <zlib.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 /* what the module does alone, with nothing moving (a transfer has no such limit: TR_STILL_MS). Measured on an MA5671A: 16 MB
  * hashed and then read over the network, 15 s with Peter-Pon and 34 s with the vendor's firmware */
@@ -68,14 +70,14 @@ static int plan_make(const struct facts *f, const struct probe_view *v, struct p
 	const char *val = f->r[PF_CMDLINE].ok ? mtdparts_value(buf_str(&f->r[PF_CMDLINE].out), f->r[PF_CMDLINE].out.n, &vl) : NULL;
 	int np = val ? mtdparts_parse(val, vl, mp, MAXP) : -1;
 	if (!nm || nm > MAXP || np <= 0) {
-		snprintf(err, errlen, "the module's flash layout could not be read: nothing was read");
+		snprintf(err, errlen, "the module's flash layout could not be read. Nothing was read");
 		return RC_REFUSED;
 	}
 	bool i0 = mtd_row_find(m, nm, "image0") >= 0, i1 = mtd_row_find(m, nm, "image1") >= 0;
 	for (int i = 0; i < np; i++) {
 		int r = mtd_row_find(m, nm, mp[i].name);
 		if (r < 0) {
-			snprintf(err, errlen, "the partition %s has no flash partition entry: nothing was read", mp[i].name);
+			snprintf(err, errlen, "the partition %s has no flash partition entry. Nothing was read", mp[i].name);
 			return RC_REFUSED;
 		}
 		uint64_t size = mp[i].rest ? m[r].size : mp[i].size;
@@ -214,11 +216,14 @@ static int read_part(struct transport *t, struct run *run, const char *folder, s
 			return -1;
 		}
 		if (k || !wrote) {
-			snprintf(err, errlen, "%s: %s", b->name, k ? t->err : "the copy could not be written on this computer");
+			if (k)
+				snprintf(err, errlen, "%s", t->err);
+			else
+				snprintf(err, errlen, "the copy of %s could not be written on this computer", b->name);
 			return -2;
 		}
 		if (got != b->size || strcmp(b->md5, sent)) {
-			snprintf(err, errlen, "%s: the copy (%llu bytes, md5 %s) is not what the module sent (%llu bytes expected, md5 %s)",
+			snprintf(err, errlen, "the copy of %s (%llu bytes, md5 %s) is not what the module sent (%llu bytes expected, md5 %s)",
 				 b->name, (unsigned long long)got, b->md5, (unsigned long long)b->size, sent);
 			return -2;
 		}
@@ -226,8 +231,17 @@ static int read_part(struct transport *t, struct run *run, const char *folder, s
 			return 0;
 		say_both(run, "  %s changed between its hash and its read (md5 %s, then %s): read again", b->name, b->md5_before, b->md5);
 	}
-	snprintf(err, errlen, "%s kept changing while it was read (three reads): the firmware writes it while it runs", b->name);
+	snprintf(err, errlen, "%s kept changing while it was read (three reads). The firmware writes it while it runs", b->name);
 	return -2;
+}
+
+/* after why a backup ended early: what stands */
+static void not_complete(const char *folder, char *err, size_t errlen)
+{
+	char s[1300];
+	say_more(err, errlen, N_("The module was only read, and nothing on it changed"));
+	snprintf(s, sizeof s, N_("%s is not a complete backup: run it again"), folder);
+	say_more(err, errlen, s);
 }
 
 static int write_text(const char *folder, const char *name, const struct buf *b)
@@ -238,24 +252,71 @@ static int write_text(const char *folder, const char *name, const struct buf *b)
 	return r;
 }
 
-static int folder_new(const char *folder, char *err, size_t errlen)
+int backup_place(const char *place, char *err, size_t errlen)
 {
-	if (path_is_dir(folder)) {
-		if (!dir_empty(folder)) {
-			snprintf(err, errlen, "%s is not empty: give a new backup folder (a backup is never written over another)", folder);
-			return RC_REFUSED;
-		}
-	} else if (make_dir(folder)) {
-		snprintf(err, errlen, "the backup folder %s could not be made", folder);
-		return RC_FAIL;
-	}
-	return RC_OK;
+	if (!make_dirs(place))
+		return RC_OK;
+	snprintf(err, errlen, "%s cannot be used to keep backups. It is not a folder and could not be made one", place);
+	return RC_REFUSED;
 }
 
-int engine_backup(const char *address, const char *login, const char *password, const char *folder,
+/* the last four characters of the module's GPON serial, as its settings (Peter-Pon) or its boot environment have it: letters and
+ * digits alone, for the text comes from the module and goes into a path. "" when there is none to read */
+static void serial_end(struct transport *t, const struct facts *f, char out[5])
+{
+	char text[80] = "";
+	if (f->r[PF_IDENT_CONFIG].ok && strstr(buf_str(&f->r[PF_IDENT_CONFIG].out), "gpon.onu.nSerial set")) {
+		struct tr_res r;
+		if (!tr_run(t, TR_PATH_SET "uci -q get gpon.onu.nSerial | tail -c 5", NULL, 0, T_SMALL, &r) && !r.timed_out)
+			first_line(buf_str(&r.out), text, sizeof text);
+		tr_res_free(&r);
+	}
+	if (!text[0] && f->r[PF_ENV].ok)
+		kv_get(buf_str(&f->r[PF_ENV].out), "nSerial", text, sizeof text);
+	size_t n = strlen(text), o = 0;
+	for (size_t i = n > 4 ? n - 4 : 0; i < n; i++)
+		if ((text[i] >= '0' && text[i] <= '9') || (text[i] >= 'A' && text[i] <= 'Z'))
+			out[o++] = text[i];
+		else if (text[i] >= 'a' && text[i] <= 'z')
+			out[o++] = (char)(text[i] - 'a' + 'A');
+	out[o] = 0;
+}
+
+int backup_folder(struct transport *t, const struct facts *f, const struct probe_view *v, const char *place, char *out, size_t cap,
+		  char *err, size_t errlen)
+{
+	char end[5], stamp[32], dir[1000];
+	const char *name = board_display_name(v->board);         /* "Huawei MA5671A": its model */
+	const char *model = name && strchr(name, ' ') ? strchr(name, ' ') + 1 : "module";
+	time_t now = time(NULL);
+	struct tm *tm = localtime(&now);
+	size_t n = strlen(place);
+	while (n > 1 && (place[n - 1] == '/' || place[n - 1] == PATH_SEP))
+		n--;
+	serial_end(t, f, end);
+	if (!tm || !strftime(stamp, sizeof stamp, "%Y-%m-%d_%H%M", tm))
+		snprintf(stamp, sizeof stamp, "backup");
+	int k = snprintf(dir, sizeof dir, "%.*s%c%s%s%s", (int)n, place, PATH_SEP, model, end[0] ? "-" : "", end);
+	int made = k < 0 || (size_t)k >= sizeof dir || make_dirs(dir) ? -1 : 1;
+	for (int i = 1; made == 1 && i < 1000; i++) {
+		char nth[16] = "";
+		if (i > 1)
+			snprintf(nth, sizeof nth, "-%d", i);
+		k = snprintf(out, cap, "%s%c%s%s", dir, PATH_SEP, stamp, nth);
+		made = k < 0 || (size_t)k >= cap ? -1 : new_dir(out);
+	}
+	if (!made)
+		return RC_OK;
+	out[0] = 0;
+	snprintf(err, errlen, "a folder for this backup could not be made in %s", place);
+	return RC_FAIL;
+}
+
+int engine_backup(const char *address, const char *login, const char *password, const char *place,
 		  const struct progress *p, struct buf *result, char *err, size_t errlen)
 {
-	int rc = folder_new(folder, err, errlen);
+	char folder[1100];
+	int rc = backup_place(place, err, errlen);
 	if (rc)
 		return rc;
 	struct transport t;
@@ -272,13 +333,15 @@ int engine_backup(const char *address, const char *login, const char *password, 
 		return rc;
 	if (!strcmp(script, "g010sa.sh") || !strcmp(script, "pmg3000.sh")) {
 		/* the board's conversion script owns this backup: its partitions, their names and how each is kept are its records' */
-		snprintf(err, errlen, "on this module the backup is made by the release's conversion: give --release RELEASE (the release "
-			 "or its unpacked folder). Nothing was read");
+		snprintf(err, errlen, C_("on this module the backup is made by the release's conversion: give --release RELEASE (the release "
+			 "or its unpacked folder). Nothing was read"));
 		facts_free(&f);
 		tr_close(&t);
 		return RC_REFUSED;
 	}
-	rc = backup_on(&t, &f, &v, address, folder, p, result, err, errlen);
+	rc = backup_folder(&t, &f, &v, place, folder, sizeof folder, err, errlen);
+	if (!rc)
+		rc = backup_on(&t, &f, &v, address, folder, p, result, err, errlen);
 	facts_free(&f);
 	tr_close(&t);
 	return rc;
@@ -287,12 +350,9 @@ int engine_backup(const char *address, const char *login, const char *password, 
 int backup_on(struct transport *t, const struct facts *f, const struct probe_view *vp, const char *address, const char *folder,
 	      const struct progress *p, struct buf *result, char *err, size_t errlen)
 {
-	int rc = folder_new(folder, err, errlen);
-	if (rc)
-		return rc;
 	struct probe_view v = *vp;
 	static struct plan pl;
-	rc = plan_make(f, &v, &pl, err, errlen);
+	int rc = plan_make(f, &v, &pl, err, errlen);
 	if (rc)
 		return rc;
 	char *lp = in_folder(folder, "ponfigurator.log");
@@ -317,9 +377,7 @@ int backup_on(struct transport *t, const struct facts *f, const struct probe_vie
 		int k = read_part(t, &run, folder, b, err, errlen);
 		if (k) {
 			rc = RC_FAIL;
-			size_t l = strlen(err);
-			snprintf(err + l, errlen - l, " — the module was only read, nothing on it changed; this backup folder is not a "
-				 "complete backup: run the backup again into a new backup folder");
+			not_complete(folder, err, errlen);
 			break;
 		}
 		say_both(&run, "  %s: %llu bytes, md5 %s (the module's, of the bytes it sent)", b->name, (unsigned long long)b->size,
@@ -353,8 +411,7 @@ int backup_on(struct transport *t, const struct facts *f, const struct probe_vie
 		       "above is the module's a moment before the read. SHA256SUMS was computed on this computer: the vendors' "
 		       "firmwares have no sha256sum.\n", w);
 	if (write_text(folder, "manifest.txt", &man) || write_text(folder, "MD5SUMS", &md5s) || write_text(folder, "SHA256SUMS", &shas)) {
-		snprintf(err, errlen, "the checksum files could not be written in %s (the copies are there; run the backup again into a "
-			 "new backup folder)", folder);
+		snprintf(err, errlen, "the checksum files could not be written in %s. The copies are there: run the backup again", folder);
 		rc = RC_FAIL;
 	}
 	if (!rc) {
@@ -441,9 +498,9 @@ static void step_reason(const struct tr_res *r, char *out, size_t cap)
 		return;
 	tr_err_text(r, e, sizeof e);
 	if (r->timed_out)
-		snprintf(out, cap, "it did not finish in time");
+		snprintf(out, cap, N_("it did not finish in time"));
 	else if (r->rc)
-		snprintf(out, cap, "it ended with code %d%s%s", r->rc, e[0] ? ": " : "", e);
+		snprintf(out, cap, N_("it ended with code %d%s%s"), r->rc, e[0] ? ": " : "", e);
 }
 
 /* this program's own copies on the module, by their names: whatever is there of them is removed, nothing else of the folder */
@@ -456,6 +513,8 @@ static void uploads_clear(struct transport *t, const char *upload, const struct 
 	tr_clean(t, buf_str(&cmd));
 	buf_free(&cmd);
 }
+
+#define NOTHING_READ N_("Nothing was read")
 
 static int send_file(struct transport *t, const char *local, const char *remote, char *err, size_t errlen)
 {
@@ -487,9 +546,7 @@ static bool name_ok(const char *s)
 int backup_helper(struct transport *t, const char *script, const struct buf *text, const char *folder, const struct progress *p,
 		  struct buf *result, char *err, size_t errlen)
 {
-	int rc = folder_new(folder, err, errlen);
-	if (rc)
-		return rc;
+	int rc = RC_OK;
 	char me[32];
 	snprintf(me, sizeof me, "%.*s", (int)strcspn(script, "."), script);    /* the manifest's prefix: the script's name */
 	char *lp = in_folder(folder, "ponfigurator.log");
@@ -524,8 +581,9 @@ int backup_helper(struct transport *t, const char *script, const struct buf *tex
 	if (r.timed_out || r.rc) {
 		char why[600];
 		step_reason(&r, why, sizeof why);
-		snprintf(err, errlen, "the release's %s: %s — nothing was read",
-			 r.rc == 2 && !r.timed_out ? "conversion refused the backup" : "backup steps stopped", why);
+		snprintf(err, errlen, r.rc == 2 && !r.timed_out ? "the release's conversion refused the backup: %s"
+			 : "the release's backup steps stopped: %s", why);
+		say_more(err, errlen, NOTHING_READ);
 		rc = r.rc == 2 ? RC_REFUSED : RC_FAIL;
 		tr_res_free(&r);
 		goto out;
@@ -542,8 +600,8 @@ int backup_helper(struct transport *t, const char *script, const struct buf *tex
 	if (!rec_find(buf_str(&r.out), "backup", &rec) || !jv_get(rec_jv(&rec), "partitions", &list) || !jit_start(list, &it) ||
 	    !jv_get_str(rec_jv(&rec), "upload", upload, sizeof upload) || upload[0] != '/' ||
 	    upload[strspn(upload, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/._-")]) {
-		snprintf(err, errlen, "the release is too old for this program (the oldest release it installs is " PONF_FIRST_RELEASE
-			 ") — nothing was read");
+		snprintf(err, errlen, "the release is too old for this program: the oldest release it installs is %s. Nothing was read",
+			 PONF_FIRST_RELEASE);
 		rc = RC_REFUSED;
 		tr_res_free(&r);
 		goto out;
@@ -559,7 +617,7 @@ int backup_helper(struct transport *t, const char *script, const struct buf *tex
 		b->size = (uint64_t)jv_get_s64(x, "bytes", 0);
 		b->asread = !strcmp(keep, "as_read");
 		if (!name_ok(b->name) || strlen(b->md5_before) != 32 || (!b->asread && strcmp(keep, "exact")) || !b->size) {
-			snprintf(err, errlen, "the release's backup names a partition this program cannot take (%.40s) — nothing was read",
+			snprintf(err, errlen, "the release's backup names a partition this program cannot take (%.40s). Nothing was read",
 				 b->name);
 			rc = RC_FAIL;
 			goto out;
@@ -567,7 +625,7 @@ int backup_helper(struct transport *t, const char *script, const struct buf *tex
 		n++;
 	}
 	if (!n) {
-		snprintf(err, errlen, "the release's backup names no partition — nothing was read");
+		snprintf(err, errlen, "the release's backup names no partition. Nothing was read");
 		rc = RC_FAIL;
 		goto out;
 	}
@@ -628,10 +686,10 @@ int backup_helper(struct transport *t, const char *script, const struct buf *tex
 			snprintf(err, errlen, "the connection was lost while %s was read: %s", b->name, t->err);
 			rc = RC_FAIL;
 		} else if (!ok || strcmp(b->md5, sent)) {
-			snprintf(err, errlen, "%s: the copy (md5 %s) is not what the module sent (md5 %s)", b->name, b->md5, sent[0] ? sent : "?");
+			snprintf(err, errlen, "the copy of %s (md5 %s) is not what the module sent (md5 %s)", b->name, b->md5, sent[0] ? sent : "?");
 			rc = RC_FAIL;
 		} else if (!b->asread && strcmp(b->md5, b->md5_before)) {
-			snprintf(err, errlen, "%s: the copy (md5 %s) is not what the module read a moment ago (md5 %s)", b->name, b->md5,
+			snprintf(err, errlen, "the copy of %s (md5 %s) is not what the module read a moment ago (md5 %s)", b->name, b->md5,
 				 b->md5_before);
 			rc = RC_FAIL;
 		} else
@@ -680,16 +738,14 @@ int backup_helper(struct transport *t, const char *script, const struct buf *tex
 			}
 			if (r.timed_out || r.rc || strcmp(outcome, "verified") || strcmp(vname, b->name)) {
 				step_reason(&r, why, sizeof why);
-				snprintf(err, errlen, "%s: the module does not say the copy equals its flash%s%s", b->name, why[0] ? ": " : "", why);
+				snprintf(err, errlen, "the module does not say that the copy of %s equals its flash%s%s", b->name, why[0] ? ": " : "", why);
 				rc = RC_FAIL;
 			}
 		}
 		tr_res_free(&r);
 	}
 	if (rc) {
-		size_t l = strlen(err);
-		snprintf(err + l, errlen - l, " — the module was only read; this backup folder is not a complete backup: run the backup again "
-			 "into a new backup folder");
+		not_complete(folder, err, errlen);
 		if (bar_stopping())
 			stopped_words(folder, false, err, errlen);
 		say_both(&run, "%s%s", bar_stopping() ? "" : "STOPPED: ", err);

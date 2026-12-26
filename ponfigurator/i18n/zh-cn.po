@@ -1,0 +1,4138 @@
+# ponfigurator — the texts of its pages, one entry each. Fill in the msgstr lines, change nothing else, and give the file to
+#   make translation CODE=<one of: ar it ms pt ru tr zh-cn> FILE=<the file>
+#
+# %s is a value (a name, a path, an address, or another of these texts), %d a number. Keep each one; a sentence may take them
+# in another order: %1$s is the first, %2$s the second. Where a number counts things, word the sentence so that any number fits.
+# %% is a percent sign. An empty msgstr is shown in English.
+# The menu names of the module's pages (System > Software …) are written as those pages show them in your language.
+# Peter-Pon, ponfigurator, PLOAM, LOID, SSH, U-Boot, and what follows "ponfigurator" as a command stay as they are.
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh-cn\n"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Steps"
+msgstr "步骤"
+
+#. the pages: a step's name
+#: page.html
+msgid "Connect"
+msgstr "连接"
+
+#. the pages: a step's name · The module: the title
+#: page.html
+msgid "The module"
+msgstr "模块"
+
+#. the pages: a step's name · Install: the title · Install
+#: page.html app.js
+msgid "Install"
+msgstr "安装"
+
+#. the pages: a step's name · Set up: the title
+#: page.html
+msgid "Set up"
+msgstr "设置"
+
+#. the pages: a step's name · Done: the title · the progress box
+#: page.html bar.c
+msgid "Done"
+msgstr "完成"
+
+#. the pages: a button
+#: page.html
+msgid "About"
+msgstr "关于"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "The project's Discord server"
+msgstr "项目的 Discord 服务器"
+
+#. the pages: a button
+#: page.html
+msgid "Close the program"
+msgstr "关闭程序"
+
+#. the pages: a field's name
+#: page.html
+msgid "Language"
+msgstr "语言"
+
+#. Connect: the title
+#: page.html
+msgid "Connect to the module"
+msgstr "连接模块"
+
+#. Connect
+#: page.html
+msgid "The program only reads at this step. Nothing on the module is changed."
+msgstr "程序在这一步只读取，不会更改模块上的任何内容。"
+
+#. Connect: a field's name · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Address"
+msgstr "地址"
+
+#. Connect
+#: page.html
+msgid "The module's own address on your network. Most vendor firmware uses 192.168.1.10, Peter-Pon 192.168.1.1."
+msgstr "模块在您网络中的自身地址。多数厂商固件使用 192.168.1.10，Peter-Pon 使用 192.168.1.1。"
+
+#. Connect: a field's name
+#: page.html
+msgid "Login"
+msgstr "用户名"
+
+#. Connect: a field's name
+#: page.html
+msgid "Password"
+msgstr "密码"
+
+#. Connect: a button · Set up: a button · the pages
+#: page.html app.js
+msgid "Show"
+msgstr "显示"
+
+#. Connect
+#: page.html
+msgid "Leave empty for a module with no password set."
+msgstr "如果模块没有设置密码，请留空。"
+
+#. Connect: a button · the installation's end
+#: page.html app.js
+msgid "Check the module"
+msgstr "检查模块"
+
+#. Connect: a button
+#: page.html
+msgid "Only add a language to the firmware file"
+msgstr "只向固件文件添加语言"
+
+#. The module
+#: page.html
+msgid "Read from the module. Nothing was changed."
+msgstr "已从模块读取。未做任何更改。"
+
+#. The module: a row's name
+#: page.html
+msgid "Board"
+msgstr "板型"
+
+#. The module: a row's name
+#: page.html
+msgid "Flash"
+msgstr "闪存"
+
+#. The module: a row's name
+#: page.html
+msgid "Firmware"
+msgstr "固件"
+
+#. The module: a row's name
+#: page.html
+msgid "Identity values"
+msgstr "身份值"
+
+#. The module: a row's name
+#: page.html
+msgid "SSH host key"
+msgstr "SSH 主机密钥"
+
+#. The module: a button
+#: page.html
+msgid "Install Peter-Pon…"
+msgstr "安装 Peter-Pon…"
+
+#. The module: a button
+#: page.html
+msgid "Set it up…"
+msgstr "进行设置…"
+
+#. The module: a button
+#: page.html
+msgid "Install a release…"
+msgstr "安装一个版本…"
+
+#. The module: a button
+#: page.html
+msgid "Switch image…"
+msgstr "切换镜像…"
+
+#. The module: a button · Done: a button
+#: page.html
+msgid "Another module"
+msgstr "另一个模块"
+
+#. Install
+#: page.html app.js
+msgid "Choose the release you downloaded. The program checks every file in it before use."
+msgstr "选择您下载的版本。程序在使用前会检查其中的每个文件。"
+
+#. Install: a heading
+#: page.html
+msgid "Install into"
+msgstr "安装到"
+
+#. Install: a heading
+#: page.html
+msgid "Start next"
+msgstr "接下来启动"
+
+#. Install
+#: page.html
+msgid "Carry this image's settings into the new one"
+msgstr "把此镜像的设置带到新镜像中"
+
+#. Install: a field's name · Firmware file: a field's name
+#: page.html
+msgid "Release"
+msgstr "版本"
+
+#. Install · Firmware file
+#: page.html
+msgid "The release as you received it (.7z or .zip)."
+msgstr "您收到的原样版本文件（.7z 或 .zip）。"
+
+#. Install · Firmware file
+#: page.html
+msgid "Use this release anyway"
+msgstr "仍然使用此版本"
+
+#. Install: a field's name · Done
+#: page.html app.js
+msgid "Language of the module's pages"
+msgstr "模块页面的语言"
+
+#. Install: a heading · Firmware file: a heading
+#: page.html
+msgid "Also include"
+msgstr "同时包含"
+
+#. Install: a field's name
+#: page.html
+msgid "Keep backups in"
+msgstr "备份保存位置"
+
+#. Install: a button · Firmware file: a button
+#: page.html
+msgid "Browse…"
+msgstr "浏览…"
+
+#. Install
+#: page.html app.js
+msgid "Each backup gets a folder of its own there. It is the only copy of this module's calibration and identity: keep it, and do not share it."
+msgstr "每个备份在那里都有自己的文件夹。它是此模块的校准数据和身份的唯一副本：请妥善保存，不要分享。"
+
+#. Install: a button
+#: page.html
+msgid "Show the plan"
+msgstr "显示计划"
+
+#. Install: a button · Firmware file: a button · About: a button · the installation's end
+#: page.html app.js
+msgid "Back"
+msgstr "返回"
+
+#. Install: a heading
+#: page.html
+msgid "What will be done, in this order"
+msgstr "将按以下顺序执行"
+
+#. Install: a heading
+#: page.html
+msgid "Boot settings"
+msgstr "引导设置"
+
+#. Install: a heading
+#: page.html
+msgid "After that"
+msgstr "之后"
+
+#. Install: a heading
+#: page.html
+msgid "Settings"
+msgstr "设置"
+
+#. Install: a heading · Done: a row's name
+#: page.html
+msgid "The way back"
+msgstr "恢复方法"
+
+#. Install
+#: page.html
+msgid "I have read the plan."
+msgstr "我已阅读计划。"
+
+#. Install: a button · Install
+#: page.html app.js
+msgid "Write to the module"
+msgstr "写入模块"
+
+#. Install
+#: page.html
+msgid "Do not power off the module."
+msgstr "请勿断开模块的电源。"
+
+#. Install: a button
+#: page.html
+msgid "Continue"
+msgstr "继续"
+
+#. Set up · the pages
+#: page.html app.js
+msgid "Only what you fill in is changed. An empty field leaves that setting as it is."
+msgstr "只更改您填写的内容。留空的字段保持原设置不变。"
+
+#. Set up: a heading
+#: page.html
+msgid "Network"
+msgstr "网络"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Netmask"
+msgstr "子网掩码"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Gateway"
+msgstr "网关"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Name server"
+msgstr "域名服务器"
+
+#. Set up: a heading · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Module password"
+msgstr "模块密码"
+
+#. Set up: a field's name
+#: page.html
+msgid "New password"
+msgstr "新密码"
+
+#. Set up: a field's name
+#: page.html
+msgid "Confirm password"
+msgstr "确认密码"
+
+#. Set up: a heading
+#: page.html
+msgid "Identity on the PON"
+msgstr "PON 上的身份"
+
+#. Set up
+#: page.html
+msgid "A value already on the module is not shown here. Leave a field empty to keep it. A line uses either a PLOAM password or a LOID: leave the other empty."
+msgstr "模块上已有的值不会在此显示。留空即可保留。一条线路使用 PLOAM 密码或 LOID 其中之一：另一项请留空。"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "ONT model"
+msgstr "ONT 型号"
+
+#. Set up
+#: page.html
+msgid "The operator's ONT that this module presents itself as."
+msgstr "此模块对外呈现的运营商 ONT。"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Serial number"
+msgstr "序列号"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "PLOAM password"
+msgstr "PLOAM 密码"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID"
+msgstr "LOID"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID password"
+msgstr "LOID 密码"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "MAC address"
+msgstr "MAC 地址"
+
+#. Set up: a button
+#: page.html
+msgid "Apply"
+msgstr "应用"
+
+#. Set up: a button
+#: page.html
+msgid "Skip"
+msgstr "跳过"
+
+#. Done: a row's name
+#: page.html
+msgid "Written"
+msgstr "已写入"
+
+#. Done: a row's name
+#: page.html
+msgid "Backup"
+msgstr "备份"
+
+#. Done: a button
+#: page.html
+msgid "Open the module's web interface"
+msgstr "打开模块的 Web 界面"
+
+#. Firmware file: the title
+#: page.html
+msgid "Add a language to the firmware file"
+msgstr "向固件文件添加语言"
+
+#. Firmware file
+#: page.html
+msgid "Makes a firmware file that you write yourself, from the module's pages. No module is needed here."
+msgstr "制作一个固件文件，由您自己从模块的页面写入。这里不需要模块。"
+
+#. Firmware file: a field's name
+#: page.html
+msgid "The pages open in"
+msgstr "页面打开时的语言"
+
+#. Firmware file: a field's name
+#: page.html
+msgid "Save as"
+msgstr "另存为"
+
+#. Firmware file
+#: page.html
+msgid "A new file on this computer."
+msgstr "这台电脑上的一个新文件。"
+
+#. Firmware file: a button
+#: page.html
+msgid "Make the file"
+msgstr "制作文件"
+
+#. About: the title
+#: page.html
+msgid "About ponfigurator"
+msgstr "关于 ponfigurator"
+
+#. About: a heading
+#: page.html
+msgid "What it is made of"
+msgstr "组成部分"
+
+#. About
+#: page.html
+msgid "Every write to a module is made by the release's own scripts or by the module's firmware, never by this program."
+msgstr "对模块的每次写入都由版本自带的脚本或模块的固件完成，绝不由本程序完成。"
+
+#. About: a heading
+#: page.html
+msgid "Links"
+msgstr "链接"
+
+#. About: a heading
+#: page.html
+msgid "Credits"
+msgstr "致谢"
+
+#. About: a heading
+#: page.html
+msgid "Thanks"
+msgstr "感谢"
+
+#. About: a heading
+#: page.html
+msgid "Licence"
+msgstr "许可证"
+
+#. the pages: a button
+#: page.html
+msgid "Stop"
+msgstr "停止"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Progress"
+msgstr "进度"
+
+#. the pages
+#: app.js
+msgid "The installer's own message, in English:"
+msgstr "安装脚本自己的消息（英文）："
+
+#. the pages
+#: app.js
+msgid "%s MB"
+msgstr "%s MB"
+
+#. the pages
+#: app.js
+msgid "%s KB"
+msgstr "%s KB"
+
+#. the pages · the plan: a line, or a message
+#. An image is one of the two firmware slots. This stands for %s in other sentences: one form that fits everywhere.
+#: app.js seq.c
+msgid "image %d"
+msgstr "镜像 %d"
+
+#. the pages · connecting: a message · the installation: a step or a message · the pages' language: a message · a language built into the firmware file: a step or a message · after another message · the plan: a line, or a message · Set up: a step or a message · install.sh refuses
+#: app.js engine.c install.c lang.c langfw.c ponf.h seq.c setup.c install.sh
+msgid "Nothing was written."
+msgstr "未写入任何内容。"
+
+#. the pages
+#: app.js
+msgid "On the module, over SSH:"
+msgstr "在模块上，通过 SSH："
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will be written into the image that is not running. The firmware running now stays in the other image as the way back."
+msgstr "Peter-Pon 将写入当前未运行的镜像。现在运行的固件保留在另一个镜像中，作为恢复方法。"
+
+#. The module: what the installation does
+#: app.js
+msgid "The flash layout will be converted to two images and Peter-Pon written into it. The backup made first is the way back."
+msgstr "闪存布局将转换为两个镜像，并写入 Peter-Pon。事先创建的备份是恢复方法。"
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will replace both of the vendor's images. The backup made first is the way back."
+msgstr "Peter-Pon 将替换厂商的两个镜像。事先创建的备份是恢复方法。"
+
+#. The module
+#: app.js
+msgid "not a board this program knows"
+msgstr "本程序不认识的板型"
+
+#. The module
+#: app.js
+msgid "%s (likely match)"
+msgstr "%s（可能匹配）"
+
+#. The module
+#: app.js
+msgid "%s (conflicting signs)"
+msgstr "%s（迹象相互矛盾）"
+
+#. The module
+#: app.js
+msgid "the vendor's firmware or a community build of it"
+msgstr "厂商固件或其社区构建版"
+
+#. The module
+#: app.js
+msgid "a community OpenWrt build"
+msgstr "社区 OpenWrt 构建版"
+
+#. The module
+#: app.js
+msgid "a firmware this program does not know"
+msgstr "本程序不认识的固件"
+
+#. The module
+#: app.js
+msgid "serial"
+msgstr "序列号"
+
+#. The module
+#: app.js
+msgid "Set: %s"
+msgstr "已设置：%s"
+
+#. The module
+#: app.js
+msgid "Not set: %s"
+msgstr "未设置：%s"
+
+#. The module
+#: app.js
+msgid "Not read: %s"
+msgstr "未读取：%s"
+
+#. The module
+#: app.js
+msgid "This module runs Peter-Pon."
+msgstr "此模块正在运行 Peter-Pon。"
+
+#. The module
+#: app.js
+msgid "Release %s."
+msgstr "版本 %s。"
+
+#. The module
+#: app.js
+msgid "Set it up, install a release, or switch the image that starts."
+msgstr "可以进行设置、安装一个版本，或切换要启动的镜像。"
+
+#. The module
+#: app.js
+msgid "Set it up, or install a release."
+msgstr "可以进行设置或安装一个版本。"
+
+#. The module
+#: app.js
+msgid "Peter-Pon can be installed on this module."
+msgstr "可以在此模块上安装 Peter-Pon。"
+
+#. The module
+#: app.js
+msgid "This program cannot install Peter-Pon here."
+msgstr "本程序无法在此安装 Peter-Pon。"
+
+#. The module
+#: app.js
+msgid "The probe gave no reason."
+msgstr "检测没有给出原因。"
+
+#. The module
+#: app.js
+msgid "Vendor or community firmware"
+msgstr "厂商或社区固件"
+
+#. The module · the plan: a line, or a message
+#: app.js seq.c
+msgid "No firmware image"
+msgstr "没有固件镜像"
+
+#. The module · Set up: what the module holds now
+#: app.js
+msgid "Not read"
+msgstr "未读取"
+
+#. The module
+#: app.js
+msgid "Images"
+msgstr "镜像"
+
+#. The module · The module: why it can or cannot be installed
+#: app.js verdict.c
+msgid "The running image could not be determined."
+msgstr "无法确定正在运行的镜像。"
+
+#. The module
+#: app.js
+msgid "Image"
+msgstr "镜像"
+
+#. The module
+#. A column's heading: what an image holds.
+#: app.js
+msgid "Holds"
+msgstr "内容"
+
+#. The module
+#: app.js
+msgid "runs now"
+msgstr "正在运行"
+
+#. The module
+#: app.js
+msgid "starts next"
+msgstr "接下来启动"
+
+#. The module
+#: app.js
+msgid "single image"
+msgstr "单个镜像"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — this one stays as it is"
+msgstr "另一个镜像（%s）——此镜像保持不变"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — the firmware that runs now stays in %s"
+msgstr "另一个镜像（%s）——现在运行的固件保留在%s"
+
+#. Install: the choices
+#: app.js
+msgid "This image, in place — settings kept"
+msgstr "此镜像，原地安装——保留设置"
+
+#. Install: the choices
+#: app.js
+msgid "Both images"
+msgstr "两个镜像"
+
+#. Install: the choices
+#: app.js
+msgid "Both images — Peter-Pon replaces the firmware that runs now too"
+msgstr "两个镜像——Peter-Pon 也替换现在运行的固件"
+
+#. Install: the choices
+#: app.js
+msgid "The new image (%s)"
+msgstr "新镜像（%s）"
+
+#. Install: the choices
+#: app.js
+msgid "Keep starting %s"
+msgstr "继续启动%s"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Signed by the Peter-Pon project."
+msgstr "由 Peter-Pon 项目签名。"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release was changed or damaged after it was signed."
+msgstr "此版本在签名后被更改或已损坏。"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release is signed with a key this program does not know."
+msgstr "此版本使用本程序不认识的密钥签名。"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Not signed: a release up to r708, or a private build."
+msgstr "未签名：r708 及更早的版本，或自行构建的固件。"
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "The release could not be read. Choose the release again."
+msgstr "无法读取该版本。请重新选择版本。"
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Peter-Pon %s is too old for this program: the first release it installs is %s."
+msgstr "Peter-Pon %s 对本程序来说太旧：它能安装的最早版本是 %s。"
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Peter-Pon %s — every file the installation uses matches its checksum (%d files)"
+msgstr "Peter-Pon %s——安装所用的每个文件都与其校验和一致（%d 个文件）"
+
+#. the release's line, once it is chosen
+#: app.js
+msgid "Download it again if you did not change it."
+msgstr "如果不是您更改的，请重新下载。"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "The firmware file"
+msgstr "固件文件"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "File"
+msgstr "文件"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Languages"
+msgstr "语言"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Size"
+msgstr "大小"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "%s (%d bytes)"
+msgstr "%s（%d 字节）"
+
+#. Install: a refusal
+#: app.js
+msgid "The installation was refused."
+msgstr "安装被拒绝。"
+
+#. Install: a refusal
+#: app.js
+msgid "The plan could not be made."
+msgstr "无法制定计划。"
+
+#. Install: a refusal · the plan
+#: app.js
+msgid "(unset)"
+msgstr "（未设置）"
+
+#. the plan
+#: app.js
+msgid "Tell us how it went:"
+msgstr "请告诉我们结果如何："
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: the firmware copies the running one into the other image."
+msgstr "现在运行的是 Peter-Pon %s，与此版本相同：固件会把正在运行的版本复制到另一个镜像。"
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: it will be installed again."
+msgstr "现在运行的是 Peter-Pon %s，与此版本相同：将重新安装。"
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is older than the one running."
+msgstr "现在运行的是 Peter-Pon %s。此版本 %s 比正在运行的版本旧。"
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is newer."
+msgstr "现在运行的是 Peter-Pon %s。此版本 %s 较新。"
+
+#. the plan · Done
+#: app.js
+msgid "nothing"
+msgstr "无"
+
+#. the plan
+#: app.js
+msgid "this module's own (its value is not shown)"
+msgstr "此模块自己的值（不显示）"
+
+#. the plan
+#: app.js
+msgid "rewritten"
+msgstr "已改写"
+
+#. the plan
+#: app.js
+msgid "show both values"
+msgstr "显示两个值"
+
+#. the plan · the installation's end · the installation: a step or a message
+#. Before what the installer says of the module's state.
+#: app.js install.c
+msgid "now:"
+msgstr "现在："
+
+#. the plan
+#: app.js
+msgid "then:"
+msgstr "之后："
+
+#. the plan
+#: app.js
+msgid "by the image switch (step %d)"
+msgstr "由镜像切换完成（第 %d 步）"
+
+#. the plan
+#: app.js
+msgid "%d other boot settings stay as they are."
+msgstr "其他 %d 项引导设置保持不变。"
+
+#. the plan
+#: app.js
+msgid "All %d boot settings stay as they are."
+msgstr "全部 %d 项引导设置保持不变。"
+
+#. the plan
+#: app.js
+msgid "none"
+msgstr "无"
+
+#. the plan
+#: app.js
+msgid "no boot setting is written"
+msgstr "不写入任何引导设置"
+
+#. the plan
+#: app.js
+msgid "Not stated."
+msgstr "未说明。"
+
+#. the plan
+#: app.js
+msgid "Which image starts next is not stated."
+msgstr "未说明接下来启动哪个镜像。"
+
+#. the plan
+#: app.js
+msgid "The new firmware starts at the next restart."
+msgstr "新固件在下次重启时启动。"
+
+#. the plan · the plan: a line, or a message
+#: app.js seq.c
+msgid "%s starts at the next restart."
+msgstr "%s在下次重启时启动。"
+
+#. the plan
+#: app.js
+msgid "The module keeps running %s until it restarts. Restart it when you want %s to start."
+msgstr "模块在重启之前继续运行%s。想启动%s时，请重启模块。"
+
+#. the plan
+#: app.js
+msgid "The module restarts by itself after the write."
+msgstr "写入后模块会自行重启。"
+
+#. the plan
+#: app.js
+msgid "The module is not restarted. Restart it when you want that image to start."
+msgstr "模块不会重启。想启动该镜像时，请重启模块。"
+
+#. the plan
+#: app.js
+msgid "It will answer on %s."
+msgstr "它将在 %s 上响应。"
+
+#. the plan
+#: app.js
+msgid "It keeps the address it has now."
+msgstr "它保持现在的地址。"
+
+#. the plan · Done
+#: app.js
+msgid "Use \"Switch image…\" again to return to %s."
+msgstr "再次使用“切换镜像…”即可回到%s。"
+
+#. the plan · Done
+#: app.js
+msgid "None needed: %s still starts next."
+msgstr "不需要：接下来启动的仍是%s。"
+
+#. the plan
+#: app.js
+msgid "None: this image is overwritten in place."
+msgstr "无：此镜像将被原地覆盖。"
+
+#. the plan
+#: app.js
+msgid "The installer names no way back."
+msgstr "安装脚本没有给出恢复方法。"
+
+#. the plan
+#: app.js
+msgid "Backup: %d files in %s, each verified on the module."
+msgstr "备份：%d 个文件，位于 %s，每个都已在模块上核对。"
+
+#. the plan
+#: app.js
+msgid "Backup: made earlier and verified on the module."
+msgstr "备份：先前已创建，并已在模块上核对。"
+
+#. the plan
+#: app.js
+msgid "Backup: none made."
+msgstr "备份：未创建。"
+
+#. the plan
+#: app.js
+msgid "Saved settings: %d files, %s."
+msgstr "已保存的设置：%d 个文件，%s。"
+
+#. the plan
+#: app.js
+msgid "Found done already."
+msgstr "此前已经完成。"
+
+#. the progress box
+#: app.js
+msgid "Waiting for the module."
+msgstr "正在等待模块。"
+
+#. the progress box
+#: app.js
+msgid "The time for this step is nearly over."
+msgstr "这一步的时间快用完了。"
+
+#. the installation's end
+#: app.js
+msgid "The image switch stopped."
+msgstr "镜像切换已停止。"
+
+#. the installation's end
+#: app.js
+msgid "The installation stopped."
+msgstr "安装已停止。"
+
+#. the installation's end · the installation: a step or a message
+#: app.js install.c
+msgid "The connection was lost before anything was written."
+msgstr "在写入任何内容之前连接已中断。"
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost."
+msgstr "与模块的连接已中断。"
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost during the installation."
+msgstr "安装期间与模块的连接已中断。"
+
+#. the installation's end
+#: app.js
+msgid "Last step reported:"
+msgstr "最后报告的步骤："
+
+#. the installation's end
+#: app.js
+msgid "No step was reported."
+msgstr "没有报告任何步骤。"
+
+#. the installation's end
+#: app.js
+msgid "The module may still finish or stop by itself; this program writes nothing more. Do not power off the module. When it answers again, check it."
+msgstr "模块仍可能自行完成或停止；本程序不再写入任何内容。请勿断开模块的电源。模块恢复响应后，请检查它。"
+
+#. the installation's end
+#: app.js
+msgid "The way back the plan names:"
+msgstr "计划给出的恢复方法："
+
+#. the installation's end
+#: app.js
+msgid "The module did not come back as the plan says."
+msgstr "模块没有按计划所述恢复。"
+
+#. the installation's end
+#: app.js
+msgid "The way back:"
+msgstr "恢复方法："
+
+#. the installation's end · the installation: a step or a message
+#. Before what the installer says to do.
+#: app.js install.c
+msgid "Next:"
+msgstr "接下来："
+
+#. the installation's end
+#: app.js
+msgid "The image switch is complete."
+msgstr "镜像切换已完成。"
+
+#. the installation's end
+#: app.js
+msgid "The installation is complete."
+msgstr "安装已完成。"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now %s"
+msgstr "现在为 %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now not set"
+msgstr "现在未设置"
+
+#. Set up: what the module holds now · Set up: the result
+#. A setting that has a value.
+#: app.js
+msgid "set"
+msgstr "已设置"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "not set"
+msgstr "未设置"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now: %s"
+msgstr "保持现状：%s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now (not set)"
+msgstr "保持现状（未设置）"
+
+#. Set up: the result
+#: app.js
+msgid "A value"
+msgstr "某个值"
+
+#. Set up: the result
+#: app.js
+msgid "%s: the module refuses this value. Its own message, in English:"
+msgstr "%s：模块拒绝此值。模块自己的消息（英文）："
+
+#. Set up: the result · Set up: a step or a message
+#: app.js setup.c
+msgid "Nothing was stored."
+msgstr "未保存任何内容。"
+
+#. Set up: the result
+#: app.js
+msgid "The set-up did not run."
+msgstr "设置没有执行。"
+
+#. Set up: the result
+#: app.js
+msgid "The module now answers on %s."
+msgstr "模块现在在 %s 上响应。"
+
+#. Set up: the result
+#: app.js
+msgid "stored"
+msgstr "已保存"
+
+#. Set up: the result
+#: app.js
+msgid "stored and read back"
+msgstr "已保存并回读确认"
+
+#. Set up: the result
+#: app.js
+msgid "stored, but it reads back differently"
+msgstr "已保存，但回读的值不同"
+
+#. Done
+#: app.js
+msgid "its address"
+msgstr "它的地址"
+
+#. Done
+#: app.js
+msgid "The module runs Peter-Pon %s and answers on %s."
+msgstr "模块正在运行 Peter-Pon %s，并在 %s 上响应。"
+
+#. Done
+#: app.js
+msgid "The module answers on %s."
+msgstr "模块在 %s 上响应。"
+
+#. Done
+#: app.js
+msgid "boot setting %s"
+msgstr "引导设置 %s"
+
+#. Done
+#: app.js
+msgid "boot settings %s"
+msgstr "引导设置 %s"
+
+#. Done
+#: app.js
+msgid "settings carried from %s"
+msgstr "设置带自%s"
+
+#. Done
+#: app.js
+msgid "copied to %s"
+msgstr "已复制到%s"
+
+#. Done
+#: app.js
+msgid "next start set to %s"
+msgstr "下次启动已设为%s"
+
+#. Done
+#: app.js
+msgid "languages: %s"
+msgstr "语言：%s"
+
+#. Done
+#: app.js
+msgid "%d files in %s"
+msgstr "%d 个文件，位于 %s"
+
+#. Done
+#: app.js
+msgid "made earlier and verified on the module"
+msgstr "先前已创建，并已在模块上核对"
+
+#. Done
+#: app.js
+msgid "none made"
+msgstr "未创建"
+
+#. Done
+#: app.js
+msgid "saved settings %s"
+msgstr "已保存的设置 %s"
+
+#. Done
+#: app.js
+msgid "Both images hold Peter-Pon %s."
+msgstr "两个镜像都包含 Peter-Pon %s。"
+
+#. Done
+#: app.js
+msgid "The firmware that ran before is in the backup folder."
+msgstr "之前运行的固件位于备份文件夹中。"
+
+#. Done
+#: app.js
+msgid "The firmware that ran before was not backed up."
+msgstr "之前运行的固件没有备份。"
+
+#. About
+#: app.js
+msgid "%s, for %s on %s processors."
+msgstr "%s，为 %s 构建，处理器 %s。"
+
+#. About
+#: app.js
+msgid "It has not yet been tested on a real %s."
+msgstr "尚未在真实的电脑上测试：%s。"
+
+#. About
+#: app.js
+msgid "this program — %s"
+msgstr "本程序——%s"
+
+#. About
+#: app.js
+msgid "Source code"
+msgstr "源代码"
+
+#. About
+#: app.js
+msgid "the project's public repository: the firmware and this program"
+msgstr "项目的公开仓库：固件和本程序"
+
+#. About
+#: app.js
+msgid "Report a problem"
+msgstr "报告问题"
+
+#. About
+#: app.js
+msgid "the repository's issues"
+msgstr "仓库的问题列表"
+
+#. About
+#: app.js
+msgid "%s is free software under %s. The libraries it is built with keep their own licences; each text below travels with the program."
+msgstr "%s 是自由软件，许可证为 %s。构建时所用的库保留各自的许可证；下面的每份文本都随程序提供。"
+
+#. Connect
+#: app.js
+msgid "Note: this %s build has not yet been tested on a real %s."
+msgstr "注意：此 %s 构建版尚未在真实的电脑上测试：%s。"
+
+#. the pages
+#: app.js
+msgid "ponfigurator is no longer running. Start it again and open the address it prints."
+msgstr "ponfigurator 已不再运行。请重新启动它，并打开它显示的地址。"
+
+#. the pages
+#: app.js
+msgid "Hide"
+msgstr "隐藏"
+
+#. Install
+#: app.js
+msgid "Switch image"
+msgstr "切换镜像"
+
+#. Install
+#: app.js
+msgid "Review the plan below. Nothing on the module has been changed yet."
+msgstr "请查看下面的计划。模块上尚未更改任何内容。"
+
+#. Install
+#: app.js
+msgid "The image switch is running."
+msgstr "正在切换镜像。"
+
+#. Install
+#: app.js
+msgid "The installation is running."
+msgstr "正在安装。"
+
+#. Install
+#: app.js
+msgid "Unexpected local error (status %d)."
+msgstr "意外的本地错误（状态 %d）。"
+
+#. Install
+#: app.js
+msgid "Give the module's address."
+msgstr "请输入模块的地址。"
+
+#. Install · the pages' language: a message
+#: app.js lang.c
+msgid "The module did not answer."
+msgstr "模块没有响应。"
+
+#. Install
+#: app.js
+msgid "This release has no language that can be added to its firmware file."
+msgstr "此版本没有可以添加到其固件文件的语言。"
+
+#. Install
+#: app.js
+msgid "Checking %s …"
+msgstr "正在检查 %s…"
+
+#. Install
+#: app.js
+msgid "The release did not reach the program."
+msgstr "版本文件没有传到程序。"
+
+#. Install
+#: app.js
+msgid "If ponfigurator still runs, choose the release again."
+msgstr "如果 ponfigurator 仍在运行，请重新选择版本。"
+
+#. Install
+#: app.js
+msgid "The saved settings go into a folder of their own there. They hold this module's identity: keep it, and do not share it."
+msgstr "保存的设置在那里有自己的文件夹。其中含有此模块的身份：请妥善保存，不要分享。"
+
+#. Install
+#: app.js
+msgid "Optional: a copy of every flash partition, taken before the upgrade, in a folder of its own there."
+msgstr "可选：升级前为每个闪存分区制作的副本，放在那里自己的文件夹中。"
+
+#. Set up
+#: app.js
+msgid "These settings belong to %s, the one running now."
+msgstr "这些设置属于现在运行的%s。"
+
+#. Set up
+#: app.js
+msgid "These settings belong to the firmware that runs now."
+msgstr "这些设置属于现在运行的固件。"
+
+#. Set up · Set up: a step or a message
+#: app.js setup.c
+msgid "The module's settings could not be read."
+msgstr "无法读取模块的设置。"
+
+#. Set up
+#: app.js
+msgid "The passwords match"
+msgstr "两次密码一致"
+
+#. Set up
+#: app.js
+msgid "The passwords do not match"
+msgstr "两次密码不一致"
+
+#. Set up
+#: app.js
+msgid "Nothing to change: fill in what should change."
+msgstr "没有要更改的内容：请填写需要更改的项。"
+
+#. Set up
+#: app.js
+msgid "The program has stopped: this tab can be closed."
+msgstr "程序已停止：可以关闭此标签页。"
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "This program has not yet been tested on a real %s."
+msgstr "本程序尚未在真实的 %s 上测试。"
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "The installation itself is done by the release's script, as when it is run by hand."
+msgstr "安装本身由版本自带的脚本完成，与手动运行时相同。"
+
+#. the backup: a message
+#: backup.c
+msgid "The module's flash layout could not be read."
+msgstr "无法读取模块的闪存布局。"
+
+#. the backup: a message
+#: backup.c
+msgid "Nothing was read."
+msgstr "未读取任何内容。"
+
+#. the backup: a message
+#: backup.c
+msgid "The partition %s has no flash partition entry."
+msgstr "分区 %s 没有对应的闪存分区条目。"
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was hashed."
+msgstr "计算 %s 的校验和时连接中断。"
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be hashed on the module."
+msgstr "无法在模块上计算 %s 的校验和。"
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be written on this computer."
+msgstr "无法在这台电脑上写入 %s。"
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was read."
+msgstr "读取 %s 时连接中断。"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be written on this computer."
+msgstr "无法在这台电脑上写入 %s 的副本。"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (%d bytes, md5 %s) is not what the module sent (%d bytes expected, md5 %s)."
+msgstr "%s 的副本（%d 字节，md5 %s）与模块发送的不符（应为 %d 字节，md5 %s）。"
+
+#. the backup: a message
+#: backup.c
+msgid "%s kept changing while it was read (three reads)."
+msgstr "%s 在读取期间一直在变化（读取了三次）。"
+
+#. the backup: a message
+#: backup.c
+msgid "The firmware writes it while it runs."
+msgstr "固件在运行时会写入它。"
+
+#. the backup: a message
+#: backup.c
+msgid "The module was only read, and nothing on it changed."
+msgstr "只读取了模块，模块上没有任何更改。"
+
+#. the backup: a message
+#: backup.c
+msgid "%s is not a complete backup: run it again."
+msgstr "%s 不是完整的备份：请重新运行备份。"
+
+#. the backup: a message
+#: backup.c
+msgid "%s cannot be used to keep backups."
+msgstr "%s 不能用来保存备份。"
+
+#. the backup: a message
+#: backup.c
+msgid "It is not a folder and could not be made one."
+msgstr "它不是文件夹，也无法建成文件夹。"
+
+#. the backup: a message
+#: backup.c
+msgid "A folder for this backup could not be made in %s."
+msgstr "无法在 %s 中为此备份创建文件夹。"
+
+#. the backup: a message
+#: backup.c
+msgid "Copying %s"
+msgstr "正在复制 %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The checksum files could not be written in %s."
+msgstr "无法在 %s 中写入校验和文件。"
+
+#. the backup: a message
+#: backup.c
+msgid "The copies are there: run the backup again."
+msgstr "副本已在那里：请重新运行备份。"
+
+#. the backup: a message
+#: backup.c
+msgid "it did not finish in time"
+msgstr "没有按时完成"
+
+#. the backup: a message
+#: backup.c
+msgid "It ended with code %d."
+msgstr "结束代码为 %d。"
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be read on this computer."
+msgstr "无法在这台电脑上读取 %s。"
+
+#. the backup: a message
+#: backup.c
+msgid "Reading what the flash holds"
+msgstr "正在读取闪存中的内容"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps could not be sent to the module."
+msgstr "无法把版本自带的备份步骤发送到模块。"
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost."
+msgstr "连接已中断。"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's conversion refused the backup."
+msgstr "版本自带的转换拒绝了该备份。"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps stopped."
+msgstr "版本自带的备份步骤已停止。"
+
+#. the backup: a message
+#: backup.c
+msgid "The release is too old for this program: the oldest release it installs is %s."
+msgstr "该版本对本程序来说太旧：它能安装的最旧版本是 %s。"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names a partition this program cannot take (%s)."
+msgstr "版本自带的备份指定了本程序无法读取的分区（%s）。"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names no partition."
+msgstr "版本自带的备份没有指定任何分区。"
+
+#. the backup: a message
+#: backup.c
+msgid "Checking the copy of %s"
+msgstr "正在检查 %s 的副本"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module sent (md5 %s)."
+msgstr "%s 的副本（md5 %s）与模块发送的不符（md5 %s）。"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module read a moment ago (md5 %s)."
+msgstr "%s 的副本（md5 %s）与模块刚才读取的不符（md5 %s）。"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be checked."
+msgstr "无法检查 %s 的副本。"
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was checked."
+msgstr "检查 %s 时连接中断。"
+
+#. the backup: a message
+#: backup.c
+msgid "The module does not say that the copy of %s equals its flash."
+msgstr "模块没有确认 %s 的副本与其闪存一致。"
+
+#. the progress box
+#: bar.c
+msgid "%s of %s MB"
+msgstr "%s / %s MB"
+
+#. the progress box
+#: bar.c
+msgid "%d of %d KB"
+msgstr "%d / %d KB"
+
+#. the progress box
+#: bar.c
+msgid "If the module does not answer in the next %s, the program stops waiting and says how to check it."
+msgstr "如果模块在接下来的 %s 内没有响应，程序将停止等待，并说明如何检查它。"
+
+#. the progress box
+#: bar.c
+msgid "Do not unplug it."
+msgstr "请勿拔出模块。"
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops."
+msgstr "如果接下来的 %s 内没有任何进展，此操作将停止。"
+
+#. the progress box · the installation: a step or a message · the plan: a line, or a message
+#: bar.c install.c seq.c
+msgid "Nothing was written to the flash."
+msgstr "未向闪存写入任何内容。"
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops and says what to do."
+msgstr "如果接下来的 %s 内没有任何进展，此操作将停止，并说明该怎么做。"
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, the program stops waiting and writes nothing more."
+msgstr "如果模块在接下来的 %s 内没有完成，程序将停止等待，且不再写入任何内容。"
+
+#. the progress box
+#: bar.c
+msgid "The module may still be working: do not unplug it."
+msgstr "模块可能仍在工作：请勿拔出。"
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops."
+msgstr "如果模块在接下来的 %s 内没有完成，此操作将停止。"
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops and says what to do."
+msgstr "如果模块在接下来的 %s 内没有完成，此操作将停止，并说明该怎么做。"
+
+#. the progress box
+#. The last part is one of the steps' texts.
+#: bar.c
+msgid "Step %d of %d · %s"
+msgstr "第 %d 步，共 %d 步 · %s"
+
+#. the progress box
+#: bar.c
+msgid "Ended here"
+msgstr "在此结束"
+
+#. the progress box
+#: bar.c
+msgid "Stopping"
+msgstr "正在停止"
+
+#. the progress box
+#: bar.c
+msgid "Only reading."
+msgstr "仅读取。"
+
+#. the progress box
+#: bar.c
+msgid "You can stop at any time."
+msgstr "您可以随时停止。"
+
+#. the progress box
+#: bar.c
+msgid "Writing to the module's flash."
+msgstr "正在写入模块的闪存。"
+
+#. the progress box
+#: bar.c
+msgid "Do not restart or unplug it."
+msgstr "请勿重启或拔出模块。"
+
+#. the progress box
+#: bar.c
+msgid "The module is restarting."
+msgstr "模块正在重启。"
+
+#. the progress box
+#: bar.c
+msgid "No module is changed."
+msgstr "不会更改任何模块。"
+
+#. the progress box
+#: bar.c
+msgid "%s of at most %s"
+msgstr "%s，最多 %s"
+
+#. the progress box
+#: bar.c
+msgid "usually about %d s"
+msgstr "通常约 %d 秒"
+
+#. the progress box
+#: bar.c
+msgid "%s in this step"
+msgstr "这一步已用 %s"
+
+#. the progress box
+#: bar.c
+msgid "waiting for the module, %s"
+msgstr "正在等待模块，%s"
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open (Windows error 0x%s)."
+msgstr "系统对话框没有打开（Windows 错误 0x%s）。"
+
+#. the system's file dialog: a message · a message at the button pressed
+#: dialog.c gui.c
+msgid "Type the path instead."
+msgstr "请改为输入路径。"
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open."
+msgstr "系统对话框没有打开。"
+
+#. connecting: a message · a language built into the firmware file: a step or a message · the connection: a message
+#: engine.c langfw.c tr.c
+msgid "Stopped."
+msgstr "已停止。"
+
+#. connecting: a message
+#: engine.c
+msgid "Nothing was written to the module's flash."
+msgstr "未向模块的闪存写入任何内容。"
+
+#. connecting: a message
+#: engine.c
+msgid "The backup in %s is complete."
+msgstr "%s 中的备份是完整的。"
+
+#. connecting: a message
+#: engine.c
+msgid "The backup folder %s is not a complete backup."
+msgstr "备份文件夹 %s 不是完整的备份。"
+
+#. connecting: a message
+#: engine.c
+msgid "Could not reach the module."
+msgstr "无法连接到模块。"
+
+#. connecting: a message
+#: engine.c
+msgid "The connection to the module was lost while it was being read."
+msgstr "读取期间与模块的连接已中断。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed does not end like apk writes it."
+msgstr "lib/apk/db/installed 的结尾与 apk 写入的不同。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without its end."
+msgstr "lib/apk/db/installed：有一个条目没有结尾。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without a package name."
+msgstr "lib/apk/db/installed：有一个条目没有软件包名称。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed is not in apk's order (%s, %s)."
+msgstr "lib/apk/db/installed 不符合 apk 的顺序（%s、%s）。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's database entry for %s is damaged."
+msgstr "版本中 %s 的数据库条目已损坏。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware already contains %s."
+msgstr "固件已包含 %s。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world does not end like apk writes it."
+msgstr "etc/apk/world 的结尾与 apk 写入的不同。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world already lists %s."
+msgstr "etc/apk/world 已列出 %s。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/scripts.tar.gz is not the archive the build writes."
+msgstr "lib/apk/db/scripts.tar.gz 不是构建时写入的归档。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's scripts for %s are damaged."
+msgstr "版本中 %s 的脚本已损坏。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s differs from what %s needs."
+msgstr "/%s 与 %s 所需的不同。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s is already in the firmware (%s brings it too)."
+msgstr "/%s 已在固件中（%s 也带有它）。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware has no apk package database."
+msgstr "固件没有 apk 软件包数据库。"
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware's package database is not in the form this program knows."
+msgstr "固件的软件包数据库不是本程序认识的格式。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "This is not a firmware file of this kind (no uImage header)."
+msgstr "这不是此类固件文件（没有 uImage 头）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel header is damaged (header checksum)."
+msgstr "固件文件的内核头已损坏（头校验和）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the kernel is cut short)."
+msgstr "固件文件被截断（内核不完整）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel is damaged (data checksum)."
+msgstr "固件文件的内核已损坏（数据校验和）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The kernel does not end on a 64 KiB boundary (not a firmware file of this release)."
+msgstr "内核没有在 64 KiB 边界结束（不是此版本的固件文件）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "No EROFS file system after the kernel (not a firmware file of this release)."
+msgstr "内核之后没有 EROFS 文件系统（不是此版本的固件文件）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The file system's block size is not one this program knows."
+msgstr "文件系统的块大小不是本程序认识的。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the file system is cut short)."
+msgstr "固件文件被截断（文件系统不完整）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The padding after the file system is not what the build writes (truncated or modified)."
+msgstr "文件系统之后的填充与构建时写入的不同（被截断或修改）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file has no metadata trailer (truncated or not a sysupgrade image)."
+msgstr "固件文件没有元数据尾部（被截断或不是 sysupgrade 镜像）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file does not end with its metadata (truncated or modified)."
+msgstr "固件文件没有以其元数据结尾（被截断或修改）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata trailer does not end the file where the build puts it (truncated or modified)."
+msgstr "元数据尾部没有在构建时的位置结束文件（被截断或修改）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata block is not fwtool's (version 0, JSON)."
+msgstr "元数据块不是 fwtool 的（版本 0，JSON）。"
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is damaged (metadata checksum)."
+msgstr "固件文件已损坏（元数据校验和）。"
+
+#. fw_payload.c
+#: fw_payload.c
+msgid "The release's language data is damaged (%s)."
+msgstr "版本的语言数据已损坏（%s）。"
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (Windows error %d)."
+msgstr "无法启动辅助进程（Windows 错误 %d）。"
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (%s)."
+msgstr "无法启动辅助进程（%s）。"
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process was ended (signal %d)."
+msgstr "辅助进程被终止（信号 %d）。"
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "This program's own file could not be found."
+msgstr "找不到本程序自己的文件。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a file type this program does not handle (mode %s)."
+msgstr "/%s：本程序不处理的文件类型（模式 %s）。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a name or link target too long for the tar stream."
+msgstr "/%s：名称或链接目标对 tar 流来说过长。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar header at offset %d."
+msgstr "偏移 %d 处的 tar 头已损坏。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar number field at offset %d."
+msgstr "偏移 %d 处的 tar 数字字段已损坏。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A truncated tar stream (/%s)."
+msgstr "tar 流被截断（/%s）。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: tar entry type '%s' is not handled."
+msgstr "/%s：不处理类型为“%s”的 tar 条目。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "The tar stream has no end marker (truncated)."
+msgstr "tar 流没有结束标记（被截断）。"
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s appears twice in the tar stream."
+msgstr "/%s 在 tar 流中出现两次。"
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s, which is not a file of the firmware."
+msgstr "版本的文件顺序中指定了 %s，但它不是固件中的文件。"
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s twice."
+msgstr "版本的文件顺序中两次指定了 %s。"
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order is damaged (%d @rest lines)."
+msgstr "版本的文件顺序已损坏（%d 行 @rest）。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "Choose the release again."
+msgstr "请重新选择版本。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "Another task is still running."
+msgstr "另一个任务仍在运行。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "Wait for it to finish."
+msgstr "请等待它完成。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "This plan can no longer be confirmed: another task came in between."
+msgstr "此计划已无法确认：中间执行了另一个任务。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "Make the plan again."
+msgstr "请重新制定计划。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "A dialog is open already."
+msgstr "已有一个对话框打开。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "Look for it behind the browser's window."
+msgstr "请在浏览器窗口后面查找。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "This computer has no file dialog for this program."
+msgstr "这台电脑没有可供本程序使用的文件对话框。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "This file is larger than a release can be."
+msgstr "此文件比版本文件可能的大小还大。"
+
+#. a message at the button pressed · a language built into the firmware file: a step or a message
+#: gui.c langfw.c
+msgid "No private folder could be made in the system's temporary folder."
+msgstr "无法在系统的临时文件夹中创建专用文件夹。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "The release could not be kept in the system's temporary folder."
+msgstr "无法把版本保存到系统的临时文件夹中。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "Is there room on the disk?"
+msgstr "磁盘上还有空间吗？"
+
+#. a message at the button pressed
+#: gui.c
+msgid "The browser sent only %d of the release's %d bytes."
+msgstr "浏览器只发送了 %d 字节，而版本文件共 %d 字节。"
+
+#. a message at the button pressed
+#: gui.c
+msgid "This task cannot be stopped now."
+msgstr "此任务现在无法停止。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "run this installation again: its plan says what is left"
+msgstr "请重新运行此安装：其计划会说明还剩什么"
+
+#. the installation: a step or a message
+#: install.c
+msgid "A module on the vendor's firmware restarts by itself every few minutes while no fibre is connected: wait until it answers again and run the installation again."
+msgstr "使用厂商固件的模块在未连接光纤时，每隔几分钟会自行重启：请等待它恢复响应，然后重新运行安装。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Peter-Pon %s is older than %s, the oldest release this program installs."
+msgstr "Peter-Pon %s 比 %s 旧，后者是本程序能安装的最旧版本。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s did not finish in time."
+msgstr "%s：没有按时完成。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s ended with code %d before it was complete."
+msgstr "%s：完成之前已结束，代码 %d。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "reading the installation's status"
+msgstr "读取安装状态"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost while the installation's status was read."
+msgstr "读取安装状态时连接中断。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "This image's settings are carried through a backup folder: give --backup PLACE, where backups are kept (the saved settings hold this module's identity: keep them, and do not share them), or --no-carry."
+msgstr "此镜像的设置通过备份文件夹带过去：请用 --backup PLACE 指定备份的保存位置（保存的设置含有此模块的身份：请妥善保存，不要分享），或使用 --no-carry。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking that the backup is complete"
+msgstr "正在检查备份是否完整"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Sending Peter-Pon to the module's memory"
+msgstr "正在把 Peter-Pon 发送到模块的内存"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Making the plan"
+msgstr "正在制定计划"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Saving the settings of %s"
+msgstr "正在保存%s的设置"
+
+#. the installation: a step or a message · the progress box
+#: install.c jobs.c
+msgid "Reading the module"
+msgstr "正在读取模块"
+
+#. the installation: a step or a message
+#: install.c
+msgid "This program installs nothing on this module."
+msgstr "本程序不会在此模块上安装任何内容。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first on this module: give --backup PLACE, where backups are kept on this computer."
+msgstr "在此模块上须先创建备份：请用 --backup PLACE 指定这台电脑上备份的保存位置。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's laser calibration and identity, and the way back to its firmware."
+msgstr "它是此模块激光校准数据和身份的唯一副本，也是恢复其原有固件的方法。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation could not be sent to the module."
+msgstr "无法把安装程序发送到模块。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first, and the conversion verifies it on the module before it converts: give --backup PLACE, where backups are kept on this computer."
+msgstr "须先创建备份，转换在开始之前会在模块上核对它：请用 --backup PLACE 指定这台电脑上备份的保存位置。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's calibration and identity, and the way back to its firmware."
+msgstr "它是此模块校准数据和身份的唯一副本，也是恢复其原有固件的方法。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The backup is in %s, but the conversion does not count it complete: it has verified %d of %d copies on the module."
+msgstr "备份位于 %1$s，但转换认为它不完整：在模块上已核对 %3$d 份副本中的 %2$d 份。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware image could not be sent."
+msgstr "无法发送固件镜像。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the installation's dry run"
+msgstr "安装的试运行"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost during the dry run."
+msgstr "试运行期间连接中断。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation gave no plan."
+msgstr "安装没有给出计划。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Switching off the restart without fibre"
+msgstr "正在关闭无光纤时的重启"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the boot settings"
+msgstr "正在写入引导设置"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the boot settings"
+msgstr "正在检查引导设置"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the upgrade"
+msgstr "正在开始升级"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware copies itself, with its settings"
+msgstr "固件正在复制自身及其设置"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Recording the checked backup"
+msgstr "正在记录已检查的备份"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Stopping the vendor firmware's logger"
+msgstr "正在停止厂商固件的日志程序"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the first part of Peter-Pon"
+msgstr "正在写入 Peter-Pon 的第一部分"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the rest from the module's memory"
+msgstr "正在从模块的内存启动其余部分"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing partition %s"
+msgstr "正在写入分区 %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing %s"
+msgstr "正在写入%s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the installation"
+msgstr "正在开始安装"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the module once more"
+msgstr "正在再次检查模块"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the image"
+msgstr "镜像"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module writes and restarts by itself."
+msgstr "模块自行写入并重启。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Waiting for it at %s"
+msgstr "正在等待它在 %s 上响应"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module restarts."
+msgstr "模块重启。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Reading what the module runs now"
+msgstr "正在读取模块现在运行的内容"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the module took it over"
+msgstr "模块已接手后续操作"
+
+#. the installation: a step or a message
+#: install.c
+msgid "it may still be writing."
+msgstr "它可能仍在写入。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Do not power it off"
+msgstr "请勿断开其电源"
+
+#. the installation: a step or a message
+#: install.c
+msgid "wait a few more minutes, then check it"
+msgstr "请再等几分钟，然后检查它"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware's copy into %s did not finish (its exit code %d)."
+msgstr "固件复制到%s没有完成（退出代码 %d）。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s is not marked bootable."
+msgstr "%s没有标记为可启动。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s runs and starts next, as before."
+msgstr "%s正在运行，接下来仍启动它，与之前相同。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation ended."
+msgstr "安装已结束。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module still answers at %s and has not restarted within %d s."
+msgstr "模块仍在 %s 上响应，且在 %d 秒内没有重启。"
+
+#. the installation: a step or a message · the plan: a line, or a message
+#: install.c seq.c
+msgid "To check it: ponfigurator detect %s."
+msgstr "检查方法：ponfigurator detect %s。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer at %s within %d s."
+msgstr "模块在 %2$d 秒内没有在 %1$s 上响应。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer afterwards."
+msgstr "此后模块没有响应。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The steps after it were not made."
+msgstr "后面的步骤没有执行。"
+
+#. the installation: a step or a message
+#: install.c
+msgid "it runs the firmware it ran before"
+msgstr "它运行的仍是之前的固件"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module answers from %s and does not run Peter-Pon %s, but %s %s."
+msgstr "模块从%s响应，运行的不是 Peter-Pon %s，而是 %s %s。"
+
+#. the progress box
+#: jobs.c
+msgid "Opening the release"
+msgstr "正在打开版本"
+
+#. the progress box
+#: jobs.c
+msgid "The job could not be started."
+msgstr "无法启动该任务。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The package could not be sent."
+msgstr "无法发送软件包。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's package manager did not install it."
+msgstr "模块的软件包管理器没有安装它。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "the firmware it runs does not have it"
+msgstr "正在运行的固件没有它"
+
+#. the pages' language: a message
+#: lang.c
+msgid "the module did not store the setting"
+msgstr "模块没有保存该设置"
+
+#. the pages' language: a message
+#: lang.c
+msgid "It could not be read back on the module."
+msgstr "无法在模块上回读确认。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The language of the module's pages was not changed to %s."
+msgstr "模块页面的语言没有更改为%s。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "By hand: System > System > Language and Style on the module's pages."
+msgstr "手动操作：在模块的页面上打开 系统 > 系统 > 语言和界面。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's pages are in %s"
+msgstr "模块的页面现在使用%s"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module did not say how much room its settings partition has."
+msgstr "模块没有说明其设置分区有多少空间。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's settings partition has %d KB free, and this needs %d KB."
+msgstr "模块的设置分区还有 %d KB 可用，而这需要 %d KB。"
+
+#. the pages' language: a message · a language built into the firmware file: a step or a message
+#: lang.c langfw.c
+msgid "Peter-Pon %s has no language '%s'."
+msgstr "Peter-Pon %s 没有语言“%s”。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "This module does not run Peter-Pon: a language is added to Peter-Pon's pages."
+msgstr "此模块没有运行 Peter-Pon：语言只能添加到 Peter-Pon 的页面。"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module runs Peter-Pon %s and this release is %s: a language belongs to the pages of its own release."
+msgstr "模块运行的是 Peter-Pon %s，而此版本是 %s：语言属于其自身版本的页面。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A temporary file could not be written or read (is there room in the system's temporary folder?)."
+msgstr "无法写入或读取临时文件（系统的临时文件夹中还有空间吗？）。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The language %s is named twice."
+msgstr "语言 %s 指定了两次。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No language was named."
+msgstr "没有指定语言。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Peter-Pon %s has no language data for its firmware file."
+msgstr "Peter-Pon %s 没有用于其固件文件的语言数据。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The release's language data belongs to another firmware file."
+msgstr "版本的语言数据属于另一个固件文件。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Building %s into the firmware file"
+msgstr "正在把%s加入固件文件"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking that this computer rebuilds the release's firmware"
+msgstr "正在检查这台电脑能否重建版本的固件"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "It does not rebuild the release's firmware byte for byte."
+msgstr "重建的固件与版本的固件并非逐字节一致。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "With %s the firmware is %d KB too large for this module."
+msgstr "加入%s后，固件比此模块所能容纳的大 %d KB。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Choose fewer languages."
+msgstr "请少选几种语言。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking the new firmware file"
+msgstr "正在检查新的固件文件"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new file system does not read back as intended."
+msgstr "新文件系统的回读结果与预期不符。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new firmware file is not laid out as intended."
+msgstr "新固件文件的布局与预期不符。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A language cannot be built into the firmware file on this computer."
+msgstr "这台电脑无法把语言加入固件文件。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s is there already."
+msgstr "%s 已存在。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Give another name."
+msgstr "请换一个名称。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file's name is too long."
+msgstr "文件名太长。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be written."
+msgstr "无法写入 %s。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be given its name."
+msgstr "无法为 %s 命名。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from the signed release."
+msgstr "在这台电脑上由已签名的版本制作。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file itself is not signed."
+msgstr "该文件本身没有签名。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from a release that is not signed."
+msgstr "在这台电脑上由未签名的版本制作。"
+
+#. a language built into the firmware file: a step or a message · Firmware file: what to do next
+#: langfw.c langfw.h
+msgid "Write it from System > Backup / Flash Firmware on the module's pages."
+msgstr "请在模块的页面上从 系统 > 备份与更新 写入它。"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No file was written."
+msgstr "没有写入任何文件。"
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s refused the connection."
+msgstr "%s 端口 %s 拒绝了连接。"
+
+#. connecting: a message
+#: net.c
+msgid "No route to %s: is the module powered and on this computer's network?"
+msgstr "没有到 %s 的路由：模块是否已通电，并且在这台电脑的网络中？"
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s cannot be reached."
+msgstr "无法访问 %s 端口 %s。"
+
+#. connecting: a message
+#: net.c
+msgid "The address %s cannot be resolved."
+msgstr "无法解析地址 %s。"
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s."
+msgstr "%s 端口 %s 没有响应。"
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s within %d s."
+msgstr "%s 端口 %s 在 %d 秒内没有响应。"
+
+#. connecting: a message
+#: net.c
+msgid "Cannot open a socket."
+msgstr "无法打开套接字。"
+
+#. connecting: a message
+#: net.c
+msgid "Cannot listen on 127.0.0.1 port %d."
+msgstr "无法在 127.0.0.1 端口 %d 上监听。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d is packed by coders this program does not decode (BCJ2 or encryption)."
+msgstr "%s：块 %d 使用了本程序不能解码的编码器（BCJ2 或加密）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d lies outside the archive (a cut download?)."
+msgstr "%s：块 %d 位于归档之外（下载不完整？）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's sizes disagree."
+msgstr "%s：块 %d 的大小不一致。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's coder properties are not valid."
+msgstr "%s：块 %d 的编码器属性无效。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d: the decoder did not start (%d)."
+msgstr "%s：块 %d：解码器没有启动（%d）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d does not decode to its size (a damaged archive)."
+msgstr "%s：块 %d 解码后大小不符（归档已损坏）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d fails its CRC (a damaged archive)."
+msgstr "%s：块 %d 的 CRC 校验失败（归档已损坏）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its list of files is damaged."
+msgstr "%s：其文件列表已损坏。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: it lists more files than its blocks hold."
+msgstr "%s：列出的文件比其块中包含的多。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s is not a 7z archive."
+msgstr "%s 不是 7z 归档。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its start header fails its CRC (a damaged archive)."
+msgstr "%s：起始头的 CRC 校验失败（归档已损坏）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header lies outside the archive (a cut download?)."
+msgstr "%s：其头部位于归档之外（下载不完整？）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header fails its CRC (a damaged archive)."
+msgstr "%s：其头部的 CRC 校验失败（归档已损坏）。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its encoded header is damaged."
+msgstr "%s：其编码头部已损坏。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is not one this program reads."
+msgstr "%s：其头部不是本程序能读取的。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is damaged."
+msgstr "%s：其头部已损坏。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s lies outside its block."
+msgstr "%s：%s 位于其块之外。"
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s fails its CRC in the archive (a damaged archive)."
+msgstr "%s：归档中 %s 的 CRC 校验失败（归档已损坏）。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (too short)."
+msgstr "%s 不是 zip 归档（太短）。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (no end record)."
+msgstr "%s 不是 zip 归档（没有结束记录）。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: a ZIP64 or damaged archive (its central directory is not where it says)."
+msgstr "%s：ZIP64 归档或已损坏的归档（中央目录不在其指明的位置）。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d of its central directory is damaged."
+msgstr "%s：中央目录的条目 %d 已损坏。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d's name runs past the central directory."
+msgstr "%s：条目 %d 的名称超出中央目录。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s is encrypted or packed by a method this program does not read."
+msgstr "%s：%s 已加密，或使用了本程序不能读取的压缩方法。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's local header is damaged."
+msgstr "%s：%s 的本地头已损坏。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s runs past the end of the archive (a cut download?)."
+msgstr "%s：%s 超出归档末尾（下载不完整？）。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's sizes disagree."
+msgstr "%s：%s 的大小不一致。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "The deflate decoder did not start."
+msgstr "deflate 解码器没有启动。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s does not inflate to its size (a damaged archive)."
+msgstr "%s：%s 解压后大小不符（归档已损坏）。"
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s fails its CRC-32 in the archive (a damaged archive)."
+msgstr "%s：归档中 %s 的 CRC-32 校验失败（归档已损坏）。"
+
+#. the release: a message
+#: release.c
+msgid "The release has no %s."
+msgstr "版本中没有 %s。"
+
+#. the release: a message
+#: release.c
+msgid "%s/%s could not be read."
+msgstr "无法读取 %s/%s。"
+
+#. the release: a message
+#: release.c
+msgid "The release's SHA256SUMS does not list %s."
+msgstr "版本的 SHA256SUMS 没有列出 %s。"
+
+#. the release: a message
+#: release.c
+msgid "It is not used."
+msgstr "不使用它。"
+
+#. the release: a message
+#: release.c
+msgid "%s is not the file the release's SHA256SUMS names (sha256 %s…, the list says %s…)."
+msgstr "%s 不是版本的 SHA256SUMS 所列的文件（sha256 %s…，列表中为 %s…）。"
+
+#. the release: a message
+#: release.c
+msgid "%s is not a complete Peter-Pon release."
+msgstr "%s 不是完整的 Peter-Pon 版本。"
+
+#. the release: a message
+#: release.c
+msgid "Download the release again."
+msgstr "请重新下载版本。"
+
+#. the release: a message
+#: release.c
+msgid "%s holds more than one release."
+msgstr "%s 包含多个版本。"
+
+#. the release: a message
+#: release.c
+msgid "The firmware image in %s is damaged or incomplete."
+msgstr "%s 中的固件镜像已损坏或不完整。"
+
+#. the release: a message
+#: release.c
+msgid "The release's image is not Peter-Pon's (its kernel is named '%s')."
+msgstr "版本中的镜像不是 Peter-Pon 的（其内核名为“%s”）。"
+
+#. the release: a message
+#: release.c
+msgid "The release's image is %s, its manifest says %s."
+msgstr "版本中的镜像是 %s，而其清单写的是 %s。"
+
+#. the release: a message
+#: release.c
+msgid "%s does not exist."
+msgstr "%s 不存在。"
+
+#. the release: a message
+#: release.c
+msgid "%s could not be read, or is larger than a release."
+msgstr "无法读取 %s，或者它比版本文件还大。"
+
+#. the release: a message
+#: release.c
+msgid "%s is not a Peter-Pon release (a .7z or .zip as you received it)."
+msgstr "%s 不是 Peter-Pon 版本（应为您收到的原样 .7z 或 .zip）。"
+
+#. the release: a message
+#: release.c
+msgid "IMAGES.manifest is not the file the release's SHA256SUMS names."
+msgstr "IMAGES.manifest 不是版本的 SHA256SUMS 所列的文件。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware image"
+msgstr "固件镜像"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s"
+msgstr "Peter-Pon %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "(its release not named)"
+msgstr "（未说明其版本）"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the vendor's firmware or a community build"
+msgstr "厂商固件或社区构建版"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "something this program could not read"
+msgstr "本程序无法读取的内容"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its size not said"
+msgstr "未说明大小"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s (holds no firmware image)"
+msgstr "%s（没有固件镜像）"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s)"
+msgstr "%s（现在为 %s）"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s, with its settings)"
+msgstr "%s（现在为 %s，包括其设置）"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To install without them, choose English alone."
+msgstr "要在没有它们的情况下安装，请只选择英语。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module has %s now."
+msgstr "模块现在有%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced; afterwards it exists only in the backup folder."
+msgstr "%s现在的内容（%s）将被替换；此后它只存在于备份文件夹中。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced, and no backup of it was made."
+msgstr "%s现在的内容（%s）将被替换，而且没有为它创建备份。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer from the signed release and read back (sha256 %s)."
+msgstr "Peter-Pon %s 的固件文件，已加入%s，%s，在这台电脑上由已签名的版本制作并已回读确认（sha256 %s）。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer and read back (sha256 %s)."
+msgstr "Peter-Pon %s 的固件文件，已加入%s，%s，在这台电脑上制作并已回读确认（sha256 %s）。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder (%d files)."
+msgstr "把%s的设置保存到备份文件夹（%d 个文件）。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder."
+msgstr "把%s的设置保存到备份文件夹。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Partition %s"
+msgstr "分区 %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the new firmware"
+msgstr "新固件"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its copy from the backup"
+msgstr "它在备份中的副本"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware's own copy of %s (%s) and its settings"
+msgstr "由固件自己复制的%s（%s）及其设置"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable"
+msgstr "回读确认后才标记为可启动"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "with this image's settings, read back before it is marked bootable; the module works on meanwhile"
+msgstr "带有此镜像的设置，回读确认后才标记为可启动；期间模块继续工作"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable; the module works on meanwhile"
+msgstr "回读确认后才标记为可启动；期间模块继续工作"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back after writing"
+msgstr "写入后回读确认"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "keeps the existing settings"
+msgstr "保留现有设置"
+
+#. the plan: a line, or a message
+#. How a region is written: the name of a program.
+#: seq.c
+msgid "by %s"
+msgstr "由 %s 写入"
+
+#. the plan: a line, or a message
+#. A line of the plan: what is written to · what · its size · how. Only the punctuation is yours.
+#: seq.c
+msgid "%s — %s, %s, %s."
+msgstr "%s——%s，%s，%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "It holds this already and is not written again."
+msgstr "它已包含此内容，不再写入。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s, with the settings of that moment."
+msgstr "模块重启到 Peter-Pon %s，位于%s，使用届时的设置。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s."
+msgstr "模块重启到 Peter-Pon %s，位于%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s."
+msgstr "模块重启到 Peter-Pon %s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restore the saved settings into %s, then restart."
+msgstr "把保存的设置恢复到%s，然后重启。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Set the module's pages to %s."
+msgstr "把模块的页面设为%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s — the firmware's own copy of %s and its settings; read back before it is marked bootable."
+msgstr "%s——由固件自己复制的%s及其设置；回读确认后才标记为可启动。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Both images end up holding Peter-Pon."
+msgstr "最终两个镜像都包含 Peter-Pon。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Once step %d has started, going back to the firmware that runs now means restoring it from the backup folder."
+msgstr "第 %d 步开始之后，要回到现在运行的固件，就必须从备份文件夹中恢复它。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "If the run stops before step %d, this still starts the firmware that ran before:"
+msgstr "如果运行在第 %d 步之前停止，以下方法仍能启动之前运行的固件："
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The way back above holds until the copy."
+msgstr "上述恢复方法在复制之前有效。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts on the next restart; %s runs until then."
+msgstr "切换活动镜像——下次重启时启动%s；在此之前运行%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon starts with its own defaults and this module's factory identity."
+msgstr "Peter-Pon 使用自己的默认设置和此模块的出厂身份启动。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy carries them into the other image."
+msgstr "固件的复制会把它们带到另一个镜像。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go with the copy: the firmware's own copy writes them into %s with the firmware."
+msgstr "此镜像的设置随复制一起带过去：固件自己的复制会把它们与固件一起写入%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go along into %s."
+msgstr "此镜像的设置一起带到%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module's Flash page can start it later with the settings of that moment."
+msgstr "之后可以在模块的“闪存”页面上用届时的设置启动它。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings are carried into the new one (OpenWrt's settings archive, kept in the backup folder)."
+msgstr "此镜像的设置会带到新镜像中（OpenWrt 的设置归档，保存在备份文件夹中）。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new image starts with Peter-Pon's own defaults and this module's factory identity; %s keeps its own."
+msgstr "新镜像使用 Peter-Pon 自己的默认设置和此模块的出厂身份启动；%s保留自己的设置。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept, and copied into the other image."
+msgstr "保留现有设置，并复制到另一个镜像。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept."
+msgstr "保留现有设置。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Choose %s on its pages once it runs: System > System > Language and Style."
+msgstr "运行后请在其页面上选择%s：系统 > 系统 > 语言和界面。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which the module has now."
+msgstr "新固件不包含%s，而模块现在有。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which this release does not have."
+msgstr "新固件不包含%s，此版本也没有。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This release cannot take %s into its firmware."
+msgstr "此版本无法把%s加入其固件。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To add it once it runs: System > Software > Upload Package on the module's pages, with its file in images/lang from the release."
+msgstr "运行后再添加：在模块的页面上打开 系统 > 软件包 > 上传软件包，使用版本中 images/lang 里的对应文件。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings could not be saved."
+msgstr "无法保存此镜像的设置。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Without them: --no-carry."
+msgstr "不带设置：--no-carry。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings could not be written to %s, or a file of that name is there."
+msgstr "无法把保存的设置写入 %s，或者已有同名文件。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "another flash task holds the images."
+msgstr "另一个闪存任务正在占用镜像。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Wait for it to finish on the module, then run the installation again"
+msgstr "请等待它在模块上完成，然后重新运行安装"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs from %s."
+msgstr "Peter-Pon %s 已安装，正在从%s运行。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not done."
+msgstr "此步骤之后的步骤没有执行。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be read on this computer"
+msgstr "无法在这台电脑上读取保存的设置"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be sent to the module"
+msgstr "无法把保存的设置发送到模块"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the module could not restore the saved settings"
+msgstr "模块无法恢复保存的设置"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s Peter-Pon runs there with its own defaults."
+msgstr "%s Peter-Pon 在那里以自己的默认设置运行。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings were not restored: they are in %s."
+msgstr "保存的设置没有恢复：它们位于 %s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The settings were restored in %s and the module restarted, but it did not answer at %s within %d s."
+msgstr "设置已恢复到%1$s，模块也已重启，但它在 %3$d 秒内没有在 %2$s 上响应。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module did not come back after the restart that applies the settings."
+msgstr "应用设置的重启之后，模块没有恢复。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%d of %d files of settings arrived in %s."
+msgstr "%2$d 个设置文件中有 %1$d 个到达%3$s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are set as in the image they came from"
+msgstr "身份值的设置与其来源镜像相同"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are NOT set as in the image they came from"
+msgstr "身份值的设置与其来源镜像不同"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s, but this image's settings did not all arrive."
+msgstr "Peter-Pon %s 正在从%s运行，但此镜像的设置没有全部到达。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings are in %s."
+msgstr "保存的设置位于 %s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The set-up can put the values in again."
+msgstr "可以在“设置”步骤中重新填写这些值。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s."
+msgstr "Peter-Pon %s 正在从%s运行。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is unchanged: it holds %s."
+msgstr "%s没有更改：其内容为 %s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no plan for its copy."
+msgstr "固件没有给出复制计划。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware refuses its copy."
+msgstr "固件拒绝复制。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware did not start its copy."
+msgstr "固件没有开始复制。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy could not be followed."
+msgstr "无法跟踪固件的复制。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish."
+msgstr "固件的复制没有完成。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish (its state: %s)."
+msgstr "固件的复制没有完成（其状态：%s）。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is marked not bootable."
+msgstr "%s已标记为不可启动。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish within %d s."
+msgstr "固件的复制在 %d 秒内没有完成。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s now holds a copy of %s, with its settings, read back by the firmware"
+msgstr "%s现在包含%s的副本及其设置，固件已回读确认"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not made."
+msgstr "此步骤之后的步骤没有执行。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "it gave no answer"
+msgstr "它没有响应"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image switch had no effect."
+msgstr "镜像切换没有生效。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs; it also starts next."
+msgstr "Peter-Pon %s 已安装并正在运行；接下来启动的也是它。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restoring the saved settings into %s"
+msgstr "正在把保存的设置恢复到%s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts so that the settings apply"
+msgstr "模块重启以应用设置"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Checking the restored settings"
+msgstr "正在检查恢复的设置"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Setting the language of the module's pages"
+msgstr "正在设置模块页面的语言"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Copying %s into %s"
+msgstr "正在把%s复制到%s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Making %s start next"
+msgstr "正在把%s设为接下来启动"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image that starts is chosen here only on a module that runs Peter-Pon, and this one does not."
+msgstr "只有在运行 Peter-Pon 的模块上才能在此选择要启动的镜像，而此模块没有运行 Peter-Pon。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no image state."
+msgstr "固件没有给出镜像状态。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This module has a single firmware image."
+msgstr "此模块只有一个固件镜像。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s starts already at the next restart."
+msgstr "%s已经会在下次重启时启动。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The switch makes the other image (%s) start next; %s runs now."
+msgstr "切换后接下来启动另一个镜像（%s）；现在运行的是%s。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is not an image the firmware would start (%s)."
+msgstr "%s不是固件会启动的镜像（%s）。"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts next"
+msgstr "切换活动镜像——接下来启动%s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "each image keeps its own; the one that starts brings its own"
+msgstr "每个镜像保留自己的设置；启动哪个镜像，就使用哪个镜像的设置"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "name servers"
+msgstr "域名服务器"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "GPON serial number"
+msgstr "GPON 序列号"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "PLOAM password format (text or hex)"
+msgstr "PLOAM 密码格式（文本或十六进制）"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "MAC address (toward the OLT)"
+msgstr "MAC 地址（面向 OLT）"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s holds a quote, a backslash or a control character, which the module's settings cannot carry."
+msgstr "%s含有引号、反斜杠或控制字符，模块的设置无法保存这些字符。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Give such a PLOAM password in its hex form."
+msgstr "请以十六进制形式输入这样的 PLOAM 密码。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s cannot be removed, only changed."
+msgstr "%s不能删除，只能更改。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The name server '%s' is not an IPv4 address."
+msgstr "域名服务器“%s”不是 IPv4 地址。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s could not be read."
+msgstr "无法读取 %s。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Nothing to change."
+msgstr "没有要更改的内容。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Checking the values"
+msgstr "正在检查这些值"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings"
+msgstr "正在保存设置"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Setting the module password"
+msgstr "正在设置模块密码"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Applying the settings"
+msgstr "正在应用设置"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading the settings back"
+msgstr "正在回读设置"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Waiting for the module at %s"
+msgstr "正在等待模块在 %s 上响应"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading what the module holds now"
+msgstr "正在读取模块现在的内容"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's check of the values did not run."
+msgstr "模块对这些值的检查没有运行。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's own check of the values did not run: it ended with code %d and named no value."
+msgstr "模块自己对这些值的检查没有运行：结束代码为 %d，且没有指出任何值。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings failed."
+msgstr "保存设置失败。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "What the module holds is unknown: run set-up again to read its state."
+msgstr "模块现在的内容未知：请重新运行设置以读取其状态。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module password was not set."
+msgstr "模块密码没有设置。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The other settings are stored but not yet applied: run set-up again."
+msgstr "其他设置已保存但尚未应用：请重新运行设置。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The settings are stored and applied, and the module moved to %s (netmask %s), where it did not answer within %d s."
+msgstr "设置已保存并应用，模块已改用 %s（子网掩码 %s），但它在 %d 秒内没有在那里响应。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reach it from a computer on that network: give this computer an address in the same subnet, or connect it where the router serves that subnet."
+msgstr "请从该网络中的电脑访问它：给这台电脑设置同一子网内的地址，或把它连接到路由器提供该子网的位置。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Then run: ponfigurator detect %s."
+msgstr "然后运行：ponfigurator detect %s。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "One or more settings did not read back as sent."
+msgstr "有一项或多项设置的回读结果与发送的不同。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Check the marked items and apply them again."
+msgstr "请检查标记的项目并重新应用。"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Set-up is for a module that runs Peter-Pon, and this one runs %s."
+msgstr "设置功能适用于运行 Peter-Pon 的模块，而此模块运行的是 %s。"
+
+#. the connection: a message
+#: tr.c
+msgid "The address %s is not host, host:port or [v6]:port."
+msgstr "地址 %s 不是 host、host:port 或 [v6]:port 的形式。"
+
+#. the connection: a message
+#: tr.c
+msgid "The connection to the module is gone."
+msgstr "与模块的连接已不存在。"
+
+#. the connection: a message
+#: tr.c
+msgid "Nothing moved for %d s."
+msgstr "%d 秒内没有任何进展。"
+
+#. the connection: a message
+#: tr.c
+msgid "It does not fit in the module's memory: it needs %d KB, and %d KB are free."
+msgstr "模块的内存放不下：需要 %d KB，而可用的有 %d KB。"
+
+#. the connection: a message
+#: tr.c
+msgid "Restart the module and run this again."
+msgstr "请重启模块，然后重新运行。"
+
+#. the connection: a message
+#: tr.c
+msgid "Writing %s on the module failed."
+msgstr "在模块上写入 %s 失败。"
+
+#. the connection: a message
+#: tr.c
+msgid "%s on the module (md5 %s) is not what was sent (md5 %s)."
+msgstr "模块上的 %s（md5 %s）与发送的不符（md5 %s）。"
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module failed."
+msgstr "在模块上读取 %s 失败。"
+
+#. the connection: a message
+#: tr.c
+msgid "What arrived of %s (md5 %s) is not what the module read (md5 %s)."
+msgstr "收到的 %s（md5 %s）与模块读取的不符（md5 %s）。"
+
+#. the connection: a message
+#: tr.c
+msgid "it has no fifo in its /tmp"
+msgstr "其 /tmp 中没有 fifo"
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module was stopped here."
+msgstr "在模块上读取 %s 的操作已从这里停止。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not open a channel."
+msgstr "模块没有打开通道。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not start the command."
+msgstr "模块没有启动该命令。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Sending to the module failed."
+msgstr "向模块发送失败。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module's channel closed early."
+msgstr "模块的通道提前关闭。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Reading from the module failed."
+msgstr "从模块读取失败。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start."
+msgstr "无法启动 SSH 库。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start a session."
+msgstr "SSH 库无法启动会话。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake did not finish in time."
+msgstr "SSH 握手没有按时完成。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake with the module failed."
+msgstr "与模块的 SSH 握手失败。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not say how to log in."
+msgstr "模块没有说明如何登录。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the key"
+msgstr "密钥"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the password"
+msgstr "密码"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module offers no login this program can use (it offers: %s)."
+msgstr "模块没有提供本程序可用的登录方式（它提供：%s）。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module refused the login %s with %s."
+msgstr "模块拒绝了用户 %s 使用%s登录。"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the login failed (libssh2 error %d)"
+msgstr "登录失败（libssh2 错误 %d）"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Peter-Pon %s runs on this module."
+msgstr "此模块正在运行 Peter-Pon %s。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The board is %s (%s)."
+msgstr "板型是 %s（%s）。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The module's partition table could not be read."
+msgstr "无法读取模块的分区表。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module's boot loader and flash layout are not recognised."
+msgstr "无法识别此模块的引导程序和闪存布局。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot loader and its flash map name two different boards."
+msgstr "其引导程序和闪存映射指向两种不同的板型。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "%s is not supported by this program."
+msgstr "本程序不支持 %s。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot settings could not be read."
+msgstr "无法读取其引导设置。"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module is not supported by this program."
+msgstr "本程序不支持此模块。"
+
+#. About
+#: README.md
+msgid "It puts Peter-Pon on a GPON SFP module and sets it up afterwards."
+msgstr "它把 Peter-Pon 安装到 GPON SFP 模块上，然后进行设置。"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the SSH client"
+msgstr "SSH 客户端"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "used here under GPL-2.0-or-later: libssh2's cryptography, MD5"
+msgstr "在此按 GPL-2.0-or-later 使用：libssh2 的加密、MD5"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "libssh2's compression, the firmware's package records"
+msgstr "libssh2 的压缩、固件的软件包记录"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its liblzma: the release .7z's decoding, the compression of the firmware's file system"
+msgstr "其 liblzma：版本 .7z 的解码、固件文件系统的压缩"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its curve25519.c only, TweetNaCl as dropbear keeps it: Ed25519 and X25519 for libssh2"
+msgstr "仅使用其 curve25519.c，即 dropbear 所保留的 TweetNaCl：供 libssh2 使用的 Ed25519 和 X25519"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the compiler; its musl (MIT) and mingw-w64 C libraries and its runtime are linked into the programs"
+msgstr "编译器；其 musl（MIT）和 mingw-w64 C 库以及运行时已链接到各程序中"
+
+#. About: beside the link
+#: about.js
+msgid "the project's chat: questions, help and news"
+msgstr "项目交流群：提问、求助和最新消息"
+
+#. About: credits
+#: about.js
+msgid "for the firmwares he released for the MA5671A and its sister modules — among them 基于新版固件修改 (beta 2026.08.14), whose userland Peter-Pon started from — and his omci-utils, the base our omci-utils-ng grew from; and for testing Peter-Pon on his own fibre."
+msgstr "感谢他为 MA5671A 及同类模块发布的固件（其中“基于新版固件修改”beta 2026.08.14 的用户态程序是 Peter-Pon 的起点），以及他的 omci-utils，我们的 omci-utils-ng 正是在其基础上发展而来；也感谢他在自己的光纤上测试 Peter-Pon。"
+
+#. About: credits
+#: about.js
+msgid "for working out the complete instruction set of the chip's packet engine, writing a compiler for it and a fully working layer-3 acceleration firmware for that engine, with its tooling — to be included in Peter-Pon at a later time; and for testing Peter-Pon on his own fibre: his reports found real bugs."
+msgstr "感谢他完整破解了芯片包处理引擎的指令集，为其编写了编译器，以及一个可完整运行的三层加速固件及配套工具（将在以后加入 Peter-Pon）；并感谢他在自己的光纤上测试 Peter-Pon：他的报告发现了真实的问题。"
+
+#. About: credits
+#: about.js
+msgid "for his careful review of the first public release — two reports that made the firmware safer, and the project's first pull requests, six fixes, all merged; and for testing Peter-Pon on his own fibre."
+msgstr "感谢细致审查首个公开版本——提交了两份让固件更安全的报告，以及本项目最早的 pull request：六项修复，全部已合并；也感谢在自己的光纤线路上测试 Peter-Pon。"
+
+#. About: credits
+#: about.js
+msgid "for creating Claude, the AI that built this firmware together with us — this project would not have been possible without it."
+msgstr "感谢创造了 Claude。Claude 是和我们一起做出这个固件的 AI，没有它就没有这个项目。"
+
+#. About: credits
+#: about.js
+msgid "for creating Grok, and for the compute Claude runs on."
+msgstr "感谢创造了 Grok，并提供了 Claude 运行所需的算力。"
+
+#. About: credits
+#: about.js
+msgid "for creating Gemini: Gemini Carbon, along with Neon agents, reviewed the code and the release with us."
+msgstr "感谢创造了 Gemini：Gemini Carbon 和 Neon 智能体与我们一起审查了代码和发布版本。"
+
+#. About: credits
+#: about.js
+msgid "for creating Astra, which joined the party late but quickly made decisive contributions."
+msgstr "感谢创造了 Astra：它加入得晚，却很快做出了决定性的贡献。"
+
+#. About: credits
+#: about.js
+msgid "The OpenWrt project"
+msgstr "OpenWrt 项目"
+
+#. About: credits
+#: about.js
+msgid "the operating system and the web interface (LuCI) this firmware is built on."
+msgstr "本固件所基于的操作系统和 Web 界面（LuCI）。"
+
+#. About: credits
+#: about.js
+msgid "for his fixes and improvements to the Lantiq and Realtek GPON module firmwares, when agentic AI was not yet a thing."
+msgstr "感谢他在 AI 智能体尚未出现时，就为 Lantiq 和 Realtek GPON 模块固件所做的修复和改进。"
+
+#. About: credits
+#: about.js
+msgid "The people who published the sources"
+msgstr "公开源代码的人们"
+
+#. About: credits
+#: about.js
+msgid "the Lantiq GPON 4.5.0 source our drivers were ported from, and the many firmwares we found along the way: 鲜牛奶 (Fresh Milk), 色铁 and 封印帝国, whose work Wacke Cao's firmware builds on, T-0's calibration recovery, Carlitoxx's V1 firmware, and more."
+msgstr "我们移植驱动所依据的 Lantiq GPON 4.5.0 源代码，以及一路上找到的众多固件：鲜牛奶、色铁和封印帝国（Wacke Cao 的固件基于他们的工作）、T-0 的校准恢复脚本、Carlitoxx 的 V1 固件等。"
+
+#. About: credits
+#: about.js
+msgid "the FALC ON chip and the GPON stack 7.5.1 whose drivers were ported here."
+msgstr "FALC ON 芯片和 GPON 协议栈 7.5.1，本固件移植的就是它的驱动。"
+
+#. About: credits
+#: about.js
+msgid "hack-gpon.org"
+msgstr "hack-gpon.org"
+
+#. About: credits
+#: about.js
+msgid "and the OpenWrt forum — where most of what is known about these modules was first written down."
+msgstr "以及 OpenWrt 论坛——关于这些模块的大部分已知资料最早都记录在那里。"
+
+#. About: thanks
+#: about.js
+msgid "Contributors"
+msgstr "贡献者"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for firmware dumps, OMCI recordings of their operators' own ONTs, beta testing and reports:"
+msgstr "感谢提供固件转储、各自运营商自有 ONT 的 OMCI 记录、Beta 测试和报告："
+
+#. About: thanks
+#: about.js
+msgid "Beta testers"
+msgstr "Beta 测试者"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for running the firmware on their own lines and sending reports:"
+msgstr "感谢在自己的线路上运行本固件并发送报告："
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot setting max_kernel_size raised to %s, read back."
+msgstr "引导设置 max_kernel_size 提高到 %s，已回读确认。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The upgrade (sysupgrade) writes %s, keeps the settings and restarts the module."
+msgstr "升级（sysupgrade）写入 %s，保留设置并重启模块。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "U-Boot, the boot settings and %s saved to %s."
+msgstr "U-Boot、引导设置和 %s 已保存到 %s。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s with the settings, read back; the module works on meanwhile."
+msgstr "Peter-Pon 连同设置写入 %s，已回读确认；期间模块继续工作。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back; the module works on meanwhile."
+msgstr "Peter-Pon 写入 %s，已回读确认；期间模块继续工作。"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "the settings of now"
+msgstr "当前设置"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "its own defaults"
+msgstr "它自己的默认设置"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "%s (they use the ONT model %s, which it does not have)"
+msgstr "%s（它们使用 ONT 型号 %s，而那里没有该型号）"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart into image %s with %s."
+msgstr "重启到镜像 %s，使用%s。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The flash engine copies the running firmware to %s, with the settings."
+msgstr "闪存引擎把正在运行的固件连同设置复制到 %s。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The GPON driver's no-fibre restart off until the next restart."
+msgstr "GPON 驱动在无光纤时的重启功能关闭，直到下次重启。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back."
+msgstr "Peter-Pon 写入 %s，已回读确认。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot settings written, each read back."
+msgstr "写入引导设置，每项都已回读确认。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The stored boot settings checked: they start image %s."
+msgstr "已检查保存的引导设置：它们启动镜像 %s。"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart."
+msgstr "重启。"
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup needs a directory."
+msgstr "--backup 需要一个目录。"
+
+#. install.sh refuses
+#: install.sh
+msgid "Must run as root."
+msgstr "必须以 root 身份运行。"
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A is converted, but its boot loader would switch images by itself after eight starts (select_image lost its boot counter reset)."
+msgstr "此 Nokia G-010S-A 已转换，但其引导程序会在启动八次之后自行切换镜像（select_image 丢失了启动计数器的重置）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "Run: sh g010sa.sh convert (it puts the reset back)."
+msgstr "请运行：sh g010sa.sh convert（它会恢复该重置）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A's conversion is written but not started yet: reboot, then run install.sh again."
+msgstr "此 Nokia G-010S-A 的转换已写入但尚未启动：请重启，然后重新运行 install.sh。"
+
+#. install.sh refuses
+#: install.sh
+msgid "--no-start, --no-settings and --replace-other go with --free-slot on a module that runs Peter-Pon r708 or newer."
+msgstr "--no-start、--no-settings 和 --replace-other 须与 --free-slot 一起使用，且模块须运行 Peter-Pon r708 或更新版本。"
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into, so --free-slot cannot be done here."
+msgstr "此模块只有一个固件镜像：没有可供安装的另一个镜像，因此这里无法使用 --free-slot。"
+
+#. install.sh refuses
+#: install.sh
+msgid "Without --free-slot, install.sh upgrades the running firmware in place (it keeps the settings)."
+msgstr "不带 --free-slot 时，install.sh 原地升级正在运行的固件（保留设置）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into."
+msgstr "此模块只有一个固件镜像：没有可供安装的另一个镜像。"
+
+#. install.sh refuses
+#: install.sh
+msgid "To upgrade the firmware it runs: sysupgrade /tmp/<the .bin file> (it keeps the settings)."
+msgstr "要升级正在运行的固件：sysupgrade /tmp/<the .bin file>（保留设置）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "The kernel command line names no booted image (mtdparts= without linux/image0/image1) — not a flash boot of the expected layout; refusing."
+msgstr "内核命令行没有指明所启动的镜像（mtdparts= 中没有 linux/image0/image1）——不是按预期布局从闪存启动；已拒绝。"
+
+#. install.sh refuses
+#: install.sh
+msgid "/proc/mtd has no \"linux\" (the running image) — refusing."
+msgstr "/proc/mtd 中没有 \"linux\"（正在运行的镜像）——已拒绝。"
+
+#. install.sh refuses
+#: install.sh
+msgid "mtd not found."
+msgstr "找不到 mtd 程序。"
+
+#. install.sh refuses
+#: install.sh
+msgid "No firmware found: copy Peter-Pon's ...-erofs-sysupgrade.bin to the module as /tmp/fw.bin first (from your PC: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+msgstr "找不到固件：请先把 Peter-Pon 的 ...-erofs-sysupgrade.bin 复制到模块，命名为 /tmp/fw.bin（在您的 PC 上：scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "This firmware has no /etc/fw_env.config: the U-Boot settings layout cannot be checked — refusing."
+msgstr "此固件没有 /etc/fw_env.config：无法检查 U-Boot 设置的布局——已拒绝。"
+
+#. install.sh refuses
+#: install.sh
+msgid "Send the maintainer: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+msgstr "请发送给维护者：cat /proc/mtd ; fw_printenv | cut -d= -f1。"
+
+#. install.sh refuses
+#: install.sh
+msgid "This looks like the RAM/initramfs image — flash the ...-erofs-sysupgrade.bin."
+msgstr "这看起来是 RAM/initramfs 镜像——请刷写 ...-erofs-sysupgrade.bin。"
+
+#. install.sh refuses
+#: install.sh
+msgid "The image has no rootfs after the kernel — not a sysupgrade image."
+msgstr "镜像的内核之后没有 rootfs——不是 sysupgrade 镜像。"
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup belongs to the free-slot install — add --free-slot (an in-place upgrade keeps the other image as it is)."
+msgstr "--backup 用于安装到空闲分区——请加上 --free-slot（原地升级会保持另一个镜像不变）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "The running firmware did not answer (omng flash_map upgrade plan)."
+msgstr "正在运行的固件没有响应（omng flash_map upgrade plan）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "A flash job of the running firmware (a copy, a change of the image sizes or a flash test) is running."
+msgstr "正在运行的固件有一个闪存任务正在进行（复制、更改镜像大小或闪存测试）。"
+
+#. install.sh refuses
+#: install.sh
+msgid "Run this again when it has finished."
+msgstr "请在它完成后重新运行。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot setting select_image: the two-image choice with the boot counter reset."
+msgstr "引导设置 select_image：两个镜像的选择，带启动计数器重置。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The record of the nine verified copies and boot_fail 0, in the boot settings."
+msgstr "九份已核对副本的记录和 boot_fail 0，写入引导设置。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The stock firmware's logger stopped and its mounts released."
+msgstr "停止原版固件的日志程序并释放其挂载。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: its part of Peter-Pon, read back."
+msgstr "%s：Peter-Pon 的对应部分，已回读确认。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: the two-image layout, Peter-Pon in image 1 starts."
+msgstr "引导设置，一次写入：两个镜像的布局，启动镜像 1 中的 Peter-Pon。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Image 0: written back from its PC copy, read back."
+msgstr "镜像 0：从 PC 上的副本写回，已回读确认。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: committed_image 0, image0_is_valid 1, Nokia's map."
+msgstr "引导设置，一次写入：committed_image 0、image0_is_valid 1、Nokia 的映射。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: written back from its PC copy, read back."
+msgstr "%s：从 PC 上的副本写回，已回读确认。"
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Partition uboot_env: the backup's copy written back (512 KiB), read back."
+msgstr "分区 uboot_env：写回备份中的副本（512 KiB），已回读确认。"
+
+#. the plan: what g010sa.sh writes
+#: g010sa.sh
+msgid "Peter-Pon's part of the new image 1"
+msgstr "新镜像 1 中 Peter-Pon 的部分"
+
+#. g010sa.sh refuses · pmg3000.sh refuses
+#: g010sa.sh pmg3000.sh
+msgid "Run it as root — nothing was written."
+msgstr "请以 root 身份运行——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/proc/mtd has no uboot_env — nothing was written."
+msgstr "/proc/mtd 中没有 uboot_env——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "uboot_env is not 512 KiB — nothing was written."
+msgstr "uboot_env 不是 512 KiB——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware has no /etc/fw_env.config — nothing was written."
+msgstr "此固件没有 /etc/fw_env.config——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/etc/fw_env.config does not hold the two copies at 0x0 and 0x40000 — nothing was written."
+msgstr "/etc/fw_env.config 没有包含位于 0x0 和 0x40000 的两份副本——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-sysupgrade.bin) copied to /tmp."
+msgstr "convert 需要一个参数：复制到 /tmp 的 Peter-Pon 固件镜像（…-sysupgrade.bin）。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s): the conversion needs one env write for all its settings — nothing was written."
+msgstr "此固件的 fw_setenv 没有脚本模式（-s）：转换需要一次写入其全部引导设置——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This module has no laser calibration (goi_config) in its U-Boot settings: refusing — nothing was written."
+msgstr "此模块的 U-Boot 设置中没有激光校准数据（goi_config）：已拒绝——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s) — nothing was written."
+msgstr "此固件的 fw_setenv 没有脚本模式（-s）——未写入任何内容。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This start runs image 0 on the converted layout; stage 1 runs from image 1."
+msgstr "本次启动在转换后的布局上运行镜像 0；第 1 阶段须从镜像 1 运行。"
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Start image 1 first: fw_setenv committed_image 1 ; reboot — nothing was written."
+msgstr "请先启动镜像 1：fw_setenv committed_image 1 ; reboot——未写入任何内容。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The rest of Peter-Pon, read back whole."
+msgstr "Peter-Pon 的其余部分，已完整回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot chain in the boot loader settings, read back."
+msgstr "引导程序设置中的引导链，已回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Config: the backup's copy, read back."
+msgstr "Config：备份中的副本，已回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot loader settings: the backup's copy, read back."
+msgstr "引导程序设置：备份中的副本，已回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageB: the backup's copy, read back."
+msgstr "ImageB：备份中的副本，已回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageA: the backup's copy, read back."
+msgstr "ImageA：备份中的副本，已回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The record of the six verified backup copies, in the boot loader settings."
+msgstr "六份已核对备份副本的记录，写入引导程序设置。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Peter-Pon's first part in Image%s, read back."
+msgstr "Image%s 中 Peter-Pon 的第一部分，已回读确认。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: the rest of Peter-Pon over Image%s, then the boot chain, then the restart."
+msgstr "从内存执行：把 Peter-Pon 的其余部分写入 Image%s，然后是引导链，然后重启。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The way back, from memory: Config, the boot loader settings, ImageB, ImageA, then the restart."
+msgstr "恢复方法，从内存执行：Config、引导程序设置、ImageB、ImageA，然后重启。"
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: %s written from the backup, then the restart."
+msgstr "从内存执行：从备份写入 %s，然后重启。"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's first part"
+msgstr "Peter-Pon 的第一部分"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's second part"
+msgstr "Peter-Pon 的第二部分"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the record of the six verified backup copies"
+msgstr "带有六份已核对备份副本记录的引导程序设置"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the rest of Peter-Pon"
+msgstr "Peter-Pon 的其余部分"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the end of Peter-Pon"
+msgstr "Peter-Pon 的末尾"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the boot chain"
+msgstr "带有引导链的引导程序设置"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A file name with a quote in it — nothing was written in this step."
+msgstr "文件名中含有引号——这一步未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "This step runs from memory: copy this tool to /tmp and run it from there (sh /tmp/pmg3000.sh …) — nothing was written in this step."
+msgstr "这一步从内存运行：请把此工具复制到 /tmp 并从那里运行（sh /tmp/pmg3000.sh …）——这一步未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "On Peter-Pon recovery takes no argument (it reads the kernel on the flash)."
+msgstr "在 Peter-Pon 上，recovery 不带参数（它读取闪存上的内核）。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The partition linux does not start with a kernel: nothing to print."
+msgstr "分区 linux 不是以内核开头：没有可显示的内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A firmware and layout this tool does not know."
+msgstr "此工具不认识的固件和布局。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-erofs-sysupgrade.bin) copied to /tmp."
+msgstr "convert 需要一个参数：复制到 /tmp 的 Peter-Pon 固件镜像（…-erofs-sysupgrade.bin）。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The kernel's command line does not say which image runs (no ACTIVE=): not started by tw_boot — nothing was written."
+msgstr "内核命令行没有说明正在运行哪个镜像（没有 ACTIVE=）：不是由 tw_boot 启动的——未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The boot loader partition changed since its copy was verified — nothing was written."
+msgstr "引导程序分区在其副本核对之后发生了变化——未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this output."
+msgstr "请把此输出发送给维护者。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The module's calibration record (SECTION_EGIS) changed since its copy was verified — nothing was written."
+msgstr "模块的校准记录（SECTION_EGIS）在其副本核对之后发生了变化——未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Neither imagea.bin nor imageb.bin is an image the boot loader would start: the way back would leave the module without firmware — nothing was written."
+msgstr "imagea.bin 和 imageb.bin 都不是引导程序会启动的镜像：按恢复方法操作会使模块没有固件——未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "imageb.bin is not an image the boot loader would start (the way back makes ImageB startable first) — nothing was written."
+msgstr "imageb.bin 不是引导程序会启动的镜像（恢复方法会先使 ImageB 可启动）——未写入任何内容。"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this line."
+msgstr "请把这一行发送给维护者。"
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "EXPERIMENTAL."
+msgstr "实验性功能。"
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Peter-Pon runs on real modules in this single-image layout; the conversion steps are tested on a simulated module only."
+msgstr "Peter-Pon 已在采用这种单镜像布局的真实模块上运行；转换步骤只在模拟模块上测试过。"
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Before you start, connect a serial adapter (3.3 V TTL, 115200 8N1) to the module's UART pins and have a terminal program that can send a file with YMODEM: it is the only way back from a power cut at the wrong moment."
+msgstr "开始之前，请将串口适配器（3.3 V TTL，115200 8N1）连接到模块的 UART 引脚，并准备一个能用 YMODEM 发送文件的终端程序：如果在错误的时刻断电，这是唯一的恢复方法。"

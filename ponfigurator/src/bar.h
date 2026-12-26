@@ -9,7 +9,7 @@
  * the time it has taken — and what is usual where that was measured (BAR_USUAL_*).
  * STILLNESS. Every byte and every step record is a sign of life; without one for BAR_STILL_S the words say how long. The limits
  * are the transport's own (tr.c names each command's as it starts), so what is announced is what will happen.
- * A STOP asked for by the user is taken only while the run reads (BAR_READING), under the same lock that changes the phase: once
+ * A STOP asked for by the user is taken only while the run reads (BAR_READING) or has no module (BAR_ALONE), under the same lock that changes the phase: once
  * a run has said that it writes, no stop reaches it, and one that was asked before is seen before the first write.
  */
 #ifndef PONF_BAR_H
@@ -23,8 +23,8 @@
 #define BAR_USUAL_UPGRADE_S 90u
 #define BAR_USUAL_RESTART_S 40u
 
-/* what the run does to the module now: the one fixed line under the bar */
-enum bar_phase { BAR_READING, BAR_WRITING, BAR_RESTARTING, BAR_NO_PHASE };
+/* what the run does to the module now: the one fixed line under the bar (BAR_ALONE: a run without a module) */
+enum bar_phase { BAR_READING, BAR_WRITING, BAR_RESTARTING, BAR_NO_PHASE, BAR_ALONE };
 /* what a step is measured by */
 enum bar_by { BAR_NONE, BAR_SENT, BAR_GOT, BAR_COUNTED };
 

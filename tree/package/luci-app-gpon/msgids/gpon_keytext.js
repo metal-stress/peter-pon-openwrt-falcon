@@ -103,6 +103,8 @@ _('With Automatic (the default), the module checks A0h at boot before responding
 _('Identity source');
 _('The router does not recognise the module, or reads the wrong identity from it.');
 _('Chooses what answers the router at EEPROM page A0h, the board\'s own EEPROM chip or the emulated one, instead of the choice made at boot.');
+// sfp_eeprom.default.router_eeprom
+_('Every SFP module gives the router a small data page: maker, type, speed and live readings. The router reads it over an I2C bus.\nSome routers use the same bus for other parts of their own. If that bus locks up with the module fitted, "Off" keeps the module away from it. The internet service itself does not use this bus.');
 // sfp_eeprom.default.chip_write
 _('If the board\'s own EEPROM chip responds to the router at A0h, the router only receives vendor fields written to that chip. When enabled, Save & Apply writes the six vendor fields and both checksums. It also writes the bit rate if "Speed shown to the router" contains a number. No other fields change. The module keeps the original chip contents. After a power loss, it completes any interrupted write at the next boot. On the Zyxel PMG3000-D20B the boot loader reloads the chip from the U-Boot environment at every power-on. The module updates that copy first so the values persist.');
 // gpon.onu.nSerial
@@ -161,7 +163,7 @@ _('The module saves the upstream timing that worked with this OLT for the next b
 // gpon.onu.pon_load_sweep
 _('The fibre to this home is shared with other homes.\nOn: the module measures how busy the whole fibre is downstream. To do so, its chip briefly accepts the other homes\' traffic as well, a small part at a time, counts it and discards it immediately: that traffic is never read, kept or passed on, and only one total figure remains. A safety check switches the measurement off automatically at the first sign that it could disturb this home\'s own service; it then stays off until the option is switched off and on again or the module restarts.\nOff (default): this module\'s own traffic, the shared TV and the upstream are still measured. Applied immediately on Save & Apply.');
 // gpon.onu.us_pause
-_('Automatic uses it when the link to the router runs at 2.5 Gbit/s. It has an effect when the router accepts PAUSE frames (flow control) on the port the module is in. The module asks for that when the link is negotiated, and a router that offers it switches it on by itself. Where the router declines, or the link is not negotiated and the router ignores the frames, PAUSE reception has to be switched on at the router.\nOn a 1 Gbit/s link choose On only if the line\'s download speed is not above 1 Gbit/s: a faster download would fill the module\'s memory too and hold the router back.\nChoose Off if the router\'s link becomes unstable.');
+_('Automatic and On both hold the router back. This has an effect when the router accepts PAUSE frames (flow control) on the port the module is in. The module asks for that when the link is negotiated, and a router that offers it switches it on by itself. Where the router declines, or the link is not negotiated and the router ignores the frames, PAUSE reception has to be switched on at the router.\nChoose Off if the router\'s link becomes unstable.');
 _('Hold the router back when the upload queue fills');
 _('Uploads to far servers are much slower than to near ones.');
 _('The module\'s upload queue is short. When the module\'s packet memory fills, it sends the router Ethernet PAUSE frames, so the router holds the packets instead of the module dropping them.');
@@ -312,6 +314,7 @@ _('As for an unknown class');
 _('What the module answers when the OLT creates an entity of a class the stock ONT does not have. As for an unknown class: the same answer as for any other request about that class.');
 _('Absent instance');
 _('Unknown instance (result 5)');
+_('Processing error on a read (result 1)');
 _('What the module answers when the OLT addresses an instance the stock ONT does not have.');
 _('Request unsupported by the class');
 _('Command not supported (result 2)');
@@ -321,6 +324,7 @@ _('Processing error (result 1)');
 _('Parameter error (result 3)');
 _('Attribute failed (result 9) without masks');
 _('Attribute failed (result 9) with masks');
+_('Done, with the values it has (result 0)');
 _('What the module answers when the OLT reads a value the entity does not have.');
 _('Table with other values');
 _('As the stock ONT');
@@ -339,12 +343,12 @@ _('Card vendor code from the MIB');
 _('The cards report the vendor code of the MIB template, not the module\'s.');
 _('Card of any type');
 _('A cardholder or circuit pack of any plug-in type is accepted.');
-_('Power saving, newer layout');
-_('Power saving is reported in the newer layout; the module itself never sleeps.');
 _('Optical test of any kind');
 _('Any optical test the OLT requests runs the self test.');
 _('Activation keeps the commit');
 _('When the OLT activates the other software image, the module reports it running and keeps the committed one, as this model does. Until the OLT commits it, a restart of the module comes back on the committed image.');
+_('Late change counter');
+_('The change counter the OLT reads takes in its latest writes six seconds after the last one, as this model\'s does. The module itself applies every write at once.');
 _('Card identity');
 _('The ONT version on every card');
 _('The ONT version, vendor ID and equipment ID on every card');

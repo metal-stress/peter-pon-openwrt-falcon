@@ -468,6 +468,8 @@ function reasonText(code, svc) {
 	case 'pbit_gap': return { text: _('the OLT assigned no upstream channel for this priority'), normal: false };
 	case 'same_vlan': return { text: sameVlanText(svc), normal: true };
 	case 'other_bridge': return { text: _('set up for another port of the operator\'s ONT'), normal: true };
+	/* a service of another port that cannot join the router's: a VLAN rule of the router's port would change it */
+	case 'router_vlan_rule': return { text: _('set up for another port of the operator\'s ONT; the VLAN rules of the router\'s port would change its VLAN'), normal: false };
 	case 'mgmt_vlan': return { text: _('ends at the module: it is the management VLAN set here'), normal: true };
 	case 'router_filter': return { text: _('the VLAN filter of the router\'s port cannot take it'), normal: false };
 	case 'not_realised': return { text: _('kept, not carried out'), normal: true };
@@ -706,17 +708,25 @@ function serviceLanes(map, o) {
 			: cut ? null
 			: (svc.decision === 'routed' || (svc.decision == null && bind && !bind.present)) ? _('rerouted to its port')
 			: (svc.decision === 'owner_override' || (svc.decision == null && laneLocal(map, ov))) ? _('local setting')
+			: (svc.decision === 'joined') ? _('from another port of the operator\'s ONT')
 			: (svc.decision === 'admitted') ? _('passed on by the module')
 			: (svc.decision === 'passed' && olt && !olt.length && op !== 'unknown') ? _('passed on for the router')
 			: null;
 		const why = cut ? why0.text : null;
+		/* a service the OLT set up for another port of its own ONT, which the module joined to the router's (rules R5; the
+		 * decision `joined`, or the owner's when a setting of his gives it another form): said first, with its VLAN here */
+		const jv = (svc.decision === 'joined' && svc.delivery) ? svc.delivery.olt_vid : null;
+		const joined = (cut || !(svc.decision === 'joined' || (Array.isArray(svc.rules) && svc.rules.indexOf('R5') >= 0))) ? null
+			: (typeof jv === 'number' && r.length === 1 && +r[0] === jv) ? _('The operator set this service up for another port of its own ONT. It reaches the router with VLAN %d.').format(jv)
+			: _('The operator set this service up for another port of its own ONT.');
+		const joinedText = function(t) { return !joined ? t : (jv != null || svc.role === 'broadcast') ? joined : joined + ' ' + t; };
 		/* the owner's QinQ choices: each side's frame in words (the strips are drawn from qq), the module's two steps in the middle */
 		const qq = (cut || kind === 'tv') ? null : laneQinq(svc);
 		const lane = { id: String(svc.id), members: [ String(svc.id) ], kind: kind, tone: (kind === 'other') ? (tone++ % 3) : 0,
 			title: title, name: title, left: sideText(ov), right: cut ? ((svc.reason === 'owner_off') ? _('off') : '') : sideText(r), mid: cut ? _('not delivered') : vlanOp(op), op: op,
 			dir: (kind === 'tv') ? 'down' : 'both',
 			text: (pv.length && pv.every(function(k) { return /^[0-9]+$/.test(k); })) ? _('The operator carries this service on %s.').format(sideText(pv))
-				: laneSentence(kind, r, ov, op),
+				: joinedText(laneSentence(kind, r, ov, op)),
 			status: st, tip: tip, gems: gems,
 			cut: cut, plan: plan, planHl: !!(bind && !bind.present), decision: decision, why: why,
 			aside: !!(cut && (svc.absent_uni || (why0 && why0.normal))) };
@@ -724,7 +734,7 @@ function serviceLanes(map, o) {
 			lane.left = frameWords(qq.operator);
 			lane.right = frameWords(qq.router);
 			lane.mid = qq.lines.join('; ');
-			lane.text = qq.sentence;
+			lane.text = joinedText(qq.sentence);
 			lane.qq = { kind: qq.kind, router: qq.router, operator: qq.operator, lines: qq.lines };
 		}
 		return lane;

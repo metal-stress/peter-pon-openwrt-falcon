@@ -112,6 +112,7 @@ static u8 marks(const u8 *b, u32 len, u32 n, u8 *map)
 void trc_prepare(struct trc_rec *r)
 {
 	r->masked = 0;
+	r->said[0][0] = r->said[1][0] = r->said[2][0] = 0;
 	r->secret = marks(r->msg, r->len, r->n, r->smap);
 	if (!r->secret) memset(r->smap, 0, r->n);       /* zero padding alone is not a secret: nothing to mark */
 }
@@ -333,8 +334,9 @@ static void layout(const struct trc_rec *r, struct trc_lay *L)
 		L->has_values = true; L->v0 = c0; L->v1 = cend;
 	} else if (L->ak && !L->ar && L->action == OMIO_ACT_GET) {
 		if (c0 + 3u <= cend) { L->has_mask = true; L->mask = get_be16(m + c0 + 1u); }
-		/* baseline: 25 value bytes, then the optional-attribute and attribute-execution masks (content 28..31) */
-		L->has_values = true; L->v0 = c0 + 3u; L->v1 = L->ext ? cend : c0 + 28u;
+		/* baseline: 25 value bytes, then the optional-attribute and attribute-execution masks (content 28..31); extended:
+		 * those two masks first, then the values (G.988 A.3; omcid_me_base.c omcid_get_core) */
+		L->has_values = true; L->v0 = c0 + (L->ext ? 7u : 3u); L->v1 = L->ext ? cend : c0 + 28u;
 	} else if (!L->ar && !L->ak && L->action == 17u) {  /* AVC */
 		if (c0 + 2u <= cend) { L->has_mask = true; L->mask = get_be16(m + c0); }
 		L->has_values = true; L->v0 = c0 + 2u; L->v1 = cend;
@@ -580,6 +582,61 @@ static void attr_value_text(strbuf *sb, const struct trc_attr *a, const u8 *p)
 	}
 }
 
+/* the line of own that starts with kind and holds the n bytes of p in hex: what follows them on it; *any = own has a line of kind */
+static const char *own_line(const char *own, const char *kind, const u8 *p, u32 n, bool *any)
+{
+	u32 k = strlen(kind);
+	*any = false;
+	for (const char *l = own; l && *l; l = strchr(l, '\n'), l = l ? l + 1 : NULL) {
+		u32 i = 0;
+		if (strncmp(l, kind, k) || l[k] != ' ') continue;
+		*any = true;
+		for (; i < n; i++) {
+			char h[3];
+			snprintf(h, sizeof h, "%02x", p[i]);
+			if (l[k + 1u + 2u * i] != h[0] || l[k + 2u + 2u * i] != h[1]) break;
+		}
+		if (i == n && (l[k + 1u + 2u * n] == '\n' || l[k + 1u + 2u * n] == ' ')) return l + k + 1u + 2u * n;
+	}
+	return NULL;
+}
+
+static struct { struct trc_rec *r; const char *own; } octx;     /* trc_mask_own's walk */
+static void cb_own(strbuf *sb, u32 idx, const struct trc_attr *a, const u8 *p, bool secret, bool masked, const char *stop, u32 k)
+{
+	u32 w = idx == 3u ? 0u : idx == 10u ? 1u : 2u, n;
+	char *out = octx.r->said[w], maker[5] = "", name[12] = "";
+	const char *hit;
+	bool any;
+	(void)sb; (void)masked; (void)k;
+	if (stop || !secret || (idx != 3u && idx != 10u && idx != 11u)) return;
+	if (w == 0u) {
+		hit = own_line(octx.own, "serial", p + 4, 4, &any);
+		for (n = 0; n < 4u && ((p[n] | 0x20) >= 'a' && (p[n] | 0x20) <= 'z'); n++) maker[n] = (char)p[n];
+		if (n < 4u) maker[0] = 0;                        /* (no maker's code: nothing of it) */
+		if (hit) snprintf(name, sizeof name, "%.*s", (int)strcspn(hit + (*hit == ' '), "\n"), hit + (*hit == ' '));
+		snprintf(out, sizeof octx.r->said[0], "[blanked: serial %s********%s]", maker,
+			 hit ? name : any ? ", not the configured one" : ", none is configured");
+		return;
+	}
+	for (n = a->size; n && (p[n - 1u] == 0 || p[n - 1u] == ' '); n--) ;
+	hit = own_line(octx.own, w == 1u ? "loid" : "loid_password", p, n, &any);
+	snprintf(out, sizeof octx.r->said[0], "[blanked: LOID%s, %s]", w == 1u ? "" : " password",
+		 hit ? "the configured one" : any ? "not the configured one" : "none is configured");
+}
+
+void trc_mask_own(struct trc_rec *r, const char *own)
+{
+	struct trc_lay L;
+	layout(r, &L);
+	if (r->secret && L.cls == OMIO_CLASS_ONU) {
+		octx.r = r; octx.own = own;
+		walk(NULL, r, &L, cb_own);
+	}
+	trc_mask(r);
+}
+
+static const struct trc_rec *text_rec;                   /* the record trc_text prints */
 static void cb_text(strbuf *sb, u32 idx, const struct trc_attr *a, const u8 *p, bool secret, bool masked, const char *stop,
 		    u32 k)
 {
@@ -591,7 +648,10 @@ static void cb_text(strbuf *sb, u32 idx, const struct trc_attr *a, const u8 *p, 
 		return;
 	}
 	sb_printf(sb, "      attr %u %s = ", idx, a->name);
-	if (secret && masked) sb_puts(sb, "[masked]");
+	if (secret && masked) {
+		const char *said = idx == 3u ? text_rec->said[0] : idx == 10u ? text_rec->said[1] : idx == 11u ? text_rec->said[2] : "";
+		sb_puts(sb, *said ? said : "[masked]");
+	}
 	else attr_value_text(sb, a, p);
 	if (secret) sb_puts(sb, TRC_SECRET_TAG);      /* the LAST thing on the line (the marker contract, trace_dec.h) */
 	sb_putc(sb, '\n');
@@ -701,6 +761,7 @@ void trc_text(strbuf *sb, const struct trc_rec *r)
 	if (r->secret && r->masked) sb_puts(sb, " [masked]");
 	if (r->secret) sb_puts(sb, TRC_SECRET_TAG);   /* the LAST thing on the line (the marker contract, trace_dec.h) */
 	sb_putc(sb, '\n');
+	text_rec = r;
 	walk(sb, r, &L, cb_text);
 }
 

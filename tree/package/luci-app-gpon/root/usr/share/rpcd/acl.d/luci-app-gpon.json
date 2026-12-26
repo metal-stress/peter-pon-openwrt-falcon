@@ -22,7 +22,7 @@
 				"luci.gpon": [ "status", "info", "goi", "slot", "logger_status", "apply_caps", "key_forms", "omcid_state",
 					"assist_get", "rescue_get", "assist_rescue_get", "services", "tv", "olt_asked", "trace_get", "trace_pcap",
 					"profile_get", "profile_library", "profile_export", "profile_import_plan", "profile_preview", "iphost",
-					"profile_schema", "profile_doc_get",
+					"profile_doc_get",
 					"uboot_state", "live_get", "inventory_get", "events_get",
 					"software_get", "qos_hw_get", "qos_prov_get",
 					"slot_inspect", "uboot_inspect", "proc_top", "mib_get", "mib_templates", "goi_decode", "light_limits", "mac_table",

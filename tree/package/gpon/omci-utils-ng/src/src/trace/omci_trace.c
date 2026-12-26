@@ -26,6 +26,8 @@ static char obuf[65536];      /* (a format-3 record of a 2 KB message renders to
 	"  MARKED: a text/raw line holding one ends with \"[secret]\", a JSON record or attribute holding one has\n" \
 	"  \"secret\": true (the record's \"secret_mask\" marks its hex)\n" \
 	"  --mask        blank every marked byte (for a report that leaves the unit); --no-mask: the default\n" \
+	"  --own FILE    (--mask, text) say of a masked serial, LOID or LOID password whether it is the one FILE names\n" \
+	"                (the logger writes it; lines: serial HEX NAME, loid HEX, loid_password HEX)\n" \
 	"  --json        one JSON document (records with decoded type, class, result, attributes)\n" \
 	"  --assist      the records the Connection Assistant reads, as one JSON document\n" \
 	"  --pcap FILE   a libpcap file (\"-\" = stdout) for Wireshark: one Ethernet frame per message, ethertype 0x88B5,\n" \
@@ -59,6 +61,7 @@ static int usage_bad(const char *what, const char *arg)
 
 static const char *g_out_name = "the output";
 static const char *g_keep;      /* --keep LIST */
+static const char *g_own;       /* --own FILE's text */
 static bool g_follow, g_gone;   /* --follow; its output's reader has gone (EPIPE): the end, rc 0, said nowhere */
 static int out_failed(void)
 {
@@ -91,7 +94,8 @@ static void get(const struct trc_src *src, u32 i, bool mask)
 {
 	trc_get(src, i, &rec);
 	if (mask && g_keep) { trc_mask_but(&rec, g_keep); return; }
-	if (mask) trc_mask(&rec);
+	if (mask && g_own) trc_mask_own(&rec, g_own);
+	else if (mask) trc_mask(&rec);
 }
 
 /* the recording, mapped read-only, and the work memory of its snapshot (one copy: trc_load) */
@@ -225,7 +229,7 @@ static int follow(const char *path, struct ring *g, struct trc_src *src, int out
 
 int main(int argc, char **argv, char **envp)
 {
-	const char *path = OLOG_PATH, *pcap = NULL;
+	const char *path = OLOG_PATH, *pcap = NULL, *own = NULL;
 	bool json = false, raw = false, assist = false, since_set = false, mask = false, no_mask = false, hex = false;
 	u32 since = 0, last = 0, i, frames, skipped;
 	int out = 1, r;
@@ -247,6 +251,7 @@ int main(int argc, char **argv, char **envp)
 		else if (str_eq(a, "--pcap") && v) { pcap = v; k++; }
 		else if (str_eq(a, "--file") && v) { path = v; k++; }
 		else if (str_eq(a, "--keep") && v) { g_keep = v; k++; }
+		else if (str_eq(a, "--own") && v) { own = v; k++; }
 		else if (str_eq(a, "--since") && v) {
 			if (parse_u32_full(v, 10, &since) != 0) return usage_bad("--since takes a record number 0 or more, not", v);
 			since_set = true;
@@ -257,7 +262,7 @@ int main(int argc, char **argv, char **envp)
 		} else if (str_eq(a, "--help") || str_eq(a, "-h")) {
 			io_write_str(1, USAGE_TEXT);
 			return 0;
-		} else if (!v && (str_eq(a, "--pcap") || str_eq(a, "--file") || str_eq(a, "--keep") || str_eq(a, "--since") || str_eq(a, "--last"))) {
+		} else if (!v && (str_eq(a, "--pcap") || str_eq(a, "--file") || str_eq(a, "--keep") || str_eq(a, "--own") || str_eq(a, "--since") || str_eq(a, "--last"))) {
 			return usage_bad(a, "needs a value");
 		} else {
 			return usage_bad(a[0] == '-' ? "unknown option" : "unexpected argument", a);
@@ -269,6 +274,12 @@ int main(int argc, char **argv, char **envp)
 	if (hex && (json || raw || assist || pcap)) return usage_bad("--hex is for the text output (--json and --raw carry the bytes)", NULL);
 	if (g_follow && (json || assist)) return usage_bad("--follow is for the text, --raw and --pcap outputs (a JSON document ends)", NULL);
 	if (g_keep && (!mask || !pcap)) return usage_bad("--keep goes with --mask --pcap", NULL);
+	if (own && (!mask || json || raw || assist || pcap)) return usage_bad("--own goes with --mask and the text output", NULL);
+	if (own) {                                           /* not readable: the values read [masked], as without it */
+		static char t[4096];
+		if (io_read_file(own, t, sizeof t) >= 0) g_own = t;
+		else io_write_str(2, "omci_trace: the --own file cannot be read: masked values are not compared\n");
+	}
 	(void)no_mask;                                       /* a pcap is no longer masked by default */
 
 	if ((r = ring_open(path, &g, &src, &inf, false))) return r;

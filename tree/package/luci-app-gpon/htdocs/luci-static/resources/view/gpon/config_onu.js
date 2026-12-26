@@ -58,6 +58,7 @@ const ONU_MODE = {
 	"lldp_mndp": {},
 	"asc": {},
 	"allow_host_boot_env": { "uci": "sfp_eeprom.default" },
+	"router_eeprom": { "uci": "sfp_eeprom.default" },
 	"chip_write": { "uci": "sfp_eeprom.default" },
 	"a0_vendor_name": { "uci": "sfp_eeprom.default" },
 	"a0_vendor_oui": { "uci": "sfp_eeprom.default" },
@@ -152,7 +153,8 @@ return view.extend({
 			L.resolveDefault(gpon.callAgentPage(), null),               /* an imported profile on trial (the journal's open one) */
 			sfpJson.then(function(j) {
 				const ea = (j && j.sfp_i2c && Array.isArray(j.sfp_i2c.eeprom_addr)) ? j.sfp_i2c.eeprom_addr : null;
-				return (ea && ea[0] !== 0xFF) ? null : gpon.stickId();
+				const off = !!(ea && j.sfp_i2c.router_eeprom && j.sfp_i2c.router_eeprom.now === 'off');
+				return (ea && (off || ea[0] !== 0xFF)) ? null : gpon.stickId();
 			}),
 			/* the address the LOS restore leaves (monitor.json los.restore_address: the monitor's own copy of it) */
 			L.resolveDefault(fs.read('/var/run/omci-ng/monitor.json').then(JSON.parse), null)
@@ -415,6 +417,11 @@ return view.extend({
 
 		const keyNames = String((data[6] && data[6]['gpon.onu.persona']) || '').replace(/^enum:/, '').split('|')
 			.filter(function(n) { return n && n !== 'auto' && n !== 'generic'; });
+		/* a setting that still holds the name an earlier release gave the model: the module says the present one (persona.base.option) */
+		const presentName = function(v) {
+			return (v && !/^u_/.test(v) && keyNames.length && keyNames.indexOf(v) < 0 && persBase.option && !persBase.option.rejected &&
+				persBase.option.value) ? String(persBase.option.value) : v;
+		};
 		const genText = persFam.maker ? _('A generic %s ONT', 'the serial number\'s maker').format(String(persFam.maker))
 			: _('A generic ONT of the serial number\'s maker');
 		/* the closed state: the saved choice's name, and one quiet line — the model Automatic picks, how well the module knows it (its mark and source), a trial, or a name
@@ -449,7 +456,7 @@ return view.extend({
 		let ovAsk = 0;
 		const drawOverrides = function(sid, val) {
 			const seq = ++ovAsk;
-			const saved = String(uci.get('gpon', sid, 'persona') || '');
+			const saved = String(presentName(uci.get('gpon', sid, 'persona')) || '');
 			if (String(val || '') === saved) {
 				ppt.content(ovBox, gpon.overridesNote({ persona: pers, link: expert }) || []);
 				return;
@@ -469,6 +476,7 @@ return view.extend({
 		o = s.taboption('ident', form.Value, 'persona', _('The operator\'s ONT model'),
 			_('Automatic picks the model from the Vendor ID and Equipment ID below.'));
 		o.rmempty = true;
+		o.load = function(sid) { return presentName(uci.get('gpon', sid, 'persona')); };
 		o.validate = gpon.vKey('gpon.onu.persona');
 		o.renderWidget = function(sid, option_index, cfgvalue) {
 			const hf = new ui.Hiddenfield((cfgvalue == null) ? '' : String(cfgvalue), { id: this.cbid(sid) });
@@ -767,7 +775,11 @@ return view.extend({
 		const a0Addr = Array.isArray(sfpDoc.eeprom_addr) ? sfpDoc.eeprom_addr[0] : null;
 		/* the A0h bank as the EEPROM engine answers now (sfp_i2c.json eeprom_addr: 0xFF off = another device serves A0h;
 		 * 0x80 | 0x50 = listening, not yet decided — the fields still reach the router once it serves) */
-		const a0ByChip = (typeof a0Addr === 'number') ? a0Addr === 0xFF : gpon.stickEeprom(data[10]) === 'chip';
+		/* the owner keeps the module off the router's I2C bus (sfp_i2c.json router_eeprom: setting = what is chosen, now = what the
+		 * module started with): nothing answers the router then, and 0xFF above means that, never a chip */
+		const reDoc = sfpDoc.router_eeprom || {};
+		const a0Off = reDoc.now === 'off';
+		const a0ByChip = !a0Off && ((typeof a0Addr === 'number') ? a0Addr === 0xFF : gpon.stickEeprom(data[10]) === 'chip');
 		const a0Listen = (typeof a0Addr === 'number') && a0Addr !== 0xFF && (a0Addr & 0x80) !== 0;
 		const sidDoc = (a0ByChip && data[10] && data[10].stick_id) || null;
 		const chipValid = (sidDoc && sidDoc.eeprom && typeof sidDoc.eeprom.chip_valid === 'boolean') ? sidDoc.eeprom.chip_valid : null;
@@ -843,10 +855,13 @@ return view.extend({
 		const a0Desc = function(key) {
 			if (a0ByChip)
 				return null;
+			if (a0Off)
+				return null;
 			if (!a0Now)
 				return _('What the router reads now is unknown: the EEPROM emulation has not read the module yet.');
 			const now = a0Now[key];
-			let d = _('The router reads now: %s').format('<code>%h</code>'.format((now != null && now !== '') ? now : _('(empty)')));
+			let d = (a0Listen ? _('Without an EEPROM chip on the board, the router reads: %s') : _('The router reads now: %s'))
+				.format('<code>%h</code>'.format((now != null && now !== '') ? now : _('(empty)')));
 			if (a0Orig && a0Orig[key] != null && a0Orig[key] !== now)
 				d += '<br />' + _('Original: %s').format('<code>%h</code>'.format(a0Orig[key] !== '' ? a0Orig[key] : _('(empty)')));
 			return d;
@@ -899,7 +914,8 @@ return view.extend({
 
 		o = s.taboption('sfp', form.DummyValue, '_sfp_note');
 		o.rawhtml = true;
-		o.default = '<div class="alert-message ' + ((a0ByChip && chipValid === false) ? 'warning' : 'notice') + '">' + (a0ByChip
+		o.default = '<div class="alert-message ' + ((a0Off || (a0ByChip && chipValid === false)) ? 'warning' : 'notice') + '">' +
+			(a0Off ? _('The module data for the router is switched off: the router reads nothing from the module.') : a0ByChip
 			? ((chipValid === false) ? _('The module\'s own EEPROM chip answers the router, but it holds no identity a router can use. Set "Identity Source" below to Automatic or Emulated.')
 				: (chipValid === true && chipHas.a0_vendor_name && chipHas.a0_vendor_pn) ? (cwCan ? _('The module\'s own EEPROM chip gives the router its identity: vendor %s, part number %s.')
 					: _('The module\'s own EEPROM chip gives the router its identity: vendor %s, part number %s. The module cannot change what the chip holds.')).format('<code>%h</code>'.format(chipHas.a0_vendor_name), '<code>%h</code>'.format(chipHas.a0_vendor_pn))
@@ -912,6 +928,21 @@ return view.extend({
 			: _('These fields control what the router reads from the module (SFF-8472 page A0h). Some routers and switches accept only certain SFP vendors or part numbers. Set these fields to present different values. Incorrect values can cause the router to reject the module. The OLT never reads these fields. They do not change the GPON serial or ONU identity.')) +
 			(a0Listen ? '<br />' + _('The router has not yet read A0h. On the first read, the module responds only if no other device does.') : '') +
 			'</div>';
+
+		/* the module off the router's I2C bus. Not offered where the board's own chip answers the router (it goes on answering); the
+		 * EEPROM monitor copies the option into the boot settings, and the module reads it at its next start. Absent = full */
+		if (!a0ByChip || uci.get('sfp_eeprom', 'default', 'router_eeprom') === 'off') {
+			o = s.taboption('sfp', form.ListValue, 'router_eeprom', _('Module Data for the Router'),
+				_('Switch this off only if the router\'s I2C bus locks up with the module fitted. The router then reads no module data: it may show the port as empty, refuse the module, or need the port speed set by hand.') + ' ' +
+				_('Applies after a restart of the module.'));
+			o.uciconfig = 'sfp_eeprom';
+			o.ucisection = 'default';
+			o.value('full', _('On (default)'));
+			o.value('off', _('Off'));
+			o.default = 'full';
+			o.load = function(section_id) { return uci.get('sfp_eeprom', 'default', 'router_eeprom') === 'off' ? 'off' : 'full'; };
+			T(o, K('sfp_eeprom.default.router_eeprom'));
+		}
 
 		/* the switch that lets the module write the six fields into the board's own chip, and the last write's result under it.
 		 * Off = the option removed (the module never writes the chip) */

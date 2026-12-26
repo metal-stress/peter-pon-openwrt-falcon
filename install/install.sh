@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# install.sh (v5.12) — THE one installer of Peter-Pon (OpenWrt) for a Lantiq Falcon GPON SFP stick (Huawei MA5671A,
+# install.sh (v5.13) — THE one installer of Peter-Pon (OpenWrt) for a Lantiq Falcon GPON SFP stick (Huawei MA5671A,
 # Nokia/Alcatel-Lucent G-010S-P and relatives): run ON the stick, as root, from whatever it runs now:
 #
 #     sh /tmp/install.sh
@@ -127,7 +127,7 @@ PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/libexec/omci-ng:/opt/lantiq/bin:$PATH
 export PATH
 
 ME=install
-VERSION=5.12
+VERSION=5.13
 LOCK=/tmp/ma5671a_flash.lock
 MARK=/tmp/ma5671a_mtd.done
 MLOG=/tmp/ma5671a_mtd.log
@@ -798,6 +798,20 @@ if [ -n "$IHSIZE" ]; then
 else
 	KSPAN=""
 fi
+# whose file the image is, as our own firmware's upgrade check says it (Peter-Pon r709 and later); no other firmware can tell. It is
+# told, and nothing is refused for it
+sig_say() {
+	_sg=""
+	if grep -qs '^fwtool_signature()' /lib/upgrade/fwtool.sh; then _sg=$(. /lib/upgrade/fwtool.sh && fwtool_signature "$IMAGE" 2>/dev/null) || _sg=""; fi
+	case "$_sg" in
+		signed*) say "signature: signed by the Peter-Pon project" ;;
+		unsigned) say "signature: none (a private build, or a file with a language built in)" ;;
+		changed) say "WARNING: this file was changed or damaged after it was signed" ;;
+		unknown_key*) say "WARNING: this file is signed with a key this module does not know" ;;
+		*) say "signature: not checked here (Peter-Pon r709 or later can)" ;;
+	esac
+}
+sig_say
 # ---------------------------------------------------------------- UPGRADE: one of our releases from flash -> sysupgrade, settings kept
 # Taken on any slot layout (decided above, with OURS and UPGRADE). Anything else takes the free-slot install, whose every need
 # (fw_printenv / fw_setenv, mtd, /proc/mtd and the kernel's mtdparts= in our layout, /etc/fw_env.config in our env layout) was

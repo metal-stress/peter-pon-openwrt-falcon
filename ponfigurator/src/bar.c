@@ -5,6 +5,7 @@
  */
 #include "bar.h"
 #include "thr.h"
+#include "priv.h"
 #include "omng_status.h"
 #include <stdarg.h>
 #include <signal.h>
@@ -85,11 +86,13 @@ static void amount(uint64_t done, uint64_t total, char *out, size_t cap)
 	uint64_t unit = mb ? 1048576 : 1024, all = (total * 10 + unit / 2) / unit, d = done >= total ? all : done * 10 / unit;
 	if (d > all)
 		d = all;
-	if (mb)
-		snprintf(out, cap, "%llu.%llu of %llu.%llu MB", (unsigned long long)(d / 10), (unsigned long long)(d % 10),
-			 (unsigned long long)(all / 10), (unsigned long long)(all % 10));
-	else
-		snprintf(out, cap, "%llu of %llu KB", (unsigned long long)(d / 10), (unsigned long long)((total + 1023) / 1024));
+	if (mb) {
+		char a[24], b[24];
+		snprintf(a, sizeof a, "%llu.%llu", (unsigned long long)(d / 10), (unsigned long long)(d % 10));
+		snprintf(b, sizeof b, "%llu.%llu", (unsigned long long)(all / 10), (unsigned long long)(all % 10));
+		snprintf(out, cap, N_("%s of %s MB"), a, b);
+	} else
+		snprintf(out, cap, N_("%llu of %llu KB"), (unsigned long long)(d / 10), (unsigned long long)((total + 1023) / 1024));
 }
 
 static void add_part(char *out, size_t cap, const char *part)
@@ -119,13 +122,14 @@ static void note_words(uint64_t now, char *out, size_t cap)
 {
 	char c[24];
 	out[0] = 0;
-	const char *writing = g.phase == BAR_WRITING ? " Do not unplug it." : "";
 	if (g.wait_s) {
 		uint64_t ms = g.wait_s * 1000ull, e = now - g.t_step;
 		if (e >= ms || ms - e > ms / 4)
 			return;
 		clock_words((unsigned)((ms - e + 999) / 1000), c, sizeof c);
-		snprintf(out, cap, "If the module does not answer in the next %s, the program stops waiting and says how to check it.%s", c, writing);
+		snprintf(out, cap, N_("If the module does not answer in the next %s, the program stops waiting and says how to check it."), c);
+		if (g.phase == BAR_WRITING)
+			say_more(out, cap, N_("Do not unplug it."));
 		return;
 	}
 	if (now - g.t_cmd < BAR_STILL_S * 1000u)
@@ -133,13 +137,14 @@ static void note_words(uint64_t now, char *out, size_t cap)
 	uint64_t e = now - g.t_life, l = now - g.t_cmd;
 	if (g.still_ms && e < g.still_ms && g.still_ms - e <= g.still_ms / 4) {
 		clock_words((unsigned)((g.still_ms - e + 999) / 1000), c, sizeof c);
-		snprintf(out, cap, "If nothing moves in the next %s, this stops%s.", c, g.phase == BAR_READING
-			 ? ": nothing was written to the flash" : " and says what to do");
+		snprintf(out, cap, g.phase == BAR_READING ? N_("If nothing moves in the next %s, this stops. Nothing was written to the flash.")
+			 : N_("If nothing moves in the next %s, this stops and says what to do."), c);
 	} else if (g.limit_ms && l < g.limit_ms && g.limit_ms - l <= g.limit_ms / 4) {
 		clock_words((unsigned)((g.limit_ms - l + 999) / 1000), c, sizeof c);
-		snprintf(out, cap, "If the module has not finished in the next %s, %s", c, g.phase == BAR_WRITING
-			 ? "the program stops waiting and writes nothing more. The module may still be working: do not unplug it."
-			 : g.phase == BAR_READING ? "this stops: nothing was written to the flash." : "this stops and says what to do.");
+		snprintf(out, cap, g.phase == BAR_WRITING ? N_("If the module has not finished in the next %s, the program stops waiting and "
+			 "writes nothing more. The module may still be working: do not unplug it.")
+			 : g.phase == BAR_READING ? N_("If the module has not finished in the next %s, this stops. Nothing was written to the flash.")
+			 : N_("If the module has not finished in the next %s, this stops and says what to do."), c);
 	}
 }
 
@@ -167,35 +172,36 @@ static void look(struct view *v)
 	if (g.cur >= 0 && g.n > 1) {
 		v->step = (unsigned)g.cur + 1;
 		v->steps = g.n;
-		snprintf(v->title, sizeof v->title, "Step %u of %u · %s", v->step, v->steps, text);
+		snprintf(v->title, sizeof v->title, N_("Step %u of %u · %s"), v->step, v->steps, text);
 	} else
 		snprintf(v->title, sizeof v->title, "%s", text);
 	if (!g.on) {
 		if (g.ok)
-			snprintf(v->title, sizeof v->title, "Done");
+			snprintf(v->title, sizeof v->title, N_("Done"));
 		else
-			snprintf(v->detail, sizeof v->detail, "Ended here");
+			snprintf(v->detail, sizeof v->detail, N_("Ended here"));
 		return;
 	}
 	if (g.stop) {
-		snprintf(v->detail, sizeof v->detail, "Stopping");
+		snprintf(v->detail, sizeof v->detail, N_("Stopping"));
 		v->still_s = -1;
 		v->moving = true;
 		return;
 	}
-	v->can_stop = g.phase == BAR_READING;
-	static const char *const FIXED[] = { [BAR_READING] = "Only reading. You can stop at any time.",
-					     [BAR_WRITING] = "Writing to the module's flash. Do not restart or unplug it.",
-					     [BAR_RESTARTING] = "The module is restarting. Do not unplug it.", [BAR_NO_PHASE] = NULL };
+	v->can_stop = g.phase == BAR_READING || g.phase == BAR_ALONE;
+	static const char *const FIXED[] = { [BAR_READING] = N_("Only reading. You can stop at any time."),
+					     [BAR_WRITING] = N_("Writing to the module's flash. Do not restart or unplug it."),
+					     [BAR_RESTARTING] = N_("The module is restarting. Do not unplug it."), [BAR_NO_PHASE] = NULL,
+					     [BAR_ALONE] = N_("No module is changed. You can stop at any time.") };
 	v->fixed = FIXED[g.phase];
 	if (g.wait_s) {
 		clock_words(v->step_s, c, sizeof c);
 		char l[24];
 		clock_words(g.wait_s, l, sizeof l);
-		snprintf(w, sizeof w, "%s of at most %s", c, l);
+		snprintf(w, sizeof w, N_("%s of at most %s"), c, l);
 		add_part(v->detail, sizeof v->detail, w);
 		if (g.usual_s) {
-			snprintf(w, sizeof w, "usually about %u\u00a0s", g.usual_s);
+			snprintf(w, sizeof w, N_("usually about %u\u00a0s"), g.usual_s);
 			add_part(v->detail, sizeof v->detail, w);
 		}
 	} else {
@@ -207,12 +213,12 @@ static void look(struct view *v)
 			add_part(v->detail, sizeof v->detail, w);
 		} else if (g.cur >= 0 && (v->still_s < 0 || v->step_s > (unsigned)v->still_s + 2)) {
 			clock_words(v->step_s, c, sizeof c);
-			snprintf(w, sizeof w, "%s in this step", c);
+			snprintf(w, sizeof w, N_("%s in this step"), c);
 			add_part(v->detail, sizeof v->detail, w);
 		}
 		if (v->still_s >= 0) {
 			clock_words((unsigned)v->still_s, c, sizeof c);
-			snprintf(w, sizeof w, "waiting for the module, %s", c);
+			snprintf(w, sizeof w, N_("waiting for the module, %s"), c);
 			add_part(v->detail, sizeof v->detail, w);
 		}
 	}
@@ -397,7 +403,7 @@ static volatile sig_atomic_t g_int;
 
 static void on_int(int sig)
 {
-	signal(sig, SIG_DFL);
+	priv_signal(sig);
 	g_int = 1;
 }
 
@@ -644,7 +650,7 @@ bool bar_ask_stop(void)
 	if (!g_ready)
 		return false;
 	mutex_lock(&g_mu);
-	if (g.on && g.phase == BAR_READING)
+	if (g.on && (g.phase == BAR_READING || g.phase == BAR_ALONE))
 		taken = g.stop = true;
 	mutex_unlock(&g_mu);
 	return taken;
@@ -665,7 +671,7 @@ void bar_end(bool ok)
 	ENTER();
 	if (g.on) {
 		if (g_console)
-			signal(SIGINT, SIG_DFL);
+			priv_signal(SIGINT);
 		look(&(struct view){ 0 });
 		g.on = false;
 		g.ok = ok;

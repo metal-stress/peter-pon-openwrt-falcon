@@ -151,7 +151,7 @@ static void tl_push(struct ngd_ev *m, u64 now, u32 st, u32 prev, u32 elapsed, bo
 
 bool ngd_ev_driver_mono(u32 driver_ms, u64 read_ms, u64 *out)
 {
-	u32 back = (u32)read_ms - (driver_ms + NGD_DRV_MS_SKEW);   /* mod 2^32: how long before the read the stamp was taken */
+	u32 back = (u32)read_ms - driver_ms;   /* mod 2^32: how long before the read the stamp was taken */
 	if (back > 0xffffffffu - NGD_DRV_MS_SLACK) {             /* a few ms AFTER the read: tick granularity, clamp */
 		*out = read_ms;
 		return true;

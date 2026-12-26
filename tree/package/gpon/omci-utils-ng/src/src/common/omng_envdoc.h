@@ -16,6 +16,10 @@
  *                 that); the module runs on the other
  *   ok */
 #define OMNG_ENVDOC_PATH "/var/run/omci-ng/uboot_env.json"
+/* `earlier`: the writes this module's flash did not take at the first try, over all its starts — a weak block, which one start's
+ * document forgets. One line, "failed <n> repeated <n> copy <0|1>" (repeated = stored after more than one try; copy = the
+ * newest's), written only when such a write happens: a sound module has no such file and writes nothing for it */
+#define OMNG_ENV_FAULTS_PATH "/etc/omci-ng/uboot_env_faults"
 
 #if defined(__mips__)
 /* omng_env.c's omng_env_doc_hook (omng_env.h 9.) */
