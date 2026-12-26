@@ -1474,24 +1474,40 @@ msgstr "1490 nm · luce in discesa"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #, python-format
+msgid "%d MiB of "
+msgstr "%d MiB di "
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
 msgid ""
-"16 MiB of SPI NOR flash (%s): the boot loader, its settings, and two "
-"firmware images — one runs, the other waits. Inspect reads what an image "
-"holds from the flash itself."
+"%sSPI NOR flash (%s): the boot loader, its settings, and firmware images — "
+"one runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
 msgstr ""
-"16 MiB di flash SPI NOR (%s): il boot loader, le sue impostazioni e due "
-"immagini firmware — una è in esecuzione, l'altra attende. Esamina legge ciò "
-"che un'immagine contiene direttamente dalla flash."
+"%sflash SPI NOR (%s): il boot loader, le sue impostazioni e le immagini "
+"firmware — una è in esecuzione, l'altra attende. Esamina legge ciò che "
+"un'immagine contiene direttamente dalla flash."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
+"%sflash SPI NOR: il boot loader, le sue impostazioni e le immagini firmware "
+"— una è in esecuzione, l'altra attende. Esamina legge ciò che un'immagine "
+"contiene direttamente dalla flash."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"16 MiB of SPI NOR flash: the boot loader, its settings, and two firmware "
-"images — one runs, the other waits. Inspect reads what an image holds from "
-"the flash itself."
+"SPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
 msgstr ""
-"16 MiB di flash SPI NOR: il boot loader, le sue impostazioni e due immagini "
-"firmware — una è in esecuzione, l'altra attende. Esamina legge ciò che "
-"un'immagine contiene direttamente dalla flash."
+"Flash SPI NOR: il boot loader, le sue impostazioni e le immagini firmware — "
+"una è in esecuzione, l'altra attende. Esamina legge ciò che un'immagine "
+"contiene direttamente dalla flash."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "1: processing error"
@@ -12737,10 +12753,10 @@ msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"The 16 MiB flash: boot loader, environment, two firmware images; under each "
+"The %s flash: boot loader, environment, two firmware images; under each "
 "image the part U-Boot reads."
 msgstr ""
-"La flash da 16 MiB: boot loader, ambiente, due immagini firmware; sotto ogni "
+"La flash da %s: boot loader, ambiente, due immagini firmware; sotto ogni "
 "immagine la parte che U-Boot legge."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js

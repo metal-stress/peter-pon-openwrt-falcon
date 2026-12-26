@@ -1475,25 +1475,31 @@ msgstr "1490 nm · luz descendente"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #, python-format
-msgid ""
-"16 MiB of SPI NOR flash (%s): the boot loader, its settings, and two "
-"firmware images — one runs, the other waits. Inspect reads what an image "
-"holds from the flash itself."
+msgid "%d MiB of "
 msgstr ""
-"16 MiB de memória flash SPI NOR (%s): o carregador de arranque, as suas "
-"definições e duas imagens de firmware — uma corre, a outra espera. "
-"«Inspecionar» lê o que uma imagem contém diretamente da flash."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash (%s): the boot loader, its settings, and firmware images — "
+"one runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"16 MiB of SPI NOR flash: the boot loader, its settings, and two firmware "
-"images — one runs, the other waits. Inspect reads what an image holds from "
-"the flash itself."
+"SPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
 msgstr ""
-"16 MiB de memória flash SPI NOR: o carregador de arranque, as suas "
-"definições e duas imagens de firmware — uma em execução, a outra à espera. "
-"Inspecionar lê o que uma imagem contém diretamente da memória flash."
-
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "1: processing error"
 msgstr "1: erro de processamento"
@@ -12687,14 +12693,10 @@ msgstr ""
 "relatórios também ocultam os valores de identidade e de endereço, mas mantêm "
 "a estrutura dos serviços."
 
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"The 16 MiB flash: boot loader, environment, two firmware images; under each "
+"The %s flash: boot loader, environment, two firmware images; under each "
 "image the part U-Boot reads."
 msgstr ""
-"A memória flash de 16 MiB: carregador de arranque, ambiente, duas imagens de "
-"firmware; sob cada imagem, a parte que o U-Boot lê."
-
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
 "The 16-byte hash of software image 0 the OLT reads. None unless the model "

@@ -1660,23 +1660,31 @@ msgstr "1490 nm · الضوء الهابط"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #, python-format
-msgid ""
-"16 MiB of SPI NOR flash (%s): the boot loader, its settings, and two "
-"firmware images — one runs, the other waits. Inspect reads what an image "
-"holds from the flash itself."
+msgid "%d MiB of "
 msgstr ""
-"فلاش SPI NOR بسعة 16 MiB ‏(%s): محمّل الإقلاع وإعداداته وصورتا برنامج ثابت — "
-"إحداهما تعمل والأخرى تنتظر. يقرأ \"فحص\" ما تحتويه الصورة من الفلاش نفسه."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash (%s): the boot loader, its settings, and firmware images — "
+"one runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"16 MiB of SPI NOR flash: the boot loader, its settings, and two firmware "
-"images — one runs, the other waits. Inspect reads what an image holds from "
-"the flash itself."
+"SPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
 msgstr ""
-"فلاش SPI NOR بسعة 16 MiB: محمّل الإقلاع وإعداداته وصورتا برنامج ثابت — "
-"إحداهما تعمل والأخرى تنتظر. يقرأ \"فحص\" ما تحتويه الصورة من الفلاش نفسه."
-
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "1: processing error"
 msgstr "1: خطأ في المعالجة"
@@ -12512,14 +12520,10 @@ msgstr ""
 "على البيانات الشخصية، تُخفي التقارير أيضًا قيم الهوية والعناوين مع الحفاظ على "
 "بنية الخدمات."
 
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"The 16 MiB flash: boot loader, environment, two firmware images; under each "
+"The %s flash: boot loader, environment, two firmware images; under each "
 "image the part U-Boot reads."
 msgstr ""
-"الفلاش بسعة 16 MiB: محمّل الإقلاع والبيئة وصورتا برنامج ثابت؛ وتحت كل صورة "
-"الجزء الذي يقرؤه U-Boot."
-
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
 "The 16-byte hash of software image 0 the OLT reads. None unless the model "
