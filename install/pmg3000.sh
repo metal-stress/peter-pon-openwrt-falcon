@@ -29,12 +29,14 @@
 #     kernel0_offs=0x70000 · max_kernel_size=<the kernel + 10 %, the rule sysupgrade keeps> · ram_addr=80F00000 · machtype=SFP
 #     flashargs=setenv bootargs rootfstype=squashfs,jffs2
 #     addmtdparts0=setenv mtdparts mtdparts=sflash:384k(uboot)ro,64k(uboot_env),7680k(linux),64k(SECTION_EGIS)ro
-#     addmisc=setenv bootargs ${bootargs} ethaddr=${ethaddr} machtype=${machtype} ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M ${mtdparts}
+#     addmisc=setenv bootargs ${bootargs} ethaddr=${ethaddr} machtype=${machtype} ip=${ipaddr}:::::eth0:off ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M ${mtdparts}
 #     ethaddr=<the MAC in SECTION_EGIS: the one tw_boot hands the vendor firmware>
-#   No console= and no ip= (tw_boot passes neither: the console stays as the board has it, our firmware answers on 192.168.1.1).
+#   ip=${ipaddr}: at every boot, the boot loader reads ipaddr from its env and passes it to the kernel; our firmware answers on that
+#   address (the vendor firmware's 10.10.1.1 by default). If ipaddr is not set, there is no ip= and our firmware answers on 192.168.1.1.
 #   ⚠ A LOST env (a power cut while anything writes it) brings back the boot loader's built-in settings: tw_boot, which finds no
 #   image it starts — the module stops at the boot loader's PROMPT. `recovery` prints what to type there.
-#   The laser calibration is NOT converted: our firmware reads it from SECTION_EGIS at every start.
+#   The laser calibration is converted: the convert packs it from SECTION_EGIS into the U-Boot variable goi_config (the first boot
+#   needs it; without it the GOI page shows "missing" and the laser has no calibration until it is imported).
 #
 # WHAT IT DOES
 #   backup         read only: what this module holds (partition, offset, size, md5) and the PC commands that copy each one.
@@ -344,7 +346,7 @@ acc_state() { # RC
 			acc_line "  restarts by itself. This command does not see their end. From the first block of"
 			acc_line "  that write to the end of the boot chain, a power cut leaves no firmware the boot loader starts."
 			acc_line "Next: do NOT power it off; the serial console shows the progress. Afterwards Peter-Pon"
-			acc_line "  answers on 192.168.1.1 (GPON > About shows the revision). The way back,"
+			acc_line "  answers on the boot loader's ipaddr (GPON > About shows the revision). The way back,"
 			acc_line "  later, with the six files: sh $SELF restore"; PP_BACK="sh $SELF restore"
 		elif [ "$ACC_KIND" = done ] && [ -n "$ACC_HANDED" ]; then
 			acc_line "Now: the way back goes on by itself from memory (${PLAN:-Config, settings, ImageB, ImageA});"
@@ -369,7 +371,7 @@ acc_state() { # RC
 		case "$ACC_KIND:$JOB" in
 			done:convert)
 				acc_line "Now: Peter-Pon and its boot chain are on the flash, read back: it restarts into it."
-				acc_line "Next: it restarts by itself now; Peter-Pon then answers on 192.168.1.1." ;;
+				acc_line "Next: it restarts by itself now; Peter-Pon then answers on the boot loader's ipaddr." ;;
 			done:*)
 				if [ -n "${ACC_AFAIL:-}" ]; then acc_line "Now: ImageB holds the vendor firmware again and starts; ImageA did not read back."
 				else acc_line "Now: the vendor firmware is back from the backup: the module restarts into it."; fi
@@ -649,7 +651,7 @@ chain() {
 	echo "ram_addr=80F00000"
 	echo "flashargs=setenv bootargs rootfstype=squashfs,jffs2"
 	echo "addmtdparts0=setenv mtdparts $OUR_MTDPARTS"
-	echo 'addmisc=setenv bootargs ${bootargs} ethaddr=${ethaddr} machtype=${machtype} ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M ${mtdparts}'
+	echo 'addmisc=setenv bootargs ${bootargs} ethaddr=${ethaddr} machtype=${machtype} ip=${ipaddr}:::::eth0:off ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M ${mtdparts}'
 	echo "machtype=SFP"
 	echo "ethaddr=$1"
 }
@@ -695,6 +697,22 @@ egis_cal() {
 	return 0
 }
 egis_mac() { hex_at "$1" 12 6 | sed 's/\(..\)/\1:/g; s/:$//'; }    # DEV: the MAC tw_boot passes (SECTION_EGIS + 12)
+# goi_value SRC: print the goi_config value (uuencoded, @ for newlines) from the calibration in SECTION_EGIS.
+# The first boot restores its /etc/config/goi_config (and the optic tables) from this variable.
+goi_value() {
+	if ! egis_cal "$1"; then return 1; fi
+	_len=$(be4 "$1" 8196)
+	dd if="$1" bs=8328 skip=1 count=7 2>/dev/null | dd bs=1 count="$_len" 2>/dev/null > "$DIR/.goi.tgz"
+	mkdir -p "$DIR/.goi"
+	if ! tar xzf "$DIR/.goi.tgz" -C "$DIR/.goi" 2>/dev/null; then rm -rf "$DIR/.goi" "$DIR/.goi.tgz"; return 1; fi
+	if [ -d "$DIR/.goi/egis" ]; then mv "$DIR/.goi/egis" "$DIR/.goi/etc"; fi
+	_gfiles=$(cd "$DIR/.goi" && find etc -type f 2>/dev/null | sort | tr '\n' ' ')
+	if [ -z "$_gfiles" ]; then rm -rf "$DIR/.goi" "$DIR/.goi.tgz"; return 1; fi
+	_val=$(cd "$DIR/.goi" && tar cz $_gfiles | uuencode -m goi_config | tr '\n' '@')
+	rm -rf "$DIR/.goi" "$DIR/.goi.tgz"
+	case "$_val" in "begin-base64 "[0-7][0-7][0-7]" goi_config@"*"@====@") echo "$_val"; return 0 ;; esac
+	return 1
+}
 
 # ---------------------------------------------------------------------------------------------------------------- what this module is
 FW=other
@@ -1124,6 +1142,8 @@ if [ "$CMD" = __stage3 ]; then
 		note "W3: our firmware reads back whole; the boot chain into the boot loader settings, last"
 		env_load "$(mtd_dev Env)" "$DIR/env.txt" || fail_window "the boot loader settings do not read (their checksum fails)"
 		env_chain "$DIR/env.txt" "$DIR/env.new" "$MAC" "$MKS"
+		grep -v '^goi_config=' "$DIR/env.new" > "$DIR/env.new.tmp" && mv "$DIR/env.new.tmp" "$DIR/env.new"
+		if _goi=$(goi_value "$EGIS_DEV"); then echo "goi_config=$_goi" >> "$DIR/env.new"; note "W3: calibration from SECTION_EGIS included"; fi
 		env_build "$DIR/env.new" "$DIR/env.new.bin" || fail_window "the boot settings do not fit the 64 KiB block"
 		ACC_PART="the boot loader settings block: being written when the stage stopped: not read back as written"
 		env_write Env "$DIR/env.new.bin" || fail_window "the boot loader settings did not read back as written"
@@ -1359,7 +1379,8 @@ if [ "$CMD" = convert ]; then
 		_pf="$_pf,$(pp_region Env "$ENV_DEV" $BLK "the RAM stage" "the boot loader settings with the boot chain")"
 		_pk=$(echo "pmg3000_backup=${MARK:-$NEWMARK}" | pp_kv)
 		_pk="$_pk,$(chain "$MAC" "$MKS" | pp_kv)"
-		pp_plan convert "[$_pf]" "[$_pk]" ours 192.168.1.1 "[$(pp_s "sh $SELF restore")]"
+		_our_ip=$(getenv ipaddr); _our_ip=${_our_ip:-192.168.1.1}
+	pp_plan convert "[$_pf]" "[$_pk]" ours "$_our_ip" "[$(pp_s "sh $SELF restore")]"
 	fi
 	if [ "$DRY" = 1 ]; then ACC_DRY=1; fi
 	if [ "$DRY" = 1 ]; then say "DRY RUN — nothing was written. Keep this output with your backup. To convert: sh $0 convert$([ "$DIRECT" = 1 ] && echo " --direct") $IMAGE"; exit 0; fi
@@ -1421,12 +1442,16 @@ if [ "$CMD" = convert ]; then
 		ACC_STEP="writing the boot chain (direct)"
 		env_load "$ENV_DEV" "$DIR/env.txt" || die 1 "the boot loader settings do not read (their checksum fails)"
 		env_chain "$DIR/env.txt" "$DIR/env.new" "$MAC" "$MKS"
+		grep -v '^goi_config=' "$DIR/env.new" > "$DIR/env.new.tmp" && mv "$DIR/env.new.tmp" "$DIR/env.new"
+		if _goi=$(goi_value "$EGIS_DEV"); then echo "goi_config=$_goi" >> "$DIR/env.new"; say "W3: calibration from SECTION_EGIS included"; fi
 		env_build "$DIR/env.new" "$DIR/env.new.bin" || die 1 "the boot settings do not fit the 64 KiB block"
 		ACC_PART="the boot loader settings block: being written when the run stopped: not read back as written"
 		env_write Env "$DIR/env.new.bin" || die 1 "the boot loader settings did not read back as written — the boot chain is not set; run the same command again"
 		ACC_PART=""; acc_done W3; acc_chain "$DIR/env.txt" "$DIR/env.new"; ACC_RC=0
-		say "our firmware and its boot chain are written and read back: restarting — it starts by itself (the first start takes about two minutes)"
-		sync; reboot
+		_our_ip=$(getenv ipaddr); _our_ip=${_our_ip:-192.168.1.1}
+		say "our firmware and its boot chain are written and read back"
+		say "sync && reboot -f — Peter-Pon answers on $_our_ip (first start: about two minutes)"
+		sync
 		exit 0
 	else
 		ACC_STEP="starting the rest from memory"

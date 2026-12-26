@@ -1015,10 +1015,14 @@ return view.extend({
 	secFlash: function() {
 		this.mapBox = E('div', { 'class': 'pph-map' });
 		this.slotBox = E('div', {}, [ E('p', { 'class': 'ppg-empty' }, [ _('Reading the flash…') ]) ]);
-		const lead = E('span', {}, [ _('16 MiB of SPI NOR flash: the boot loader, its settings, and two firmware images — one runs, the other waits. Inspect reads what an image holds from the flash itself.') ]);
+		const lead = E('span', {}, [ _('SPI NOR flash: the boot loader, its settings, and firmware images — one runs, the other waits. Inspect reads what an image holds from the flash itself.') ]);
 		gpon.flashPart().then(function(f) {
-			if (f && f.label)
-				ppt.content(lead, _('16 MiB of SPI NOR flash (%s): the boot loader, its settings, and two firmware images — one runs, the other waits. Inspect reads what an image holds from the flash itself.').format(f.label));
+			if (f && (f.label || f.size_mb)) {
+				var sz = f.size_mb ? _('%d MiB of ').format(f.size_mb) : '';
+				ppt.content(lead, f.label
+					? _('%sSPI NOR flash (%s): the boot loader, its settings, and firmware images — one runs, the other waits. Inspect reads what an image holds from the flash itself.').format(sz, f.label)
+					: _('%sSPI NOR flash: the boot loader, its settings, and firmware images — one runs, the other waits. Inspect reads what an image holds from the flash itself.').format(sz));
+			}
 		});
 		return ppg.section({ id: 'flash', icon: 'stick', title: _('Flash'),
 			lead: lead,
@@ -1082,10 +1086,11 @@ return view.extend({
 			return o;
 		});
 		const slots = g.slots.map(slotOf).filter(function(s) { return s !== null; });
-		const two = g.total === 0x1000000 && slots.length === 2;
+		const two = slots.length === 2;
+		const fmib = _('%s MiB').format((g.total / 1048576).toFixed(g.total % 1048576 ? 1 : 0));
 		const spec = { kind: 'flash', title: _('The flash and U-Boot\'s kernel read window'),
-			desc: two ? _('The 16 MiB flash: boot loader, environment, two firmware images; under each image the part U-Boot reads.')
-				: _('The %s flash: boot loader, boot settings and firmware.').format(_('%s MiB').format((g.total / 1048576).toFixed(g.total % 1048576 ? 1 : 0))),
+			desc: two ? _('The %s flash: boot loader, environment, two firmware images; under each image the part U-Boot reads.').format(fmib)
+				: _('The %s flash: boot loader, boot settings and firmware.').format(fmib),
 			total: g.total, parts: parts, windows: windows };
 		if (this.map) this.map.update(spec);
 		else this.map = gsvg.mount(this.mapBox, spec);

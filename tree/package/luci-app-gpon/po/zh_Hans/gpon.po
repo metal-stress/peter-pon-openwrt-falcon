@@ -1377,23 +1377,31 @@ msgstr "1490 nm · 光下行"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #, python-format
-msgid ""
-"16 MiB of SPI NOR flash (%s): the boot loader, its settings, and two "
-"firmware images — one runs, the other waits. Inspect reads what an image "
-"holds from the flash itself."
+msgid "%d MiB of "
 msgstr ""
-"16 MiB SPI NOR 闪存（%s）：引导程序、其设置以及两个固件映像——一个在运行，另一"
-"个待命。“检查”会直接从闪存读取映像内容。"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash (%s): the boot loader, its settings, and firmware images — "
+"one runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"16 MiB of SPI NOR flash: the boot loader, its settings, and two firmware "
-"images — one runs, the other waits. Inspect reads what an image holds from "
-"the flash itself."
+"SPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
 msgstr ""
-"16 MiB SPI NOR 闪存：引导程序、它的设置和两个固件镜像，一个在运行，另一个备"
-"用。“查看”直接从闪存读取镜像内容。"
-
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "1: processing error"
 msgstr "1：处理错误"
@@ -11884,14 +11892,10 @@ msgstr ""
 "接状态”和 MIB 页面会读取它。“分享版”的报告和记录始终不包含序列号、LOID 和密"
 "码。未同意包含个人数据时，报告还会遮盖身份和地址值，但保留业务结构。"
 
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"The 16 MiB flash: boot loader, environment, two firmware images; under each "
+"The %s flash: boot loader, environment, two firmware images; under each "
 "image the part U-Boot reads."
 msgstr ""
-"16 MiB 闪存：引导程序、环境变量、两个固件镜像；每个镜像下方为 U-Boot 读取的部"
-"分。"
-
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
 "The 16-byte hash of software image 0 the OLT reads. None unless the model "

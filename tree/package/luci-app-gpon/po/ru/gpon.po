@@ -1533,25 +1533,31 @@ msgstr "1490 нм · приём"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 #, python-format
-msgid ""
-"16 MiB of SPI NOR flash (%s): the boot loader, its settings, and two "
-"firmware images — one runs, the other waits. Inspect reads what an image "
-"holds from the flash itself."
+msgid "%d MiB of "
 msgstr ""
-"16 МиБ флеш-памяти SPI NOR (%s): загрузчик, его настройки и два образа "
-"прошивки — один работает, другой ждёт. «Проверить» читает содержимое образа "
-"прямо из флеш-памяти."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash (%s): the boot loader, its settings, and firmware images — "
+"one runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
+#, python-format
+msgid ""
+"%sSPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
+msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"16 MiB of SPI NOR flash: the boot loader, its settings, and two firmware "
-"images — one runs, the other waits. Inspect reads what an image holds from "
-"the flash itself."
+"SPI NOR flash: the boot loader, its settings, and firmware images — one "
+"runs, the other waits. Inspect reads what an image holds from the flash "
+"itself."
 msgstr ""
-"16 МиБ флеш-памяти SPI NOR: загрузчик, его настройки и два образа прошивки — "
-"один работает, другой ждёт. «Осмотреть» читает содержимое образа прямо из "
-"флеш-памяти."
-
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
 msgid "1: processing error"
 msgstr "1: ошибка обработки"
@@ -12697,14 +12703,10 @@ msgstr ""
 "серийный номер, LOID и пароли. Без согласия на персональные данные отчёты "
 "также маскируют значения идентификации и адресов, сохраняя структуру услуг."
 
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid ""
-"The 16 MiB flash: boot loader, environment, two firmware images; under each "
+"The %s flash: boot loader, environment, two firmware images; under each "
 "image the part U-Boot reads."
 msgstr ""
-"Флеш-память 16 МиБ: загрузчик, окружение, два образа прошивки; под каждым "
-"образом — часть, которую читает U-Boot."
-
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""
 "The 16-byte hash of software image 0 the OLT reads. None unless the model "

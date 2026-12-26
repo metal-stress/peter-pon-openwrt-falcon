@@ -261,10 +261,10 @@ if [ "$CMD" = convert ]; then
 	echo ""
 	if [ "$DIRECT" = 1 ]; then
 		echo " The module writes directly (~1 min). Then: sync && reboot -f"
-		echo " Peter-Pon answers on 192.168.1.1 (first start: about two minutes)."
+		echo " Peter-Pon answers on the module's IP (first start: about two minutes)."
 	else
 		echo " The module disconnects mid-convert (from RAM). Do NOT power off."
-		echo " It restarts by itself into Peter-Pon (192.168.1.1)."
+		echo " It restarts by itself into Peter-Pon (same IP as before)."
 	fi
 	echo "========================================================================"
 	echo ""
