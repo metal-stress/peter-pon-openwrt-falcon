@@ -6,7 +6,7 @@
 # backup the owner keeps on a PC. Run ON the module, as root:
 #
 #     sh /tmp/pmg3000.sh status | backup | read NAME | verify-backup [NAME…] | convert IMAGE | restore | recovery  [--dry-run]
-#                                                                                                       [--machine]
+#                                                                                                       [--direct] [--machine]
 #
 # Tested off the board on a simulated module (its flash, its env, a model of T&W's U-Boot and of the two firmwares'
 # dependencies): both directions end to end, a power cut at every flash write, the guide's recovery at the prompt, the
@@ -433,14 +433,17 @@ $ME v$VERSION (EXPERIMENTAL) — put our firmware on a Zyxel PMG3000-D20B, and g
   sh $0 restore               the way back, from the six files uploaded to $DIR
   sh $0 recovery             on our firmware: what to type at the boot loader's prompt if its settings are ever lost (reads only)
   --dry-run                   with any command: every check, the plan, no write
+  --direct                    with convert: write the flash directly while the vendor firmware runs (no stop, no
+                              memory stage — bypasses watchDog on PMG3000-D20B modules where rmmod fails)
 EOF
 }
 
 # ---------------------------------------------------------------------------------------------------------------- arguments
-CMD=""; DRY=0; ARGS=""
+CMD=""; DRY=0; DIRECT=0; ARGS=""
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--dry-run|-n) DRY=1 ;;
+		--direct) DIRECT=1 ;;
 		--machine) ;;                               # the records (taken before this loop: PP)
 		-h|--help|help) usage 0 ;;
 		-*) die 3 "unknown option $1 (try: sh $0 --help)" "sh $0 --help" ;;
@@ -448,7 +451,71 @@ while [ $# -gt 0 ]; do
 	esac
 	shift
 done
-case "$CMD" in status|backup|read|verify-backup|convert|restore|recovery|__stage2|__stage3) ;; "") usage 3 ;; *) die 3 "unknown command '$CMD' (try: sh $0 --help)" "sh $0 --help" ;; esac
+case "$CMD" in status|backup|read|verify-backup|convert|restore|recovery|__stage2|__stage3|__pc_backup|__pc_convert|__pc_verify|__pc_restore) ;; "") usage 3 ;; *) die 3 "unknown command '$CMD' (try: sh $0 --help)" "sh $0 --help" ;; esac
+# ---- __pc_* commands: called by pmg3000_pc.sh (wget mode) — run early, before flash/tool checks
+if [ "$CMD" = __pc_backup ]; then
+	_pc_ip=$(echo "$ARGS" | awk '{print $1}')
+	_port_base=$(echo "$ARGS" | awk '{print $2}')
+	[ -n "$_pc_ip" ] && [ -n "$_port_base" ] || { echo "usage: sh $0 __pc_backup PC_IP PORT_BASE" >&2; exit 3; }
+	sh "$0" backup > /dev/null
+	echo "[pmg3000] reading partitions..."
+	for _n in boot env imagea imageb config egis; do
+		sh "$0" read "$_n" > "/tmp/$_n.bin" || { echo "[pmg3000] ERROR reading $_n" >&2; exit 1; }
+	done
+	echo "[pmg3000] sending partitions to $_pc_ip..."
+	_p=$_port_base
+	for _n in boot env imagea imageb config egis; do
+		echo "[pmg3000]   $_n -> $_pc_ip:$_p"
+		nc "$_pc_ip" "$_p" < "/tmp/$_n.bin"
+		sleep 1
+		_p=$(( _p + 1 ))
+	done
+	echo "[pmg3000] all partitions sent."
+	exit 0
+fi
+if [ "$CMD" = __pc_convert ]; then
+	_pc_ip=$(echo "$ARGS" | awk '{print $1}')
+	_http_port=$(echo "$ARGS" | awk '{print $2}')
+	[ -n "$_pc_ip" ] && [ -n "$_http_port" ] || { echo "usage: sh $0 __pc_convert PC_IP HTTP_PORT [--direct] [--dry-run]" >&2; exit 3; }
+	echo "[pmg3000] downloading firmware..."
+	wget "http://$_pc_ip:$_http_port/firmware.bin" -O /tmp/firmware.bin || { echo "[pmg3000] ERROR downloading firmware" >&2; exit 1; }
+	_opts=""
+	if [ "$DIRECT" = 1 ]; then _opts="$_opts --direct"; fi
+	if [ "$DRY" = 1 ]; then _opts="$_opts --dry-run"; fi
+	sh "$0" convert$_opts /tmp/firmware.bin
+	exit $?
+fi
+if [ "$CMD" = __pc_verify ]; then
+	_pc_ip=$(echo "$ARGS" | awk '{print $1}')
+	_http_port=$(echo "$ARGS" | awk '{print $2}')
+	[ -n "$_pc_ip" ] && [ -n "$_http_port" ] || { echo "usage: sh $0 __pc_verify PC_IP HTTP_PORT" >&2; exit 3; }
+	echo "[pmg3000] downloading backup files..."
+	mkdir -p /tmp/pmg3000
+	for _n in boot env imagea imageb config egis; do
+		wget "http://$_pc_ip:$_http_port/$_n.bin" -O "/tmp/pmg3000/$_n.bin" || { echo "[pmg3000] ERROR downloading $_n" >&2; exit 1; }
+	done
+	echo "[pmg3000] verifying each partition against the flash..."
+	for _n in boot env imagea imageb config egis; do
+		sh "$0" verify-backup "$_n"
+	done
+	echo "[pmg3000] verify done."
+	exit 0
+fi
+if [ "$CMD" = __pc_restore ]; then
+	_pc_ip=$(echo "$ARGS" | awk '{print $1}')
+	_http_port=$(echo "$ARGS" | awk '{print $2}')
+	[ -n "$_pc_ip" ] && [ -n "$_http_port" ] || { echo "usage: sh $0 __pc_restore PC_IP HTTP_PORT [--dry-run]" >&2; exit 3; }
+	echo "[pmg3000] downloading backup files..."
+	mkdir -p /tmp/pmg3000
+	for _n in boot env imagea imageb config egis; do
+		wget "http://$_pc_ip:$_http_port/$_n.bin" -O "/tmp/pmg3000/$_n.bin" || { echo "[pmg3000] ERROR downloading $_n" >&2; exit 1; }
+	done
+	_opts=""
+	if [ "$DRY" = 1 ]; then _opts="$_opts --dry-run"; fi
+	sh "$0" restore$_opts
+	exit $?
+fi
+
 case "$CMD" in __stage2|__stage3) if [ "$PP" = 1 ]; then PP=0; exec 3>&-; fi ;; esac      # the RAM stage prints no record
 if [ "$CMD" = read ] && [ "$PP" = 1 ]; then exec 3>&2; fi      # read's stdout is the partition's bytes: its records go to stderr
 if [ "$CMD" = __stage3 ]; then STAGE_OWN=1; fi      # (stage 2 holds the job once it took it: the hand-over below)
@@ -1230,7 +1297,9 @@ if [ "$CMD" = convert ]; then
 	img_check "$IMAGE" || die 2 "$IMAGE is not Peter-Pon's firmware image: $IMG_WHY — nothing was written"
 	egis_cal "$EGIS_DEV" || die 2 "the module's factory record (SECTION_EGIS): $EGIS_WHY. A module whose laser calibration cannot be read is not converted — nothing was written. Send the maintainer: sh $0 status"
 	MAC=$(egis_mac "$EGIS_DEV"); MKS=$(mks "$SPAN")
-	stage_tools || die 2 "this firmware lacks what the step that runs from memory needs: $STAGE_MISSING — nothing was written. Send the maintainer: busybox --list ; cat /proc/modules"
+	if [ "$DIRECT" = 0 ]; then
+		stage_tools || die 2 "this firmware lacks what the step that runs from memory needs: $STAGE_MISSING — nothing was written. Send the maintainer: busybox --list ; cat /proc/modules"
+	fi
 	# the backup: verified this start (ok.NAME), or recorded in the env by a convert that already began
 	if [ -z "$MARK" ]; then
 		_b=$(slots_bad)
@@ -1260,13 +1329,25 @@ if [ "$CMD" = convert ]; then
 	say "the plan:"
 	say "  M  one write of the boot loader settings block: the md5 of the six verified copies (pmg3000_backup); nothing else changes"
 	say "  W1 our firmware's part in Image$OTHER, the slot the vendor firmware is not running from — a power cut here starts the vendor firmware again"
-	say "  W2 from memory, the vendor firmware stopped: the rest over Image$RUN, then the whole image read back"
-	say "  W3 last: one write of the boot loader settings block — the boot chain that starts our firmware"
-	say "  from the first block of W2 to the end of W3 (about 50 blocks) a power cut leaves NO firmware the boot loader starts: it stops at its prompt (serial recovery: the guide)"
-	say "  then: the module restarts by itself into our firmware. Boot and SECTION_EGIS are never written."
+	if [ "$DIRECT" = 1 ]; then
+		say "  W2 DIRECT: the rest over Image$RUN while the vendor firmware runs — no stop, no memory stage"
+		say "  W3 DIRECT: one write of the boot loader settings block — the boot chain that starts our firmware"
+		say "  from the first block of W2 to the end of W3 (about 50 blocks) a power cut leaves NO firmware the boot loader starts: it stops at its prompt (serial recovery: the guide)"
+		say "  then: the module restarts by itself into our firmware. Boot and SECTION_EGIS are never written."
+	else
+		say "  W2 from memory, the vendor firmware stopped: the rest over Image$RUN, then the whole image read back"
+		say "  W3 last: one write of the boot loader settings block — the boot chain that starts our firmware"
+		say "  from the first block of W2 to the end of W3 (about 50 blocks) a power cut leaves NO firmware the boot loader starts: it stops at its prompt (serial recovery: the guide)"
+		say "  then: the module restarts by itself into our firmware. Boot and SECTION_EGIS are never written."
+	fi
 	acc_plan M "The record of the six verified backup copies, in the boot loader settings."
 	acc_plan W1 "Peter-Pon's first part in Image$OTHER, read back."
-	acc_plan W23 "From memory: the rest of Peter-Pon over Image$RUN, then the boot chain, then the restart."
+	if [ "$DIRECT" = 1 ]; then
+		acc_plan W2 "The rest of Peter-Pon over Image$RUN, written directly (the firmware stays running)."
+		acc_plan W3 "The boot chain in the boot loader settings, written directly."
+	else
+		acc_plan W23 "From memory: the rest of Peter-Pon over Image$RUN, then the boot chain, then the restart."
+	fi
 	if [ "$PP" = 1 ]; then
 		# M, W1 (the slot the vendor firmware does not run from: ImageA's A_N blocks, or ImageB's B_N), then the RAM stage's W2
 		# (the rest over Image$RUN and Config) and W3 (the settings block: the chain)
@@ -1281,7 +1362,7 @@ if [ "$CMD" = convert ]; then
 		pp_plan convert "[$_pf]" "[$_pk]" ours 192.168.1.1 "[$(pp_s "sh $SELF restore")]"
 	fi
 	if [ "$DRY" = 1 ]; then ACC_DRY=1; fi
-	if [ "$DRY" = 1 ]; then say "DRY RUN — nothing was written. Keep this output with your backup. To convert: sh $0 convert $IMAGE"; exit 0; fi
+	if [ "$DRY" = 1 ]; then say "DRY RUN — nothing was written. Keep this output with your backup. To convert: sh $0 convert$([ "$DIRECT" = 1 ] && echo " --direct") $IMAGE"; exit 0; fi
 	# M
 	if [ "$(getenv pmg3000_backup)" != "${MARK:-$NEWMARK}" ]; then
 		say "M  writing the boot loader settings — do NOT power off"
@@ -1312,10 +1393,47 @@ if [ "$CMD" = convert ]; then
 	ACC_PART=""; acc_done W1
 	if [ "$ACC_W1" != had ] && [ "$OTHER" = A ]; then acc_changed "ImageA (not the running image): Peter-Pon's first part written ($A_N blocks), read back"
 	elif [ "$ACC_W1" != had ]; then acc_changed "ImageB (not the running image): Peter-Pon's second part written ($B_N blocks), read back"; fi
-	ACC_STEP="starting the rest from memory"
-	say "W2 starts now"
-	pp_step W23 start
-	launch_stage2 convert
+	if [ "$DIRECT" = 1 ]; then
+		# --direct: write the running slot and the boot chain without stopping the firmware (bypasses watchDog)
+		say "W2 (direct): writing the rest of our firmware while the vendor firmware runs — do NOT power off"
+		pp_step W2 start
+		unmount_flash 2>/dev/null || true
+		ACC_STEP="writing the rest of Peter-Pon (direct)"; ACC_WIN=1
+		ACC_PART="the rest of Peter-Pon: being written when the run stopped: not read back as written"
+		if [ "$RUN" = A ]; then
+			w_range ImageA 0 "$A_N" || die 1 "ImageA does not read back as written. The boot loader has no image it starts now. Do not power off; run the same command again."
+			acc_changed "ImageA: the rest of Peter-Pon written directly ($A_N blocks), read back"
+		elif [ "$B_N" -gt 0 ]; then
+			w_range ImageB $SLOT_BLOCKS "$B_N" || die 1 "ImageB does not read back as written. Run the same command again."
+			acc_changed "ImageB: the rest of Peter-Pon written directly ($B_N blocks), read back"
+		fi
+		if [ "$C_N" -gt 0 ]; then
+			w_range Config $(( 2 * SLOT_BLOCKS )) "$C_N" || die 1 "Config does not read back as written. Run the same command again."
+			acc_changed "Config: the end of Peter-Pon written directly ($C_N blocks), read back"
+		fi
+		# the whole image once more: the boot chain is written only over a whole image that reads back
+		w_done ImageA 0 "$A_N" || die 1 "ImageA does not read back as our image. Run the same command again."
+		if [ "$B_N" -gt 0 ]; then w_done ImageB $SLOT_BLOCKS "$B_N" || die 1 "ImageB does not read back as our image"; fi
+		if [ "$C_N" -gt 0 ]; then w_done Config $(( 2 * SLOT_BLOCKS )) "$C_N" || die 1 "Config does not read back as our image"; fi
+		ACC_PART=""; acc_done W2
+		say "W3 (direct): the boot chain into the boot loader settings"
+		pp_step W3 start
+		ACC_STEP="writing the boot chain (direct)"
+		env_load "$ENV_DEV" "$DIR/env.txt" || die 1 "the boot loader settings do not read (their checksum fails)"
+		env_chain "$DIR/env.txt" "$DIR/env.new" "$MAC" "$MKS"
+		env_build "$DIR/env.new" "$DIR/env.new.bin" || die 1 "the boot settings do not fit the 64 KiB block"
+		ACC_PART="the boot loader settings block: being written when the run stopped: not read back as written"
+		env_write Env "$DIR/env.new.bin" || die 1 "the boot loader settings did not read back as written — the boot chain is not set; run the same command again"
+		ACC_PART=""; acc_done W3; acc_chain "$DIR/env.txt" "$DIR/env.new"; ACC_RC=0
+		say "our firmware and its boot chain are written and read back: restarting — it starts by itself (the first start takes about two minutes)"
+		sync; reboot
+		exit 0
+	else
+		ACC_STEP="starting the rest from memory"
+		say "W2 starts now"
+		pp_step W23 start
+		launch_stage2 convert
+	fi
 fi
 
 # ---------------------------------------------------------------------------------------------------------------- restore
