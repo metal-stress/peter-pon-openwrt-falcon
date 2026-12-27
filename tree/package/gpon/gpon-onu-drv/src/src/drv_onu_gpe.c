@@ -12874,6 +12874,9 @@ gpe_tr181_counter_get(struct onu_device *p_dev,
 		      const struct gpe_tr181_counters_cfg *in,
 		      struct gpe_tr181_counters *out)
 {
+	/* The ioctl passes the same buffer for in and out. Writing bytes_sent
+	 * early would overwrite the upstream queue count and first queue ID. */
+	struct gpe_tr181_counters result = { 0 };
 	struct gpe_cnt_octrlg_val octrlg_cnt;
 	struct gpe_cnt_ictrlg_val ictrlg_cnt;
 	struct ictrll_counter ictrll_cnt;
@@ -12895,48 +12898,46 @@ gpe_tr181_counter_get(struct onu_device *p_dev,
 	(void)octrlg_counter_get(&octrlg_cnt);
 	(void)ictrlg_counter_get(&ictrlg_cnt);
 
-	out->bytes_sent = octrlg_cnt.tx_gem_pdu_bytes_total +
-			  octrlg_cnt.tx_gem_idle_frames_total *
-				octrlg_idle_len_get() +
-			  octrlg_cnt.tx_tcont_total *
-				gtc_upstream_header_len_get();
-	out->bytes_received = gtc_gem_rxbcnt_get() + gtc_gem_rxfcnt_get() * 5;
-	out->packets_sent = octrlg_cnt.tx_gem_frames_total;
-	out->packets_received = ictrlg_cnt.rx_gem_frames_total;
-	out->errors_received = (uint32_t)(gtc_gem_fuerrcnt_get() +
-				ictrlg_cnt.fcserror +
-				ictrlg_cnt.undersize_error +
-				ictrlg_cnt.omci_drop);
+	result.bytes_sent = octrlg_cnt.tx_gem_pdu_bytes_total +
+			    octrlg_cnt.tx_gem_idle_frames_total *
+				    octrlg_idle_len_get() +
+			    octrlg_cnt.tx_tcont_total *
+				    gtc_upstream_header_len_get();
+	result.bytes_received = gtc_gem_rxbcnt_get() + gtc_gem_rxfcnt_get() * 5;
+	result.packets_sent = octrlg_cnt.tx_gem_frames_total;
+	result.packets_received = ictrlg_cnt.rx_gem_frames_total;
+	result.errors_received = (uint32_t)(gtc_gem_fuerrcnt_get() +
+					    ictrlg_cnt.fcserror +
+					    ictrlg_cnt.undersize_error +
+					    ictrlg_cnt.omci_drop);
 
-	out->errors_sent = 0;
 	for (i = 0; i < ONU_GPE_MAX_ETH_UNI; i++) {
-		out->errors_sent += ictrll_pdc_get(i);
+		result.errors_sent += ictrll_pdc_get(i);
 		(void)ictrll_counter_get(i, &ictrll_cnt);
-		out->errors_sent += (uint32_t)ictrll_cnt.rx_undersized_frames;
+		result.errors_sent += (uint32_t)ictrll_cnt.rx_undersized_frames;
 	}
 
-	out->discard_packets_sent = 0;
 	for (i = 0; i < in->us_egress_queue_num; i++) {
 		if (tmu_equeue_discard_counters_get(
 			(uint32_t)in->us_egress_queue_list[i], qdc) != 0)
 			return ONU_STATUS_ERR;
-		out->discard_packets_sent += qdc[0] + qdc[1] + qdc[2] + qdc[3];
+		result.discard_packets_sent += qdc[0] + qdc[1] + qdc[2] + qdc[3];
 	}
 	for (i = 0; i < ONU_GPE_MAX_ETH_UNI; i++)
-		out->discard_packets_sent += iqm_iqueue_discard_counter_get(i);
+		result.discard_packets_sent += iqm_iqueue_discard_counter_get(i);
 
-	out->discard_packets_received = 0;
 	for (i = 0; i < in->ds_egress_queue_num; i++) {
 		if (tmu_equeue_discard_counters_get(
 			(uint32_t)in->ds_egress_queue_list[i], qdc) != 0)
 			return ONU_STATUS_ERR;
-		out->discard_packets_received += qdc[0] + qdc[1] + qdc[2] +
-						 qdc[3];
+		result.discard_packets_received += qdc[0] + qdc[1] + qdc[2] +
+						   qdc[3];
 	}
-	out->discard_packets_received += iqm_iqueue_discard_counter_get(5) +
-				         iqm_iqueue_discard_counter_get(6) +
-					 iqm_iqueue_discard_counter_get(7);
+	result.discard_packets_received += iqm_iqueue_discard_counter_get(5) +
+					   iqm_iqueue_discard_counter_get(6) +
+					   iqm_iqueue_discard_counter_get(7);
 
+	*out = result;
 	return ONU_STATUS_OK;
 }
 

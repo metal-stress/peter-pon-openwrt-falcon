@@ -5,8 +5,8 @@ include $(INCLUDE_DIR)/kernel.mk
 PKG_NAME:=gpon_onu_drv
 # PKG_VERSION: the vendor's driver source this package started from (4.5.0); it also names the build directory.
 PKG_VERSION:=4.5.0
-PKG_RELEASE:=108
-PP_DRIVER_REV:=r710
+PKG_RELEASE:=109
+PP_DRIVER_REV:=r710a
 
 PKG_MAINTAINER:=Peter Pon <336728588+metal-stress@users.noreply.github.com>
 # Two licences in one package: mod_onu is GPL-2.0-only OR BSD-2-Clause (the vendor's dual licence, src/LICENSE);
