@@ -7,12 +7,12 @@ about 6635 what the module is: two sides, five stages, who does what
 inspect 6127 read-only programs (beyond get): what each shows, its arguments; run with omng agent inspect
 verbs 27982 every verb: arguments, options, exit codes, reply codes, side effects
 exit 1655 exit codes and the reply envelope
-profile 21097 the module's identity to the OLT (the profile): base, family, changes, whose value, row grammar, fields
+profile 21089 the module's identity to the OLT (the profile): base, family, changes, whose value, row grammar, fields
 targets 4661 what get reads and try writes (TARGET grammar)
 safety 24564 the trial: what reverts it, verdicts, doors, attempt limit, privacy
-keys 11489 every option of the module's registry: effect of a change, owner, format
-keys.meaning 22027 what each option of the registry means (and its default)
-keys.guide 47492 when to change an option, what to read after, what a wrong value costs; every bit of a bit option
+keys 11542 every option of the module's registry: effect of a change, owner, format
+keys.meaning 22130 what each option of the registry means (and its default)
+keys.guide 47685 when to change an option, what to read after, what a wrong value costs; every bit of a bit option
 keys.rescue 8075 the last-resort settings: the ladder step, the two sentences, the findings that propose each
 docs 10837 every status document: what it holds, source, writer, cadence (fields: doc.NAME)
 events 4095 omng agent events: every kind and its fields
@@ -463,7 +463,7 @@ f base change persona | - | automatic
 custom (no option of the unit: an item of the custom profile — a cell, a policy row, its class / attr / answer / fact lists: the cell rows' homes below — or an import brings it) tm_option ident_pad card_identity iop_mask product_code sw_committed_0 sw_active_0 sw_valid_0 sw_product_0 sw_hash_0 sw_committed_1 sw_active_1 sw_valid_1 sw_product_1 sw_hash_1 sw_image_state me_types test_readings ext_lengths refusals accept policy class_set class_facts oem_tables fixed_answers dying_gasp modes leaves family fact_switches router_advice
 never.delivery uvlan tvlan mc_vlan mgmt_vlan
 never.credential nSerial ploam_password ploam_password_fmt omci_loid omci_lpwd
-never.hardware mib_data tconts queues schedulers firmware_slots measurements network.host_dev.macaddr eeprom_a0
+never.hardware mib_data tconts queues schedulers firmware_slots measurements gpon.onu.ip_host_mac eeprom_a0
 group profiles Custom profiles | A custom profile changes values of a model without changing the model. The profile in use is the one the module answers with.
 group values Presented values | Values the OLT reads besides the label values. Each one here replaces the model's.
 group ports Ports and cards | How the MIB the OLT uploads is laid out.
@@ -488,7 +488,7 @@ cell sw_active_1 attribute 7.1.3 values enum:0|1 profile cell:7.1.3 | Image 1 ac
 cell sw_valid_1 attribute 7.1.4 values enum:0|1 profile cell:7.1.4 | Image 1 valid | Whether software image 1 is valid, as the OLT reads it. The unit's own state is sent unless the model states both images.
 cell sw_product_1 attribute 7.1.5 values ident:25 profile cell:7.1.5 | Image 1 product code | The product code of software image 1 the OLT reads. None unless the model states it.
 cell sw_hash_1 attribute 7.1.6 values hex:16 profile cell:7.1.6 | Image 1 hash | The 16-byte hash of software image 1 the OLT reads. None unless the model states it.
-cell hardware.iphost_mac attribute - - mac unit network.host_dev.macaddr | IP host MAC address
+cell hardware.iphost_mac attribute - - mac unit gpon.onu.ip_host_mac | IP host MAC address
 cell shape.template shape - ports file:71 unit gpon.onu.mib_file | MIB template
 cell shape.uni_type shape - ports enumi:pptp|veip unit gpon.onu.uni_type | UNI type
 cell shape.veip_layout shape - ports enumi:stock|prx126 unit gpon.onu.veip_layout | VEIP layout
@@ -671,6 +671,7 @@ uci:gpon.onu.omcc_learned_for reregister omcid P word olt
 uci:gpon.onu.omcc_learned_was live omcid - omcc module
 uci:gpon.onu.pon_slot reregister omcid DLP num olt
 uci:gpon.onu.veip_layout reregister omcid DLP e:stock|prx126 olt
+uci:gpon.onu.ip_host_mac reregister omcid DL mac olt
 uci:gpon.onu.ip_hosts reregister omcid DLP u:1-10 olt
 uci:gpon.onu.olt_fw_download reregister omcid DL e:pretend|refuse olt
 uci:gpon.onu.olt_fw_version live omcid DLP ident<=14 olt
@@ -820,6 +821,7 @@ uci:gpon.onu.omcc_learned_for The model omcc_learned was learned under; another 
 uci:gpon.onu.omcc_learned_was The OMCC version the OLT kept switching off before omcc_learned (shown only)
 uci:gpon.onu.pon_slot The slot number of the Ethernet port in the MIB the OLT reads; empty = the template's (slot 1)
 uci:gpon.onu.veip_layout With uni_type veip and no mib_file: stock (VEIP 0x0101) or prx126 (the 8311 / PRX126 shape, slot 14)
+uci:gpon.onu.ip_host_mac The MAC reported in ME 134 and ME 347 and used by the IP host filter; empty = the host interface's MAC
 uci:gpon.onu.ip_hosts How many IP host instances (ME 134) the module offers the OLT; empty = 1
 uci:gpon.onu.olt_fw_download What omcid does with a firmware image the OLT pushes: pretend (keep it in RAM, never install it, report it running) or refuse default=pretend
 uci:gpon.onu.olt_fw_version The software version the module reports for the firmware the OLT last pushed (ME 7, 14 bytes); empty = the version read from the image
@@ -921,7 +923,7 @@ uci:sfp_eeprom.default.eeprom The EEPROM emulation's start mode at boot (1 = the
 uci:network.lct.ipaddr The LCT (local management) address, an IPv4 address, optionally with /prefix
 uci:network.lct.netmask The LCT's netmask (IPv4)
 uci:network.lct.gateway The LCT's gateway (IPv4)
-uci:network.host_dev.macaddr The MAC address of the host interface, the module's IP host toward the OLT (six hex pairs), set on its port host
+uci:network.host_dev.macaddr The MAC address of the host interface (six hex pairs); the default for the OMCI IP host
 uci:network.lct0_dev.macaddr The LCT's MAC address (six hex pairs), set on its port lct0; the LAN port's MAC filter follows it
 uci:network.host.macaddr The host interface's MAC where no device section names host (read only then; else network.host_dev.macaddr)
 uci:network.lct.macaddr The LCT's MAC where no device section names lct0 (read only then; else network.lct0_dev.macaddr)
@@ -969,6 +971,7 @@ uci:gpon.onu.omcc_learned_for | the module's own | doc:omcid omcc_version.learne
 uci:gpon.onu.omcc_learned_was | the module's own | doc:omcid omcc_version.learned.was | none: shown, never applied
 uci:gpon.onu.pon_slot | the assistant reports me.unknown_instance with a slot: the OLT addresses the Ethernet port at another slot (10 is common) | doc:olt_asked: no unknown-instance answers for the port's entities | re-registration (an attempt)
 uci:gpon.onu.veip_layout | uni_type veip, no mib_file, and the OLT addresses the VEIP at slot 14 as on a WAS-110 / 8311 module (assistant me.unknown_instance) | get profile: the cells[] row shape.veip_layout (in_force); get doc:owner: its changes[] row (state unused) says why it does not apply; doc:olt_asked: no unknown-instance answers | re-registration (an attempt); ignored with an explicit mib_file, uni_type pptp or a model's own MIB layout; the services reach the router either way
+uci:gpon.onu.ip_host_mac | the IP host must report a different MAC from the host interface | get me:134; get me:347; get file:/sys/class/net/host/address stays unchanged | re-registration (an attempt); a wrong address can stop traffic to the module's IP host
 uci:gpon.onu.ip_hosts | the OLT provisions several IP hosts (ZTE) and refuses or retries ME 134 instances (assistant me.ip_hosts) | get me:134; doc:olt_asked: no refusal of ME 134 | re-registration (an attempt); the added instances change the MIB the OLT uploads
 uci:gpon.onu.olt_fw_download | the OLT keeps pushing a firmware image (doc:olt_requests sw_download) | doc:olt_requests sw_download.mode | refuse: some operators then send it again and again; pretend (the default) reports it running so the OLT stops. Neither installs it
 uci:gpon.onu.olt_fw_version | the OLT pushed a firmware whose version the module could not read (doc:olt_requests sw_download.version_source null, version_why says why) | doc:olt_requests sw_download.version_source owner; get me:7 | a version the OLT does not expect makes it push the firmware again
@@ -1059,7 +1062,7 @@ uci:sfp_eeprom.default.eeprom | no symptom calls for it: 1 (A2h) is the shipped 
 uci:network.lct.ipaddr | the owner wants the module at another address on the router side (LuCI, SSH, this API) | status reach; get env:ipaddr (config_onu copies it) | a wrong address loses LuCI, SSH and this API's host link: use --heartbeat; it also changes the boot loader's ipaddr
 uci:network.lct.netmask | the LCT's subnet must match the router's LAN | status reach; get env:netmask | a wrong mask can cut the module off from the router's hosts: use --heartbeat; it also changes the boot loader's netmask
 uci:network.lct.gateway | the module must reach hosts outside the LCT subnet through the router | get env:gatewayip | a gateway outside the LCT subnet is not used (logged) and is removed from the boot loader's environment
-uci:network.host_dev.macaddr | the operator's network must see the module's IP host at another MAC (the boot loader's ethaddr follows it) | get file:/sys/class/net/host/address; get env:ethaddr (config_onu copies it) | it rewrites the boot loader's ethaddr, this unit's own MAC (an unusable one is refused and logged); the IP host's MAC filter follows it at once
+uci:network.host_dev.macaddr | the host interface itself needs another MAC, not just the OMCI IP host | get file:/sys/class/net/host/address; get env:ethaddr (config_onu copies it) | it rewrites the boot loader's ethaddr; the IP host filter follows the interface only without gpon.onu.ip_host_mac
 uci:network.lct0_dev.macaddr | the LCT must answer from another MAC (the LAN port's MAC filter follows it) | get file:/sys/class/net/lct0/address (the device: doc:omcid lct.device) | a MAC the router does not reach cuts LuCI, SSH and this API on the LAN: use --heartbeat
 uci:network.host.macaddr | only on a configuration without a device section for host (LuCI's Devices tab can remove it): else set network.host_dev.macaddr | get file:/sys/class/net/host/address; get env:ethaddr | no effect while a device section names host; without one it is the host MAC, with network.host_dev.macaddr's effects
 uci:network.lct.macaddr | only on a configuration without a device section for lct0 (LuCI's Devices tab can remove it): else set network.lct0_dev.macaddr | get file:/sys/class/net/lct0/address (the device: doc:omcid lct.device) | no effect while a device section names lct0; without one it is the LCT's MAC: a MAC the router does not reach cuts LuCI, SSH and this API on the LAN

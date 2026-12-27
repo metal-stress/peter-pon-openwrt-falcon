@@ -2290,6 +2290,7 @@ msgstr ""
 msgid "Autoboot delay (seconds)"
 msgstr ""
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Automatic"
 msgstr ""
@@ -2362,6 +2363,14 @@ msgid ""
 "the router after the change, or set the speed on the router's port. The "
 "change is a trial: if you do not keep it, because the module cannot be "
 "reached any more, it goes back by itself."
+msgstr ""
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Automatic uses the MAC address of the host interface. Custom sets the "
+"address of the OMCI IP host (ME 134 and, where supported, ME 347) and its "
+"filter. This setting stays on the module when you change models. It does not "
+"change the host interface or the router's WAN MAC address."
 msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
@@ -2718,10 +2727,6 @@ msgstr ""
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/about.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Change it on GPON → ONU Configuration ›"
-msgstr ""
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
-msgid "Change it on Network › Interfaces › Devices"
 msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
@@ -3416,8 +3421,13 @@ msgstr ""
 msgid "Current directory:"
 msgstr ""
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Custom"
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Custom MAC address"
 msgstr ""
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
@@ -4022,6 +4032,10 @@ msgstr ""
 msgid "Editing %s"
 msgstr ""
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Effective MAC (ME 134): %s"
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Egress buffer in use"
 msgstr ""
@@ -4109,6 +4123,11 @@ msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Enter a known OMCC version: 128-134, 150, 160-164 or 176-180."
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid ""
+"Enter a non-zero unicast MAC address as six hex pairs separated by colons."
 msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
@@ -5529,6 +5548,10 @@ msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_mib.js
 msgid "IP host %s"
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "IP host MAC address"
 msgstr ""
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
@@ -11617,12 +11640,6 @@ msgstr ""
 
 #: package/luci-app-gpon/msgids/luci_core.js
 msgid "The MAC address %h is already used by another static lease."
-msgstr ""
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"The MAC address of the module's own IP host, which the OLT reads. It is the "
-"address of the host interface: change it on Network › Interfaces › Devices."
 msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/mib.js

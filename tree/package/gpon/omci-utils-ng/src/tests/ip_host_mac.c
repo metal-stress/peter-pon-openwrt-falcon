@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "omcid_reload.h"
 #include "omcid_uni.h"
+#include "profile_fields.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
 
-static const char *option, *clientid;
+static const char *key, *option, *clientid;
 static unsigned reads;
 /* IANA's documentation range, not addresses from a module. */
 static u8 host[6] = { 0, 0, 0x5e, 0, 0x53, 1 };
@@ -16,7 +17,7 @@ static struct mib mib;
 static long get(void *user, const char *path, char *out, u32 cap)
 {
 	const char *s = NULL;
-	if (!strcmp(path, "gpon.onu.ip_host_mac")) {
+	if (!strcmp(path, key)) {
 		reads++;
 		s = option;
 	} else if (!strcmp(path, "network.host6.clientid")) {
@@ -70,6 +71,10 @@ static void check(const u8 expected[6])
 int main(void)
 {
 	const struct omcid_uni_host hooks = { .uci_get = get, .if_hwaddr = hwaddr };
+	/* Supply the override through the same per-unit option the identity page edits. */
+	const struct profile_field *field = profile_field_find("hardware.iphost_mac");
+	assert(field && profile_field_tabled(field) && !field->exported);
+	key = field->uci;
 	omcid_uni_host_set(&hooks);
 	mib.iphost_bound = true;
 	mib.iphost = 1;

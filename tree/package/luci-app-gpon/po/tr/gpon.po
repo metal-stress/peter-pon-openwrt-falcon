@@ -2661,6 +2661,7 @@ msgstr "Kimlik Doğrulama"
 msgid "Autoboot delay (seconds)"
 msgstr "Otomatik önyükleme gecikmesi (saniye)"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Automatic"
 msgstr "Otomatik"
@@ -2759,6 +2760,19 @@ msgstr ""
 "değişiklikten sonra yönlendiriciyi yeniden başlatın veya hızı "
 "yönlendiricinin bağlantı noktasında ayarlayın. Değişiklik bir denemedir: "
 "modüle artık erişilemediği için onu saklamazsanız kendiliğinden geri alınır."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Automatic uses the MAC address of the host interface. Custom sets the address"
+" of the OMCI IP host (ME 134 and, where supported, ME 347) and its filter. "
+"This setting stays on the module when you change models. It does not change "
+"the host interface or the router's WAN MAC address."
+msgstr ""
+"Otomatik seçeneği, ana bilgisayar arayüzünün MAC adresini kullanır. Özel "
+"seçeneği, OMCI IP ana bilgisayarının (ME 134 ve destekleniyorsa ME 347) ve "
+"filtresinin adresini belirler. Modeli değiştirdiğinizde bu ayar modülde "
+"kalır. Ana bilgisayar arayüzünü veya yönlendiricinin WAN MAC adresini "
+"değiştirmez."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Available"
@@ -3127,10 +3141,6 @@ msgstr "Aşağıda, \"Geri kalan her şey\" altında değiştirin."
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Change it on GPON → ONU Configuration ›"
 msgstr "GPON → ONU Yapılandırması'nda değiştirin ›"
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
-msgid "Change it on Network › Interfaces › Devices"
-msgstr "Ağ › Arayüzler › Aygıtlar bölümünden değiştirin"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Change it on the Connection page"
@@ -3902,9 +3912,14 @@ msgstr "Teşekkürler"
 msgid "Current directory:"
 msgstr "Geçerli dizin:"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Custom"
 msgstr "Özel"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Custom MAC address"
+msgstr "Özel MAC adresi"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Custom profiles"
@@ -4623,6 +4638,11 @@ msgstr "Bu aygıtın statik kiralamasını düzenle"
 msgid "Editing %s"
 msgstr "%s düzenleniyor"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+#, python-format
+msgid "Effective MAC (ME 134): %s"
+msgstr "Etkin MAC adresi (ME 134): %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Egress buffer in use"
 msgstr "Kullanılan çıkış arabelleği"
@@ -4724,6 +4744,12 @@ msgstr "1 ile 4094 arasında bir VLAN girin."
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Enter a known OMCC version: 128-134, 150, 160-164 or 176-180."
 msgstr "Bilinen bir OMCC sürümü girin: 128-134, 150, 160-164 veya 176-180."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "Enter a non-zero unicast MAC address as six hex pairs separated by colons."
+msgstr ""
+"Sıfırdan farklı bir tek noktaya yayın MAC adresini, iki nokta üst üste ile "
+"ayrılmış altı çift onaltılık rakam olarak girin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -6359,6 +6385,10 @@ msgstr "IP ana bilgisayarı"
 #, python-format
 msgid "IP host %s"
 msgstr "IP ana bilgisayarı %s"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "IP host MAC address"
+msgstr "IP ana bilgisayarının MAC adresi"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "IP hosts"
@@ -13181,14 +13211,6 @@ msgstr ""
 #: package/luci-app-gpon/msgids/luci_core.js
 msgid "The MAC address %h is already used by another static lease."
 msgstr "%h MAC adresi zaten başka bir statik kiralama tarafından kullanılıyor."
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"The MAC address of the module's own IP host, which the OLT reads. It is the "
-"address of the host interface: change it on Network › Interfaces › Devices."
-msgstr ""
-"OLT'nin okuduğu, modülün kendi IP ana bilgisayarının MAC adresi. Bu, host "
-"arayüzünün adresidir: Ağ › Arayüzler › Aygıtlar bölümünden değiştirin."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/mib.js
 msgid ""

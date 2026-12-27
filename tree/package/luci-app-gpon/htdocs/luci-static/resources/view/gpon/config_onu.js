@@ -34,6 +34,7 @@ const ONU_MODE = {
 	"omcid_version2": { "simple": "ident" },
 	"omcc_version": { "simple": "ident" },
 	"_ident_iphost": { "simple": "ident" },
+	"ip_host_mac": { "simple": "ident" },
 	"uni_type": { "simple": "ident" },
 	"uvlan": {},
 	"_uvlan_status": {},
@@ -553,18 +554,33 @@ return view.extend({
 		o.validate = gpon.vKey('gpon.onu.omcc_version');
 		T(o, K('gpon.onu.omcc_version') + '\n' + gpon.applyText(caps, 'gpon.onu.omcc_version'));
 
-		const ipRow = rowOfUci('network.host_dev.macaddr');
+		const ipKey = 'gpon.onu.ip_host_mac';
+		const ipRow = rowOfUci(ipKey);
 		const ipNow = data[1] || {};
-		o = s.taboption('ident', form.DummyValue, '_ident_iphost', ipRow ? ipRow.name : null);
-		if (!ipRow)
-			o.render = function() { return E('div', { 'hidden': '', 'data-name': '_ident_iphost' }); };
-		o.renderWidget = function(sid) {
-			const none = (ipNow.present === true && ipNow.mac) ? null : (ipNow.present === false) ? _('hidden from the OLT') : _('not known now');
-			return gpon.cellRow(Object.assign({}, ipRow, { in_force: none ? null : { value: String(ipNow.mac), from: 'unit' } }),
-				{ home: false, head: false, expert: expert, id: this.cbid(sid), none: none,
-					link: { href: L.url('admin/network/network'), text: _('Change it on Network › Interfaces › Devices') } });
-		};
-		T(o, K('network.host_dev.macaddr'));
+		const ipLabel = (ipRow ? ipRow.name : gpon.optionName('ip_host_mac')) + ' (OMCI)';
+		const ipLive = _('Effective MAC (ME 134): %s').format(ipNow.present === true && ipNow.mac ? ipNow.mac
+			: ipNow.present === false ? _('hidden from the OLT') : _('not known now'));
+		if (ipRow && data[6] && data[6][ipKey] === 'mac') {
+			/* Only ip_host_mac is stored. Automatic hides the required field, so LuCI removes the override. */
+			const savedMac = function(sid) { return gpon.ipHostMacText(uci.get('gpon', sid, 'ip_host_mac')); };
+			o = s.taboption('ident', form.ListValue, '_ident_iphost', ipLabel, ipLive);
+			o.widget = 'radio';
+			o.value('auto', _('Automatic'));
+			o.value('custom', _('Custom'));
+			o.load = function(sid) { return savedMac(sid) ? 'custom' : 'auto'; };
+			o.write = o.remove = function() {};
+			T(o, K(ipKey) + '\n' + (eff(ipKey) == null ? gpon.omcidRestartText() : gpon.applyText(caps, ipKey)));
+
+			o = s.taboption('ident', form.Value, 'ip_host_mac', _('Custom MAC address'));
+			o.depends('_ident_iphost', 'custom');
+			o.rmempty = false;
+			o.load = savedMac;
+			o.validate = gpon.vKey(ipKey);
+		}
+		else {
+			o = s.taboption('ident', form.DummyValue, '_ident_iphost', ipLabel);
+			o.default = ipLive;
+		}
 
 		/* form.js renders only a STRING description, so a line with a link is added after the option renders */
 		const below = function(o, make) {

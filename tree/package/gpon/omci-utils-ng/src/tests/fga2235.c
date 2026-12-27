@@ -17,6 +17,7 @@ static struct omcid_cfg cfg;
 static struct omci_ctx ctx;
 static struct mib mib;
 static const u8 mac[] = { 0, 0, 0x5e, 0, 0x53, 1 };
+static const u8 ip_mac[] = { 0, 0, 0x5e, 0, 0x53, 2 };
 static const u8 link_local[16] = { 0xfe, 0x80, [15] = 1 };
 static u32 tx_frames = 100, rx_frames = 200, oversized = 3;
 
@@ -48,6 +49,8 @@ static long uci(void *user, const char *key, char *out, u32 cap)
 {
 	if (!strcmp(key, "gpon.onu.persona"))
 		return snprintf(out, cap, "technicolor_fga2235");
+	if (!strcmp(key, "gpon.onu.ip_host_mac"))
+		return snprintf(out, cap, "00:00:5e:00:53:02");
 	if (!strcmp(key, "network.lct.device"))
 		return snprintf(out, cap, "lct0");
 	return -1;
@@ -70,11 +73,21 @@ static int issue(struct omci_ctx *c, u32 cmd, void *data, u32 size)
 	u32 *w = data;
 	if (cmd == PM_IOC_TR181_COUNTER_GET) {
 		assert(size == 2048 && !w[0] && !w[256]);
+		/* Framed bytes, aggregate errors and discards are not Ethernet PM counters. */
+		w[1] = tx_frames * 100;
+		w[3] = rx_frames * 100;
 		w[5] = tx_frames;
 		w[7] = rx_frames;
+		w[8] = w[10] = tx_frames / 5;
+		w[9] = w[11] = rx_frames / 8;
 	} else if (cmd == PM_IOC_GTC_TOTAL_COUNTER_GET) {
 		assert(size == 168);
 		w[37] = oversized;
+	} else if (cmd == OMCID_IOC_BOSA_RX_STATUS_GET) {
+		set_be32((u8 *)data + 4, 1u << 16); /* 0.5 mW */
+	} else if (cmd == OMCID_IOC_BOSA_TX_STATUS_GET) {
+		set_be16((u8 *)data + 4, 1000);
+		set_be16((u8 *)data + 14, 1u << 15); /* 2 mW */
 	}
 	return 0;
 }
@@ -109,6 +122,7 @@ static void start(void)
 	assert(!omcid_opts_parse(&opts, cfg.argc + 1, args, NULL));
 	ctx.mib = &mib;
 	ctx.dev_issue = issue;
+	ctx.dev_issue_optic = issue;
 	ctx.run.tmpl_load = load_template;
 	ctx.run.tmpl_path = opts.mib_path;
 	ctx.run.lct_port = opts.lct_port;
@@ -147,11 +161,23 @@ static const u8 *read_attrs(u8 action, u16 cls, u16 id, u16 mask)
 static void check_upload(void)
 {
 	u16 sw[2] = { 0 }, ip = 0, uni = 0, v6 = 0;
+	const struct mib_copy_entry *ani = NULL;
+	bool ipv4_mac = false, ipv6_mac = false;
 	assert(mib.copy_num == 226);
 	assert(!memcmp(read_attrs(OMCI_ACT_GET, 256, 0, 0xc000) + 4, (u8[14]){ 0 }, 14));
 	for (u32 i = 0; i < mib.copy_num; i++) {
 		const struct mib_copy_entry *e = mib_copy_at(&mib, i);
 		u16 cls = e->class_id, id = e->instance, mask = e->attr_mask;
+		if (cls == 263 && mask == 0xffff)
+			ani = e;
+		if ((cls == 134 || cls == 347) && mask == 0xc000) {
+			assert(!memcmp(e->values + 1, ip_mac, 6));
+			assert(!memcmp(read_attrs(OMCI_ACT_GET, cls, id, 0x4000), ip_mac, 6));
+			if (cls == 134)
+				ipv4_mac = true;
+			else
+				ipv6_mac = true;
+		}
 		if (cls == 347 && (mask == 0x1000 || mask == 0x0010)) {
 			const u8 *live = read_attrs(OMCI_ACT_GET, cls, id, mask);
 			assert(e->nvalues == (mask == 0x1000 ? 16 : 25));
@@ -174,6 +200,11 @@ static void check_upload(void)
 		assert(!memcmp(read_attrs(OMCI_ACT_GET, cls, id, mask), e->values, e->nvalues));
 	}
 	assert(sw[0] == 0xfc00 && sw[1] == 0xfc00 && ip == 0xffff && uni == 0xf800 && v6 == 0x1010);
+	assert(ipv4_mac && ipv6_mac);
+	/* ANI-G reports zero optical levels during upload; Get reads both sensors. */
+	assert(ani && !get_be16(ani->values + 11) && !get_be16(ani->values + 17));
+	const u8 *levels = read_attrs(OMCI_ACT_GET, 263, ani->instance, 0x0044);
+	assert((s16)get_be16(levels) == -1505 && get_be16(levels + 2) == 1505);
 }
 
 static void check_set(u16 cls, u16 id, u16 mask, u8 before, u8 after)
@@ -198,9 +229,12 @@ static void check_ani_pm(void)
 	tx_frames += 5;
 	rx_frames += 8;
 	oversized++;
-	assert(get_be32(read_attrs(OMCI_ACT_GET_CURRENT, 334, 1, 0x89c0) + 1) == 5);
+	const u8 *us = read_attrs(OMCI_ACT_GET_CURRENT, 334, 1, 0x89c0);
+	assert(get_be32(us + 1) == 5 && !memcmp(us + 5, (u8[12]){ 0 }, 12));
 	const u8 *ds = read_attrs(OMCI_ACT_GET_CURRENT, 334, 2, 0x89c0);
-	assert(get_be32(ds + 1) == 8 && get_be32(ds + 13) == 1);
+	assert(get_be32(ds + 1) == 8 && !memcmp(ds + 5, (u8[8]){ 0 }, 8) && get_be32(ds + 13) == 1);
+	for (u16 id = 1; id <= 2; id++)
+		assert(!memcmp(read_attrs(OMCI_ACT_GET_CURRENT, 334, id, 0x3600), (u8[16]){ 0 }, 16));
 	assert(get_be32(read_attrs(OMCI_ACT_GET, 334, 2, 0x89c0) + 1) == 0);
 	assert(!omcid_pm_interval_end(&ctx, &mib, 1));
 	assert(get_be32(read_attrs(OMCI_ACT_GET, 334, 2, 0x89c0) + 1) == 8);

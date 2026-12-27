@@ -31,6 +31,8 @@ _('The OLT sees the virtual port (VEIP) in slot 1 (0x0101) with Stock, as in the
 _('VEIP layout');
 _('The line registers, but the OLT looks for the virtual port at slot 14.');
 _('With a VEIP and the automatic template, numbers the VEIP (ME 329) 0x0E01 and sets its TCP/UDP config pointer to 0xFFFF.');
+// gpon.onu.ip_host_mac
+_('Automatic uses the MAC address of the host interface. Custom sets the address of the OMCI IP host (ME 134 and, where supported, ME 347) and its filter. This setting stays on the module when you change models. It does not change the host interface or the router\'s WAN MAC address.');
 // gpon.onu.ip_hosts
 _('Some OLTs (ZTE) provision several internet connections on the ONT, one per IP host. The module offers one IP host.\nFor extra hosts it responds to the operator as the selected device would. The router runs those connections. The Connection page offers a host count when needed.');
 _('IP hosts offered');
@@ -175,8 +177,6 @@ _('The operator can access the module over a management VLAN on the fibre, for e
 _('The sustained rate of the limit, in kbit/s. From 20 to 2500000.');
 // gpon.onu.host_shaper_burst
 _('How many bytes may arrive at once above the rate before the limit holds them back. From 1 to 16777215.');
-// network.host_dev.macaddr
-_('The MAC address of the module\'s own IP host, which the OLT reads. It is the address of the host interface: change it on Network › Interfaces › Devices.');
 // gpon.onu.lldp_mndp
 _('Enable this to find the module\'s address in the router\'s neighbour list (for example MikroTik IP › Neighbors) or to document the network.\nEvery 30 seconds the module announces its hostname, model, firmware version and management interface address and MAC via LLDP (IEEE 802.1AB) and MNDP (MikroTik neighbour discovery). No information about the fibre link, operator or GPON credentials is sent. Nothing is sent towards the fibre.\nOff by default, with no announcements. Applied immediately on Save & Apply.');
 // gpon.onu.asc

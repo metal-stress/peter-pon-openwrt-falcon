@@ -896,7 +896,7 @@ function keyCheck(spec, value, rel) {
 		return kIntent(f.kind, a, b);
 	case 'ipv4':
 		return kIPv4(v, a[0] === 'prefix') ? null : no('ipv4');
-	case 'mac':                             /* gpon_keys.c GKF_MAC (omng_mac_check): a netdev's unicast MAC — not all zeros, no group bit */
+	case 'mac':                             /* gpon_keys.c GKF_MAC (omng_mac_check): not all zeros, no group bit */
 		return (/^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$/.test(v) && !(parseInt(v.substr(0, 2), 16) & 1) &&
 			!/^(00:){5}00$/.test(v)) ? null : no('mac');
 	case 'a0':
@@ -953,6 +953,7 @@ function keyRefusal(spec, r) {
 	case 'tvlan_pair': return _('Invalid entry "%s". Use pairs such as 2:41,3:43,4:u,5:44@5,x:46 (VLAN 0-4094, "u" = untagged, "@0-8" = priority, "x:V" = do not deliver VLAN V, once and not also in another pair).').format(r.text);
 	case 'mgmt': return _('Enter a VLAN ID from 1 to 4094.');
 	case 'ipv4': return _('Enter an IPv4 address such as 192.168.1.1 (no leading zeros, no prefix length).');
+	case 'mac': return _('Enter a non-zero unicast MAC address as six hex pairs separated by colons.');
 	case 'a0_text': return _('1 to %d printable characters, not starting with a space.').format(+a[1]);
 	case 'a0_oui': return _('Three hex bytes, e.g. 00:E0:4C.');
 	case 'a0_date': return _('YYMMDD, optionally followed by a 1-2 character lot code.');
@@ -1096,11 +1097,11 @@ function identityRowOf(persona, uci) {
 	return identityRows(persona).filter(function(c) { return c.place && c.place.store === 'unit' && c.place.uci === uci; })[0] || null;
 }
 
-/* THE rows ONU Configuration › What the OLT sees draws (its six common rows and the shape question, gpon.onu.uni_type): their one
+/* THE rows ONU Configuration › What the OLT sees draws (the common rows, the IP host MAC and the port type): their one
  * home; the ONT Profile page shows them read-only with a link there */
 function onuDraws(c) {
 	const h = (c && c.place) || {};
-	return !!(c && (c.common || (h.store === 'unit' && h.uci === 'gpon.onu.uni_type')));
+	return !!(c && (c.common || (h.store === 'unit' && (h.uci === 'gpon.onu.uni_type' || h.uci === 'gpon.onu.ip_host_mac'))));
 }
 
 function keyDef(key) {
@@ -1267,6 +1268,12 @@ function uciText(v) {
 	return (v == null) ? '' : (Array.isArray(v) ? v.join(' ') : String(v));
 }
 
+/* ip_host_mac_resolve rejects a clipped option before trimming it. Keep invalid text visible for correction. */
+function ipHostMacText(value) {
+	const v = uciText(value);
+	return v.length < 64 ? v.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '') : v;
+}
+
 /* keys omcid re-registers for by EFFECT, as the value it acts on (omci-utils-ng src/omcid/omcid_reload.c
  * omcid_rl_plan: the template / VEIP transform / swdl_mode compared, not the text; omcid_config.c: uni_type 'veip' (any case)
  * picks the VEIP template and anything else the PPTP one, veip_layout [Pp][Rr][Xx]126 the PRX126 numbering, olt_fw_download
@@ -1276,6 +1283,10 @@ const EFFECT_OF = {
 	'gpon.onu.uni_type': function(v) { return v.toLowerCase() === 'veip' ? 'veip' : 'pptp'; },
 	'gpon.onu.veip_layout': function(v) { return /^prx126$/i.test(v) ? 'prx126' : 'stock'; },
 	'gpon.onu.olt_fw_download': function(v) { return v === 'refuse' ? 'refuse' : 'pretend'; },
+	'gpon.onu.ip_host_mac': function(v) {
+		const mac = ipHostMacText(v);
+		return keyCheck('mac', mac) ? '' : mac.toLowerCase();
+	},
 	/* the IP hosts omcid adds (omcid_config.c: decimal 1..10, blanks around it and a '+' accepted; 1, empty and anything
 	 * else add none) */
 	'gpon.onu.ip_hosts': function(v) {
@@ -1317,7 +1328,8 @@ function optionName(opt) {
 		vendor_id: _('Vendor ID'), equipment_id: _('Equipment ID'), ont_version: _('ONT Version'), omcid_version: _('Software Version'),
 		omcid_version2: _('Software Version (Image 1)'), omcc_version: _('OMCC Version'), tm_option: _('Traffic Management Option'),
 		ident_pad: _('Identity Padding'), cp_hw_ver_sync: _('Card Identity'), uni_type: _('UNI Type'), veip_layout: _('VEIP Layout'),
-		pon_slot: _('Ethernet Port Slot'), ip_hosts: _('IP Hosts'), mib_file: _('MIB Template'), persona: _('Model'),
+		pon_slot: _('Ethernet Port Slot'), ip_hosts: _('IP Hosts'), ip_host_mac: _('IP host MAC address'),
+		mib_file: _('MIB Template'), persona: _('Model'),
 		persona_accept: _('Answer Rule'), persona_quirk: _('Quirks'), persona_answer: _('Answer Rows'), persona_attr: _('Attribute Rows'),
 		persona_class: _('Class Rows'), persona_fact: _('Fact Rows'), persona_dying_gasp: _('Dying Gasp'),
 		omci_iop_mask: _('Compatibility switches')
@@ -3589,6 +3601,7 @@ return baseclass.extend({
 	identityHow: identityHow,
 	profileTables: profileTables,
 	callIpHost: callIpHost,
+	ipHostMacText: ipHostMacText,
 	trialOf: trialOf,
 	trialText: trialText,
 	trialBusyText: trialBusyText,

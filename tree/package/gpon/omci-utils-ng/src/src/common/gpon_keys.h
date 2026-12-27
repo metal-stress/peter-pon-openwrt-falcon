@@ -174,8 +174,11 @@ const struct gpon_key GPON_KEYS[] = {
 	  .risk = GK_T("re-registration (an attempt); ignored with an explicit mib_file, uni_type pptp or a model's own MIB layout; the "
 		  "services reach the router either way") },
 	{ .key = "gpon.onu.ip_host_mac", .trigger = "change", .effect = "reregister", .owner = "omcid", .reader = GK_OMC,
-	  .flags = GK_DECL, .kind = GKF_MAC, .side = GKS_OLT,
+	  .flags = GK_DECL | GK_LUCI, .kind = GKF_MAC, .side = GKS_OLT,
 	  .meaning = GK_T("The MAC reported in ME 134 and ME 347 and used by the IP host filter; empty = the host interface's MAC"),
+	  .detail = GK_T("Automatic uses the MAC address of the host interface. Custom sets the address of the OMCI IP host "
+		  "(ME 134 and, where supported, ME 347) and its filter. This setting stays on the module when you change "
+		  "models. It does not change the host interface or the router's WAN MAC address."),
 	  .when = GK_T("the IP host must report a different MAC from the host interface"),
 	  .verify = GK_T("get me:134; get me:347; get file:/sys/class/net/host/address stays unchanged"),
 	  .risk = GK_T("re-registration (an attempt); a wrong address can stop traffic to the module's IP host") },
@@ -1130,9 +1133,7 @@ const struct gpon_key GPON_KEYS[] = {
 	  .also = GK_T("config_onu copies it into the boot loader's environment (gatewayip)") },
 	{ .key = "network.host_dev.macaddr", .trigger = "change", .effect = "live", .owner = "config_onu", .reader = GK_MACH,
 	  .kind = GKF_MAC, .side = GKS_OLT,
-	  .meaning = GK_T("The MAC address of the host interface, the module's IP host toward the OLT (six hex pairs), set on its port host"),
-	  .detail = GK_T("The MAC address of the module's own IP host, which the OLT reads. It is the address of the host interface: "
-		  "change it on Network › Interfaces › Devices."),
+	  .meaning = GK_T("The MAC address of the host interface (six hex pairs); the default for the OMCI IP host"),
 	  .when = GK_T("the host interface itself needs another MAC, not just the OMCI IP host"),
 	  .verify = GK_T("get file:/sys/class/net/host/address; get env:ethaddr (config_onu copies it)"),
 	  .risk = GK_T("it rewrites the boot loader's ethaddr; the IP host filter follows the interface only without gpon.onu.ip_host_mac"),

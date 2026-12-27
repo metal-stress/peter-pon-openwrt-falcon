@@ -2548,6 +2548,7 @@ msgstr "身份认证"
 msgid "Autoboot delay (seconds)"
 msgstr "自动启动延时（秒）"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Automatic"
 msgstr "自动"
@@ -2635,6 +2636,16 @@ msgstr ""
 "由器必须运行相同的速率。从模块获取速率的路由器在启动时读取它：更改后请重启路"
 "由器，或在路由器的端口上设置速率。此更改为试用：如果因模块无法再访问而未保"
 "留，它会自动恢复。"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Automatic uses the MAC address of the host interface. Custom sets the address"
+" of the OMCI IP host (ME 134 and, where supported, ME 347) and its filter. "
+"This setting stays on the module when you change models. It does not change "
+"the host interface or the router's WAN MAC address."
+msgstr ""
+"“自动”使用主机接口的 MAC 地址。“自定义”设置 OMCI IP 主机（ME 134 和受支持时的 ME "
+"347）及其过滤器使用的地址。切换型号后，此设置仍保留在模块上。它不会更改主机接口或路由器的 WAN MAC 地址。"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Available"
@@ -2999,10 +3010,6 @@ msgstr "请在下方“其他全部”中更改。"
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Change it on GPON → ONU Configuration ›"
 msgstr "在 GPON → ONU 配置中切换 ›"
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
-msgid "Change it on Network › Interfaces › Devices"
-msgstr "在“网络 › 接口 › 设备”中更改"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Change it on the Connection page"
@@ -3736,9 +3743,14 @@ msgstr "致谢"
 msgid "Current directory:"
 msgstr ""
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Custom"
 msgstr "自定义"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Custom MAC address"
+msgstr "自定义 MAC 地址"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Custom profiles"
@@ -4399,6 +4411,11 @@ msgstr "编辑此设备的静态租约"
 msgid "Editing %s"
 msgstr "正在编辑 %s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+#, python-format
+msgid "Effective MAC (ME 134): %s"
+msgstr "生效的 MAC 地址（ME 134）：%s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Egress buffer in use"
 msgstr "出口缓冲占用"
@@ -4493,6 +4510,10 @@ msgstr "请输入 1 到 4094 之间的 VLAN。"
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Enter a known OMCC version: 128-134, 150, 160-164 or 176-180."
 msgstr "请输入已知的 OMCC 版本：128-134、150、160-164 或 176-180。"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "Enter a non-zero unicast MAC address as six hex pairs separated by colons."
+msgstr "请输入非零的单播 MAC 地址，格式为六对十六进制数字，以冒号分隔。"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -6031,6 +6052,10 @@ msgstr "IP 主机"
 #, python-format
 msgid "IP host %s"
 msgstr "IP 主机 %s"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "IP host MAC address"
+msgstr "IP 主机 MAC 地址"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "IP hosts"
@@ -12515,14 +12540,6 @@ msgstr "模块发送的 LOID：ONU 配置页面上保存的那个，否则为模
 #: package/luci-app-gpon/msgids/luci_core.js
 msgid "The MAC address %h is already used by another static lease."
 msgstr ""
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"The MAC address of the module's own IP host, which the OLT reads. It is the "
-"address of the host interface: change it on Network › Interfaces › Devices."
-msgstr ""
-"模块自身 IP 主机的 MAC 地址，由 OLT 读取。它就是 host 接口的地址：在“网络 › "
-"接口 › 设备”中更改。"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/mib.js
 msgid ""

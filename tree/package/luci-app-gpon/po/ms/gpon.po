@@ -2681,6 +2681,7 @@ msgstr "Pengesahan"
 msgid "Autoboot delay (seconds)"
 msgstr "Lengah autoboot (saat)"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Automatic"
 msgstr "Automatik"
@@ -2776,6 +2777,18 @@ msgstr ""
 "perubahan, atau tetapkan kelajuan pada port penghala. Perubahan ini ialah "
 "percubaan: jika anda tidak mengekalkannya kerana modul tidak lagi boleh "
 "dicapai, ia kembali dengan sendirinya."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Automatic uses the MAC address of the host interface. Custom sets the address"
+" of the OMCI IP host (ME 134 and, where supported, ME 347) and its filter. "
+"This setting stays on the module when you change models. It does not change "
+"the host interface or the router's WAN MAC address."
+msgstr ""
+"Automatik menggunakan alamat MAC antara muka hos. Tersuai menetapkan alamat "
+"hos IP OMCI (ME 134 dan, jika disokong, ME 347) serta penapisnya. Tetapan ini"
+" kekal pada modul apabila anda menukar model. Tetapan ini tidak mengubah "
+"antara muka hos atau alamat MAC WAN penghala."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/hood.js
 msgid "Available"
@@ -3145,10 +3158,6 @@ msgstr "Ubah di bawah, dalam \"Selebihnya\"."
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "Change it on GPON → ONU Configuration ›"
 msgstr "Tukar di GPON → Konfigurasi ONU ›"
-
-#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
-msgid "Change it on Network › Interfaces › Devices"
-msgstr "Ubah di Rangkaian › Antara muka › Peranti"
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 msgid "Change it on the Connection page"
@@ -3920,9 +3929,14 @@ msgstr "Penghargaan"
 msgid "Current directory:"
 msgstr ""
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/realtime.js
 msgid "Custom"
 msgstr "Tersuai"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+msgid "Custom MAC address"
+msgstr "Alamat MAC tersuai"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "Custom profiles"
@@ -4639,6 +4653,11 @@ msgstr "Sunting pajakan statik peranti ini"
 msgid "Editing %s"
 msgstr "Menyunting %s"
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/config_onu.js
+#, python-format
+msgid "Effective MAC (ME 134): %s"
+msgstr "MAC berkuat kuasa (ME 134): %s"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_metrics.js
 msgid "Egress buffer in use"
 msgstr "Penimbal keluar yang digunakan"
@@ -4739,6 +4758,12 @@ msgstr "Masukkan VLAN dari 1 hingga 4094."
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 msgid "Enter a known OMCC version: 128-134, 150, 160-164 or 176-180."
 msgstr "Masukkan versi OMCC yang dikenali: 128-134, 150, 160-164 atau 176-180."
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "Enter a non-zero unicast MAC address as six hex pairs separated by colons."
+msgstr ""
+"Masukkan alamat MAC unisiar bukan sifar sebagai enam pasangan digit "
+"perenambelasan yang dipisahkan dengan titik bertindih."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
 #, python-format
@@ -6378,6 +6403,10 @@ msgstr "Hos IP"
 #, python-format
 msgid "IP host %s"
 msgstr "Hos IP %s"
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/tools/gpon.js
+msgid "IP host MAC address"
+msgstr "Alamat MAC hos IP"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid "IP hosts"
@@ -13218,14 +13247,6 @@ msgstr ""
 #: package/luci-app-gpon/msgids/luci_core.js
 msgid "The MAC address %h is already used by another static lease."
 msgstr ""
-
-#: package/luci-app-gpon/msgids/gpon_keytext.js
-msgid ""
-"The MAC address of the module's own IP host, which the OLT reads. It is the "
-"address of the host interface: change it on Network › Interfaces › Devices."
-msgstr ""
-"Alamat MAC hos IP modul sendiri, yang dibaca oleh OLT. Ia ialah alamat "
-"antara muka host: ubah di Rangkaian › Antara muka › Peranti."
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/mib.js
 msgid ""

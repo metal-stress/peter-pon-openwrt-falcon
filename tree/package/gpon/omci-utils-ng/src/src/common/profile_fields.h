@@ -87,14 +87,14 @@ const struct profile_field PROFILE_FIELDS[] = {
 	{ "credential.ploam_password_fmt", "credential", "PLOAM", "gpon.onu.ploam_password_fmt", NULL, NULL, "the boot loader's", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "credential.loid", "credential", "256.10", "gpon.onu.omci_loid", NULL, NULL, "the boot loader's", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "credential.loid_password", "credential", "256.11", "gpon.onu.omci_lpwd", NULL, NULL, "the boot loader's", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
-	/* ==== NEVER in a profile: the hardware (not changeable; a template keeps the module's rows) ==== */
+	/* ==== NEVER in a profile: the hardware (a template keeps the module's rows) ==== */
 	{ "hardware.mib_data", "hardware", "2", NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "hardware.tconts", "hardware", "262", NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "hardware.queues", "hardware", "277", NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "hardware.schedulers", "hardware", "278", NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "hardware.firmware_slots", "hardware", "7 (the real slots)", NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 	{ "hardware.measurements", "hardware", "the measured values", NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
-	{ "hardware.iphost_mac", "hardware", "134.2 (the IP host), 347.2", "network.host_dev.macaddr", NULL, NULL, "the host interface's own", "meta", false, "personal", NULL, NULL, "IP host MAC address", NULL, false, NULL },
+	{ "hardware.iphost_mac", "hardware", "134.2 (the IP host), 347.2", "gpon.onu.ip_host_mac", NULL, NULL, "the host interface's own", "meta", false, "personal", NULL, NULL, "IP host MAC address", NULL, false, NULL },
 	{ "hardware.eeprom_a0", "hardware", NULL, NULL, NULL, NULL, "the module", "meta", false, NULL, NULL, NULL, NULL, NULL, false, NULL },
 };
 #endif
