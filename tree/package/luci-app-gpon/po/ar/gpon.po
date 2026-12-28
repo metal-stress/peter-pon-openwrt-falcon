@@ -2118,6 +2118,11 @@ msgstr "تعمل خدمة بجزء صغير من الباقة، نحو 1/125 م�
 msgid "A service sends its upstream through this T-CONT."
 msgstr "ترسل خدمة اتجاهها الصاعد عبر T-CONT هذا."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "A service stops when the MAC table fills up. This switch affects all VLANs."
+msgstr ""
+"تتوقف إحدى الخدمات عند امتلاء جدول MAC. يؤثر هذا الخيار في جميع شبكات VLAN."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "A service the OLT set up does not reach the router"
 msgstr "خدمة أعدّها OLT لا تصل إلى الموجّه"
@@ -5758,6 +5763,18 @@ msgid ""
 msgstr ""
 "تصحيح الأخطاء الأمامي في الاتجاه الصاعد — يقرّر OLT الخاص بالمشغّل ما إذا كان "
 "سيستخدمه."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Forward packets when the MAC table is full"
+msgstr "تمرير الحزم عند امتلاء جدول MAC"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Forwards frames even when the module cannot learn a new source MAC address. "
+"VLAN filters still apply."
+msgstr ""
+"يمرّر الإطارات حتى عندما يتعذّر على الوحدة تعلّم عنوان MAC جديد للمصدر. تبقى "
+"مرشحات VLAN سارية."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""

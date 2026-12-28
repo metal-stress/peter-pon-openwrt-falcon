@@ -830,7 +830,7 @@ static enum omci_result evcd_create(struct omci_ctx *ctx, struct mib *mib, struc
 	in->used = true;
 	in->me_id = me->instance;
 	rc = evcd_update(ctx, mib, me, me->data, (u16)(0xff00u & ~(EV_TBL_BIT | EV_TPID_BITS)));   /* (no Create carries a TPID) */
-	if (rc == 0 && omcid_iop_isset(ctx, 0x20u) && omci_api_sce_common_ip_handling(ctx, 1) != 0)
+	if (rc == 0 && omcid_iop_isset(ctx, 0x20u) && omci_api_sce_forwarding(ctx, 1, OMCID_SCE_KEEP) != 0)
 		rc = -13;
 	if (rc != 0) {
 		(void)mib_me_delete(mib, me->class_id, me->instance);   /* the init failed: its shutdown (evcd_shutdown) runs */

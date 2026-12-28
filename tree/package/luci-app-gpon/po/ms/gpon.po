@@ -1888,6 +1888,12 @@ msgstr ""
 msgid "A service sends its upstream through this T-CONT."
 msgstr "Satu perkhidmatan menghantar trafik huluannya melalui T-CONT ini."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "A service stops when the MAC table fills up. This switch affects all VLANs."
+msgstr ""
+"Perkhidmatan terhenti apabila jadual MAC penuh. Suis ini mempengaruhi "
+"semua VLAN."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "A service the OLT set up does not reach the router"
 msgstr "Satu perkhidmatan yang disediakan OLT tidak sampai ke penghala"
@@ -5650,6 +5656,18 @@ msgid ""
 msgstr ""
 "Pembetulan ralat ke hadapan (FEC) pada huluan — OLT pengendali yang "
 "menentukan sama ada hendak menggunakannya."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Forward packets when the MAC table is full"
+msgstr "Majukan paket apabila jadual MAC penuh"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Forwards frames even when the module cannot learn a new source MAC address. "
+"VLAN filters still apply."
+msgstr ""
+"Memajukan bingkai walaupun modul tidak dapat mempelajari alamat MAC sumber "
+"baharu. Penapis VLAN masih berkuat kuasa."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""

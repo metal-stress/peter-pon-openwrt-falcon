@@ -2009,6 +2009,12 @@ msgstr "Услуга работает на малой доле тарифа, п�
 msgid "A service sends its upstream through this T-CONT."
 msgstr "Услуга передаёт свой исходящий трафик через этот T-CONT."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "A service stops when the MAC table fills up. This switch affects all VLANs."
+msgstr ""
+"При заполнении таблицы MAC-адресов услуга перестаёт работать. Этот "
+"переключатель действует на все VLAN."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "A service the OLT set up does not reach the router"
 msgstr "Услуга, настроенная OLT, не доходит до маршрутизатора"
@@ -5787,6 +5793,18 @@ msgid ""
 msgstr ""
 "Прямая коррекция ошибок (FEC) в восходящем потоке — решение о её "
 "использовании принимает OLT оператора."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Forward packets when the MAC table is full"
+msgstr "Пересылать пакеты при заполнении таблицы MAC-адресов"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Forwards frames even when the module cannot learn a new source MAC address. "
+"VLAN filters still apply."
+msgstr ""
+"Пересылает кадры, даже если модуль не может запомнить новый MAC-адрес "
+"источника. Фильтры VLAN продолжают действовать."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""

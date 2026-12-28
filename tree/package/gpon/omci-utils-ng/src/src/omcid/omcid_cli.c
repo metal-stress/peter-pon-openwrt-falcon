@@ -3,6 +3,7 @@
 #include "omcid_alarm.h"   /* meas: omcid_alarm_set_by_id; meads: omcid_avc_send / omcid_class_avc_mask */
 #include "omcid_table.h"   /* meg / mda: a table attribute's rows (the class's tbl->copy) */
 #include "omcid_qos.h"     /* omcid_omcc_mask: the daemon's OMCC bit */
+#include "omcid_vlan.h"
 #include "omcid_misc.h"    /* the misc group's get hooks and table copies (kept outside its me_class) */
 #include "omcid_equip.h"   /* omcid_onu_g_logical_readout: ONU-G 10 / 11 as the OLT reads them */
 #include "omcid_swimage.h"  /* swiu: the ME 7 class + the download CRC */
@@ -1097,7 +1098,13 @@ static void c_ims(struct cli *c, char *args)
 		return;
 	}
 	if (c->ctx) {
-		c->ctx->iop_mask = (c->ctx->iop_mask | set) & ~clr;
+		u32 mask = (c->ctx->iop_mask | set) & ~clr;
+		if (((mask ^ c->ctx->iop_mask) & OMCID_IOP_LRN_FULL_FWD) &&
+		    omci_api_sce_forwarding(c->ctx, OMCID_SCE_KEEP, (mask & OMCID_IOP_LRN_FULL_FWD) != 0) != 0) {
+			pr(c, "errorcode=%d \n", CE_ERROR);
+			return;
+		}
+		c->ctx->iop_mask = mask;
 		c->ctx->iop_by = OMCID_IOP_BY_OWNER;
 		if (c->mib && ((set | clr) & 0x10u))   /* (the rate_x125 bit typed: the descriptors follow) */
 			omcid_td_unit_refresh(c->ctx, c->mib);

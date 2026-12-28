@@ -1811,6 +1811,10 @@ msgstr "某项业务只能达到套餐速率的很小一部分，约 1/125。"
 msgid "A service sends its upstream through this T-CONT."
 msgstr "有业务通过此 T-CONT 发送上行流量。"
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "A service stops when the MAC table fills up. This switch affects all VLANs."
+msgstr "MAC 地址表满时业务中断。此开关会影响所有 VLAN。"
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "A service the OLT set up does not reach the router"
 msgstr "OLT 配置的某项业务未到达路由器"
@@ -5335,6 +5339,16 @@ msgid ""
 "Forward error correction on the upstream — the operator's OLT decides "
 "whether to use it."
 msgstr "上行方向的前向纠错 — 是否使用由运营商的 OLT 决定。"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Forward packets when the MAC table is full"
+msgstr "MAC 地址表满时仍转发数据包"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Forwards frames even when the module cannot learn a new source MAC address. "
+"VLAN filters still apply."
+msgstr "即使模块无法学习新的源 MAC 地址，也会转发帧。VLAN 过滤规则仍然生效。"
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""

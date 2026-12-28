@@ -1169,16 +1169,21 @@ int omci_api_ext_vlan_tag_oper_table_clear(struct omci_ctx *ctx, u16 me_id, u8 d
 	return rc;
 }
 
-int omci_api_sce_common_ip_handling(struct omci_ctx *ctx, u8 en)
+int omci_api_sce_forwarding(struct omci_ctx *ctx, int common_ip, int lrn_full_fwd)
 {
-	u32 sc[44];
+	u32 sc[OMCID_SCE_CONSTANTS_WORDS];
 	int rc;
 	memset(sc, 0, sizeof sc);
 	rc = omci_api_issue(ctx, OMCID_IOC_GPE_SCE_CONSTANTS_GET, sc, (u32)sizeof sc);
 	if (rc != 0)
 		return rc;
-	sc[96 / 4] = en != 0;
-	sc[80 / 4] = 1;
+	if (common_ip != OMCID_SCE_KEEP) {
+		sc[96 / 4] = common_ip != 0;
+		sc[80 / 4] = 1;
+	}
+	/* The 7.5.1 SCE ABI exposes PE19 bits 2 and 3 as separate words. */
+	if (lrn_full_fwd != OMCID_SCE_KEEP)
+		sc[100 / 4] = lrn_full_fwd != 0;
 	return omci_api_issue(ctx, OMCID_IOC_GPE_SCE_CONSTANTS_SET, sc, (u32)sizeof sc);
 }
 

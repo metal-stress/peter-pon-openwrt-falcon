@@ -1878,6 +1878,11 @@ msgstr ""
 msgid "A service sends its upstream through this T-CONT."
 msgstr "Bir hizmet yukarı yön trafiğini bu T-CONT üzerinden gönderiyor."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "A service stops when the MAC table fills up. This switch affects all VLANs."
+msgstr ""
+"MAC tablosu dolduğunda bir hizmet durur. Bu ayar tüm VLAN'ları etkiler."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "A service the OLT set up does not reach the router"
 msgstr "OLT'nin kurduğu bir hizmet yönlendiriciye ulaşmıyor"
@@ -5628,6 +5633,18 @@ msgid ""
 msgstr ""
 "Yukarı yönde ileri hata düzeltme — kullanılıp kullanılmayacağına operatörün "
 "OLT'si karar verir."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Forward packets when the MAC table is full"
+msgstr "MAC tablosu dolduğunda paketleri ilet"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Forwards frames even when the module cannot learn a new source MAC address. "
+"VLAN filters still apply."
+msgstr ""
+"Modül yeni bir kaynak MAC adresini öğrenemediğinde bile çerçeveleri iletir. "
+"VLAN filtreleri uygulanmaya devam eder."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""

@@ -1966,6 +1966,12 @@ msgstr "Um serviço funciona a uma pequena fração do tarifário, cerca de 1/12
 msgid "A service sends its upstream through this T-CONT."
 msgstr "Um serviço envia o seu tráfego ascendente por este T-CONT."
 
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "A service stops when the MAC table fills up. This switch affects all VLANs."
+msgstr ""
+"Um serviço deixa de funcionar quando a tabela MAC fica cheia. Esta opção "
+"afeta todas as VLANs."
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/connection.js
 msgid "A service the OLT set up does not reach the router"
 msgstr "Um serviço configurado pela OLT não chega ao router"
@@ -5746,6 +5752,18 @@ msgid ""
 msgstr ""
 "Correção de erros (FEC) no sentido ascendente — a OLT do operador decide se "
 "a utiliza."
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid "Forward packets when the MAC table is full"
+msgstr "Encaminhar pacotes quando a tabela MAC está cheia"
+
+#: package/luci-app-gpon/msgids/gpon_keytext.js
+msgid ""
+"Forwards frames even when the module cannot learn a new source MAC address. "
+"VLAN filters still apply."
+msgstr ""
+"Encaminha tramas mesmo quando o módulo não consegue aprender um novo "
+"endereço MAC de origem. Os filtros de VLAN continuam ativos."
 
 #: package/luci-app-gpon/msgids/gpon_keytext.js
 msgid ""

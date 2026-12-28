@@ -652,7 +652,16 @@ return view.extend({
 							return { ok: !!(r && r.verdict && r.verdict.ok === true), rows: (r && r.verdict && r.verdict.rows) || [], error: r && r.error };
 						});
 					},
-					onChange: function() { if (self.doc && self.doc.ed) self.doc.ed.reset(self.doc.st.value()); ppt.content(self.doc.say, ''); },
+					onChange: function() {
+						const d = self.doc;
+						if (!d || !d.ed)
+							return;
+						const edited = d.st.value();
+						d.ed.reset(edited);
+						if (d.iop && d.iop.getValue() !== str(edited.model.iop_mask))
+							d.iop.setValue(edited.model.iop_mask);
+						ppt.content(d.say, '');
+					},
 					onLine: function() { const s2 = document.getElementById('ppg-line'); if (s2) ppt.reveal(s2, { behavior: ppt.reducedMotion() ? 'auto' : 'smooth', block: 'start' }); },
 					/* the search's "Show it": the statement of an entity the original does not have, below the fold, its class filled */
 					showEntity: function(cls) {
@@ -679,12 +688,34 @@ return view.extend({
 					useIdentity: function(list) { self.useIdentity(list); },
 					onSealed: function(f) { ppr.open({ kind: 'model_data', device: (self.now && self.now.name) || null, label: self.doc.label, file: f }); },
 					strip: function(f) { self.doc.file = f; return self.stripNode(); },
-					fold: null,
+					fold: self.compatibilitySwitches(doc, base),
 					actions: self.docActions() });
 				self.drawProfiles();
 				self.drawAside();
 			});
 		});
+	},
+
+	/* The switches and the statement editor share the profile document and its Undo card. */
+	compatibilitySwitches: function(doc, base) {
+		const d = this.doc, group = this.group('iop');
+		const row = ((this.tables && this.tables.cells) || []).find(function(c) { return c.id === 'iop_mask'; });
+		if (!row || !row.bits.length || !doc.model)
+			return null;
+		const original = base && base.model && base.model.iop_mask;
+		const cell = Object.assign({}, row, { model: { state: 'value', source: original == null ? 'module' : 'model', value: str(original || 0) } });
+		const node = gpon.cellRow(cell, { home: true, head: false, bits: row.bits, value: doc.model.iop_mask });
+		d.iop = L.dom.findClassInstance(node);
+		node.addEventListener('widget-change', function() {
+			const edited = d.st.value(), mask = d.iop.getValue();
+			if (mask === '')
+				delete edited.model.iop_mask;
+			else
+				edited.model.iop_mask = +mask;
+			d.st.reset(edited);
+		});
+		return E('details', { 'class': 'gpp-grp', 'data-group': 'iop' }, [
+			E('summary', {}, [ group.title ]), E('p', { 'class': 'gpp-help' }, [ group.lead ]), node ]);
 	},
 
 	/* the editor's node under the profile list (nothing while no profile is edited) */

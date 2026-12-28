@@ -1513,6 +1513,14 @@ const struct gpon_key_bit GK_IOP_BITS[] = {
 		  .detail = GK_T("at each extended-VLAN set-up the packet engine's common IP handling and Layer 2-only metering are switched on; what "
 		    "this changes in the traffic is not decoded"),
 		  .risk = GK_T("unknown: the effect on traffic is not decoded, and no line is known to need it") },
+		{ .bit = 0x80u, .word = "lrn_full_fwd", .known = true, .src = "omcid_startup.c omcid_api_vlan.c",
+		  .stage = "traffic", .label = GK_T("Forward packets when the MAC table is full"),
+		  .helps = GK_T("A service stops when the MAC table fills up. This switch affects all VLANs."),
+		  .tech = GK_T("Forwards frames even when the module cannot learn a new source MAC address. VLAN filters still apply."),
+		  .detail = GK_T("let the packet engine continue forwarding when the MAC table is full, without changing MAC aging or learning limits"),
+		  .when = GK_T("the line stays registered but a bridge port counts learning discards and traffic stops"),
+		  .verify = GK_T("onu gpe_sce_constants_get reports lrn_full_fwd=1 and traffic resumes on the affected GEM port"),
+		  .risk = GK_T("the switch applies to all VLANs on the module and more traffic may reach the router") },
 		{ .bit = 0 } };
 #endif
 

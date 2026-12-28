@@ -256,6 +256,10 @@ _('A service runs at a small fraction of the plan, about 1/125 of it.');
 _('Reads the GEM traffic descriptor\'s CIR and PIR (ME 280) as kbit/s instead of bytes/s, multiplying them by 125.');
 // iop_mask 0x20 common_ip
 _('Common IP handling for VLAN rules, with Layer 2 metering only');
+// iop_mask 0x80 lrn_full_fwd
+_('Forward packets when the MAC table is full');
+_('A service stops when the MAC table fills up. This switch affects all VLANs.');
+_('Forwards frames even when the module cannot learn a new source MAC address. VLAN filters still apply.');
 // the identity's tables (common/profile_fields.h: `config_onu keys` group / cell / word / fact rows)
 _('Custom profiles');
 _('A custom profile changes values of a model without changing the model. The profile in use is the one the module answers with.');

@@ -290,12 +290,19 @@ int omci_api_init_seq(struct omci_ctx *ctx)
 	return 0;
 }
 
+static int start_sce(struct omci_ctx *ctx)
+{
+	/* An already running packet engine can still hold the previous profile's chip-wide setting. */
+	return omci_api_sce_forwarding(ctx, (omcid_omcc_mask(ctx) & 0x300u) == 0,
+				       omcid_iop_isset(ctx, OMCID_IOP_LRN_FULL_FWD));
+}
+
 int omci_api_start_resume(struct omci_ctx *ctx)
 {
 	int rc = omci_api_ani_exception_meter_adopt(ctx);
 	if (rc)
 		return rc == -3 ? 3 : rc;
-	return omci_api_sce_common_ip_handling(ctx, (u8)((omcid_omcc_mask(ctx) & 0x300u) == 0));
+	return start_sce(ctx);
 }
 
 /* omci_api_start (every step's struct contents as the vendor's daemon issues them). Returns 0 or the failing step's result. The remote-device arm does
@@ -367,7 +374,7 @@ int omci_api_start(struct omci_ctx *ctx)
 	rc = omci_api_ani_exception_meter_create(ctx);
 	if (rc)
 		return rc == -3 ? 3 : rc;
-	return omci_api_sce_common_ip_handling(ctx, (u8)((omcid_omcc_mask(ctx) & 0x300u) == 0));
+	return start_sce(ctx);
 }
 
 int omci_api_mib_destroy_tail(struct omci_ctx *ctx)

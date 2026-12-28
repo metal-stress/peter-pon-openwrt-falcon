@@ -116,7 +116,9 @@ int omci_api_vlan_tagging_filter_data_destroy(struct omci_ctx *ctx, u16 me_id);
 int omci_api_vlan_tagging_operation_conf_data_update(struct omci_ctx *ctx, u16 me_id, u8 us_mode, u16 us_tci,
 						     u8 ds_mode, u8 assoc, u16 ptr);
 int omci_api_vlan_tagging_operation_conf_data_destroy(struct omci_ctx *ctx, u16 me_id);
-int omci_api_sce_common_ip_handling(struct omci_ctx *ctx, u8 en);
+#define OMCID_IOP_LRN_FULL_FWD 0x80u
+#define OMCID_SCE_KEEP (-1)
+int omci_api_sce_forwarding(struct omci_ctx *ctx, int common_ip, int lrn_full_fwd);
 
 bool omci_olt_vendor_is(struct omci_ctx *ctx, const char *four);
 
