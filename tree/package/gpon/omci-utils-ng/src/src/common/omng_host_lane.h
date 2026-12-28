@@ -54,6 +54,13 @@
 #define OMNG_HOST_LANE_2G5_FLOW   2
 #define OMNG_HOST_LANE_2G5_SPEED  5
 #define OMNG_HOST_LANE_2G5_ANEG   3
+ /* 2g5_aneg_off */
+#define OMNG_HOST_LANE_2G5_ANEG_OFF_GMUX   4
+#define OMNG_HOST_LANE_2G5_ANEG_OFF_MODE   14
+#define OMNG_HOST_LANE_2G5_ANEG_OFF_DUPLEX 1
+#define OMNG_HOST_LANE_2G5_ANEG_OFF_FLOW   2
+#define OMNG_HOST_LANE_2G5_ANEG_OFF_SPEED  5
+#define OMNG_HOST_LANE_2G5_ANEG_OFF_ANEG   0
 
 /* the flow word with gpon.onu.us_pause off — no flow control, the original firmware's (and omcid's 0x00 lane on another port) */
 #define OMNG_HOST_LANE_FLOW_NONE 4
@@ -73,7 +80,7 @@ static inline const char *omng_us_pause_word(int m)
 }
 
 #define OMNG_HOST_LINK_KEY "gpon.onu.host_link"
-enum omng_host_link { OMNG_HL_AUTO = 0, OMNG_HL_1G, OMNG_HL_2G5, OMNG_HL_N };
+enum omng_host_link { OMNG_HL_AUTO = 0, OMNG_HL_1G, OMNG_HL_2G5, OMNG_HL_2G5_ANEG_OFF, OMNG_HL_N };
 
 /* one lane: the six values, and the same values as `onu lanpcs` words (the lanpcs groups: "gmux mode", "duplex flow speed",
  * "autoneg") */
@@ -98,10 +105,12 @@ static inline const struct omng_host_lane *omng_host_lane(int choice, int us_pau
 			[OMNG_HL_AUTO] = OMNG_HOST_LANE_ROW_F(OMNG_HOST_LANE_, OMNG_HOST_LANE_FLOW_NONE),
 			[OMNG_HL_1G] = OMNG_HOST_LANE_ROW_F(OMNG_HOST_LANE_1G_, OMNG_HOST_LANE_FLOW_NONE),
 			[OMNG_HL_2G5] = OMNG_HOST_LANE_ROW_F(OMNG_HOST_LANE_2G5_, OMNG_HOST_LANE_FLOW_NONE),
+			[OMNG_HL_2G5_ANEG_OFF] = OMNG_HOST_LANE_ROW_F(OMNG_HOST_LANE_2G5_ANEG_OFF_, OMNG_HOST_LANE_FLOW_NONE),
 		}, {
 			[OMNG_HL_AUTO] = OMNG_HOST_LANE_ROW(OMNG_HOST_LANE_),
 			[OMNG_HL_1G] = OMNG_HOST_LANE_ROW(OMNG_HOST_LANE_1G_),
 			[OMNG_HL_2G5] = OMNG_HOST_LANE_ROW(OMNG_HOST_LANE_2G5_),
+			[OMNG_HL_2G5_ANEG_OFF] = OMNG_HOST_LANE_ROW(OMNG_HOST_LANE_2G5_ANEG_OFF_),
 		},
 	};
 	return &L[us_pause ? 1 : 0][(unsigned)choice < OMNG_HL_N ? (unsigned)choice : (unsigned)OMNG_HL_AUTO];
@@ -110,7 +119,7 @@ static inline const struct omng_host_lane *omng_host_lane(int choice, int us_pau
 /* the option's stored word of a choice */
 static inline const char *omng_host_link_word(int choice)
 {
-	return choice == OMNG_HL_1G ? "1g" : choice == OMNG_HL_2G5 ? "2g5" : "auto";
+	return choice == OMNG_HL_1G ? "1g" : choice == OMNG_HL_2G5 ? "2g5" : choice == OMNG_HL_2G5_ANEG_OFF ? "2g5_aneg_off" : "auto";
 }
 
 /* the option's text (its blanks already dropped by the reader) -> the choice: NULL or "" (the option absent: the default) and
@@ -121,6 +130,7 @@ static inline int omng_host_link_parse(const char *v)
 	if (!v || !v[0] || !strcmp(v, "auto")) return OMNG_HL_AUTO;
 	if (!strcmp(v, "1g")) return OMNG_HL_1G;
 	if (!strcmp(v, "2g5")) return OMNG_HL_2G5;
+	if (!strcmp(v, "2g5_aneg_off")) return OMNG_HL_2G5_ANEG_OFF;
 	return -1;
 }
 
