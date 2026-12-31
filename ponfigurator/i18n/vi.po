@@ -1,0 +1,4235 @@
+# ponfigurator — Vietnamese translation.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Steps"
+msgstr "Các bước"
+
+#. the pages: a step's name
+#: page.html
+msgid "Connect"
+msgstr "Kết nối"
+
+#. the pages: a step's name · The module: the title
+#: page.html
+msgid "The module"
+msgstr "Module"
+
+#. the pages: a step's name · Install: the title · Install
+#: page.html app.js
+msgid "Install"
+msgstr "Cài đặt"
+
+#. the pages: a step's name · Set up: the title
+#: page.html
+msgid "Set up"
+msgstr "Thiết lập"
+
+#. the pages: a step's name · Done: the title · the progress box
+#: page.html bar.c
+msgid "Done"
+msgstr "Hoàn tất"
+
+#. the pages: a button
+#: page.html
+msgid "About"
+msgstr "Giới thiệu"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "The project's Discord server"
+msgstr "Máy chủ Discord của dự án"
+
+#. the pages: a button
+#: page.html
+msgid "Close the program"
+msgstr "Đóng chương trình"
+
+#. the pages: a field's name
+#: page.html
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#. Connect: the title
+#: page.html
+msgid "Connect to the module"
+msgstr "Kết nối tới module"
+
+#. Connect
+#: page.html
+msgid "The program only reads at this step. Nothing on the module is changed."
+msgstr "Chương trình chỉ đọc dữ liệu ở bước này. Không có gì trên module bị thay đổi."
+
+#. Connect: a field's name · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Address"
+msgstr "Địa chỉ"
+
+#. Connect
+#: page.html
+msgid "The module's own address on your network. Most vendor firmware uses 192.168.1.10, Peter-Pon 192.168.1.1."
+msgstr "Địa chỉ của module trên mạng của bạn. Hầu hết firmware hãng dùng 192.168.1.10, Peter-Pon dùng 192.168.1.1."
+
+#. Connect: a field's name
+#: page.html
+msgid "Login"
+msgstr "Tên đăng nhập"
+
+#. Connect: a field's name
+#: page.html
+msgid "Password"
+msgstr "Mật khẩu"
+
+#. Connect: a button · Set up: a button · the pages
+#: page.html app.js
+msgid "Show"
+msgstr "Hiện"
+
+#. Connect
+#: page.html
+msgid "Leave empty for a module with no password set."
+msgstr "Để trống nếu module chưa đặt mật khẩu."
+
+#. Connect: a button · the installation's end
+#: page.html app.js
+msgid "Check the module"
+msgstr "Kiểm tra module"
+
+#. Connect: a button
+#: page.html
+msgid "Only add a language to the firmware file"
+msgstr "Chỉ thêm ngôn ngữ vào tệp firmware"
+
+#. The module
+#: page.html
+msgid "Read from the module. Nothing was changed."
+msgstr "Đã đọc từ module. Không có gì bị thay đổi."
+
+#. The module: a row's name
+#: page.html
+msgid "Board"
+msgstr "Bo mạch"
+
+#. The module: a row's name
+#: page.html
+msgid "Flash"
+msgstr "Flash"
+
+#. The module: a row's name
+#: page.html
+msgid "Firmware"
+msgstr "Firmware"
+
+#. The module: a row's name
+#: page.html
+msgid "Identity values"
+msgstr "Giá trị định danh"
+
+#. The module: a row's name
+#: page.html
+msgid "SSH host key"
+msgstr "Khóa máy chủ SSH"
+
+#. The module: a button
+#: page.html
+msgid "Install Peter-Pon…"
+msgstr "Cài đặt Peter-Pon…"
+
+#. The module: a button
+#: page.html
+msgid "Set it up…"
+msgstr "Thiết lập module…"
+
+#. The module: a button
+#: page.html
+msgid "Install a release…"
+msgstr "Cài đặt bản phát hành…"
+
+#. The module: a button
+#: page.html
+msgid "Switch image…"
+msgstr "Chuyển slot…"
+
+#. The module: a button · Done: a button
+#: page.html
+msgid "Another module"
+msgstr "Module khác"
+
+#. Install
+#: page.html app.js
+msgid "The program checks every file of the release before it uses it."
+msgstr "Chương trình kiểm tra mọi tệp của bản phát hành trước khi sử dụng."
+
+#. Install · Install: a field's name · Firmware file · Firmware file: a field's name
+#: page.html
+msgid "Release"
+msgstr "Bản phát hành"
+
+#. Install: a button · Firmware file: a button
+#: page.html
+msgid "Choose another…"
+msgstr "Chọn tệp khác…"
+
+#. Install · Firmware file · Set up
+#: page.html app.js
+msgid "The release as you received it (.7z or .zip)."
+msgstr "Bản phát hành nguyên bản bạn nhận được (.7z hoặc .zip)."
+
+#. Install · Firmware file
+#: page.html
+msgid "Use this release anyway"
+msgstr "Vẫn dùng bản phát hành này"
+
+#. Install: a field's name · Done
+#: page.html app.js
+msgid "Language of the module's pages"
+msgstr "Ngôn ngữ giao diện web của module"
+
+#. Install · Firmware file
+#: page.html
+msgid "Include more languages"
+msgstr "Tích hợp thêm ngôn ngữ"
+
+#. Install: a field's name
+#: page.html
+msgid "Keep backups in"
+msgstr "Lưu bản sao lưu tại"
+
+#. Install: a button · Firmware file: a button
+#: page.html
+msgid "Browse…"
+msgstr "Duyệt…"
+
+#. Install
+#: page.html app.js
+msgid "Each backup gets a folder of its own there. It is the only copy of this module's calibration and identity: keep it, and do not share it."
+msgstr "Mỗi bản sao lưu sẽ có thư mục riêng tại đây. Đây là bản sao duy nhất chứa dữ liệu hiệu chuẩn và định danh của module này: hãy giữ kỹ và không chia sẻ."
+
+#. Install
+#: page.html
+msgid "Where it is installed"
+msgstr "Vị trí cài đặt"
+
+#. Install: a heading
+#: page.html
+msgid "Install into"
+msgstr "Cài đặt vào"
+
+#. Install: a heading
+#: page.html
+msgid "Start next"
+msgstr "Khởi động tiếp theo"
+
+#. Install
+#: page.html
+msgid "Carry this image's settings into the new one"
+msgstr "Chuyển cài đặt của slot hiện tại sang slot mới"
+
+#. Install: a button
+#: page.html
+msgid "Show the plan"
+msgstr "Xem kế hoạch"
+
+#. Install: a button · Firmware file: a button · About: a button · the installation's end
+#: page.html app.js
+msgid "Back"
+msgstr "Quay lại"
+
+#. Install: a heading
+#: page.html
+msgid "What will be done, in this order"
+msgstr "Các bước sẽ thực hiện, theo đúng thứ tự"
+
+#. Install: a heading
+#: page.html
+msgid "Boot settings"
+msgstr "Cài đặt khởi động"
+
+#. Install: a heading
+#: page.html
+msgid "After that"
+msgstr "Sau đó"
+
+#. Install: a heading
+#: page.html
+msgid "Settings"
+msgstr "Cài đặt"
+
+#. Install: a heading · Done: a row's name
+#: page.html
+msgid "The way back"
+msgstr "Cách khôi phục"
+
+#. Install
+#: page.html
+msgid "I have read the plan."
+msgstr "Tôi đã đọc kế hoạch."
+
+#. Install: a button · Install
+#: page.html app.js
+msgid "Write to the module"
+msgstr "Ghi vào module"
+
+#. Install
+#: page.html
+msgid "Do not power off the module."
+msgstr "Không ngắt nguồn module."
+
+#. Install: a button
+#: page.html
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#. Set up · the pages
+#: page.html app.js
+msgid "Only what you fill in is changed. An empty field leaves that setting as it is."
+msgstr "Chỉ những mục bạn điền mới bị thay đổi. Trường để trống sẽ giữ nguyên cài đặt hiện có."
+
+#. Set up: a heading
+#: page.html
+msgid "Network"
+msgstr "Mạng"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Netmask"
+msgstr "Mặt nạ mạng (Netmask)"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Gateway"
+msgstr "Cổng mặc định (Gateway)"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Name server"
+msgstr "Máy chủ DNS"
+
+#. Set up: a heading · Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "Module password"
+msgstr "Mật khẩu module"
+
+#. Set up: a field's name
+#: page.html
+msgid "New password"
+msgstr "Mật khẩu mới"
+
+#. Set up: a field's name
+#: page.html
+msgid "Confirm password"
+msgstr "Xác nhận mật khẩu"
+
+#. Set up: a heading
+#: page.html
+msgid "Identity on the PON"
+msgstr "Định danh trên mạng PON"
+
+#. Set up
+#: page.html
+msgid "A value already on the module is not shown here. Leave a field empty to keep it. A line uses either a PLOAM password or a LOID: leave the other empty."
+msgstr "Giá trị đã có trên module không hiển thị ở đây. Để trống trường để giữ nguyên. Đường truyền chỉ dùng mật khẩu PLOAM hoặc LOID: hãy để trống mục còn lại."
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "ONT model"
+msgstr "Mẫu ONT"
+
+#. Set up
+#: page.html
+msgid "The operator's ONT that this module presents itself as."
+msgstr "Mẫu ONT của nhà mạng mà module này giả lập."
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "Serial number"
+msgstr "Số serial"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "PLOAM password"
+msgstr "Mật khẩu PLOAM"
+
+#. Set up: a field's name · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID"
+msgstr "LOID"
+
+#. Set up: a field's name · The module · Set up: a step or a message
+#: page.html app.js setup.c
+msgid "LOID password"
+msgstr "Mật khẩu LOID"
+
+#. Set up: a field's name
+#: page.html app.js
+msgid "MAC address"
+msgstr "Địa chỉ MAC"
+
+#. Set up: a button
+#: page.html
+msgid "Apply"
+msgstr "Áp dụng"
+
+#. Set up: a button
+#: page.html
+msgid "Skip"
+msgstr "Bỏ qua"
+
+#. Done: a row's name
+#: page.html
+msgid "Written"
+msgstr "Đã ghi"
+
+#. Done: a row's name
+#: page.html
+msgid "Backup"
+msgstr "Sao lưu"
+
+#. Done: a button
+#: page.html
+msgid "Open the module's web interface"
+msgstr "Mở giao diện web của module"
+
+#. Firmware file: the title
+#: page.html
+msgid "Add a language to the firmware file"
+msgstr "Thêm ngôn ngữ vào tệp firmware"
+
+#. Firmware file
+#: page.html
+msgid "Makes a firmware file that you write yourself, from the module's pages. No module is needed here."
+msgstr "Tạo tệp firmware để bạn tự nạp từ giao diện web của module. Không cần kết nối module ở bước này."
+
+#. Firmware file: a field's name
+#: page.html
+msgid "The pages open in"
+msgstr "Ngôn ngữ mặc định của giao diện web"
+
+#. Firmware file: a field's name
+#: page.html
+msgid "Save as"
+msgstr "Lưu thành"
+
+#. Firmware file
+#: page.html
+msgid "A new file on this computer."
+msgstr "Tệp mới trên máy tính này."
+
+#. Firmware file: a button
+#: page.html
+msgid "Make the file"
+msgstr "Tạo tệp"
+
+#. About: the title
+#: page.html
+msgid "About ponfigurator"
+msgstr "Giới thiệu ponfigurator"
+
+#. About: a heading
+#: page.html
+msgid "What it is made of"
+msgstr "Thành phần cấu tạo"
+
+#. About
+#: page.html
+msgid "Every write to a module is made by the release's own scripts or by the module's firmware, never by this program."
+msgstr "Mọi thao tác ghi vào module đều do script của bản phát hành hoặc firmware của module thực hiện, không bao giờ do chương trình này trực tiếp ghi."
+
+#. About: a heading
+#: page.html
+msgid "Links"
+msgstr "Liên kết"
+
+#. About: a heading
+#: page.html
+msgid "Credits"
+msgstr "Đóng góp"
+
+#. About: a heading
+#: page.html
+msgid "Thanks"
+msgstr "Cảm ơn"
+
+#. About: a heading
+#: page.html
+msgid "Licence"
+msgstr "Giấy phép"
+
+#. the pages: a button
+#: page.html
+msgid "Stop"
+msgstr "Dừng"
+
+#. the pages (for a screen reader)
+#: page.html
+msgid "Progress"
+msgstr "Tiến trình"
+
+#. the pages
+#: app.js
+msgid "The installer's own message, in English:"
+msgstr "Thông báo gốc của trình cài đặt (tiếng Anh):"
+
+#. the pages
+#: app.js
+msgid "%s MB"
+msgstr "%s MB"
+
+#. the pages
+#: app.js
+msgid "%s KB"
+msgstr "%s KB"
+
+#. the pages · the plan: a line, or a message
+#. An image is one of the two firmware slots. This stands for %s in other sentences: one form that fits everywhere.
+#: app.js seq.c
+msgid "image %d"
+msgstr "slot %d"
+
+#. the pages · the backup: a message · connecting: a message · the installation: a step or a message · a language built into the firmware file: a step or a message · after another message · the plan: a line, or a message · Set up: a step or a message · install.sh refuses
+#: app.js backup.c engine.c install.c langfw.c ponf.h seq.c setup.c install.sh
+msgid "Nothing was written."
+msgstr "Chưa có gì được ghi."
+
+#. the pages
+#: app.js
+msgid "On the module, over SSH:"
+msgstr "Trên module, qua SSH:"
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will be written into the image that is not running. The firmware running now stays in the other image as the way back."
+msgstr "Peter-Pon sẽ được ghi vào slot không chạy. Firmware đang chạy vẫn nằm ở slot kia để khôi phục khi cần."
+
+#. The module: what the installation does
+#: app.js
+msgid "The flash layout will be converted to two images and Peter-Pon written into it. The backup made first is the way back. Have a serial adapter ready: if the installation is interrupted, only that brings the module back."
+msgstr "Bố cục flash sẽ được chuyển đổi sang 2 slot và ghi Peter-Pon vào đó. Bản sao lưu tạo trước đó là cách khôi phục. Hãy chuẩn bị sẵn mạch chuyển đổi UART/serial: nếu quá trình cài đặt bị gián đoạn, chỉ cách đó mới cứu được module."
+
+#. The module: what the installation does
+#: app.js
+msgid "Peter-Pon will replace both of the vendor's images. The backup made first is the way back. Have a serial adapter ready: if the installation is interrupted, only that brings the module back."
+msgstr "Peter-Pon sẽ thay thế cả hai slot của firmware hãng. Bản sao lưu tạo trước đó là cách khôi phục. Hãy chuẩn bị sẵn mạch chuyển đổi UART/serial: nếu quá trình cài đặt bị gián đoạn, chỉ cách đó mới cứu được module."
+
+#. The module
+#: app.js
+msgid "not a board this program knows"
+msgstr "bo mạch mà chương trình này chưa hỗ trợ"
+
+#. The module
+#: app.js
+msgid "%s (likely match)"
+msgstr "%s (khả năng khớp cao)"
+
+#. The module
+#: app.js
+msgid "%s (conflicting signs)"
+msgstr "%s (dấu hiệu mâu thuẫn)"
+
+#. The module
+#: app.js
+msgid "the vendor's firmware or a community build of it"
+msgstr "firmware hãng hoặc bản dựng cộng đồng dựa trên firmware hãng"
+
+#. The module
+#: app.js
+msgid "a community OpenWrt build"
+msgstr "bản dựng OpenWrt cộng đồng"
+
+#. The module
+#: app.js
+msgid "a firmware this program does not know"
+msgstr "firmware mà chương trình này không nhận diện được"
+
+#. The module
+#: app.js
+msgid "serial"
+msgstr "serial"
+
+#. The module
+#: app.js
+msgid "Set: %s"
+msgstr "Đã đặt: %s"
+
+#. The module
+#: app.js
+msgid "Not set: %s"
+msgstr "Chưa đặt: %s"
+
+#. The module
+#: app.js
+msgid "Not read: %s"
+msgstr "Chưa đọc được: %s"
+
+#. The module
+#: app.js
+msgid "This module runs Peter-Pon."
+msgstr "Module này đang chạy Peter-Pon."
+
+#. The module
+#: app.js
+msgid "Release %s."
+msgstr "Bản phát hành %s."
+
+#. The module
+#: app.js
+msgid "Set it up, install a release, or switch the image that starts."
+msgstr "Thiết lập module, cài bản phát hành mới hoặc chuyển slot khởi động."
+
+#. The module
+#: app.js
+msgid "Set it up, or install a release."
+msgstr "Thiết lập module hoặc cài bản phát hành mới."
+
+#. The module
+#: app.js
+msgid "Peter-Pon can be installed on this module."
+msgstr "Có thể cài Peter-Pon trên module này."
+
+#. The module
+#: app.js
+msgid "This program cannot install Peter-Pon here."
+msgstr "Chương trình này không thể cài Peter-Pon trên module này."
+
+#. The module
+#: app.js
+msgid "The probe gave no reason."
+msgstr "Quá trình dò tìm không trả về lý do."
+
+#. The module
+#: app.js
+msgid "Vendor or community firmware"
+msgstr "Firmware hãng hoặc cộng đồng"
+
+#. The module · the plan: a line, or a message
+#: app.js seq.c
+msgid "No firmware image"
+msgstr "Không có image firmware"
+
+#. The module · Set up: what the module holds now
+#: app.js
+msgid "Not read"
+msgstr "Chưa đọc được"
+
+#. The module
+#: app.js
+msgid "Images"
+msgstr "Các slot"
+
+#. The module · The module: why it can or cannot be installed
+#: app.js verdict.c
+msgid "The running image could not be determined."
+msgstr "Không xác định được slot đang chạy."
+
+#. The module
+#: app.js
+msgid "Image"
+msgstr "Slot"
+
+#. The module
+#. A column's heading: what an image holds.
+#: app.js
+msgid "Holds"
+msgstr "Đang chứa"
+
+#. The module
+#: app.js
+msgid "runs now"
+msgstr "đang chạy"
+
+#. The module
+#: app.js
+msgid "starts next"
+msgstr "khởi động tiếp theo"
+
+#. The module
+#: app.js
+msgid "single image"
+msgstr "slot đơn"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — this one stays as it is"
+msgstr "Slot kia (%s) — slot hiện tại giữ nguyên"
+
+#. Install: the choices
+#: app.js
+msgid "The other image (%s) — the firmware that runs now stays in %s"
+msgstr "Slot kia (%s) — firmware đang chạy vẫn giữ nguyên ở %s"
+
+#. Install: the choices
+#: app.js
+msgid "This image, in place — settings kept"
+msgstr "Slot hiện tại, ghi đè tại chỗ — giữ lại cài đặt"
+
+#. Install: the choices
+#: app.js
+msgid "Both images"
+msgstr "Cả hai slot"
+
+#. Install: the choices
+#: app.js
+msgid "Both images — Peter-Pon replaces the firmware that runs now too"
+msgstr "Cả hai slot — Peter-Pon cũng sẽ thay thế firmware đang chạy"
+
+#. Install: the choices
+#: app.js
+msgid "The new image (%s)"
+msgstr "Slot mới (%s)"
+
+#. Install: the choices
+#: app.js
+msgid "Keep starting %s"
+msgstr "Tiếp tục khởi động %s"
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Signed by the Peter-Pon project."
+msgstr "Được ký bởi dự án Peter-Pon."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release was changed or damaged after it was signed."
+msgstr "Bản phát hành này đã bị sửa đổi hoặc hư hỏng sau khi ký."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "This release is signed with a key this program does not know."
+msgstr "Bản phát hành này được ký bằng khóa mà chương trình không biết."
+
+#. Install: the choices · the release: a message
+#: app.js release.c
+msgid "Not signed: a release up to r708, or a private build."
+msgstr "Không có chữ ký: bản phát hành từ r708 trở về trước hoặc bản dựng riêng."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Looking for the module…"
+msgstr "Đang tìm module…"
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "A device answers at %s."
+msgstr "Có thiết bị phản hồi tại %s."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "No module found at its usual addresses"
+msgstr "Không tìm thấy module tại các địa chỉ mặc định"
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Put the module into a media converter or a router, with a cable from there to this computer."
+msgstr "Cắm module vào bộ chuyển đổi quang điện (media converter) hoặc router, rồi nối cáp mạng từ đó tới máy tính này."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "This computer has the address %s. Give it 192.168.1.5 with the netmask 255.255.255.0 while you install."
+msgstr "Máy tính này đang có địa chỉ %s. Hãy đặt địa chỉ 192.168.1.5 với netmask 255.255.255.0 trong lúc cài đặt."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Give this computer the address 192.168.1.5 with the netmask 255.255.255.0 while you install."
+msgstr "Hãy đặt cho máy tính này địa chỉ 192.168.1.5 với netmask 255.255.255.0 trong lúc cài đặt."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "If your module has another address, enter it below."
+msgstr "Nếu module của bạn dùng địa chỉ khác, hãy nhập bên dưới."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Look again"
+msgstr "Tìm lại"
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "The release could not be read. Choose the release again."
+msgstr "Không đọc được bản phát hành. Hãy chọn lại bản phát hành."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Peter-Pon %s is too old for this program: the first release it installs is %s."
+msgstr "Peter-Pon %s quá cũ đối với chương trình này: bản phát hành cũ nhất được hỗ trợ cài đặt là %s."
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Peter-Pon %s — every file the installation uses matches its checksum (%d files)"
+msgstr "Peter-Pon %s — mọi tệp dùng cho cài đặt đều khớp checksum (%d tệp)"
+
+#. Connect: the search for the module at its usual addresses (j: GET /api/find's answer, null: it is being asked)
+#: app.js
+msgid "Download it again if you did not change it."
+msgstr "Hãy tải lại nếu bạn không tự chỉnh sửa tệp này."
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "The firmware file"
+msgstr "Tệp firmware"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "File"
+msgstr "Tệp"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "Size"
+msgstr "Kích thước"
+
+#. Firmware file: the file that was made
+#: app.js
+msgid "%s (%d bytes)"
+msgstr "%s (%d byte)"
+
+#. Install: a refusal
+#: app.js
+msgid "The installation was refused."
+msgstr "Quá trình cài đặt bị từ chối."
+
+#. Install: a refusal
+#: app.js
+msgid "The plan could not be made."
+msgstr "Không thể lập kế hoạch."
+
+#. Install: a refusal · the plan
+#: app.js
+msgid "(unset)"
+msgstr "(chưa đặt)"
+
+#. the plan
+#: app.js
+msgid "Tell us how it went:"
+msgstr "Cho chúng tôi biết kết quả:"
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: the firmware copies the running one into the other image."
+msgstr "Peter-Pon %s đang chạy và đây là cùng bản phát hành: firmware sẽ sao chép slot đang chạy sang slot kia."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now, and this is the same release: it will be installed again."
+msgstr "Peter-Pon %s đang chạy và đây là cùng bản phát hành: bản này sẽ được cài lại."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is older than the one running."
+msgstr "Peter-Pon %s đang chạy. Bản phát hành này (%s) cũ hơn bản đang chạy."
+
+#. the plan
+#: app.js
+msgid "Peter-Pon %s runs now. This release, %s, is newer."
+msgstr "Peter-Pon %s đang chạy. Bản phát hành này (%s) mới hơn."
+
+#. the plan · Done
+#: app.js
+msgid "nothing"
+msgstr "không có"
+
+#. the plan
+#: app.js
+msgid "this module's own (its value is not shown)"
+msgstr "giá trị riêng của module này (không hiển thị)"
+
+#. the plan
+#: app.js
+msgid "rewritten"
+msgstr "được ghi lại"
+
+#. the plan
+#: app.js
+msgid "show both values"
+msgstr "hiện cả hai giá trị"
+
+#. the plan · the installation's end · the installation: a step or a message
+#. Before what the installer says of the module's state.
+#: app.js install.c
+msgid "now:"
+msgstr "hiện tại:"
+
+#. the plan
+#: app.js
+msgid "then:"
+msgstr "sau đó:"
+
+#. the plan
+#: app.js
+msgid "by the image switch (step %d)"
+msgstr "qua bước chuyển slot (bước %d)"
+
+#. the plan
+#: app.js
+msgid "%d other boot settings stay as they are."
+msgstr "%d cài đặt khởi động khác giữ nguyên."
+
+#. the plan
+#: app.js
+msgid "All %d boot settings stay as they are."
+msgstr "Tất cả %d cài đặt khởi động đều giữ nguyên."
+
+#. the plan
+#: app.js
+msgid "none"
+msgstr "không có"
+
+#. the plan
+#: app.js
+msgid "no boot setting is written"
+msgstr "không ghi cài đặt khởi động nào"
+
+#. the plan
+#: app.js
+msgid "Not stated."
+msgstr "Không nêu rõ."
+
+#. the plan
+#: app.js
+msgid "Which image starts next is not stated."
+msgstr "Không nêu rõ slot nào sẽ khởi động tiếp theo."
+
+#. the plan
+#: app.js
+msgid "The new firmware starts at the next restart."
+msgstr "Firmware mới sẽ chạy ở lần khởi động lại tiếp theo."
+
+#. the plan · the plan: a line, or a message
+#: app.js seq.c
+msgid "%s starts at the next restart."
+msgstr "%s sẽ chạy ở lần khởi động lại tiếp theo."
+
+#. the plan
+#: app.js
+msgid "The module keeps running %s until it restarts. Restart it when you want %s to start."
+msgstr "Module vẫn tiếp tục chạy %s cho tới khi khởi động lại. Hãy khởi động lại khi bạn muốn chạy %s."
+
+#. the plan
+#: app.js
+msgid "The module restarts by itself after the write."
+msgstr "Module sẽ tự khởi động lại sau khi ghi xong."
+
+#. the plan
+#: app.js
+msgid "The module is not restarted. Restart it when you want that image to start."
+msgstr "Module sẽ không tự khởi động lại. Hãy khởi động lại khi bạn muốn chạy slot đó."
+
+#. the plan
+#: app.js
+msgid "It will answer on %s."
+msgstr "Module sẽ phản hồi tại %s."
+
+#. the plan
+#: app.js
+msgid "It keeps the address it has now."
+msgstr "Module giữ nguyên địa chỉ hiện tại."
+
+#. the plan · Done
+#: app.js
+msgid "Use \"Switch image…\" again to return to %s."
+msgstr "Dùng lại \"Chuyển slot…\" để quay về %s."
+
+#. the plan · Done
+#: app.js
+msgid "None needed: %s still starts next."
+msgstr "Không cần: %s vẫn sẽ khởi động ở lần tiếp theo."
+
+#. the plan
+#: app.js
+msgid "None: this image is overwritten in place."
+msgstr "Không có: slot hiện tại bị ghi đè tại chỗ."
+
+#. the plan
+#: app.js
+msgid "The installer names no way back."
+msgstr "Trình cài đặt không cung cấp cách khôi phục."
+
+#. the plan
+#: app.js
+msgid "Backup: %d files in %s, each verified on the module."
+msgstr "Sao lưu: %d tệp tại %s, mỗi tệp đều đã xác minh trên module."
+
+#. the plan
+#: app.js
+msgid "Backup: made earlier and verified on the module."
+msgstr "Sao lưu: đã tạo trước đó và đã xác minh trên module."
+
+#. the plan
+#: app.js
+msgid "Backup: none made."
+msgstr "Sao lưu: chưa tạo."
+
+#. the plan
+#: app.js
+msgid "Saved settings: %d files, %s."
+msgstr "Cài đặt đã lưu: %d tệp, %s."
+
+#. the plan
+#: app.js
+msgid "Found done already."
+msgstr "Đã hoàn tất từ trước."
+
+#. the progress box
+#: app.js
+msgid "Waiting for the module."
+msgstr "Đang chờ module."
+
+#. the progress box
+#: app.js
+msgid "The time for this step is nearly over."
+msgstr "Thời gian cho bước này sắp hết."
+
+#. the installation's end
+#: app.js
+msgid "The image switch stopped."
+msgstr "Quá trình chuyển slot đã dừng."
+
+#. the installation's end
+#: app.js
+msgid "The installation stopped."
+msgstr "Quá trình cài đặt đã dừng."
+
+#. the installation's end · the installation: a step or a message
+#: app.js install.c
+msgid "The connection was lost before anything was written."
+msgstr "Mất kết nối trước khi ghi bất kỳ dữ liệu nào."
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost."
+msgstr "Mất kết nối tới module."
+
+#. the installation's end
+#: app.js
+msgid "The connection to the module was lost during the installation."
+msgstr "Mất kết nối tới module trong khi cài đặt."
+
+#. the installation's end
+#: app.js
+msgid "Last step reported:"
+msgstr "Bước cuối cùng được báo cáo:"
+
+#. the installation's end
+#: app.js
+msgid "No step was reported."
+msgstr "Chưa có bước nào được báo cáo."
+
+#. the installation's end
+#: app.js
+msgid "The module may still finish or stop by itself; this program writes nothing more. Do not power off the module. When it answers again, check it."
+msgstr "Module vẫn có thể tự hoàn tất hoặc tự dừng; chương trình này sẽ không ghi thêm gì nữa. Không ngắt nguồn module. Khi module phản hồi lại, hãy kiểm tra."
+
+#. the installation's end
+#: app.js
+msgid "The way back the plan names:"
+msgstr "Cách khôi phục theo kế hoạch:"
+
+#. the installation's end
+#: app.js
+msgid "The module did not come back as the plan says."
+msgstr "Module không khởi động lại đúng như kế hoạch."
+
+#. the installation's end · the installation: a step or a message
+#: app.js install.c
+msgid "The way back:"
+msgstr "Cách khôi phục:"
+
+#. the installation's end · the installation: a step or a message
+#. Before what the installer says to do.
+#: app.js install.c
+msgid "Next:"
+msgstr "Tiếp theo:"
+
+#. the installation's end
+#: app.js
+msgid "The image switch is complete."
+msgstr "Chuyển slot hoàn tất."
+
+#. the installation's end
+#: app.js
+msgid "The installation is complete."
+msgstr "Cài đặt hoàn tất."
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now %s"
+msgstr "hiện tại %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "now not set"
+msgstr "hiện chưa đặt"
+
+#. Set up: what the module holds now · Set up: the result
+#. A setting that has a value.
+#: app.js
+msgid "set"
+msgstr "đã đặt"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "not set"
+msgstr "chưa đặt"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now: %s"
+msgstr "giá trị hiện tại: %s"
+
+#. Set up: what the module holds now
+#: app.js
+msgid "as it is now (not set)"
+msgstr "giá trị hiện tại (chưa đặt)"
+
+#. Set up: the result
+#: app.js
+msgid "A value"
+msgstr "Một giá trị"
+
+#. Set up: the result
+#: app.js
+msgid "%s: the module refuses this value. Its own message, in English:"
+msgstr "%s: module từ chối giá trị này. Thông báo gốc (tiếng Anh):"
+
+#. Set up: the result · Set up: a step or a message
+#: app.js setup.c
+msgid "Nothing was stored."
+msgstr "Không có gì được lưu."
+
+#. Set up: the result
+#: app.js
+msgid "The set-up did not run."
+msgstr "Quá trình thiết lập chưa chạy."
+
+#. Set up: the result
+#: app.js
+msgid "The module now answers on %s."
+msgstr "Module hiện phản hồi tại %s."
+
+#. Set up: the result
+#: app.js
+msgid "stored"
+msgstr "đã lưu"
+
+#. Set up: the result
+#: app.js
+msgid "stored and read back"
+msgstr "đã lưu và đọc lại khớp"
+
+#. Set up: the result
+#: app.js
+msgid "stored, but it reads back differently"
+msgstr "đã lưu, nhưng giá trị đọc lại khác"
+
+#. Done
+#: app.js
+msgid "its address"
+msgstr "địa chỉ của module"
+
+#. Done
+#: app.js
+msgid "The module runs Peter-Pon %s and answers on %s."
+msgstr "Module đang chạy Peter-Pon %s và phản hồi tại %s."
+
+#. Done
+#: app.js
+msgid "The module answers on %s."
+msgstr "Module phản hồi tại %s."
+
+#. Done
+#: app.js
+msgid "boot setting %s"
+msgstr "cài đặt khởi động %s"
+
+#. Done
+#: app.js
+msgid "boot settings %s"
+msgstr "các cài đặt khởi động %s"
+
+#. Done
+#: app.js
+msgid "settings carried from %s"
+msgstr "cài đặt chuyển từ %s"
+
+#. Done
+#: app.js
+msgid "copied to %s"
+msgstr "đã sao chép sang %s"
+
+#. Done
+#: app.js
+msgid "next start set to %s"
+msgstr "đã đặt lần khởi động tiếp theo sang %s"
+
+#. Done
+#: app.js
+msgid "languages: %s"
+msgstr "ngôn ngữ: %s"
+
+#. Done
+#: app.js
+msgid "%d files in %s"
+msgstr "%d tệp trong %s"
+
+#. Done
+#: app.js
+msgid "made earlier and verified on the module"
+msgstr "đã tạo trước đó và xác minh trên module"
+
+#. Done
+#: app.js
+msgid "none made"
+msgstr "chưa tạo"
+
+#. Done
+#: app.js
+msgid "saved settings %s"
+msgstr "cài đặt đã lưu %s"
+
+#. Done
+#: app.js
+msgid "Both images hold Peter-Pon %s."
+msgstr "Cả hai slot đều chứa Peter-Pon %s."
+
+#. Done
+#: app.js
+msgid "The firmware that ran before is in the backup folder."
+msgstr "Firmware chạy trước đó nằm trong thư mục sao lưu."
+
+#. Done
+#: app.js
+msgid "The firmware that ran before was not backed up."
+msgstr "Firmware chạy trước đó chưa được sao lưu."
+
+#. About
+#: app.js
+msgid "%s, for %s on %s processors."
+msgstr "%s, dành cho %s trên bộ xử lý %s."
+
+#. About
+#: app.js
+msgid "It has not yet been tested on a real %s."
+msgstr "Chưa được thử nghiệm trên %s thực tế."
+
+#. About
+#: app.js
+msgid "this program — %s"
+msgstr "chương trình này — %s"
+
+#. About
+#: app.js
+msgid "Source code"
+msgstr "Mã nguồn"
+
+#. About
+#: app.js
+msgid "the project's public repository: the firmware and this program"
+msgstr "kho mã nguồn công khai của dự án: firmware và chương trình này"
+
+#. About
+#: app.js
+msgid "Report a problem"
+msgstr "Báo lỗi"
+
+#. About
+#: app.js
+msgid "the repository's issues"
+msgstr "mục issues của kho mã nguồn"
+
+#. About
+#: app.js
+msgid "%s is free software under %s. The libraries it is built with keep their own licences; each text below travels with the program."
+msgstr "%s là phần mềm tự do theo giấy phép %s. Các thư viện dùng để biên dịch giữ nguyên giấy phép riêng; nội dung giấy phép bên dưới đi kèm chương trình."
+
+#. Connect
+#: app.js
+msgid "Note: this %s build has not yet been tested on a real %s."
+msgstr "Lưu ý: bản dựng %s này chưa được thử nghiệm trên %s thực tế."
+
+#. the pages
+#: app.js
+msgid "ponfigurator is no longer running. Start it again and open the address it prints."
+msgstr "ponfigurator không còn chạy. Hãy khởi chạy lại và mở địa chỉ mà chương trình in ra."
+
+#. the pages
+#: app.js
+msgid "Hide"
+msgstr "Ẩn"
+
+#. Install
+#: app.js
+msgid "Switch image"
+msgstr "Chuyển slot"
+
+#. Install
+#: app.js
+msgid "Review the plan below. Nothing on the module has been changed yet."
+msgstr "Xem lại kế hoạch bên dưới. Chưa có gì trên module bị thay đổi."
+
+#. Install
+#: app.js
+msgid "The image switch is running."
+msgstr "Đang chuyển slot."
+
+#. Install
+#: app.js
+msgid "The installation is running."
+msgstr "Đang cài đặt."
+
+#. Install
+#: app.js
+msgid "Unexpected local error (status %d)."
+msgstr "Lỗi cục bộ không mong muốn (mã trạng thái %d)."
+
+#. Install
+#: app.js
+msgid "Give the module's address."
+msgstr "Hãy nhập địa chỉ của module."
+
+#. Install · the pages' language: a message
+#: app.js lang.c
+msgid "The module did not answer."
+msgstr "Module không phản hồi."
+
+#. Install
+#: app.js
+msgid "This release has no language that can be added to its firmware file."
+msgstr "Bản phát hành này không có ngôn ngữ nào có thể thêm vào tệp firmware."
+
+#. Install
+#: app.js
+msgid "Checking %s …"
+msgstr "Đang kiểm tra %s …"
+
+#. Install
+#: app.js
+msgid "The release did not reach the program."
+msgstr "Bản phát hành không tới được chương trình."
+
+#. Install
+#: app.js
+msgid "If ponfigurator still runs, choose the release again."
+msgstr "Nếu ponfigurator vẫn đang chạy, hãy chọn lại bản phát hành."
+
+#. Install
+#: app.js
+msgid "The saved settings go into a folder of their own there. They hold this module's identity: keep it, and do not share it."
+msgstr "Cài đặt đã lưu được đặt trong thư mục riêng tại đây. Chúng chứa thông tin định danh của module này: hãy giữ kỹ và không chia sẻ."
+
+#. Install
+#: app.js
+msgid "Optional: a copy of every flash partition, taken before the upgrade, in a folder of its own there."
+msgstr "Tùy chọn: bản sao mọi phân vùng flash, lấy trước khi nâng cấp, lưu trong thư mục riêng tại đây."
+
+#. Set up
+#: app.js
+msgid "These settings belong to %s, the one running now."
+msgstr "Các cài đặt này thuộc về %s, slot đang chạy hiện tại."
+
+#. Set up
+#: app.js
+msgid "These settings belong to the firmware that runs now."
+msgstr "Các cài đặt này thuộc về firmware đang chạy hiện tại."
+
+#. Set up · Set up: a step or a message
+#: app.js setup.c
+msgid "The module's settings could not be read."
+msgstr "Không đọc được cài đặt của module."
+
+#. Set up
+#: app.js
+msgid "The passwords match"
+msgstr "Mật khẩu khớp"
+
+#. Set up
+#: app.js
+msgid "The passwords do not match"
+msgstr "Mật khẩu không khớp"
+
+#. Set up
+#: app.js
+msgid "Nothing to change: fill in what should change."
+msgstr "Không có gì để thay đổi: hãy điền các mục cần đổi."
+
+#. Set up
+#: app.js
+msgid "The program has stopped: this tab can be closed."
+msgstr "Chương trình đã dừng: bạn có thể đóng thẻ trình duyệt này."
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "This program has not yet been tested on a real %s."
+msgstr "Chương trình này chưa được thử nghiệm trên %s thực tế."
+
+#. About, and the notice of a board not tested yet
+#: about.c
+msgid "The installation itself is done by the release's script, as when it is run by hand."
+msgstr "Quá trình cài đặt thực tế do script của bản phát hành thực hiện, giống như khi chạy thủ công."
+
+#. the backup: a message
+#: backup.c
+msgid "The module's flash layout could not be read."
+msgstr "Không đọc được bố cục flash của module."
+
+#. the backup: a message
+#: backup.c
+msgid "Nothing was read."
+msgstr "Không đọc được dữ liệu nào."
+
+#. the backup: a message
+#: backup.c
+msgid "The partition %s has no flash partition entry."
+msgstr "Phân vùng %s không có mục phân vùng flash tương ứng."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was hashed."
+msgstr "Mất kết nối trong khi tính mã băm (hash) cho %s."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be hashed on the module."
+msgstr "Không thể tính mã băm cho %s trên module."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be written on this computer."
+msgstr "Không thể ghi %s trên máy tính này."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was read."
+msgstr "Mất kết nối trong khi đọc %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be written on this computer."
+msgstr "Không thể ghi bản sao của %s trên máy tính này."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (%d bytes, md5 %s) is not what the module sent (%d bytes expected, md5 %s)."
+msgstr "Bản sao của %s (%d byte, md5 %s) không khớp với dữ liệu module đã gửi (cần %d byte, md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "%s kept changing while it was read (three reads)."
+msgstr "%s liên tục thay đổi trong lúc đọc (3 lần đọc)."
+
+#. the backup: a message
+#: backup.c
+msgid "The firmware writes it while it runs."
+msgstr "Firmware đang ghi vào phân vùng này trong lúc chạy."
+
+#. the backup: a message
+#: backup.c
+msgid "The module was only read, and nothing on it changed."
+msgstr "Module chỉ được đọc, không có gì trên module bị thay đổi."
+
+#. the backup: a message
+#: backup.c
+msgid "%s is not a complete backup: run it again."
+msgstr "%s không phải bản sao lưu hoàn chỉnh: hãy chạy lại."
+
+#. the backup: a message
+#: backup.c
+msgid "%s cannot be used to keep backups."
+msgstr "Không thể dùng %s để lưu bản sao lưu."
+
+#. the backup: a message
+#: backup.c
+msgid "It is not a folder and could not be made one."
+msgstr "Đây không phải thư mục và không thể tạo thư mục này."
+
+#. the backup: a message
+#: backup.c
+msgid "A folder for this backup could not be made in %s."
+msgstr "Không thể tạo thư mục cho bản sao lưu này trong %s."
+
+#. the backup: a message
+#: backup.c
+msgid "Copying %s"
+msgstr "Đang sao chép %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The checksum files could not be written in %s."
+msgstr "Không thể ghi các tệp checksum vào %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The copies are there: run the backup again."
+msgstr "Các bản sao đã có ở đó: hãy chạy lại bước sao lưu."
+
+#. the backup: a message
+#: backup.c
+msgid "it did not finish in time"
+msgstr "không hoàn tất kịp thời gian"
+
+#. the backup: a message
+#: backup.c
+msgid "It ended with code %d."
+msgstr "Kết thúc với mã lỗi %d."
+
+#. the backup: a message
+#: backup.c
+msgid "%s could not be read on this computer."
+msgstr "Không đọc được %s trên máy tính này."
+
+#. the backup: a message
+#: backup.c
+msgid "Reading what the flash holds"
+msgstr "Đang đọc nội dung flash"
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps could not be sent to the module."
+msgstr "Không gửi được các bước sao lưu của bản phát hành tới module."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost."
+msgstr "Mất kết nối."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's conversion refused the backup."
+msgstr "Quá trình chuyển đổi của bản phát hành đã từ chối bản sao lưu."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup steps stopped."
+msgstr "Các bước sao lưu của bản phát hành đã dừng."
+
+#. the backup: a message
+#: backup.c
+msgid "The release is too old for this program: the oldest release it installs is %s."
+msgstr "Bản phát hành quá cũ đối với chương trình này: bản cũ nhất hỗ trợ cài đặt là %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names a partition this program cannot take (%s)."
+msgstr "Bước sao lưu của bản phát hành chỉ định phân vùng mà chương trình này không thể lấy (%s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The release's backup names no partition."
+msgstr "Bước sao lưu của bản phát hành không chỉ định phân vùng nào."
+
+#. the backup: a message
+#: backup.c
+msgid "Checking the copy of %s"
+msgstr "Đang kiểm tra bản sao của %s"
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module sent (md5 %s)."
+msgstr "Bản sao của %s (md5 %s) không khớp với dữ liệu module đã gửi (md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s (md5 %s) is not what the module read a moment ago (md5 %s)."
+msgstr "Bản sao của %s (md5 %s) không khớp với dữ liệu module vừa đọc trước đó (md5 %s)."
+
+#. the backup: a message
+#: backup.c
+msgid "The copy of %s could not be checked."
+msgstr "Không kiểm tra được bản sao của %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The connection was lost while %s was checked."
+msgstr "Mất kết nối trong khi kiểm tra %s."
+
+#. the backup: a message
+#: backup.c
+msgid "The module does not say that the copy of %s equals its flash."
+msgstr "Module không xác nhận bản sao của %s khớp với bộ nhớ flash."
+
+#. the backup: a message · the progress box · the installation: a step or a message · the plan: a line, or a message
+#: backup.c bar.c install.c seq.c
+msgid "Nothing was written to the flash."
+msgstr "Chưa có gì được ghi vào flash."
+
+#. the progress box
+#: bar.c
+msgid "%s of %s MB"
+msgstr "%s / %s MB"
+
+#. the progress box
+#: bar.c
+msgid "%d of %d KB"
+msgstr "%d / %d KB"
+
+#. the progress box
+#: bar.c
+msgid "If the module does not answer in the next %s, the program stops waiting and says how to check it."
+msgstr "Nếu module không phản hồi trong %s tới, chương trình sẽ dừng chờ và hướng dẫn cách kiểm tra."
+
+#. the progress box
+#: bar.c
+msgid "Do not unplug it."
+msgstr "Không rút module ra."
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops."
+msgstr "Nếu không có tiến triển trong %s tới, bước này sẽ dừng."
+
+#. the progress box
+#: bar.c
+msgid "If nothing moves in the next %s, this stops and says what to do."
+msgstr "Nếu không có tiến triển trong %s tới, bước này sẽ dừng và báo việc cần làm."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, the program stops waiting and writes nothing more."
+msgstr "Nếu module chưa hoàn tất trong %s tới, chương trình sẽ dừng chờ và không ghi thêm gì nữa."
+
+#. the progress box
+#: bar.c
+msgid "The module may still be working: do not unplug it."
+msgstr "Module vẫn có thể đang xử lý: không rút module ra."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops."
+msgstr "Nếu module chưa hoàn tất trong %s tới, bước này sẽ dừng."
+
+#. the progress box
+#: bar.c
+msgid "If the module has not finished in the next %s, this stops and says what to do."
+msgstr "Nếu module chưa hoàn tất trong %s tới, bước này sẽ dừng và báo việc cần làm."
+
+#. the progress box
+#. The last part is one of the steps' texts.
+#: bar.c
+msgid "Step %d of %d · %s"
+msgstr "Bước %d/%d · %s"
+
+#. the progress box
+#: bar.c
+msgid "Ended here"
+msgstr "Dừng tại đây"
+
+#. the progress box
+#: bar.c
+msgid "Stopping"
+msgstr "Đang dừng"
+
+#. the progress box
+#: bar.c
+msgid "Only reading."
+msgstr "Chỉ đọc."
+
+#. the progress box
+#: bar.c
+msgid "You can stop at any time."
+msgstr "Bạn có thể dừng bất cứ lúc nào."
+
+#. the progress box
+#: bar.c
+msgid "Writing to the module's flash."
+msgstr "Đang ghi vào flash của module."
+
+#. the progress box
+#: bar.c
+msgid "Do not restart or unplug it."
+msgstr "Không khởi động lại hoặc rút module."
+
+#. the progress box
+#: bar.c
+msgid "The module is restarting."
+msgstr "Module đang khởi động lại."
+
+#. the progress box
+#: bar.c
+msgid "No module is changed."
+msgstr "Không có module nào bị thay đổi."
+
+#. the progress box
+#: bar.c
+msgid "%s of at most %s"
+msgstr "%s trên tối đa %s"
+
+#. the progress box
+#: bar.c
+msgid "usually about %d s"
+msgstr "thường khoảng %d giây"
+
+#. the progress box
+#: bar.c
+msgid "%s in this step"
+msgstr "%s ở bước này"
+
+#. the progress box
+#: bar.c
+msgid "waiting for the module, %s"
+msgstr "đang chờ module, %s"
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open (Windows error 0x%s)."
+msgstr "Không mở được hộp thoại hệ thống (lỗi Windows 0x%s)."
+
+#. the system's file dialog: a message · a message at the button pressed
+#: dialog.c gui.c
+msgid "Type the path instead."
+msgstr "Hãy nhập đường dẫn trực tiếp."
+
+#. the system's file dialog: a message
+#: dialog.c
+msgid "The system's dialog did not open."
+msgstr "Không mở được hộp thoại hệ thống."
+
+#. connecting: a message · a language built into the firmware file: a step or a message · the connection: a message
+#: engine.c langfw.c tr.c
+msgid "Stopped."
+msgstr "Đã dừng."
+
+#. connecting: a message
+#: engine.c
+msgid "Nothing was written to the module's flash."
+msgstr "Chưa có gì được ghi vào flash của module."
+
+#. connecting: a message
+#: engine.c
+msgid "The backup in %s is complete."
+msgstr "Bản sao lưu tại %s đã hoàn chỉnh."
+
+#. connecting: a message
+#: engine.c
+msgid "The backup folder %s is not a complete backup."
+msgstr "Thư mục sao lưu %s không phải bản sao lưu hoàn chỉnh."
+
+#. connecting: a message
+#: engine.c
+msgid "Could not reach the module."
+msgstr "Không thể kết nối tới module."
+
+#. connecting: a message
+#: engine.c
+msgid "The connection to the module was lost while it was being read."
+msgstr "Mất kết nối tới module trong khi đang đọc dữ liệu."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed does not end like apk writes it."
+msgstr "lib/apk/db/installed không kết thúc đúng định dạng của apk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without its end."
+msgstr "lib/apk/db/installed: có mục không có dấu kết thúc."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed: an entry without a package name."
+msgstr "lib/apk/db/installed: có mục thiếu tên gói."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/installed is not in apk's order (%s, %s)."
+msgstr "lib/apk/db/installed không đúng thứ tự của apk (%s, %s)."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's database entry for %s is damaged."
+msgstr "Mục cơ sở dữ liệu của bản phát hành cho %s bị hỏng."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware already contains %s."
+msgstr "Firmware đã chứa sẵn %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world does not end like apk writes it."
+msgstr "etc/apk/world không kết thúc đúng định dạng của apk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "etc/apk/world already lists %s."
+msgstr "etc/apk/world đã liệt kê sẵn %s."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "lib/apk/db/scripts.tar.gz is not the archive the build writes."
+msgstr "lib/apk/db/scripts.tar.gz không phải tệp nén do quá trình build tạo ra."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The release's scripts for %s are damaged."
+msgstr "Các script của bản phát hành cho %s bị hỏng."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s differs from what %s needs."
+msgstr "/%s khác với những gì %s yêu cầu."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "/%s is already in the firmware (%s brings it too)."
+msgstr "/%s đã có sẵn trong firmware (%s cũng đi kèm tệp này)."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware has no apk package database."
+msgstr "Firmware không có cơ sở dữ liệu gói apk."
+
+#. fw_apkdb.c
+#: fw_apkdb.c
+msgid "The firmware's package database is not in the form this program knows."
+msgstr "Cơ sở dữ liệu gói của firmware không đúng định dạng chương trình này hỗ trợ."
+
+#. fw_image.c
+#: fw_image.c
+msgid "This is not a firmware file of this kind (no uImage header)."
+msgstr "Đây không phải tệp firmware loại này (không có phần đầu uImage)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel header is damaged (header checksum)."
+msgstr "Phần đầu kernel của tệp firmware bị hỏng (sai checksum phần đầu)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the kernel is cut short)."
+msgstr "Tệp firmware bị cắt cụt (kernel bị thiếu)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file's kernel is damaged (data checksum)."
+msgstr "Kernel của tệp firmware bị hỏng (sai checksum dữ liệu)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The kernel does not end on a 64 KiB boundary (not a firmware file of this release)."
+msgstr "Kernel không kết thúc trên ranh giới 64 KiB (không phải tệp firmware của bản phát hành này)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "No EROFS file system after the kernel (not a firmware file of this release)."
+msgstr "Không có hệ thống tệp EROFS sau kernel (không phải tệp firmware của bản phát hành này)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The file system's block size is not one this program knows."
+msgstr "Kích thước khối của hệ thống tệp không thuộc loại chương trình này hỗ trợ."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is truncated (the file system is cut short)."
+msgstr "Tệp firmware bị cắt cụt (hệ thống tệp bị thiếu)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The padding after the file system is not what the build writes (truncated or modified)."
+msgstr "Phần đệm sau hệ thống tệp không đúng định dạng bản dựng (bị cắt cụt hoặc bị sửa đổi)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file has no metadata trailer (truncated or not a sysupgrade image)."
+msgstr "Tệp firmware không có phần đuôi metadata (bị cắt cụt hoặc không phải image sysupgrade)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file does not end with its metadata (truncated or modified)."
+msgstr "Tệp firmware không kết thúc bằng metadata (bị cắt cụt hoặc bị sửa đổi)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata trailer does not end the file where the build puts it (truncated or modified)."
+msgstr "Phần đuôi metadata không nằm ở cuối tệp đúng vị trí bản dựng đặt (bị cắt cụt hoặc bị sửa đổi)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The metadata block is not fwtool's (version 0, JSON)."
+msgstr "Khối metadata không đúng định dạng của fwtool (phiên bản 0, JSON)."
+
+#. fw_image.c
+#: fw_image.c
+msgid "The firmware file is damaged (metadata checksum)."
+msgstr "Tệp firmware bị hỏng (sai checksum metadata)."
+
+#. fw_payload.c
+#: fw_payload.c
+msgid "The release's language data is damaged (%s)."
+msgstr "Dữ liệu ngôn ngữ của bản phát hành bị hỏng (%s)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (Windows error %d)."
+msgstr "Không khởi chạy được tiến trình hỗ trợ (lỗi Windows %d)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process could not be started (%s)."
+msgstr "Không khởi chạy được tiến trình hỗ trợ (%s)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "A helper process was ended (signal %d)."
+msgstr "Tiến trình hỗ trợ đã bị chấm dứt (tín hiệu %d)."
+
+#. fw_spawn.c
+#: fw_spawn.c
+msgid "This program's own file could not be found."
+msgstr "Không tìm thấy tệp thực thi của chính chương trình này."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a file type this program does not handle (mode %s)."
+msgstr "/%s: loại tệp chương trình này không xử lý (chế độ %s)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: a name or link target too long for the tar stream."
+msgstr "/%s: tên hoặc đích liên kết quá dài đối với luồng tar."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar header at offset %d."
+msgstr "Phần đầu tar bị hỏng tại offset %d."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A damaged tar number field at offset %d."
+msgstr "Trường số trong tar bị hỏng tại offset %d."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "A truncated tar stream (/%s)."
+msgstr "Luồng tar bị cắt cụt (/%s)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s: tar entry type '%s' is not handled."
+msgstr "/%s: loại mục tar '%s' không được hỗ trợ."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "The tar stream has no end marker (truncated)."
+msgstr "Luồng tar thiếu dấu kết thúc (bị cắt cụt)."
+
+#. fw_tar.c
+#: fw_tar.c
+msgid "/%s appears twice in the tar stream."
+msgstr "/%s xuất hiện hai lần trong luồng tar."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s, which is not a file of the firmware."
+msgstr "Danh sách thứ tự tệp của bản phát hành có tên %s nhưng không phải tệp của firmware."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order names %s twice."
+msgstr "Danh sách thứ tự tệp của bản phát hành liệt kê %s hai lần."
+
+#. fw_tree.c
+#: fw_tree.c
+msgid "The release's file order is damaged (%d @rest lines)."
+msgstr "Danh sách thứ tự tệp của bản phát hành bị hỏng (%d dòng @rest)."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Choose the release again."
+msgstr "Hãy chọn lại bản phát hành."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Another task is still running."
+msgstr "Tác vụ khác vẫn đang chạy."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Wait for it to finish."
+msgstr "Hãy chờ tác vụ đó hoàn tất."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This plan can no longer be confirmed: another task came in between."
+msgstr "Không thể xác nhận kế hoạch này nữa: đã có tác vụ khác xen vào."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Make the plan again."
+msgstr "Hãy lập lại kế hoạch."
+
+#. a message at the button pressed
+#: gui.c
+msgid "A dialog is open already."
+msgstr "Đã có một hộp thoại đang mở."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Look for it behind the browser's window."
+msgstr "Hãy kiểm tra phía sau cửa sổ trình duyệt."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This computer has no file dialog for this program."
+msgstr "Máy tính này không có hộp thoại chọn tệp cho chương trình này."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This file is larger than a release can be."
+msgstr "Tệp này lớn hơn kích thước tối đa của một bản phát hành."
+
+#. a message at the button pressed · a language built into the firmware file: a step or a message
+#: gui.c langfw.c
+msgid "No private folder could be made in the system's temporary folder."
+msgstr "Không tạo được thư mục riêng trong thư mục tạm của hệ thống."
+
+#. a message at the button pressed
+#: gui.c
+msgid "The release could not be kept in the system's temporary folder."
+msgstr "Không lưu được bản phát hành vào thư mục tạm của hệ thống."
+
+#. a message at the button pressed
+#: gui.c
+msgid "Is there room on the disk?"
+msgstr "Ổ đĩa còn đủ dung lượng trống không?"
+
+#. a message at the button pressed
+#: gui.c
+msgid "The browser sent only %d of the release's %d bytes."
+msgstr "Trình duyệt chỉ gửi %d trong tổng số %d byte của bản phát hành."
+
+#. a message at the button pressed
+#: gui.c
+msgid "This task cannot be stopped now."
+msgstr "Không thể dừng tác vụ này lúc này."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The way back (on the module, over SSH):"
+msgstr "Cách khôi phục (trên module, qua SSH):"
+
+#. the installation: a step or a message
+#: install.c
+msgid "run this installation again: its plan says what is left"
+msgstr "hãy chạy lại quá trình cài đặt này: kế hoạch sẽ cho biết phần việc còn lại"
+
+#. the installation: a step or a message
+#: install.c
+msgid "A module on the vendor's firmware restarts by itself every few minutes while no fibre is connected: wait until it answers again and run the installation again."
+msgstr "Module chạy firmware hãng sẽ tự khởi động lại sau mỗi vài phút khi không cắm cáp quang: hãy chờ module phản hồi lại rồi chạy lại quá trình cài đặt."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Peter-Pon %s is older than %s, the oldest release this program installs."
+msgstr "Peter-Pon %s cũ hơn %s, bản phát hành cũ nhất mà chương trình này hỗ trợ cài đặt."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s did not finish in time."
+msgstr "%s không hoàn tất kịp thời gian."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s ended with code %d before it was complete."
+msgstr "%s kết thúc với mã %d trước khi hoàn tất."
+
+#. the installation: a step or a message
+#: install.c
+msgid "reading the installation's status"
+msgstr "đang đọc trạng thái cài đặt"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost while the installation's status was read."
+msgstr "Mất kết nối trong khi đọc trạng thái cài đặt."
+
+#. the installation: a step or a message
+#: install.c
+msgid "This image's settings are carried through a backup folder: give --backup PLACE, where backups are kept (the saved settings hold this module's identity: keep them, and do not share them), or --no-carry."
+msgstr "Cài đặt của slot này được chuyển qua thư mục sao lưu: hãy truyền --backup PLACE, nơi lưu bản sao lưu (cài đặt đã lưu chứa thông tin định danh của module này: hãy giữ kỹ và không chia sẻ), hoặc --no-carry."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking that the backup is complete"
+msgstr "Đang kiểm tra bản sao lưu đã hoàn chỉnh chưa"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Sending Peter-Pon to the module's memory"
+msgstr "Đang gửi Peter-Pon vào bộ nhớ của module"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Making the plan"
+msgstr "Đang lập kế hoạch"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Saving the settings of %s"
+msgstr "Đang lưu cài đặt của %s"
+
+#. the installation: a step or a message · the progress box
+#: install.c jobs.c
+msgid "Reading the module"
+msgstr "Đang đọc thông tin module"
+
+#. the installation: a step or a message
+#: install.c
+msgid "This program installs nothing on this module."
+msgstr "Chương trình này không cài đặt gì trên module này."
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first on this module: give --backup PLACE, where backups are kept on this computer."
+msgstr "Cần sao lưu trước trên module này: hãy truyền --backup PLACE, nơi lưu bản sao lưu trên máy tính này."
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's laser calibration and identity, and the way back to its firmware."
+msgstr "Đây là bản sao duy nhất chứa dữ liệu hiệu chuẩn laser và định danh của module này, đồng thời là cách khôi phục về firmware gốc."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation could not be sent to the module."
+msgstr "Không gửi được bộ cài đặt tới module."
+
+#. the installation: a step or a message
+#: install.c
+msgid "A backup comes first, and the conversion verifies it on the module before it converts: give --backup PLACE, where backups are kept on this computer."
+msgstr "Cần sao lưu trước và quá trình chuyển đổi sẽ xác minh bản sao lưu trên module trước khi chuyển đổi: hãy truyền --backup PLACE, nơi lưu bản sao lưu trên máy tính này."
+
+#. the installation: a step or a message
+#: install.c
+msgid "It is the only copy of this module's calibration and identity, and the way back to its firmware."
+msgstr "Đây là bản sao duy nhất chứa dữ liệu hiệu chuẩn và định danh của module này, đồng thời là cách khôi phục về firmware gốc."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The backup is in %s, but the conversion does not count it complete: it has verified %d of %d copies on the module."
+msgstr "Bản sao lưu nằm tại %s, nhưng quá trình chuyển đổi chưa coi là hoàn chỉnh: mới xác minh được %d/%d bản sao trên module."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware image could not be sent."
+msgstr "Không gửi được image firmware."
+
+#. the installation: a step or a message
+#: install.c
+msgid "the installation's dry run"
+msgstr "chạy thử quá trình cài đặt"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The connection was lost during the dry run."
+msgstr "Mất kết nối trong quá trình chạy thử."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation gave no plan."
+msgstr "Trình cài đặt không trả về kế hoạch."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Switching off the restart without fibre"
+msgstr "Đang tắt chế độ tự khởi động lại khi không có cáp quang"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the boot settings"
+msgstr "Đang ghi cài đặt khởi động"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the boot settings"
+msgstr "Đang kiểm tra cài đặt khởi động"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Changing how the boot loader chooses the image"
+msgstr "Đang thay đổi cách bootloader chọn slot"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the upgrade"
+msgstr "Đang bắt đầu nâng cấp"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware copies itself, with its settings"
+msgstr "Firmware tự sao chép chính nó kèm theo cài đặt"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Recording the checked backup"
+msgstr "Đang ghi nhận bản sao lưu đã kiểm tra"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Stopping the vendor firmware's logger"
+msgstr "Đang dừng trình ghi nhật ký của firmware hãng"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing the first part of Peter-Pon"
+msgstr "Đang ghi phần đầu tiên của Peter-Pon"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the rest from the module's memory"
+msgstr "Đang khởi chạy phần còn lại từ bộ nhớ của module"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing partition %s"
+msgstr "Đang ghi phân vùng %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Writing %s"
+msgstr "Đang ghi %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Starting the installation"
+msgstr "Đang bắt đầu cài đặt"
+
+#. the installation: a step or a message
+#: install.c
+msgid "Checking the module once more"
+msgstr "Đang kiểm tra lại module lần nữa"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the image"
+msgstr "slot firmware"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module writes and restarts by itself."
+msgstr "Module tự ghi và tự khởi động lại."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Waiting for it at %s"
+msgstr "Đang chờ module tại %s"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module restarts."
+msgstr "Module đang khởi động lại."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Reading what the module runs now"
+msgstr "Đang đọc thông tin firmware module đang chạy"
+
+#. the installation: a step or a message
+#: install.c
+msgid "the module took it over"
+msgstr "module đã tiếp quản quá trình"
+
+#. the installation: a step or a message
+#: install.c
+msgid "it may still be writing."
+msgstr "module vẫn có thể đang ghi."
+
+#. the installation: a step or a message
+#: install.c
+msgid "Do not power it off"
+msgstr "Không ngắt nguồn module"
+
+#. the installation: a step or a message
+#: install.c
+msgid "wait a few more minutes, then check it"
+msgstr "hãy chờ thêm vài phút rồi kiểm tra lại"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The firmware's copy into %s did not finish (its exit code %d)."
+msgstr "Quá trình sao chép firmware vào %s chưa hoàn tất (mã thoát %d)."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s is not marked bootable."
+msgstr "%s chưa được đánh dấu là có thể khởi động."
+
+#. the installation: a step or a message
+#: install.c
+msgid "%s runs and starts next, as before."
+msgstr "%s vẫn đang chạy và sẽ khởi động ở lần tới như trước."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The installation ended."
+msgstr "Quá trình cài đặt đã kết thúc."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module still answers at %s and has not restarted within %d s."
+msgstr "Module vẫn phản hồi tại %s và chưa khởi động lại trong vòng %d giây."
+
+#. the installation: a step or a message · the plan: a line, or a message
+#: install.c seq.c
+msgid "To check it: ponfigurator detect %s."
+msgstr "Để kiểm tra: ponfigurator detect %s."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer at %s within %d s."
+msgstr "Module không phản hồi tại %s trong vòng %d giây."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module did not answer afterwards."
+msgstr "Module không phản hồi sau đó."
+
+#. the installation: a step or a message
+#: install.c
+msgid "The steps after it were not made."
+msgstr "Các bước tiếp theo đã không được thực hiện."
+
+#. the installation: a step or a message
+#: install.c
+msgid "it runs the firmware it ran before"
+msgstr "module vẫn chạy firmware như trước"
+
+#. the installation: a step or a message
+#: install.c
+msgid "The module answers from %s and does not run Peter-Pon %s, but %s %s."
+msgstr "Module phản hồi từ %s và không chạy Peter-Pon %s, mà đang chạy %s %s."
+
+#. the progress box
+#: jobs.c
+msgid "Opening the release"
+msgstr "Đang mở bản phát hành"
+
+#. the progress box
+#: jobs.c
+msgid "The job could not be started."
+msgstr "Không thể bắt đầu tác vụ."
+
+#. the pages' language: a message
+#: lang.c
+msgid "the firmware it runs does not have it"
+msgstr "firmware đang chạy không có ngôn ngữ này"
+
+#. the pages' language: a message
+#: lang.c
+msgid "the module did not store the setting"
+msgstr "module không lưu được cài đặt"
+
+#. the pages' language: a message
+#: lang.c
+msgid "it could not be read back on the module"
+msgstr "không thể đọc lại cài đặt từ module"
+
+#. the pages' language: a message
+#: lang.c
+msgid "The language of the module's pages was not changed to %s."
+msgstr "Ngôn ngữ trang web của module chưa được đổi sang %s."
+
+#. the pages' language: a message
+#: lang.c
+msgid "By hand: System > System > Language and Style on the module's pages."
+msgstr "Thực hiện thủ công: System > System > Language and Style trên trang web của module."
+
+#. the pages' language: a message
+#: lang.c
+msgid "The module's pages are in %s"
+msgstr "Trang web của module đang dùng %s"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A temporary file could not be written or read (is there room in the system's temporary folder?)."
+msgstr "Không thể ghi hoặc đọc tệp tạm (hãy kiểm tra dung lượng trống trong thư mục tạm của hệ thống)."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Peter-Pon %s has no language '%s'."
+msgstr "Peter-Pon %s không có ngôn ngữ '%s'."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The language %s is named twice."
+msgstr "Ngôn ngữ %s bị chọn hai lần."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No language was named."
+msgstr "Chưa chọn ngôn ngữ nào."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Peter-Pon %s has no language data for its firmware file."
+msgstr "Peter-Pon %s không có dữ liệu ngôn ngữ cho tệp firmware."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The release's language data belongs to another firmware file."
+msgstr "Dữ liệu ngôn ngữ của bản phát hành thuộc về một tệp firmware khác."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Building %s into the firmware file"
+msgstr "Đang tích hợp %s vào tệp firmware"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking that this computer rebuilds the release's firmware"
+msgstr "Đang kiểm tra khả năng dựng lại firmware của bản phát hành trên máy tính này"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "It does not rebuild the release's firmware byte for byte."
+msgstr "Không thể dựng lại chính xác từng byte firmware của bản phát hành."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "With %s the firmware is %d KB too large for this module."
+msgstr "Khi tích hợp %s, firmware vượt quá giới hạn của module này %d KB."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Choose fewer languages."
+msgstr "Hãy chọn ít ngôn ngữ hơn."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Checking the new firmware file"
+msgstr "Đang kiểm tra tệp firmware mới"
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new file system does not read back as intended."
+msgstr "Hệ thống tệp mới không đọc lại đúng như dự kiến."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The new firmware file is not laid out as intended."
+msgstr "Bố cục tệp firmware mới không đúng như dự kiến."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "A language cannot be built into the firmware file on this computer."
+msgstr "Không thể tích hợp ngôn ngữ vào tệp firmware trên máy tính này."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s is there already."
+msgstr "%s đã tồn tại."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Give another name."
+msgstr "Hãy đặt tên khác."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file's name is too long."
+msgstr "Tên tệp quá dài."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be written."
+msgstr "Không thể ghi %s."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "%s could not be given its name."
+msgstr "Không thể đổi tên thành %s."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from the signed release."
+msgstr "Được tạo trên máy tính này từ bản phát hành có chữ ký."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "The file itself is not signed."
+msgstr "Bản thân tệp này không có chữ ký."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "Made on this computer from a release that is not signed."
+msgstr "Được tạo trên máy tính này từ bản phát hành không có chữ ký."
+
+#. a language built into the firmware file: a step or a message · Firmware file: what to do next
+#: langfw.c langfw.h
+msgid "Write it from System > Backup / Flash Firmware on the module's pages."
+msgstr "Ghi tệp từ System > Backup / Flash Firmware trên trang web của module."
+
+#. a language built into the firmware file: a step or a message
+#: langfw.c
+msgid "No file was written."
+msgstr "Không có tệp nào được ghi."
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s refused the connection."
+msgstr "%s cổng %s từ chối kết nối."
+
+#. connecting: a message
+#: net.c
+msgid "No route to %s: is the module powered and on this computer's network?"
+msgstr "Không có đường mạng tới %s: module đã cấp nguồn và nằm cùng mạng với máy tính này chưa?"
+
+#. connecting: a message
+#: net.c
+msgid "%s port %s cannot be reached."
+msgstr "Không thể kết nối tới %s cổng %s."
+
+#. connecting: a message
+#: net.c
+msgid "The address %s cannot be resolved."
+msgstr "Không thể phân giải địa chỉ %s."
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s."
+msgstr "Không có phản hồi từ %s cổng %s."
+
+#. connecting: a message
+#: net.c
+msgid "No answer from %s port %s within %d s."
+msgstr "Không có phản hồi từ %s cổng %s trong vòng %d giây."
+
+#. connecting: a message
+#: net.c
+msgid "Cannot open a socket."
+msgstr "Không thể mở socket."
+
+#. connecting: a message
+#: net.c
+msgid "Cannot listen on 127.0.0.1 port %d."
+msgstr "Không thể lắng nghe trên 127.0.0.1 cổng %d."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d is packed by coders this program does not decode (BCJ2 or encryption)."
+msgstr "%s: khối %d được nén bằng bộ mã hóa mà chương trình này không giải mã được (BCJ2 hoặc mã hóa)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d lies outside the archive (a cut download?)."
+msgstr "%s: khối %d nằm ngoài tệp nén (tệp tải xuống bị thiếu?)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's sizes disagree."
+msgstr "%s: kích thước khối %d không khớp."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d's coder properties are not valid."
+msgstr "%s: thuộc tính bộ mã hóa của khối %d không hợp lệ."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d: the decoder did not start (%d)."
+msgstr "%s: khối %d: không thể khởi chạy bộ giải mã (%d)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d does not decode to its size (a damaged archive)."
+msgstr "%s: khối %d giải mã không khớp kích thước (tệp nén bị hỏng)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: block %d fails its CRC (a damaged archive)."
+msgstr "%s: khối %d lỗi CRC (tệp nén bị hỏng)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its list of files is damaged."
+msgstr "%s: danh sách tệp bị hỏng."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: it lists more files than its blocks hold."
+msgstr "%s: danh sách chứa nhiều tệp hơn số khối dữ liệu hiện có."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s is not a 7z archive."
+msgstr "%s không phải là tệp nén 7z."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its start header fails its CRC (a damaged archive)."
+msgstr "%s: tiêu đề bắt đầu lỗi CRC (tệp nén bị hỏng)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header lies outside the archive (a cut download?)."
+msgstr "%s: tiêu đề nằm ngoài tệp nén (tệp tải xuống bị thiếu?)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header fails its CRC (a damaged archive)."
+msgstr "%s: tiêu đề lỗi CRC (tệp nén bị hỏng)."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its encoded header is damaged."
+msgstr "%s: tiêu đề mã hóa bị hỏng."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is not one this program reads."
+msgstr "%s: định dạng tiêu đề không được chương trình này hỗ trợ."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: its header is damaged."
+msgstr "%s: tiêu đề bị hỏng."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s lies outside its block."
+msgstr "%s: %s nằm ngoài khối dữ liệu của nó."
+
+#. the release cannot be read: the cause
+#: rel_7z.c
+msgid "%s: %s fails its CRC in the archive (a damaged archive)."
+msgstr "%s: %s lỗi CRC trong tệp nén (tệp nén bị hỏng)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (too short)."
+msgstr "%s không phải là tệp nén zip (quá ngắn)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s is not a zip archive (no end record)."
+msgstr "%s không phải là tệp nén zip (thiếu bản ghi kết thúc)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: a ZIP64 or damaged archive (its central directory is not where it says)."
+msgstr "%s: tệp nén ZIP64 hoặc bị hỏng (thư mục trung tâm không ở đúng vị trí khai báo)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d of its central directory is damaged."
+msgstr "%s: mục %d trong thư mục trung tâm bị hỏng."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: entry %d's name runs past the central directory."
+msgstr "%s: tên mục %d vượt quá thư mục trung tâm."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s is encrypted or packed by a method this program does not read."
+msgstr "%s: %s bị mã hóa hoặc nén bằng phương thức chương trình này không hỗ trợ."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's local header is damaged."
+msgstr "%s: tiêu đề cục bộ của %s bị hỏng."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s runs past the end of the archive (a cut download?)."
+msgstr "%s: %s vượt quá cuối tệp nén (tệp tải xuống bị thiếu?)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s's sizes disagree."
+msgstr "%s: kích thước của %s không khớp."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "The deflate decoder did not start."
+msgstr "Không thể khởi chạy bộ giải mã deflate."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s does not inflate to its size (a damaged archive)."
+msgstr "%s: %s giải nén không khớp kích thước (tệp nén bị hỏng)."
+
+#. the release cannot be read: the cause
+#: rel_zip.c
+msgid "%s: %s fails its CRC-32 in the archive (a damaged archive)."
+msgstr "%s: %s lỗi CRC-32 trong tệp nén (tệp nén bị hỏng)."
+
+#. the release: a message
+#: release.c
+msgid "The release has no %s."
+msgstr "Bản phát hành thiếu %s."
+
+#. the release: a message
+#: release.c
+msgid "%s/%s could not be read."
+msgstr "Không thể đọc %s/%s."
+
+#. the release: a message
+#: release.c
+msgid "The release's SHA256SUMS does not list %s."
+msgstr "SHA256SUMS của bản phát hành không liệt kê %s."
+
+#. the release: a message
+#: release.c
+msgid "It is not used."
+msgstr "Tệp này không được sử dụng."
+
+#. the release: a message
+#: release.c
+msgid "%s is not the file the release's SHA256SUMS names (sha256 %s…, the list says %s…)."
+msgstr "%s không khớp với tệp ghi trong SHA256SUMS của bản phát hành (sha256 %s…, danh sách ghi %s…)."
+
+#. the release: a message
+#: release.c
+msgid "%s is not a complete Peter-Pon release."
+msgstr "%s không phải là bản phát hành Peter-Pon hoàn chỉnh."
+
+#. the release: a message
+#: release.c
+msgid "Download the release again."
+msgstr "Hãy tải lại bản phát hành."
+
+#. the release: a message
+#: release.c
+msgid "%s holds more than one release."
+msgstr "%s chứa nhiều hơn một bản phát hành."
+
+#. the release: a message
+#: release.c
+msgid "The firmware image in %s is damaged or incomplete."
+msgstr "Ảnh firmware trong %s bị hỏng hoặc không đầy đủ."
+
+#. the release: a message
+#: release.c
+msgid "The release's image is not Peter-Pon's (its kernel is named '%s')."
+msgstr "Ảnh trong bản phát hành không phải của Peter-Pon (kernel có tên '%s')."
+
+#. the release: a message
+#: release.c
+msgid "The release's image is %s, its manifest says %s."
+msgstr "Ảnh của bản phát hành là %s, nhưng manifest ghi %s."
+
+#. the release: a message
+#: release.c
+msgid "%s does not exist."
+msgstr "%s không tồn tại."
+
+#. the release: a message
+#: release.c
+msgid "%s could not be read, or is larger than a release."
+msgstr "Không thể đọc %s, hoặc tệp lớn hơn kích thước bản phát hành."
+
+#. the release: a message
+#: release.c
+msgid "%s is a firmware file, not a release."
+msgstr "%s là một tệp firmware, không phải bản phát hành."
+
+#. the release: a message
+#: release.c
+msgid "On a module that runs Peter-Pon it is written from System > Backup / Flash Firmware."
+msgstr "Trên module đang chạy Peter-Pon, hãy ghi tệp này từ System > Backup / Flash Firmware."
+
+#. the release: a message
+#: release.c
+msgid "Here, choose the release as you received it (.7z or .zip): its languages can be chosen on the Install page."
+msgstr "Tại đây, hãy chọn bản phát hành gốc đã tải về (.7z hoặc .zip): ngôn ngữ có thể chọn ở trang Cài đặt."
+
+#. the release: a message
+#: release.c
+msgid "%s is not a Peter-Pon release (a .7z or .zip as you received it)."
+msgstr "%s không phải là bản phát hành Peter-Pon (tệp .7z hoặc .zip gốc khi tải về)."
+
+#. the release: a message
+#: release.c
+msgid "IMAGES.manifest is not the file the release's SHA256SUMS names."
+msgstr "IMAGES.manifest không khớp với tệp ghi trong SHA256SUMS của bản phát hành."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware image"
+msgstr "ảnh firmware"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s"
+msgstr "Peter-Pon %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "(its release not named)"
+msgstr "(không có tên bản phát hành)"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the vendor's firmware or a community build"
+msgstr "firmware gốc của hãng hoặc bản dựng cộng đồng"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "something this program could not read"
+msgstr "dữ liệu chương trình này không đọc được"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its size not said"
+msgstr "không rõ kích thước"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s (holds no firmware image)"
+msgstr "%s (không chứa ảnh firmware)"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s)"
+msgstr "%s (hiện là %s)"
+
+#. the plan: a line, or a message
+#. An image, and what it holds now.
+#: seq.c
+msgid "%s (now %s, with its settings)"
+msgstr "%s (hiện là %s, kèm cài đặt)"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To install without them, choose English alone."
+msgstr "Để cài đặt không kèm chúng, chỉ chọn tiếng Anh."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module has %s now."
+msgstr "Module hiện có %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced; afterwards it exists only in the backup folder."
+msgstr "Nội dung hiện tại của %s (%s) sẽ bị ghi đè; sau đó chỉ còn bản sao trong thư mục sao lưu."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "What %s holds now (%s) is replaced, and no backup of it was made."
+msgstr "Nội dung hiện tại của %s (%s) sẽ bị ghi đè và không có bản sao lưu."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer from the signed release and read back (sha256 %s)."
+msgstr "Tệp firmware Peter-Pon %s tích hợp %s, %s, tạo trên máy tính này từ bản phát hành có chữ ký và đã đọc kiểm lại (sha256 %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware file of Peter-Pon %s with %s built in, %s, made on this computer and read back (sha256 %s)."
+msgstr "Tệp firmware Peter-Pon %s tích hợp %s, %s, tạo trên máy tính này và đã đọc kiểm lại (sha256 %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder (%d files)."
+msgstr "Lưu cài đặt của %s vào thư mục sao lưu (%d tệp)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Save the settings of %s into the backup folder."
+msgstr "Lưu cài đặt của %s vào thư mục sao lưu."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Partition %s"
+msgstr "Phân vùng %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the new firmware"
+msgstr "firmware mới"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "its copy from the backup"
+msgstr "bản sao từ thư mục sao lưu"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the firmware's own copy of %s (%s) and its settings"
+msgstr "bản sao nội bộ của firmware cho %s (%s) và cài đặt của nó"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable"
+msgstr "đọc kiểm lại trước khi đánh dấu khởi động được"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "with this image's settings, read back before it is marked bootable; the module works on meanwhile"
+msgstr "kèm cài đặt của ảnh này, đọc kiểm lại trước khi đánh dấu khởi động được; module vẫn chạy bình thường trong lúc đó"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back before it is marked bootable; the module works on meanwhile"
+msgstr "đọc kiểm lại trước khi đánh dấu khởi động được; module vẫn chạy bình thường trong lúc đó"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "read back after writing"
+msgstr "đọc kiểm lại sau khi ghi"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "keeps the existing settings"
+msgstr "giữ nguyên cài đặt hiện có"
+
+#. the plan: a line, or a message
+#. How a region is written: the name of a program.
+#: seq.c
+msgid "by %s"
+msgstr "bằng %s"
+
+#. the plan: a line, or a message
+#. A line of the plan: what is written to · what · its size · how. Only the punctuation is yours.
+#: seq.c
+msgid "%s — %s, %s, %s."
+msgstr "%s — %s, %s, %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "It holds this already and is not written again."
+msgstr "Đã chứa sẵn nội dung này nên không ghi lại."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s, with the settings of that moment."
+msgstr "Module khởi động lại vào Peter-Pon %s từ %s, kèm cài đặt tại thời điểm đó."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s from %s."
+msgstr "Module khởi động lại vào Peter-Pon %s từ %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts into Peter-Pon %s."
+msgstr "Module khởi động lại vào Peter-Pon %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restore the saved settings into %s, then restart."
+msgstr "Khôi phục cài đặt đã lưu vào %s, rồi khởi động lại."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Set the module's pages to %s."
+msgstr "Đặt ngôn ngữ trang web của module sang %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s — the firmware's own copy of %s and its settings; read back before it is marked bootable."
+msgstr "%s — bản sao nội bộ của firmware cho %s và cài đặt của nó; đọc kiểm lại trước khi đánh dấu khởi động được."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Both images end up holding Peter-Pon."
+msgstr "Cả hai ảnh cuối cùng đều chứa Peter-Pon."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Once step %d has started, going back to the firmware that runs now means restoring it from the backup folder."
+msgstr "Khi bước %d đã bắt đầu, muốn quay về firmware đang chạy hiện tại phải khôi phục từ thư mục sao lưu."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "If the run stops before step %d, this still starts the firmware that ran before:"
+msgstr "Nếu quá trình dừng trước bước %d, thao tác này vẫn khởi động được firmware trước đó:"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The way back above holds until the copy."
+msgstr "Cách quay lại ở trên còn hiệu lực cho đến bước sao chép."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts on the next restart; %s runs until then."
+msgstr "Chuyển ảnh đang chạy — %s khởi động ở lần kế tiếp; %s vẫn chạy cho đến lúc đó."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon starts with its own defaults and this module's factory identity."
+msgstr "Peter-Pon khởi động với cài đặt mặc định và danh tính xuất xưởng của module này."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy carries them into the other image."
+msgstr "Bản sao của firmware sẽ mang chúng sang ảnh kia."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go with the copy: the firmware's own copy writes them into %s with the firmware."
+msgstr "Cài đặt của ảnh này đi cùng bản sao: bản sao nội bộ của firmware sẽ ghi chúng vào %s cùng firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings go along into %s."
+msgstr "Cài đặt của ảnh này được chuyển sang %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module's Flash page can start it later with the settings of that moment."
+msgstr "Trang Flash của module có thể khởi động lại nó sau này với cài đặt tại thời điểm đó."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings are carried into the new one (OpenWrt's settings archive, kept in the backup folder)."
+msgstr "Cài đặt của ảnh này được chuyển sang ảnh mới (gói sao lưu cài đặt OpenWrt, giữ trong thư mục sao lưu)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new image starts with Peter-Pon's own defaults and this module's factory identity; %s keeps its own."
+msgstr "Ảnh mới khởi động với cài đặt mặc định của Peter-Pon và danh tính xuất xưởng của module; %s giữ nguyên cài đặt riêng."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept, and copied into the other image."
+msgstr "Cài đặt hiện có được giữ nguyên và sao chép sang ảnh kia."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The existing settings are kept."
+msgstr "Cài đặt hiện có được giữ nguyên."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Choose %s on its pages once it runs: System > System > Language and Style."
+msgstr "Chọn %s trên trang web khi module chạy: System > System > Language and Style."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which the module has now."
+msgstr "Firmware mới không có %s như trên module hiện tại."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The new firmware is without %s, which this release does not have."
+msgstr "Firmware mới không có %s vì bản phát hành này không đi kèm."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This release cannot take %s into its firmware."
+msgstr "Bản phát hành này không thể tích hợp %s vào firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "To add it once it runs: System > Software > Upload Package on the module's pages, with its file in images/lang from the release."
+msgstr "Để thêm sau khi chạy: System > Software > Upload Package trên trang web của module, dùng tệp trong images/lang của bản phát hành."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This image's settings could not be saved."
+msgstr "Không thể lưu cài đặt của ảnh này."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Without them: --no-carry."
+msgstr "Cài không mang theo cài đặt: --no-carry."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings could not be written to %s, or a file of that name is there."
+msgstr "Không thể ghi cài đặt đã lưu vào %s, hoặc đã có tệp trùng tên."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "another flash task holds the images."
+msgstr "một tác vụ flash khác đang giữ các ảnh."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Wait for it to finish on the module, then run the installation again"
+msgstr "Đợi tác vụ đó hoàn tất trên module rồi chạy lại cài đặt"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs from %s."
+msgstr "Peter-Pon %s đã được cài đặt và đang chạy từ %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not done."
+msgstr "Các bước sau bước này đã không được thực hiện."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be read on this computer"
+msgstr "không thể đọc cài đặt đã lưu trên máy tính này"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the saved settings could not be sent to the module"
+msgstr "không thể gửi cài đặt đã lưu tới module"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "the module could not restore the saved settings"
+msgstr "module không thể khôi phục cài đặt đã lưu"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s Peter-Pon runs there with its own defaults."
+msgstr "%s Peter-Pon chạy tại đó với cài đặt mặc định."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings were not restored: they are in %s."
+msgstr "Cài đặt đã lưu chưa được khôi phục: tệp nằm tại %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The settings were restored in %s and the module restarted, but it did not answer at %s within %d s."
+msgstr "Đã khôi phục cài đặt vào %s và khởi động lại module, nhưng không thấy phản hồi tại %s trong vòng %d giây."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module did not come back after the restart that applies the settings."
+msgstr "Module không phản hồi lại sau lần khởi động để áp dụng cài đặt."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%d of %d files of settings arrived in %s."
+msgstr "%d trên %d tệp cài đặt đã được chép vào %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are set as in the image they came from"
+msgstr "Các giá trị danh tính đã được đặt giống ảnh nguồn"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The identity values are NOT set as in the image they came from"
+msgstr "Các giá trị danh tính CHƯA được đặt giống ảnh nguồn"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s, but this image's settings did not all arrive."
+msgstr "Peter-Pon %s đang chạy từ %s, nhưng cài đặt của ảnh này chưa được chép đầy đủ."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The saved settings are in %s."
+msgstr "Cài đặt đã lưu nằm tại %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The set-up can put the values in again."
+msgstr "Có thể dùng mục Thiết lập để nhập lại các giá trị."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s runs from %s."
+msgstr "Peter-Pon %s đang chạy từ %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is unchanged: it holds %s."
+msgstr "%s không thay đổi: đang chứa %s."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no plan for its copy."
+msgstr "Firmware không trả về kế hoạch cho bản sao."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware refuses its copy."
+msgstr "Firmware từ chối tạo bản sao."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware did not start its copy."
+msgstr "Firmware không bắt đầu sao chép."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy could not be followed."
+msgstr "Không thể theo dõi tiến trình sao chép của firmware."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish."
+msgstr "Quá trình sao chép của firmware chưa hoàn tất."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish (its state: %s)."
+msgstr "Quá trình sao chép của firmware chưa hoàn tất (trạng thái: %s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is marked not bootable."
+msgstr "%s bị đánh dấu không thể khởi động."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware's copy did not finish within %d s."
+msgstr "Quá trình sao chép của firmware không hoàn tất trong vòng %d giây."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s now holds a copy of %s, with its settings, read back by the firmware"
+msgstr "%s hiện chứa bản sao của %s kèm cài đặt, đã được firmware đọc kiểm lại"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The steps after this one were not made."
+msgstr "Các bước sau bước này đã không được thực hiện."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "it gave no answer"
+msgstr "module không phản hồi"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image switch had no effect."
+msgstr "Việc chuyển ảnh không có hiệu lực."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Peter-Pon %s is installed and runs; it also starts next."
+msgstr "Peter-Pon %s đã được cài đặt, đang chạy và cũng sẽ khởi động ở lần tới."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Restoring the saved settings into %s"
+msgstr "Đang khôi phục cài đặt đã lưu vào %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The module restarts so that the settings apply"
+msgstr "Module khởi động lại để áp dụng cài đặt"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Checking the restored settings"
+msgstr "Đang kiểm tra cài đặt đã khôi phục"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Setting the language of the module's pages"
+msgstr "Đang đặt ngôn ngữ cho trang web của module"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Copying %s into %s"
+msgstr "Đang sao chép %s sang %s"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Making %s start next"
+msgstr "Đang đặt %s khởi động ở lần tới"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The image that starts is chosen here only on a module that runs Peter-Pon, and this one does not."
+msgstr "Chỉ chọn được ảnh khởi động trên module đang chạy Peter-Pon, còn module này thì không."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The firmware gave no image state."
+msgstr "Firmware không trả về trạng thái ảnh."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "This module has a single firmware image."
+msgstr "Module này chỉ có một ảnh firmware duy nhất."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s starts already at the next restart."
+msgstr "%s đã được đặt để khởi động ở lần khởi động lại kế tiếp."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "The switch makes the other image (%s) start next; %s runs now."
+msgstr "Chuyển đổi sẽ đặt ảnh kia (%s) khởi động ở lần tới; %s vẫn đang chạy hiện tại."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "%s is not an image the firmware would start (%s)."
+msgstr "%s không phải là ảnh mà firmware có thể khởi động (%s)."
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "Switch active image — %s starts next"
+msgstr "Chuyển ảnh đang chạy — %s khởi động ở lần tới"
+
+#. the plan: a line, or a message
+#: seq.c
+msgid "each image keeps its own; the one that starts brings its own"
+msgstr "mỗi ảnh giữ cài đặt riêng; ảnh nào khởi động sẽ dùng cài đặt của ảnh đó"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "name servers"
+msgstr "máy chủ DNS"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "GPON serial number"
+msgstr "số serial GPON"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "PLOAM password format (text or hex)"
+msgstr "định dạng mật khẩu PLOAM (văn bản hoặc hex)"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "MAC address (toward the OLT)"
+msgstr "địa chỉ MAC (hướng về OLT)"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s holds a quote, a backslash or a control character, which the module's settings cannot carry."
+msgstr "%s chứa dấu nháy, dấu gạch chéo ngược hoặc ký tự điều khiển mà cài đặt module không lưu được."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Give such a PLOAM password in its hex form."
+msgstr "Hãy nhập mật khẩu PLOAM như vậy ở dạng hex."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s cannot be removed, only changed."
+msgstr "%s không thể xóa, chỉ có thể thay đổi."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The name server '%s' is not an IPv4 address."
+msgstr "Máy chủ DNS '%s' không phải địa chỉ IPv4 hợp lệ."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "%s could not be read."
+msgstr "Không thể đọc %s."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Nothing to change."
+msgstr "Không có gì để thay đổi."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Checking the values"
+msgstr "Đang kiểm tra các giá trị"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings"
+msgstr "Đang lưu cài đặt"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Setting the module password"
+msgstr "Đang đặt mật khẩu module"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Applying the settings"
+msgstr "Đang áp dụng cài đặt"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading the settings back"
+msgstr "Đang đọc lại cài đặt"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Waiting for the module at %s"
+msgstr "Đang đợi module tại %s"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reading what the module holds now"
+msgstr "Đang đọc cấu hình hiện tại của module"
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's check of the values did not run."
+msgstr "Bước kiểm tra giá trị trên module đã không chạy."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module's own check of the values did not run: it ended with code %d and named no value."
+msgstr "Bước kiểm tra giá trị của module không chạy: kết thúc với mã %d và không chỉ rõ giá trị nào."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Storing the settings failed."
+msgstr "Lưu cài đặt thất bại."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "What the module holds is unknown: run set-up again to read its state."
+msgstr "Không rõ cấu hình hiện tại của module: hãy chạy lại Thiết lập để đọc trạng thái."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The module password was not set."
+msgstr "Chưa đặt được mật khẩu module."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The other settings are stored but not yet applied: run set-up again."
+msgstr "Các cài đặt khác đã được lưu nhưng chưa áp dụng: hãy chạy lại Thiết lập."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "The settings are stored and applied, and the module moved to %s (netmask %s), where it did not answer within %d s."
+msgstr "Cài đặt đã được lưu và áp dụng, module đã chuyển sang %s (netmask %s), nhưng không phản hồi trong vòng %d giây."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Reach it from a computer on that network: give this computer an address in the same subnet, or connect it where the router serves that subnet."
+msgstr "Hãy kết nối từ máy tính cùng mạng đó: đặt cho máy tính này một địa chỉ cùng subnet, hoặc cắm vào nơi router cấp subnet đó."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Then run: ponfigurator detect %s."
+msgstr "Sau đó chạy: ponfigurator detect %s."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "One or more settings did not read back as sent."
+msgstr "Một hoặc nhiều cài đặt đọc lại không khớp với giá trị đã gửi."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Check the marked items and apply them again."
+msgstr "Kiểm tra các mục được đánh dấu và áp dụng lại."
+
+#. Set up: a step or a message
+#: setup.c
+msgid "Set-up is for a module that runs Peter-Pon, and this one runs %s."
+msgstr "Thiết lập chỉ dành cho module chạy Peter-Pon, còn module này đang chạy %s."
+
+#. the connection: a message
+#: tr.c
+msgid "The address %s is not host, host:port or [v6]:port."
+msgstr "Địa chỉ %s không đúng dạng host, host:port hoặc [v6]:port."
+
+#. the connection: a message
+#: tr.c
+msgid "The connection to the module is gone."
+msgstr "Mất kết nối tới module."
+
+#. the connection: a message
+#: tr.c
+msgid "Nothing moved for %d s."
+msgstr "Không có dữ liệu truyền trong %d giây."
+
+#. the connection: a message
+#: tr.c
+msgid "It does not fit in the module's memory: it needs %d KB, and %d KB are free."
+msgstr "Không đủ RAM trên module: cần %d KB, chỉ còn trống %d KB."
+
+#. the connection: a message
+#: tr.c
+msgid "Restart the module and run this again."
+msgstr "Khởi động lại module rồi chạy lại thao tác này."
+
+#. the connection: a message
+#: tr.c
+msgid "Writing %s on the module failed."
+msgstr "Ghi %s lên module thất bại."
+
+#. the connection: a message
+#: tr.c
+msgid "%s on the module (md5 %s) is not what was sent (md5 %s)."
+msgstr "%s trên module (md5 %s) không khớp với dữ liệu đã gửi (md5 %s)."
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module failed."
+msgstr "Đọc %s trên module thất bại."
+
+#. the connection: a message
+#: tr.c
+msgid "What arrived of %s (md5 %s) is not what the module read (md5 %s)."
+msgstr "Dữ liệu nhận được của %s (md5 %s) không khớp với dữ liệu module đọc (md5 %s)."
+
+#. the connection: a message
+#: tr.c
+msgid "it has no fifo in its /tmp"
+msgstr "không có fifo trong /tmp của module"
+
+#. the connection: a message
+#: tr.c
+msgid "Reading %s on the module was stopped here."
+msgstr "Việc đọc %s trên module đã bị dừng tại đây."
+
+#. the connection: a message
+#: tr_menu.c
+msgid "The module's menu did not answer as this program knows it."
+msgstr "Menu của module không phản hồi theo định dạng chương trình này nhận biết."
+
+#. the connection: a message
+#: tr_menu.c
+msgid "The module's own menu refused the login %s, and the one it is delivered with."
+msgstr "Menu của module từ chối thông tin đăng nhập %s và cả thông tin mặc định đi kèm."
+
+#. the connection: a message
+#: tr_menu.c
+msgid "Reading from the module failed: the session ended."
+msgstr "Đọc từ module thất bại: phiên đã kết thúc."
+
+#. the connection: a message
+#: tr_menu.c
+msgid "The command did not arrive whole on the module."
+msgstr "Lệnh gửi tới module không đầy đủ."
+
+#. the connection: a message
+#: tr_menu.c
+msgid "What the module sent did not arrive whole."
+msgstr "Dữ liệu module gửi về không đầy đủ."
+
+#. the connection: a message
+#: tr_menu.c tr_ssh.c
+msgid "The module did not start the command."
+msgstr "Module không khởi chạy được lệnh."
+
+#. the connection: a message
+#: tr_menu.c
+msgid "This computer's network could not be used."
+msgstr "Không thể sử dụng mạng của máy tính này."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not open a channel."
+msgstr "Module không mở được kênh SSH."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Sending to the module failed."
+msgstr "Gửi dữ liệu tới module thất bại."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module's channel closed early."
+msgstr "Kênh kết nối của module đóng quá sớm."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "Reading from the module failed."
+msgstr "Đọc dữ liệu từ module thất bại."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not open a terminal."
+msgstr "Module không mở được terminal."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module answers over SSH, but with no shell."
+msgstr "Module phản hồi qua SSH nhưng không có shell."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "If it has just started, wait a minute and try again."
+msgstr "Nếu module vừa khởi động, hãy đợi một phút rồi thử lại."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start."
+msgstr "Không thể khởi tạo thư viện SSH."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH library could not start a session."
+msgstr "Thư viện SSH không thể mở phiên."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake did not finish in time."
+msgstr "Bắt tay SSH không hoàn tất kịp thời gian."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The SSH handshake with the module failed."
+msgstr "Bắt tay SSH với module thất bại."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module did not say how to log in."
+msgstr "Module không báo phương thức đăng nhập."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the key"
+msgstr "khóa SSH"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the password"
+msgstr "mật khẩu"
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module offers no login this program can use (it offers: %s)."
+msgstr "Module không hỗ trợ phương thức đăng nhập nào mà chương trình dùng được (module hỗ trợ: %s)."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "The module refused the login %s with %s."
+msgstr "Module từ chối đăng nhập %s bằng %s."
+
+#. the connection: a message
+#: tr_ssh.c
+msgid "the login failed (libssh2 error %d)"
+msgstr "đăng nhập thất bại (lỗi libssh2 %d)"
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Peter-Pon %s runs on this module."
+msgstr "Peter-Pon %s đang chạy trên module này."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The board is %s (%s)."
+msgstr "Bo mạch là %s (%s)."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "The module's partition table could not be read."
+msgstr "Không thể đọc bảng phân vùng của module."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module's boot loader and flash layout are not recognised."
+msgstr "Không nhận diện được bootloader và bố cục flash của module này."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot loader and its flash map name two different boards."
+msgstr "Bootloader và bản đồ flash báo hai bo mạch khác nhau."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "%s is not supported by this program."
+msgstr "%s không được chương trình này hỗ trợ."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "Its boot settings could not be read."
+msgstr "Không thể đọc cài đặt khởi động của module."
+
+#. The module: why it can or cannot be installed
+#: verdict.c
+msgid "This module is not supported by this program."
+msgstr "Module này không được chương trình này hỗ trợ."
+
+#. About
+#: README.md
+msgid "It puts Peter-Pon on a GPON SFP module and sets it up afterwards."
+msgstr "Cài đặt Peter-Pon lên module GPON SFP và thiết lập sau khi cài."
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the SSH client"
+msgstr "máy khách SSH"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "used here under GPL-2.0-or-later: libssh2's cryptography, MD5"
+msgstr "dùng ở đây theo giấy phép GPL-2.0-or-later: mật mã học của libssh2, MD5"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "libssh2's compression, the firmware's package records"
+msgstr "nén cho libssh2, bản ghi gói của firmware"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its liblzma: the release .7z's decoding, the compression of the firmware's file system"
+msgstr "liblzma: giải mã tệp phát hành .7z, nén hệ thống tệp của firmware"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "its curve25519.c only, TweetNaCl as dropbear keeps it: Ed25519 and X25519 for libssh2"
+msgstr "chỉ dùng curve25519.c, TweetNaCl theo bản dropbear giữ: Ed25519 và X25519 cho libssh2"
+
+#. About: what a library is for
+#: SOURCES.txt
+msgid "the compiler; its musl (MIT) and mingw-w64 C libraries and its runtime are linked into the programs"
+msgstr "trình biên dịch; các thư viện C musl (MIT), mingw-w64 và runtime được liên kết vào chương trình"
+
+#. About: beside the link
+#: about.js
+msgid "the project's chat: questions, help and news"
+msgstr "kênh chat của dự án: hỏi đáp, hỗ trợ và tin tức"
+
+#. About: credits
+#: about.js
+msgid "for the firmwares he released for the MA5671A and its sister modules — among them 基于新版固件修改 (beta 2026.08.14), whose userland Peter-Pon started from — and his omci-utils, the base our omci-utils-ng grew from; and for testing Peter-Pon on his own fibre."
+msgstr "vì các bản firmware ông phát hành cho MA5671A và các module tương tự — trong đó có 基于新版固件修改 (beta 2026.08.14) mà userland của Peter-Pon khởi nguồn từ đó — cùng omci-utils làm nền tảng cho omci-utils-ng; và vì đã thử nghiệm Peter-Pon trên đường cáp quang của mình."
+
+#. About: credits
+#: about.js
+msgid "for working out the complete instruction set of the chip's packet engine, writing a compiler for it and a fully working layer-3 acceleration firmware for that engine, with its tooling — to be included in Peter-Pon at a later time; and for testing Peter-Pon on his own fibre: his reports found real bugs."
+msgstr "vì đã tìm ra trọn bộ tập lệnh của bộ xử lý gói tin trên chip, viết trình biên dịch và firmware tăng tốc L3 hoạt động hoàn chỉnh kèm công cụ — sẽ tích hợp vào Peter-Pon trong tương lai; và vì đã thử nghiệm Peter-Pon trên đường cáp quang của mình với các báo cáo giúp phát hiện lỗi thực tế."
+
+#. About: credits
+#: about.js
+msgid "for his careful review of the first public release — two reports that made the firmware safer, and the project's first pull requests, six fixes, all merged; and for testing Peter-Pon on his own fibre."
+msgstr "vì đã rà soát kỹ bản phát hành công khai đầu tiên — hai báo cáo giúp firmware an toàn hơn cùng các pull request đầu tiên của dự án với sáu bản vá đều được gộp; và vì đã thử nghiệm Peter-Pon trên đường cáp quang của mình."
+
+#. About: credits
+#: about.js
+msgid "for creating Claude, the AI that built this firmware together with us — this project would not have been possible without it."
+msgstr "vì đã tạo ra Claude, AI cùng chúng tôi xây dựng firmware này — dự án sẽ không thể hoàn thành nếu thiếu nó."
+
+#. About: credits
+#: about.js
+msgid "for creating Grok, and for the compute Claude runs on."
+msgstr "vì đã tạo ra Grok và hạ tầng tính toán để Claude vận hành."
+
+#. About: credits
+#: about.js
+msgid "for creating Gemini: Gemini Carbon, along with Neon agents, reviewed the code and the release with us."
+msgstr "vì đã tạo ra Gemini: Gemini Carbon cùng các agent Neon đã cùng chúng tôi rà soát mã nguồn và bản phát hành."
+
+#. About: credits
+#: about.js
+msgid "for creating Astra, which joined the party late but quickly made decisive contributions."
+msgstr "vì đã tạo ra Astra, tham gia muộn hơn nhưng nhanh chóng đóng góp mang tính quyết định."
+
+#. About: credits
+#: about.js
+msgid "The OpenWrt project"
+msgstr "Dự án OpenWrt"
+
+#. About: credits
+#: about.js
+msgid "the operating system and the web interface (LuCI) this firmware is built on."
+msgstr "hệ điều hành và giao diện web (LuCI) làm nền tảng cho firmware này."
+
+#. About: credits
+#: about.js
+msgid "for his fixes and improvements to the Lantiq and Realtek GPON module firmwares, when agentic AI was not yet a thing."
+msgstr "vì các bản vá và cải tiến cho firmware module GPON Lantiq và Realtek từ thời chưa có AI tác nhân."
+
+#. About: credits
+#: about.js
+msgid "The people who published the sources"
+msgstr "Những người đã công bố mã nguồn"
+
+#. About: credits
+#: about.js
+msgid "the Lantiq GPON 4.5.0 source our drivers were ported from, and the many firmwares we found along the way: 鲜牛奶 (Fresh Milk), 色铁 and 封印帝国, whose work Wacke Cao's firmware builds on, T-0's calibration recovery, Carlitoxx's V1 firmware, and more."
+msgstr "mã nguồn Lantiq GPON 4.5.0 mà driver của chúng tôi được port từ đó, cùng nhiều firmware tìm thấy dọc đường: 鲜牛奶 (Fresh Milk), 色铁 và 封印帝国 làm nền cho firmware của Wacke Cao, công cụ khôi phục hiệu chuẩn của T-0, firmware V1 của Carlitoxx, và nhiều nguồn khác."
+
+#. About: credits
+#: about.js
+msgid "the FALC ON chip and the GPON stack 7.5.1 whose drivers were ported here."
+msgstr "chip FALC ON và ngăn xếp GPON 7.5.1 mà driver đã được port sang đây."
+
+#. About: credits
+#: about.js
+msgid "hack-gpon.org"
+msgstr "hack-gpon.org"
+
+#. About: credits
+#: about.js
+msgid "and the OpenWrt forum — where most of what is known about these modules was first written down."
+msgstr "và diễn đàn OpenWrt — nơi hầu hết kiến thức về các module này được ghi chép đầu tiên."
+
+#. About: thanks
+#: about.js
+msgid "Contributors"
+msgstr "Người đóng góp"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for firmware dumps, OMCI recordings of their operators' own ONTs, beta testing and reports:"
+msgstr "vì các bản dump firmware, bản ghi OMCI từ ONT nhà mạng của họ, thử nghiệm beta và báo cáo lỗi:"
+
+#. About: thanks
+#: about.js
+msgid "Beta testers"
+msgstr "Người thử nghiệm beta"
+
+#. About: thanks, before the names
+#: about.js
+msgid "for running the firmware on their own lines and sending reports:"
+msgstr "vì đã chạy firmware trên đường truyền thật và gửi báo cáo:"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot loader's way of choosing the image changed to Peter-Pon's, read back."
+msgstr "Cách chọn ảnh của bootloader được đổi sang kiểu Peter-Pon, đã đọc kiểm lại."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot setting max_kernel_size raised to %s, read back."
+msgstr "Biến khởi động max_kernel_size được nâng lên %s, đã đọc kiểm lại."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The upgrade (sysupgrade) writes %s, keeps the settings and restarts the module."
+msgstr "Nâng cấp (sysupgrade) ghi %s, giữ nguyên cài đặt và khởi động lại module."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "U-Boot, the boot settings and %s saved to %s."
+msgstr "U-Boot, cài đặt khởi động và %s được lưu vào %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s with the settings, read back; the module works on meanwhile."
+msgstr "Peter-Pon được ghi vào %s kèm cài đặt, đã đọc kiểm lại; module vẫn chạy bình thường trong lúc đó."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back; the module works on meanwhile."
+msgstr "Peter-Pon được ghi vào %s, đã đọc kiểm lại; module vẫn chạy bình thường trong lúc đó."
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "the settings of now"
+msgstr "cài đặt hiện tại"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "its own defaults"
+msgstr "cài đặt mặc định"
+
+#. the plan: part of a step of install.sh
+#: install.sh
+msgid "%s (they use the ONT model %s, which it does not have)"
+msgstr "%s (đang dùng mẫu ONT %s mà bản này không có)"
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart into image %s with %s."
+msgstr "Khởi động lại vào image %s với %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The flash engine copies the running firmware to %s, with the settings."
+msgstr "Bộ xử lý flash sao chép firmware đang chạy sang %s kèm cài đặt."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The GPON driver's no-fibre restart off until the next restart."
+msgstr "Tắt cơ chế tự khởi động lại khi mất cáp quang của driver GPON cho đến lần khởi động kế tiếp."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "Peter-Pon written to %s, read back."
+msgstr "Peter-Pon được ghi vào %s, đã đọc kiểm lại."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The boot settings written, each read back."
+msgstr "Cài đặt khởi động đã được ghi và đọc kiểm lại từng mục."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The stored boot settings checked: they start image %s."
+msgstr "Đã kiểm tra cài đặt khởi động đã lưu: sẽ khởi động image %s."
+
+#. the plan: a step of install.sh
+#: install.sh
+msgid "The restart."
+msgstr "Khởi động lại."
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup needs a directory."
+msgstr "--backup cần chỉ định một thư mục."
+
+#. install.sh refuses
+#: install.sh
+msgid "Must run as root."
+msgstr "Phải chạy với quyền root."
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A is converted, but its boot loader chooses the image in a way this script does not know."
+msgstr "Nokia G-010S-A này đã được chuyển đổi, nhưng bootloader chọn ảnh theo cách script này không nhận biết."
+
+#. install.sh refuses
+#: install.sh
+msgid "Send the maintainer: fw_printenv select_image committed_image."
+msgstr "Gửi cho người duy trì: fw_printenv select_image committed_image."
+
+#. install.sh refuses
+#: install.sh
+msgid "This Nokia G-010S-A's conversion is written but not started yet: reboot, then run install.sh again."
+msgstr "Bản chuyển đổi của Nokia G-010S-A này đã được ghi nhưng chưa khởi động: hãy khởi động lại rồi chạy install.sh lần nữa."
+
+#. install.sh refuses
+#: install.sh
+msgid "--no-start, --no-settings and --replace-other go with --free-slot on a module that runs Peter-Pon r708 or newer."
+msgstr "--no-start, --no-settings và --replace-other đi kèm --free-slot trên module chạy Peter-Pon r708 trở lên."
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into, so --free-slot cannot be done here."
+msgstr "Module này chỉ có một ảnh firmware duy nhất: không có ảnh kia để cài vào nên không dùng được --free-slot."
+
+#. install.sh refuses
+#: install.sh
+msgid "Without --free-slot, install.sh upgrades the running firmware in place (it keeps the settings)."
+msgstr "Không dùng --free-slot, install.sh sẽ nâng cấp trực tiếp firmware đang chạy (giữ nguyên cài đặt)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This module has a single firmware image: there is no other image to install into."
+msgstr "Module này chỉ có một ảnh firmware duy nhất: không có ảnh kia để cài vào."
+
+#. install.sh refuses
+#: install.sh
+msgid "To upgrade the firmware it runs: sysupgrade /tmp/<the .bin file> (it keeps the settings)."
+msgstr "Để nâng cấp firmware đang chạy: sysupgrade /tmp/<the .bin file> (giữ nguyên cài đặt)."
+
+#. install.sh refuses
+#: install.sh
+msgid "The kernel command line names no booted image (mtdparts= without linux/image0/image1) — not a flash boot of the expected layout; refusing."
+msgstr "Dòng lệnh kernel không chỉ rõ ảnh đang khởi động (mtdparts= thiếu linux/image0/image1) — không phải bố cục flash dự kiến; từ chối thực hiện."
+
+#. install.sh refuses
+#: install.sh
+msgid "/proc/mtd has no \"linux\" (the running image) — refusing."
+msgstr "/proc/mtd không có \"linux\" (ảnh đang chạy) — từ chối thực hiện."
+
+#. install.sh refuses
+#: install.sh
+msgid "mtd not found."
+msgstr "Không tìm thấy mtd."
+
+#. install.sh refuses
+#: install.sh
+msgid "No firmware found: copy Peter-Pon's ...-erofs-sysupgrade.bin to the module as /tmp/fw.bin first (from your PC: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+msgstr "Không tìm thấy firmware: chép tệp ...-erofs-sysupgrade.bin của Peter-Pon lên module thành /tmp/fw.bin trước (từ máy tính: scp -O <file>.bin root@<stick-ip>:/tmp/fw.bin)."
+
+#. install.sh refuses
+#: install.sh
+msgid "This firmware has no /etc/fw_env.config: the U-Boot settings layout cannot be checked — refusing."
+msgstr "Firmware này không có /etc/fw_env.config: không thể kiểm tra bố cục cài đặt U-Boot — từ chối thực hiện."
+
+#. install.sh refuses
+#: install.sh
+msgid "Send the maintainer: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+msgstr "Gửi cho người duy trì: cat /proc/mtd ; fw_printenv | cut -d= -f1."
+
+#. install.sh refuses
+#: install.sh
+msgid "This looks like the RAM/initramfs image — flash the ...-erofs-sysupgrade.bin."
+msgstr "Tệp này giống ảnh RAM/initramfs — hãy flash tệp ...-erofs-sysupgrade.bin."
+
+#. install.sh refuses
+#: install.sh
+msgid "The image has no rootfs after the kernel — not a sysupgrade image."
+msgstr "Ảnh không có rootfs sau kernel — không phải ảnh sysupgrade."
+
+#. install.sh refuses
+#: install.sh
+msgid "--backup belongs to the free-slot install — add --free-slot (an in-place upgrade keeps the other image as it is)."
+msgstr "--backup chỉ dùng cho cài đặt vào slot trống — hãy thêm --free-slot (nâng cấp tại chỗ giữ nguyên ảnh kia)."
+
+#. install.sh refuses
+#: install.sh
+msgid "The running firmware did not answer (omng flash_map upgrade plan)."
+msgstr "Firmware đang chạy không phản hồi (omng flash_map upgrade plan)."
+
+#. install.sh refuses
+#: install.sh
+msgid "A flash job of the running firmware (a copy, a change of the image sizes or a flash test) is running."
+msgstr "Một tác vụ flash của firmware đang chạy (sao chép, đổi kích thước ảnh hoặc kiểm tra flash) đang hoạt động."
+
+#. install.sh refuses
+#: install.sh
+msgid "Run this again when it has finished."
+msgstr "Hãy chạy lại khi tác vụ đó hoàn tất."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The record of the nine verified copies and boot_fail 0, in the boot settings."
+msgstr "Bản ghi chín bản sao đã xác minh và boot_fail 0 trong cài đặt khởi động."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The stock firmware's logger stopped and its mounts released."
+msgstr "Đã dừng trình ghi nhật ký của firmware gốc và tháo các điểm gắn kết."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: its part of Peter-Pon, read back."
+msgstr "%s: phần Peter-Pon tương ứng, đã đọc kiểm lại."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: the two-image layout, Peter-Pon in image 1 starts."
+msgstr "Cài đặt khởi động, ghi một lần: bố cục hai ảnh, khởi động Peter-Pon ở image 1."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Image 0: written back from its PC copy, read back."
+msgstr "Image 0: ghi lại từ bản sao trên máy tính, đã đọc kiểm lại."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "The boot settings, one write: committed_image 0, image0_is_valid 1, Nokia's map."
+msgstr "Cài đặt khởi động, ghi một lần: committed_image 0, image0_is_valid 1, bản đồ của Nokia."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "%s: written back from its PC copy, read back."
+msgstr "%s: ghi lại từ bản sao trên máy tính, đã đọc kiểm lại."
+
+#. the plan: a step of g010sa.sh
+#: g010sa.sh
+msgid "Partition uboot_env: the backup's copy written back (512 KiB), read back."
+msgstr "Phân vùng uboot_env: ghi lại bản sao từ sao lưu (512 KiB), đã đọc kiểm lại."
+
+#. the plan: what g010sa.sh writes
+#: g010sa.sh
+msgid "Peter-Pon's part of the new image 1"
+msgstr "phần Peter-Pon của image 1 mới"
+
+#. g010sa.sh refuses · pmg3000.sh refuses
+#: g010sa.sh pmg3000.sh
+msgid "Run it as root — nothing was written."
+msgstr "Hãy chạy với quyền root — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/proc/mtd has no uboot_env — nothing was written."
+msgstr "/proc/mtd không có uboot_env — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "uboot_env is not 512 KiB — nothing was written."
+msgstr "uboot_env không phải 512 KiB — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware has no /etc/fw_env.config — nothing was written."
+msgstr "Firmware này không có /etc/fw_env.config — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "/etc/fw_env.config does not hold the two copies at 0x0 and 0x40000 — nothing was written."
+msgstr "/etc/fw_env.config không chứa hai bản sao tại 0x0 và 0x40000 — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-sysupgrade.bin) copied to /tmp."
+msgstr "Convert nhận một tham số: ảnh firmware Peter-Pon (…-sysupgrade.bin) đã chép vào /tmp."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s): the conversion needs one env write for all its settings — nothing was written."
+msgstr "fw_setenv của firmware này không có chế độ script (-s): quá trình chuyển đổi cần ghi toàn bộ cài đặt env trong một lần — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This module has no laser calibration (goi_config) in its U-Boot settings: refusing — nothing was written."
+msgstr "Module này không có dữ liệu hiệu chuẩn laser (goi_config) trong cài đặt U-Boot: từ chối — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This firmware's fw_setenv has no script mode (-s) — nothing was written."
+msgstr "fw_setenv của firmware này không có chế độ script (-s) — chưa ghi gì cả."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "This start runs image 0 on the converted layout; stage 1 runs from image 1."
+msgstr "Lần khởi động này đang chạy image 0 trên bố cục đã chuyển đổi; giai đoạn 1 phải chạy từ image 1."
+
+#. g010sa.sh refuses
+#: g010sa.sh
+msgid "Start image 1 first: fw_setenv committed_image 1 ; reboot — nothing was written."
+msgstr "Khởi động image 1 trước: fw_setenv committed_image 1 ; reboot — chưa ghi gì cả."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The rest of Peter-Pon, read back whole."
+msgstr "Phần còn lại của Peter-Pon, đã đọc kiểm lại toàn bộ."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot chain in the boot loader settings, read back."
+msgstr "Chuỗi khởi động trong cài đặt bootloader, đã đọc kiểm lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Config: the backup's copy, read back."
+msgstr "Config: bản sao từ sao lưu, đã đọc kiểm lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The boot loader settings: the backup's copy, read back."
+msgstr "Cài đặt bootloader: bản sao từ sao lưu, đã đọc kiểm lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageB: the backup's copy, read back."
+msgstr "ImageB: bản sao từ sao lưu, đã đọc kiểm lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "ImageA: the backup's copy, read back."
+msgstr "ImageA: bản sao từ sao lưu, đã đọc kiểm lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: what the last part of convert begins with, the flash read, then the restart."
+msgstr "Từ RAM: phần mở đầu của giai đoạn cuối convert, đọc flash, rồi khởi động lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The record of the six verified backup copies, in the boot loader settings."
+msgstr "Bản ghi sáu bản sao lưu đã xác minh trong cài đặt bootloader."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "Peter-Pon's first part in Image%s, read back."
+msgstr "Phần đầu của Peter-Pon trong Image%s, đã đọc kiểm lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: the rest of Peter-Pon over Image%s, then the boot chain, then the restart."
+msgstr "Từ RAM: ghi phần còn lại của Peter-Pon lên Image%s, sau đó ghi chuỗi khởi động rồi khởi động lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "The way back, from memory: Config, the boot loader settings, ImageB, ImageA, then the restart."
+msgstr "Khôi phục về gốc, từ RAM: Config, cài đặt bootloader, ImageB, ImageA, rồi khởi động lại."
+
+#. the plan: a step of pmg3000.sh
+#: pmg3000.sh
+msgid "From memory: %s written from the backup, then the restart."
+msgstr "Từ RAM: ghi %s từ bản sao lưu, rồi khởi động lại."
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's first part"
+msgstr "phần đầu của Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "Peter-Pon's second part"
+msgstr "phần hai của Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the record of the six verified backup copies"
+msgstr "cài đặt bootloader kèm bản ghi sáu bản sao lưu đã xác minh"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the rest of Peter-Pon"
+msgstr "phần còn lại của Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the end of Peter-Pon"
+msgstr "phần cuối của Peter-Pon"
+
+#. the plan: what pmg3000.sh writes
+#: pmg3000.sh
+msgid "the boot loader settings with the boot chain"
+msgstr "cài đặt bootloader kèm chuỗi khởi động"
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A file name with a quote in it — nothing was written in this step."
+msgstr "Tên tệp chứa dấu nháy — bước này chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "This step runs from memory: copy this tool to /tmp and run it from there (sh /tmp/pmg3000.sh …) — nothing was written in this step."
+msgstr "Bước này chạy từ RAM: chép công cụ này vào /tmp và chạy từ đó (sh /tmp/pmg3000.sh …) — bước này chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "On Peter-Pon recovery takes no argument (it reads the kernel on the flash)."
+msgstr "Trên Peter-Pon, recovery không nhận tham số (công cụ tự đọc kernel trên flash)."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The partition linux does not start with a kernel: nothing to print."
+msgstr "Phân vùng linux không bắt đầu bằng kernel: không có gì để in."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "A firmware and layout this tool does not know."
+msgstr "Firmware và bố cục này không được công cụ nhận biết."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Rehearse takes no argument."
+msgstr "Rehearse không nhận tham số."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Convert takes one argument: Peter-Pon's firmware image (…-erofs-sysupgrade.bin) copied to /tmp."
+msgstr "Convert nhận một tham số: ảnh firmware Peter-Pon (…-erofs-sysupgrade.bin) đã chép vào /tmp."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Convert needs Peter-Pon's firmware image on the module, in /tmp (the installer sends it there) — nothing was written."
+msgstr "Convert cần ảnh firmware Peter-Pon nằm trong /tmp trên module (trình cài đặt tự gửi vào đó) — chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The kernel's command line does not say which image runs (no ACTIVE=): not started by tw_boot — nothing was written."
+msgstr "Dòng lệnh kernel không cho biết ảnh nào đang chạy (thiếu ACTIVE=): không phải do tw_boot khởi động — chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The boot loader partition changed since its copy was verified — nothing was written."
+msgstr "Phân vùng bootloader đã thay đổi kể từ khi bản sao được xác minh — chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this output."
+msgstr "Gửi đầu ra này cho người duy trì."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "The module's calibration record (SECTION_EGIS) changed since its copy was verified — nothing was written."
+msgstr "Bản ghi hiệu chuẩn của module (SECTION_EGIS) đã thay đổi kể từ khi bản sao được xác minh — chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Neither imagea.bin nor imageb.bin is an image the boot loader would start: the way back would leave the module without firmware — nothing was written."
+msgstr "Cả imagea.bin lẫn imageb.bin đều không phải ảnh mà bootloader khởi động được: quay về gốc sẽ làm module mất firmware — chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "imageb.bin is not an image the boot loader would start (the way back makes ImageB startable first) — nothing was written."
+msgstr "imageb.bin không phải ảnh mà bootloader khởi động được (quá trình quay về gốc đặt ImageB khởi động trước) — chưa ghi gì cả."
+
+#. pmg3000.sh refuses
+#: pmg3000.sh
+msgid "Send the maintainer this line."
+msgstr "Gửi dòng này cho người duy trì."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "EXPERIMENTAL."
+msgstr "THỬ NGHIỆM."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Peter-Pon runs on real modules in this single-image layout; the conversion steps are tested on a simulated module only."
+msgstr "Peter-Pon chạy trên module thật ở bố cục một ảnh này; các bước chuyển đổi mới chỉ thử nghiệm trên module mô phỏng."
+
+#. pmg3000.sh: what it says of itself, above the plan
+#: pmg3000.sh
+msgid "Before you start, connect a serial adapter (3.3 V TTL, 115200 8N1) to the module's UART pins and have a terminal program that can send a file with YMODEM: it is the only way back from a power cut at the wrong moment."
+msgstr "Trước khi bắt đầu, hãy nối mạch chuyển nối tiếp (3.3 V TTL, 115200 8N1) vào chân UART của module và chuẩn bị phần mềm terminal hỗ trợ gửi tệp qua YMODEM: đó là cách duy nhất khôi phục nếu mất điện sai thời điểm."
