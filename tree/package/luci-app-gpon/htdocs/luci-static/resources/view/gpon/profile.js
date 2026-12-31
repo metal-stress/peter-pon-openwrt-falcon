@@ -49,12 +49,12 @@ function arr(v) { return Array.isArray(v) ? v.map(String) : (v == null || v === 
 function onuLink() { return { href: L.url('admin/gpon/config_onu') + '#ident', text: _('Change on ONU Configuration › What the OLT sees') }; }
 
 function docName(from, taken) {
-	let base = String(from || '').replace(/^[ux]_/, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 34).replace(/_+$/, '');
-	if (!base)
-		base = 'profile';
-	let name = 'x_' + base, n = 2;
+	const base = String(from || '').replace(/^[ux]_/, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+	/* (24 characters at most, the number included: OMCID_LIB_NAME_MAX) */
+	const named = function(end) { return 'x_' + (base.slice(0, 22 - end.length).replace(/_+$/, '') || 'profile') + end; };
+	let name = named(''), n = 2;
 	while (taken && taken(name))
-		name = 'x_' + base + '_' + n++;
+		name = named('_' + n++);
 	return name;
 }
 
@@ -718,9 +718,9 @@ return view.extend({
 	docActions: function() {
 		const self = this;
 		return [ E('button', { 'type': 'button', 'class': 'btn cbi-button', 'data-act': 'doc-try', 'title': _('Saves the profile, then tries it on the line; if the line drops, the module undoes the changes'),
-			'click': function(ev) { const b = ev.currentTarget; return self.saveDoc(false).then(function(ok) { if (ok && self.doc) { self.persona = self.doc.saveAs; self.tryFirst(b); } }); } }, [ _('Try it first') ]),
+			'click': function(ev) { const b = ev.currentTarget; return self.tryDoc(b); } }, [ _('Try it first') ]),
 			E('button', { 'type': 'button', 'class': 'btn cbi-button-action important', 'data-act': 'doc-save', 'title': _('The module checks it, then keeps it; you can still undo each change'),
-			'click': function() { return self.saveDoc(false); } }, [ _('Save the profile') ]) ];
+			'click': function() { if (self.doc && self.doc.trying) return; return self.saveDoc(false); } }, [ _('Save the profile') ]) ];
 	},
 
 	/* door 1's identity: the identity cells (key_forms' tables: coordinate, where it is kept) and the unit's own card kinds (the form
@@ -769,7 +769,7 @@ return view.extend({
 			return E('li', { 'class': 'gpp-step' + (on ? ' gpp-step-on' : ''), 'data-step': String(n) }, [ E('strong', {}, [ label ]) ].concat(kids));
 		};
 		const tryB = E('button', { 'type': 'button', 'class': 'btn cbi-button-action', 'data-act': 'strip-try', 'title': _('Saves this profile, then tries it; you can undo it'),
-			'click': function(ev) { const b = ev.currentTarget; return self.saveDoc(false).then(function(ok) { if (ok && self.doc) { self.persona = self.doc.saveAs; self.tryFirst(b); } }); } }, [ _('Try it on the line') ]);
+			'click': function(ev) { const b = ev.currentTarget; return self.tryDoc(b); } }, [ _('Try it on the line') ]);
 		const keepB = E('button', { 'type': 'button', 'class': 'btn cbi-button-positive', 'data-act': 'strip-keep', 'disabled': t ? null : '',
 			'title': _('Ends the trial and keeps the profile'), 'click': function() {
 				return L.resolveDefault(gpon.callTrialConfirm(t.id), null).then(function(r) { if (r && r.ok !== false) { d.kept = true; self.reload(); } else gpon.notify(false, _('Not kept: %s').format(String((r && r.error) || _('no answer')))); });
@@ -844,6 +844,88 @@ return view.extend({
 			kinds.length ? E('div', { 'class': 'gpp-row' }, [ kSel, iSel, val, add ]) : '', err ]);
 	},
 
+	/* the library read again: a profile was installed */
+	libraryAgain: function() {
+		const self = this;
+		ppmod.forget();
+		return ppmod.library(this.now).then(function(lib) { if (lib && Array.isArray(lib.devices)) { self.lib = lib; self.drawModel(); self.drawProfiles(); } });
+	},
+
+	/* the name and label of a numbered copy: x_mine "Mine" -> x_mine_2 "Mine (2)" -> x_mine_3 "Mine (3)". The end of the name is a
+	 * copy's number only where the label ends with the same one (x_f_6600 is a model's name) */
+	copyOf: function(name, label) {
+		const at = / \(([0-9]+)\)$/.exec(label), num = at && name.slice(-at[1].length - 1) === '_' + at[1];
+		const devs = (this.lib && this.lib.devices) || [], from = num ? name.slice(0, -at[1].length - 1) : name, plain = docName(from);
+		const next = docName(from, function(n) { return n === plain || n === name || devs.some(function(x) { return x && x.name === n; }); });
+		const tail = ' (' + /[0-9]+$/.exec(next)[0] + ')';
+		const stem = Array.from(num ? label.slice(0, at.index) : label);
+		while (new TextEncoder().encode(stem.join('') + tail).length > 80)   /* (OMCID_LIB_LABEL_MAX, bytes) */
+			stem.pop();
+		return { name: next, label: stem.join('') + tail };
+	},
+
+	/* "Try it first" / "Try it on the line": the document saved, then the trial of it as the model. The profile in use is not
+	 * overwritten: a trial of its own name would change no setting (nothing to try, nothing to undo), so the edited document goes on
+	 * trial as a copy beside it, by the upload's way: the undo returns to the profile in use and removes the copy */
+	tryDoc: function(btn) {
+		const self = this, d = this.doc;
+		if (!d || !d.ed || d.trying)
+			return Promise.resolve(false);
+		const say = function(kind, text) { ppt.content(d.say, gpon.notice(kind, E('p', {}, [ text ]))); };
+		const inUse = d.saveAs === str(uci.get('gpon', 'onu', 'persona')) || !!(this.now && this.now.name === d.saveAs);
+		const clean = function() {
+			if (!inUse || !(self.dirty() || self.stagedAny))
+				return true;
+			say('warn', _('Other changes are not applied yet: apply or undo them before you try the profile.'));
+			return false;
+		};
+		if (!clean())
+			return Promise.resolve(false);
+		d.trying = true;
+		/* (a trial that is open, or still starting, is asked for before the save: the journal refuses the second trial, but the save
+		 * would already have replaced the file the undo returns to) */
+		return L.resolveDefault(gpon.callAgentPage(), null).then(function(pg) {
+			if (self.doc !== d)
+				return false;
+			const open = pg ? pg.open : (self.trial && self.trial.op);   /* (no answer: the trial the page knows of) */
+			if (open)
+				return gpon.trialBusyText(open.id).then(function(t) { say('err', t); return false; });
+			if (self.starting) {
+				say('info', _('The trial is starting. Reload the page in a minute to see it.'));
+				return false;
+			}
+			return self.saveDoc(inUse);
+		}).then(function(ok) {
+			if (!ok || self.doc !== d)
+				return false;
+			if (!inUse) {
+				self.persona = d.saveAs;
+				return self.tryFirst(btn);
+			}
+			const doc = d.st.value(), copy = self.copyOf(d.saveAs, d.label);
+			const shown = function() { return JSON.stringify([ d.st.value().model, d.label ]); }, was = shown();
+			doc.device = Object.assign({}, doc.device, copy);
+			return self.planDialog(JSON.stringify(doc), { title: _('Try the changes first'), opener: btn, say: say,
+				note: _('The module re-registers with the OLT: the internet stops for up to a minute.'),
+				ready: function() {
+					if (self.doc !== d || !clean())
+						return false;
+					if (shown() === was)
+						return true;
+					say('warn', _('The profile was changed during the check: try it again.'));
+					return false;
+				},
+				/* the editor goes on with the copy: a save during the trial never reaches the profile it stands in for */
+				started: function() {
+					d.from = d.saveAs = copy.name;
+					d.label = copy.label;
+					d.origin = 'imported';
+					self.drawTop();
+					self.drawProfiles();
+				} });
+		}).finally(function() { d.trying = false; });
+	},
+
 	/* Check / Save: the loader judges the edited document (dry run); refused, its sentence at the row it names and nothing installed;
 	 * taken and not a dry run, it is installed under its x_ name */
 	saveDoc: function(dryOnly) {
@@ -885,8 +967,7 @@ return view.extend({
 				d.from = d.saveAs;
 				d.origin = 'imported';
 				d.create = false;
-				ppmod.forget();
-				ppmod.library(self.now).then(function(lib) { if (lib && Array.isArray(lib.devices)) { self.lib = lib; self.drawModel(); } });
+				self.libraryAgain();
 				ppt.content(d.say, gpon.notice('ok', E('p', {}, [ _('Saved as %s.').format(d.saveAs) ])));
 				self.changed();
 				return true;
@@ -1205,11 +1286,14 @@ return view.extend({
 		});
 	},
 
-	planDialog: function(text) {
-		const self = this;
+	/* o (the editor's trial of the profile in use): the title, the button, a note, where the answer is said, what follows a start */
+	planDialog: function(text, o) {
+		const self = this, say = (o && o.say) || function(kind, t) { self.say(kind, t); };
 		return L.resolveDefault(gpon.callProfileImportPlan(text), null).then(function(p) {
+			if (o && o.ready && !o.ready())
+				return;
 			if (!p || p.ok !== true) {
-				self.say('err', _('Not imported: %s').format(self.importWhy(p)));
+				say('err', _('Not imported: %s').format(self.importWhy(p)));
 				return;
 			}
 			const kids = [ E('p', {}, [ E('strong', {}, [ _('Model:') ]), ' ', String(p.label || p.name || ''),
@@ -1227,9 +1311,21 @@ return view.extend({
 				kids.push(E('h5', {}, [ _('Refused, not applied') ]), E('ul', { 'data-checks': 'refused' }, bad.map(function(c) {
 					return E('li', { 'style': 'color:inherit' }, [ E('strong', {}, [ self.optionLabel(c.uci) ]), ': ', String(c.why || '') ]); })));
 			kids.push(E('p', {}, [ _('On trial — it is kept if the line stays up, else undone.') ]));
-			gpon.dialog({ title: _('Upload a profile'), body: kids,
+			if (o && o.note)
+				kids.push(E('p', {}, [ o.note ]));
+			/* (filled in once the status is read, the dialog does not wait for it; the journal's own rule for "not-possible": out of O5
+			 * and no light — costs_of) */
+			if (o) {
+				const light = E('div', { 'aria-live': 'polite' });
+				kids.push(light);
+				L.resolveDefault(gpon.callStatus(), null).then(function(st) {
+					if (st && st.signal === 'false' && st.ploam_state != null && st.ploam_state !== 5)
+						ppt.content(light, gpon.notice('warn', [ E('p', {}, [ _('The module receives no light, so it cannot evaluate the trial. It undoes the changes when the trial ends.') ]) ]));
+				});
+			}
+			gpon.dialog({ title: (o && o.title) || _('Upload a profile'), body: kids, opener: o && o.opener,
 				actions: [ { label: _('Cancel'), cancel: true },
-					{ label: _('Try it'), cls: 'cbi-button-action important', fn: function(d) { d.busy(true); return self.importTry(text, d); } } ] });
+					{ label: _('Try it'), cls: 'cbi-button-action important', fn: function(d) { d.busy(true); return self.importTry(text, d, o); } } ] });
 		});
 	},
 
@@ -1253,26 +1349,30 @@ return view.extend({
 		return r ? String(r.name || k) : (gpon.optionName(k.split('.').slice(2).join('.')) || k);
 	},
 
-	importTry: function(text, dlg) {
-		const self = this;
+	importTry: function(text, dlg, o) {
+		const self = this, say = (o && o.say) || function(kind, t) { self.say(kind, t); };
 		return L.resolveDefault(gpon.callProfileImportTry(text), null).then(function(r) {
 			dlg.close();
-			if (r && r.ok === true)
-				return self.reload().then(function() { self.say('info', _('On trial — it is kept if the line stays up, else undone.')); });
+			if (r && (r.ok === true || r.code === 'pending') && o && o.started)
+				o.started();
 			if (r && r.code === 'pending')
-				self.say('info', _('The trial is starting. Reload the page in a minute to see it.'));
+				self.starting = true;   /* (until the page is read again: reload) */
+			if (r && r.ok === true)
+				return self.reload().then(function() { self.libraryAgain(); say('info', _('On trial — it is kept if the line stays up, else undone.')); });
+			if (r && r.code === 'pending')
+				say('info', _('The trial is starting. Reload the page in a minute to see it.'));
 			else if (r && r.code === 'no-trials')
-				self.say('err', _('Trials are not available on this module.'));
+				say('err', _('Trials are not available on this module.'));
 			/* the journal's own refusals, by their code (profile.c journal_code passes it on): the pages' words, never the command
 			 * line's (gpon.trialBusyText names the open trial from the journal: this reply carries no id) */
 			else if (r && r.code === 'experiment-open')
-				return gpon.trialBusyText(null).then(function(t) { self.say('err', t); });
+				return gpon.trialBusyText(null).then(function(t) { say('err', t); });
 			else if (r && r.code === 'attempt-limit')
-				self.say('err', _('Not tried: the module re-registered too often recently. Try again later.'));
+				say('err', _('Not tried: the module re-registered too often recently. Try again later.'));
 			else if (r && r.code === 'busy')
-				self.say('err', _('Not tried: another change is being applied. Try again in a moment.'));
+				say('err', _('Not tried: another change is being applied. Try again in a moment.'));
 			else
-				self.say('err', _('Not tried: %s').format(self.importWhy(r)));
+				say('err', _('Not tried: %s').format(self.importWhy(r)));
 		});
 	},
 
@@ -1336,7 +1436,7 @@ return view.extend({
 		const tryBox = E('div', { 'class': 'gpp-try' }, [ tb, E('p', { 'class': 'gpp-help' }, [ this.trial ? _('A trial is open: keep it or undo it first.')
 			: !Object.keys(set).length ? _('Change a setting on this page before starting a trial.') : _('Kept if the line stays up, else undone. The page\'s changes are tried without saving them.') ]) ]);
 		if (this.trial)
-			tryBox.appendChild(gpon.trialBar(this.trial, { held: true, title: _('Changes on trial'), onDone: function() { return self.reload(); } }));
+			tryBox.appendChild(gpon.trialBar(this.trial, { held: true, title: _('Changes on trial'), onDone: function() { return self.reload().then(function() { self.libraryAgain(); }); } }));
 		kids.push(tryBox);
 		if (table)
 			kids.push(table);
@@ -1360,8 +1460,10 @@ return view.extend({
 							gpon.notify(true, _('Nothing to try: the settings already hold these values.'));
 						else if (r && r.ok === true)
 							return self.reload();
-						else if (r && r.code === 'pending')
+						else if (r && r.code === 'pending') {
+							self.starting = true;
 							gpon.notify(true, _('The trial is starting. Reload the page in a minute to see it.'));
+						}
 						else if (r && r.code === 'experiment-open')
 							return gpon.trialBusyText(r.experiment).then(function(t) { gpon.notify(false, t); });
 						else
@@ -1438,6 +1540,7 @@ return view.extend({
 		return Promise.all([ uci.load('gpon'), gpon.profileGet(null), L.resolveDefault(gpon.callAgentPage(), null),
 			L.resolveDefault(uci.changes(), {}) ]).then(function(r) {
 			self.setNow(r[1]);
+			self.starting = false;
 			self.trial = gpon.trialOf(r[2]);
 			self.stagedAny = !!(r[3] && r[3].gpon && r[3].gpon.length);
 			self.loadFromUci();
