@@ -12,7 +12,7 @@
 
 static const struct { const char *code, *name; } LANGS[] = {
 	{ "ar", "العربية" }, { "it", "Italiano" }, { "ms", "Bahasa Melayu" }, { "pt", "Português" }, { "ru", "Русский" },
-	{ "tr", "Türkçe" }, { "uk", "Українська" }, { "zh-cn", "简体中文" },
+	{ "tr", "Türkçe" }, { "uk", "Українська" }, { "vi", "Tiếng Việt" }, { "zh-cn", "简体中文" },
 };
 #define NLANGS (sizeof LANGS / sizeof LANGS[0])
 

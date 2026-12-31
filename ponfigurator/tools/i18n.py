@@ -37,7 +37,7 @@ from html.parser import HTMLParser
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.dirname(HERE)
 LANGS = {"ar": "Arabic", "it": "Italian", "ms": "Malay", "pt": "Portuguese (Portugal)", "ru": "Russian", "tr": "Turkish",
-         "uk": "Ukrainian", "zh-cn": "Chinese (simplified)"}
+         "uk": "Ukrainian", "vi": "Vietnamese", "zh-cn": "Chinese (simplified)"}
 SCRIPTS = ("install.sh", "g010sa.sh", "pmg3000.sh")
 # the console's own files, and the simulated module of the tests
 C_SKIP = ("main.c", "tr_sim.c")
