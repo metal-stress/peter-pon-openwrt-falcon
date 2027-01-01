@@ -8696,6 +8696,10 @@ msgstr ""
 msgid "Other (%s)"
 msgstr ""
 
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
+msgid "Other changes are not applied yet: apply or undo them before you try the profile."
+msgstr ""
+
 #: package/luci-app-gpon/htdocs/luci-static/resources/tools/pp_widgets.js
 msgid "Other homes"
 msgstr ""
@@ -15144,6 +15148,10 @@ msgstr ""
 msgid ""
 "The profile starts with the model's values; each value set in it replaces "
 "the model's."
+msgstr ""
+
+#: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
+msgid "The profile was changed during the check: try it again."
 msgstr ""
 
 #: package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/profile.js
