@@ -1467,7 +1467,7 @@ return view.extend({
 			self.stick.eeprom(gpon.stickEeprom(r[1]));
 			self.sid = (r[1] && r[1].stick_id) || null;
 		});
-		gpon.flashPart().then(function(f) { if (self.stick && f && f.label) self.stick.flash(f.label); });   /* the part the kernel probed */
+		gpon.flashPart().then(function(f) { if (self.stick && f) self.stick.flash(f.label, f.size_mb); });   /* the part the kernel probed */
 		gpon.clockInfo().then(function(c) {
 			if (!c || c.error)
 				return;

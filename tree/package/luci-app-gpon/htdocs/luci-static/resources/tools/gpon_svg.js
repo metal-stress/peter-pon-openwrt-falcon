@@ -1731,7 +1731,7 @@ function skModel(v, x) {
 			tip: rows([ 'cpu.load1_x100', 'cpu.ctxt_hz', 'cpu.irq_hz', 'soc.die_c100' ]) },
 		ram: { title: 'RAM', sub: '64 MB', lines: [ _('%s available').format(F('mem.avail_kb')) ], narrow: [ F('mem.avail_kb'), _('available') ],
 			health: H('mem.avail_kb'), tip: rows([ 'mem.avail_kb', 'mem.free_kb', 'mem.cached_kb', 'mem.shmem_kb' ]) },
-		flash: { title: _('Flash'), sub: '16 MB', lines: [ 'SPI NOR' ], health: null,
+		flash: { title: _('Flash'), sub: (x && x.flashMb) ? x.flashMb + ' MB' : null, lines: [ 'SPI NOR' ], health: null,
 			tip: [ [ _('Chip'), (x && x.flash) || '—' ], [ _('Holds'), _('U-Boot, its settings, one or two image slots') ] ] },
 		_laserOn: laserOn,
 		_light: !(n('pon.los') === 1 || n('optic.rx_nw') === 0),
@@ -1749,6 +1749,7 @@ function stick(o) {
 	let mdl = String(o.model || '');
 	let eepV = o.eeprom || null;               /* stick_id's EEPROM verdict (gpon.stickEeprom), null = unknown */
 	let flashLbl = String(o.flash || '');           /* the flash part the kernel probed (gpon.flashPart), never a name from memory */
+	let flashMb = null;                         /* its size in MB from the same reading, null = unknown */
 	const engrave = function() { return (mdl !== '' ? mdl.toUpperCase() + ' · ' : '') + 'GPON SFP'; };
 	const shortName = function() { const w = mdl.split(/\s+/); return w.length > 1 ? w.slice(1).join(' ') : mdl; };
 
@@ -2091,7 +2092,7 @@ function stick(o) {
 		if (!refs || !refs.blocks[name])
 			return;
 		tipFor = name;
-		const m = skModel(values, { flash: flashLbl, eeprom: eepV })[name];
+		const m = skModel(values, { flash: flashLbl, flashMb: flashMb, eeprom: eepV })[name];
 		while (tipEl.firstChild) tipEl.removeChild(tipEl.firstChild);
 		tipEl.appendChild(E('b', {}, [ m.title ]));
 		tipEl.appendChild(E('table', {}, m.tip.map(function(r) { return E('tr', {}, [ E('td', {}, [ r[0] ]), E('td', {}, [ r[1] ]) ]); })));
@@ -2157,7 +2158,7 @@ function stick(o) {
 	function paint() {
 		if (!refs)
 			return;
-		const m = skModel(values, { flash: flashLbl, eeprom: eepV });
+		const m = skModel(values, { flash: flashLbl, flashMb: flashMb, eeprom: eepV });
 		for (const name in refs.blocks) {
 			const r = refs.blocks[name], b = m[name];
 			if (!b) continue;
@@ -2223,8 +2224,10 @@ function stick(o) {
 			if (!node._skTok) applyTokens();
 			paint();
 		},
-		flash: function(label) {
+		flash: function(label, mb) {
 			flashLbl = String(label || '');
+			flashMb = mb || null;
+			paint();
 			if (tipFor === 'flash') showTip('flash');
 		},
 		eeprom: function(verdict) {
