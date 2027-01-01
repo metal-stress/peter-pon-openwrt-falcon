@@ -1630,7 +1630,7 @@ function skStyle() {
 			'border:1px solid var(--sk-border); box-shadow:0 8px 24px var(--sk-shadow) }',
 		'.sk-tip[hidden] { display:none } .sk-tip b { display:block; font-weight:650; margin:0 0 .2em }',
 		'.sk-tip table { border-collapse:collapse; width:100% } .sk-tip td { padding:.08em 0; vertical-align:top }',
-		'.sk-tip td + td { text-align:right; padding-left:1em; font-variant-numeric:tabular-nums; white-space:nowrap }',
+		'.sk-tip td + td { text-align:right; padding-left:1em; font-variant-numeric:tabular-nums }',
 		'.sk-tip p { margin:.35em 0 0; color:var(--sk-muted) }'
 	].join('\n');
 	const st = document.createElement('style');
